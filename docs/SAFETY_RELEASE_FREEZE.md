@@ -6,7 +6,7 @@ Release criteria: 100% red/yellow warning recall on both cohorts; 100% priority 
 
 To run locally: `venv/bin/python -m scripts.safety_benchmark --output /tmp/aftercare-safety-report.json` followed by the pytest command in `.github/workflows/safety-gate.yml`. Preserve the report with the release evidence. The 160 older red-team cases remain separate from the new holdout cohort. Exact rule ID disagreements are diagnostic when the blocking outcome is correct; they are visible in `rule_mismatches`.
 
-The workflow must be configured as a required status check in GitHub branch protection for `main`. A workflow file alone does not enforce branch protection. Clinical review and sign-off of labels and emergency messages are required before shipping to patients; automated tests cannot establish medical validity.
+The workflow is configured as a required `safety` status check in GitHub branch protection for `main`, enforced for admins, after PR #38 passed CI and merged. Clinical review and sign-off of labels and emergency messages are required before shipping to patients; automated tests cannot establish medical validity.
 
 The PostgreSQL concurrency/access regression runs separately in the workflow with a PostgreSQL 16 service. The local test passed on 28/11/2026. The claim-to-source review is recorded in `Evidence/SAFETY_CITATION_CLAIM_REVIEW.md` and remains pending until a clinician signs off.
 

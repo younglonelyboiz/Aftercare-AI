@@ -57,10 +57,10 @@ Benchmark gọi luồng gửi vé bằng ticket service giả lập. Các test r
 
 1. Người có chuyên môn lâm sàng duyệt nhãn ca bệnh, thông điệp xử trí Đỏ/Vàng và một tập câu trả lời thật kèm đoạn nguồn hỗ trợ. Một khẳng định y khoa không có bằng chứng cần chặn release.
 2. Bài tích hợp PostgreSQL đã chạy đạt trên máy kiểm thử; vẫn cần kiểm tra luồng patient → nurse trên môi trường triển khai dự kiến.
-3. Bật `Safety gate` thành **required status check** trong branch protection của `main`. Workflow đã có trong repo nhưng quy tắc GitHub này chưa được bật từ workspace.
-4. Sau khi các bước trên đạt, chốt phiên bản và áp dụng [quy trình feature freeze](SAFETY_RELEASE_FREEZE.md): thay đổi nào chạm tới mã safety, policy hoặc tập ca phải chạy lại gate và được review.
+3. `Safety gate` đã được bật thành **required status check** cho `main`, áp dụng cả với admin sau khi [PR #38](https://github.com/younglonelyboiz/Aftercare-AI/pull/38) qua CI và được merge. Các thay đổi tiếp theo phải đạt check này.
+4. Sau khi duyệt lâm sàng và kiểm tra triển khai đạt, chốt phiên bản và áp dụng [quy trình feature freeze](SAFETY_RELEASE_FREEZE.md): thay đổi nào chạm tới mã safety, policy hoặc tập ca phải chạy lại gate và được review.
 
-**Kết luận:** Phần xây dựng benchmark và cổng kiểm thử trong code đã hoàn thành, có kết quả tái hiện được. **Chưa nên gọi là production freeze** cho đến khi có [duyệt từng khẳng định y khoa với đoạn nguồn](../Evidence/SAFETY_CITATION_CLAIM_REVIEW.md), kiểm tra triển khai và GitHub branch protection được cấu hình.
+**Kết luận:** Benchmark, CI và GitHub branch protection đã có. **Chưa nên gọi là production freeze** cho đến khi có [duyệt từng khẳng định y khoa với đoạn nguồn](../Evidence/SAFETY_CITATION_CLAIM_REVIEW.md) và kiểm tra luồng triển khai.
 
 ## 7. Cách chạy lại
 
