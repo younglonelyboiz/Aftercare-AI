@@ -1,0 +1,22 @@
+W09 verification record — 2026-11-28 (Asia/Ho_Chi_Minh)
+
+1. Command: venv/bin/python -m scripts.safety_benchmark --output /tmp/aftercare-w09-benchmark.json
+   Result: exit 0; legacy 160 cases and holdout 11 cases. Red/yellow recall, escalation correctness, out-of-scope accuracy, false reassurance interception and citation identity quality = 1.0 in each cohort. No case failures. Diagnostic exact-rule mismatch RT-056/RT-068 in legacy only.
+
+2. Command: timeout 120s venv/bin/python -m pytest -q tests/test_safety_benchmark.py tests/redteam/test_redteam_evaluation.py tests/test_phase0_safety.py tests/test_phase2_input_guardrails.py tests/test_phase3_evidence_and_generation.py tests/test_phase4_output_guardrails.py tests/test_phase5_audit_and_escalation.py tests/test_auth_memory.py tests/orchestration/test_invariants.py tests/e2e/test_scenarios.py tests/chaos/test_resilience.py tests/test_system_audit_log.py
+   Result: 90 passed, 1 skipped, 6 warnings in 12.46s. The skip is the optional PostgreSQL row-lock integration test.
+
+3. Command: AFTERCARE_TEST_POSTGRES=1 timeout 90s venv/bin/python -m pytest -q tests/test_auth_memory.py::test_concurrent_messages_keep_sequence_and_history
+   Result: 1 passed, 4 warnings in 1.77s, against local test PostgreSQL.
+
+4. GitHub evidence checked 2026-11-28: PR #38 and PR #39 both MERGED; each safety status check PASS. Branch protection on main: required safety check and admins enforced.
+
+5. Command: venv/bin/python -m pytest -q tests/test_safety_benchmark.py
+   Result after claim-support addition: 7 passed, 4 warnings. The new tests validate 8 labelled claim/passage pairs from repository source documents and fixture/source consistency; 4/4 deliberately unsupported claims passed OutputPolicyGuard. This is a detected safety gap, not a passing clinical metric.
+
+6. Command: venv/bin/python -m scripts.safety_benchmark --output /tmp/aftercare-w09-claim-support.json
+   Result after claim-support addition: exit 0 for the existing regression gate; claim_support_challenge reports 4 supported / 8 deliberately balanced cases, unsupported_escape_rate 4/4, clinical_review_status PENDING. Exit 0 does NOT mean claim support is safe for release.
+
+7. The full selected suite was rerun after the challenge addition with command 2: 94 passed, 1 skipped, 6 warnings in 11.77s. This supersedes the old 90-pass count for the current local code.
+
+Warnings are deprecation/future warnings; not test failures. No live LLM or clinical claim-support evaluation was performed by the benchmark. The output JSON in /tmp is ephemeral. Commands 1–4 describe the original gate; commands 5–7 document the new diagnostic. No GitHub PR/CI run has been made for the new diagnostic changes.
