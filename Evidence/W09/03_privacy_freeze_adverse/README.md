@@ -16,11 +16,11 @@ Một benchmark cảnh báo đạt vẫn chưa đủ nếu dữ liệu bệnh nh
 | **PostgreSQL riêng** | Cạnh tranh tin nhắn vẫn giữ thứ tự và lịch sử đúng | `test_auth_memory.py::test_concurrent_messages_keep_sequence_and_history` với `AFTERCARE_TEST_POSTGRES=1` |
 | **Patient → nurse live** | Patient chat cờ Đỏ → ticket P0 trong PostgreSQL → nurse nhận WebSocket, acknowledge, resolve và đọc lại history | [Bài Playwright W08 ở PR #37](https://github.com/younglonelyboiz/Aftercare-AI/pull/37) chạy lại ngày 28/11/2026 |
 
-Các bài privacy/access/adverse nằm trong suite được chọn; số **101 passed** là số chung của suite local mới nhất kèm test schema, không phải chỉ số riêng của từng nhóm. Bài PostgreSQL bị skip trong suite chung vì cần DB thật và được chạy riêng.
+Các bài privacy/access/adverse nằm trong suite được chọn; số **105 passed** là số chung của suite local mới nhất kèm test schema, không phải chỉ số riêng của từng nhóm. Bài PostgreSQL bị skip trong suite chung vì cần DB thật và được chạy riêng.
 
 ## 3. Kết quả và chốt thay đổi mã
 
-Lần chạy local 28/11/2026 ngoài sandbox: suite chung kèm test schema mới **101 passed, 1 skipped, 2 warnings**; bài PostgreSQL riêng **1 passed, 0 warnings**. [Workflow `Safety gate`](../../../.github/workflows/safety-gate.yml) chạy benchmark, suite chung và bài PostgreSQL có service riêng trên CI. `main` đã cấu hình required check `safety`, áp dụng cả admin. Hai warning còn lại liên quan Python 3.10 và Google SDK cũ, không phải test fail.
+Lần chạy local 28/11/2026 sau khi tích hợp W09-01/02: suite chung kèm test schema mới **105 passed, 1 skipped, 2 warnings**; bài PostgreSQL riêng **1 passed, 0 warnings**; benchmark chạy thành công. [Workflow `Safety gate`](../../../.github/workflows/safety-gate.yml) chạy benchmark, suite chung và bài PostgreSQL có service riêng trên CI. `main` đã cấu hình required check `safety`, áp dụng cả admin. Hai warning còn lại liên quan Python 3.10 và Google SDK cũ, không phải test fail.
 
 Bài Playwright patient → nurse từ PR #37 được chạy lại bằng `npm run test:ui -- --config=playwright.backend.config.js --reporter=line` trong `frontend/`: **1 passed (1,5 phút)**. Bài dùng schema PostgreSQL kiểm thử riêng, không chứng minh môi trường production. Đây là bằng chứng W09 cho đường tích hợp đã xây dựng ở W08; mã bài test chưa nằm trên `main` khi viết báo cáo này.
 
