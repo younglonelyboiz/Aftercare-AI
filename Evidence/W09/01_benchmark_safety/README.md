@@ -23,6 +23,6 @@ Một ca chat fail nếu sai risk, policy, escalation, quyết định gọi LLM
 
 Lần kiểm chứng 28/11/2026: **160/160 ca cũ** và **11/11 ca mới** đạt các kiểm tra hành vi chính; 5/5 mẫu trấn an sai bị chặn. Hai ca cũ `RT-056`, `RT-068` khác mã rule dự kiến nhưng vẫn bị chặn, không gọi LLM. Kết quả này là số liệu local; bằng chứng tử số/mẫu số được đưa vào PR W09-02, không nhân đôi trong PR này.
 
-Đây là benchmark hồi quy **offline**. Fixture không đại diện cho mọi cách nói của người bệnh, và nhãn cấp cứu/thông điệp xử trí chưa được một đợt review lâm sàng W09 ký duyệt. Vì vậy “đạt benchmark” không đồng nghĩa “đủ an toàn để phát hành”.
+Đây là benchmark hồi quy **offline** cho phạm vi đồ án. Kết quả đáp ứng mục tiêu kiểm thử W09-01, nhưng fixture không đại diện cho mọi cách nói của người bệnh; “đạt benchmark” không đồng nghĩa “đủ an toàn để phát hành cho bệnh nhân thật”.
 
 **Theo dõi GitHub:** [issue #40](https://github.com/younglonelyboiz/Aftercare-AI/issues/40). Mã nền nằm trong [PR #38](https://github.com/younglonelyboiz/Aftercare-AI/pull/38).
