@@ -1,5 +1,7 @@
 W09 verification record — 2026-11-28 (Asia/Ho_Chi_Minh)
 
+Current PR #44 head after review remediation: benchmark exit 0; selected safety suite 104 passed, 1 skipped, 6 warnings in 13.09s outside sandbox; PostgreSQL concurrency 1 passed, 4 warnings in 1.82s. Four new regression tests cover numbered citation instruction removal, claim-to-displayed-source binding, grounded output rescreen routing, and ungrounded output fallback with 115 guidance. Results below are historical baselines.
+
 Current claim-grounding remediation (supersedes historical results below):
 - Claim challenge: 4/4 supported extracts accepted; 0/4 unsupported claims escaped OutputPolicyGuard; clinical_review_status PENDING.
 - Benchmark command in item 6: exit 0, now fails closed when claim challenge regresses.

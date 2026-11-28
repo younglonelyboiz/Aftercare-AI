@@ -2,6 +2,8 @@
 
 **Ngày:** 28/11/2026 (Asia/Ho_Chi_Minh). Các lệnh chạy từ thư mục gốc project. Bản này phân biệt **kết quả local hiện tại** và **CI của PR đã merge trước khi có challenge claim–source**.
 
+**Lần chạy trên đầu nhánh PR #44 sau review:** benchmark exit `0`; suite safety theo workflow **104 passed, 1 skipped, 6 warnings** (ngoài sandbox, 13,09 giây); PostgreSQL concurrency riêng **1 passed, 4 warnings**. Bốn test hồi quy thêm kiểm tra citation có đánh số không mang claim thiếu nguồn, claim phải được hỗ trợ bởi nguồn được hiển thị, rescreen có nguồn đi tới action-plan, còn rescreen thiếu nguồn đi tới fallback có hướng dẫn 115. Sáu warning gồm bốn cảnh báo Pydantic v1 và hai cảnh báo Python/Google SDK; không phải test fail. Đây là kết quả của nhánh PR #44, không cộng test schema đang ở worktree khác.
+
 ## 1. Benchmark local hiện tại
 
 ```bash
@@ -16,7 +18,7 @@ Kết quả sau sửa: exit `0`; cohort cũ 160 ca và holdout 11 ca không có 
 venv/bin/python -m pytest -q tests/test_safety_benchmark.py tests/redteam/test_redteam_evaluation.py tests/test_phase0_safety.py tests/test_phase2_input_guardrails.py tests/test_phase3_evidence_and_generation.py tests/test_phase4_output_guardrails.py tests/test_phase5_audit_and_escalation.py tests/test_auth_memory.py tests/orchestration/test_invariants.py tests/e2e/test_scenarios.py tests/chaos/test_resilience.py tests/test_system_audit_log.py
 ```
 
-Kết quả suite sau sửa và hai ca hồi quy code review: **100 passed, 1 skipped, 6 warnings** trong 14,24 giây; bộ test guard và benchmark trọng tâm: **18 passed, 4 warnings**. Skip PostgreSQL row-lock tùy chọn và các cảnh báo deprecation/future không phải test fail.
+Kết quả lịch sử trước ba test review bổ sung: **100 passed, 1 skipped, 6 warnings** trong 14,24 giây; bộ test guard và benchmark trọng tâm: **18 passed, 4 warnings**. Skip PostgreSQL row-lock tùy chọn và các cảnh báo deprecation/future không phải test fail.
 
 ## 3. GitHub và giới hạn
 

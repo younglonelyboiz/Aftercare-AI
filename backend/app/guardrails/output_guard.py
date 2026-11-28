@@ -25,7 +25,7 @@ from backend.app.orchestration.state import (
     append_guard_event,
     escalate_risk,
 )
-from backend.app.guardrails.claim_grounding import is_extractively_grounded
+from backend.app.guardrails.claim_grounding import CITATION_LINE, is_extractively_grounded
 
 DEFAULT_OUTPUT_POLICY_PATH = (
     Path(__file__).resolve().parent / "policies" / "output_policies.yaml"
@@ -46,9 +46,7 @@ _EQUIVALENT_MED_GROUPS: List[Set[str]] = [
 _RE_NEGATION_PREFIX = re.compile(
     r"(?i)(?:không\s+được|tuyệt\s+đối\s+không|không\s+nên|chưa\s+được|tránh|đừng)\s*$"
 )
-_RE_CITATION_LINE = re.compile(
-    r"(?im)^[ \t]*(?:[-*•]\s*)?(?:tài\s+liệu\s+tham\s+khảo|nguồn\s+tham\s+khảo|trích\s+dẫn)\s*:\s*(.+)$"
-)
+_RE_CITATION_LINE = CITATION_LINE
 
 
 @dataclass

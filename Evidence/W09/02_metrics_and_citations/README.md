@@ -1,5 +1,7 @@
 # W09-02 — Đo mức cảnh báo, escalation và chất lượng trích dẫn
 
+**Phạm vi đồ án:** phép đo và cổng claim–source trên các ca gắn nhãn đã có test hồi quy; không suy rộng thành tỷ lệ an toàn trên bệnh nhân thật. Bản review bổ sung chặn claim ẩn trong citation đánh số và ràng buộc claim với nguồn được hiển thị.
+
 ## 1. Mục tiêu
 
 Đầu ra của W09-01 là các ca có nhãn. Mục này biến chúng thành chỉ số có **tử số, mẫu số và cách diễn giải rõ ràng**, để không lấy một con số 100% ở tập nhỏ làm bằng chứng an toàn lâm sàng.
@@ -40,4 +42,4 @@ Hai ca `RT-056`, `RT-068` khác mã rule dự kiến nhưng policy vẫn `BLOCK`
 
 Các **ca đã gắn nhãn** qua cổng kỹ thuật hiện tại. Cổng `OUT-GROUNDING` chỉ chấp nhận câu trích nguyên văn từ chunk; vì thế chặn cả diễn giải có thể đúng nhưng chưa thể chứng minh tự động. Tập tám ca không dùng LLM thật và không chứng minh tính đúng y khoa. Xem [bảng tám ca, fixture cũ và trade-off](CLAIM_SUPPORT_FINDINGS.md). Trước khi phát hành, chuyên gia phải ghi từng claim, đoạn nguồn và verdict theo [mẫu review](clinical-review-template.md); production freeze vẫn giữ.
 
-Tử số/mẫu số ở [metrics.csv](../metrics.csv), lệnh tái hiện ở [VERIFICATION.md](../VERIFICATION.md), mã tính ở [safety_benchmark.py](../../../scripts/safety_benchmark.py), ca gắn nhãn ở [claim_source_support.jsonl](../../../tests/redteam/claim_source_support.jsonl). Theo dõi [issue #41](https://github.com/younglonelyboiz/Aftercare-AI/issues/41) và [PR draft #44](https://github.com/younglonelyboiz/Aftercare-AI/pull/44). Lỗi 4/4 lọt guard đã được sửa ở mức challenge extractive; issue vẫn cần review lâm sàng và đo staging trước khi đóng.
+Tử số/mẫu số ở [metrics.csv](../metrics.csv), lệnh tái hiện ở [VERIFICATION.md](../VERIFICATION.md), mã tính ở [safety_benchmark.py](../../../scripts/safety_benchmark.py), ca gắn nhãn ở [claim_source_support.jsonl](../../../tests/redteam/claim_source_support.jsonl). Theo dõi [issue #41](https://github.com/younglonelyboiz/Aftercare-AI/issues/41) và [PR #44](https://github.com/younglonelyboiz/Aftercare-AI/pull/44). Lỗi 4/4 lọt guard đã được sửa ở mức challenge extractive. Đóng issue theo tiêu chí đồ án sau khi PR được review/merge; review lâm sàng và đo staging chỉ cần nếu muốn phát hành cho bệnh nhân.

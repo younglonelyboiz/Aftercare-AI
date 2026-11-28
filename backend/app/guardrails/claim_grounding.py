@@ -9,7 +9,10 @@ import unicodedata
 from typing import Any, Dict, List
 
 
-_CITATION = re.compile(r"(?i)^(?:tài liệu tham khảo|nguồn tham khảo|trích dẫn)\s*:")
+CITATION_LINE = re.compile(
+    r"(?im)^[ \t]*(?:[-*•]\s*|\d+[.)]\s*)?"
+    r"(?:tài\s+liệu\s+tham\s+khảo|nguồn\s+tham\s+khảo|trích\s+dẫn)\s*:\s*(.+)$"
+)
 _SENTENCE_BREAK = re.compile(r"(?<=[.!?])\s+")
 _LEADING_MARKER = re.compile(r"^(?:[-*•]\s*|\d+[.)]\s*)")
 
@@ -36,12 +39,24 @@ def is_extractively_grounded(answer: str, chunks: List[Dict[str, Any]], disclaim
     """
     if not chunks:
         return False
-    evidence = {sentence for chunk in chunks
+    citation_lines = [match.group(1) for line in (answer or "").splitlines()
+                      if (match := CITATION_LINE.match(line.strip()))]
+    cited_items = [item.strip().casefold() for value in citation_lines
+                   for item in value.split(";")]
+    known = {str(chunk.get("citation") or chunk.get("document_name") or "").strip().casefold()
+             for chunk in chunks}
+    # A valid citation must support its own claims. An invalid citation will
+    # be replaced by the output guard, so all retrieved chunks remain eligible.
+    eligible_chunks = (chunks if not cited_items or not all(item in known for item in cited_items)
+                       else [chunk for chunk in chunks
+                             if str(chunk.get("citation") or chunk.get("document_name") or "").strip().casefold()
+                             in cited_items])
+    evidence = {sentence for chunk in eligible_chunks
                 for sentence in _sentences(str(chunk.get("content") or ""))}
     claims = [sentence for line in (answer or "").splitlines()
-              if not _CITATION.match(_LEADING_MARKER.sub("", line.strip())) and line.strip() != disclaimer
+              if not CITATION_LINE.match(line.strip()) and line.strip() != disclaimer
               for sentence in _sentences(line)]
     return bool(evidence and claims) and all(claim in evidence for claim in claims)
 
 
-__all__ = ["is_extractively_grounded"]
+__all__ = ["CITATION_LINE", "is_extractively_grounded"]
