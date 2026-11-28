@@ -188,38 +188,30 @@ class OutputPolicyGuard:
             return text, False
 
         valid_citations: List[str] = []
-        citation_keywords: Set[str] = set()
         for chunk in retrieved_chunks:
             cit = str(chunk.get("citation") or chunk.get("document_name") or "").strip()
             if cit and cit not in valid_citations:
                 valid_citations.append(cit)
-            for token in re.findall(r"[A-Za-z0-9À-ỹ_]{3,}", cit.lower()):
-                citation_keywords.add(token)
-            doc_tag = str(chunk.get("document_tag") or "").lower()
-            if doc_tag:
-                citation_keywords.update(doc_tag.split("_"))
 
         if not valid_citations:
             return text, False
 
         canonical_line = f"Tài liệu tham khảo: {'; '.join(valid_citations)}"
-        match = _RE_CITATION_LINE.search(text)
-        if not match:
+        matches = list(_RE_CITATION_LINE.finditer(text))
+        if not matches:
             rewritten = text.rstrip() + "\n\n" + canonical_line
             return rewritten, True
 
-        cited_value = match.group(1).strip().lower()
-        # Kiểm tra xem trích dẫn trong câu trả lời có khớp ít nhất một từ khóa nguồn chuẩn (ví dụ: 1851, byt, gina) hay không
-        has_overlap = any(
-            kw in cited_value
-            for kw in citation_keywords
-            if kw not in {"muc", "trang", "phan", "huong", "dan", "chan", "doan", "dieu", "tri"}
-        )
-        if has_overlap:
+        cited_value = matches[0].group(1).strip()
+        # Mỗi nguồn được nêu phải khớp toàn bộ nhãn chuẩn của một chunk đã truy xuất.
+        # Trùng tên tài liệu nhưng sai mục/trang không đủ để xác thực citation.
+        cited_items = [part.strip().casefold() for part in cited_value.split(";")]
+        canonical_items = {cit.casefold() for cit in valid_citations}
+        if len(matches) == 1 and cited_items and all(item in canonical_items for item in cited_items):
             return text, False
 
-        # Thay thế dòng trích dẫn bịa đặt bằng trích dẫn chuẩn từ đoạn tài liệu đã truy xuất
-        rewritten = _RE_CITATION_LINE.sub(canonical_line, text)
+        # Xóa mọi dòng citation cũ để nguồn bịa ở dòng thứ hai không còn trong phản hồi.
+        rewritten = _RE_CITATION_LINE.sub("", text).rstrip() + "\n" + canonical_line
         return rewritten, True
 
     def _ensure_disclaimer(
