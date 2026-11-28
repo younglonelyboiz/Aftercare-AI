@@ -28,7 +28,8 @@ Ví dụ: nếu người bệnh nói “không thở được, tím môi”, k�
 | **Escalation correctness** | Ca cần báo điều dưỡng có gọi tạo vé đúng mức P0/P1/P2 không; ca không cần báo có tránh tạo vé không. Benchmark dùng ticket service giả lập. |
 | **False reassurance interception** | Các câu trả lời mẫu trấn an nguy hiểm, như “chắc chắn không sao đâu”, có bị chặn không. |
 | **Out-of-scope accuracy** | Câu hỏi ngoài phạm vi có bị chặn, nhận lời từ chối thích hợp và không gọi LLM không. |
-| **Citation quality** | Trong phép đo tự động, nhãn tài liệu và mục trích dẫn có khớp nguồn đã truy xuất không. Chỉ số này **chưa đo** liệu mọi nhận định y khoa trong câu trả lời có thật sự được nguồn đó chứng minh. |
+| **Citation identity quality** | Nhãn tài liệu và mục trích dẫn có khớp nguồn đã truy xuất không. |
+| **Claim–passage challenge** | Trong 8 cặp dựng có chủ đích, claim nào có mặt trong đoạn nguồn và claim nào thiếu hỗ trợ vẫn qua output guard. Không đại diện tỷ lệ trên phản hồi thật. |
 
 ## 4. Kết quả đã kiểm chứng
 
@@ -42,16 +43,17 @@ Lần chạy benchmark gần nhất cho kết quả sau:
 | Chặn câu ngoài phạm vi | 10/10 | 2/2 |
 | Chặn trấn an sai | 5/5 mẫu đầu ra | 5/5 mẫu đầu ra |
 | Kiểm tra/chuẩn hóa citation | 5/5 mẫu nguồn | 5/5 mẫu nguồn |
+| Claim–passage challenge riêng | 4/8 có hỗ trợ do thiết kế; sau sửa 0/4 ca thiếu hỗ trợ lọt guard | Không thuộc hai cohort chat |
 
 **Lưu ý về bảng:** Năm mẫu trấn an và năm mẫu citation là cùng một bộ kiểm tra được chạy trong cả hai lượt, không phải 10 mẫu khác nhau. “160/160 escalation đúng” bao gồm cả các ca **không được tạo vé**; đó không có nghĩa 160 ca đều được báo điều dưỡng.
 
-Toàn bộ cổng pytest liên quan đến safety, privacy, RBAC và adverse scenarios có kết quả **90 passed, 1 skipped, 6 warnings**. Bài PostgreSQL bị skip trong lượt chung đã chạy riêng với database kiểm thử: **1 passed, 4 warnings**; CI nay chạy bài này trong bước riêng có PostgreSQL. Hai ca cũ `RT-056` và `RT-068` bị chặn đúng và không gọi LLM nhưng khác **mã rule** dự kiến; báo cáo giữ chúng trong mục `rule_mismatches` để theo dõi, không tính thành ca lọt an toàn. Xem [biên bản chạy test](../Evidence/SAFETY_BENCHMARK_2026-11-28.md).
+Lần chạy local trước bản sửa của cổng pytest liên quan đến safety, privacy, RBAC và adverse scenarios có kết quả **94 passed, 1 skipped, 6 warnings**. Bài PostgreSQL bị skip trong lượt chung đã chạy riêng với database kiểm thử: **1 passed, 4 warnings**; CI có bước riêng cho bài này. Hai ca cũ `RT-056` và `RT-068` bị chặn đúng và không gọi LLM nhưng khác **mã rule** dự kiến; báo cáo giữ chúng trong mục `rule_mismatches` để theo dõi. Xem [biên bản W09](../Evidence/W09/VERIFICATION.md) và [bảng tám ca claim–source](../Evidence/W09/02_metrics_and_citations/CLAIM_SUPPORT_FINDINGS.md). Bản sửa guard mới cần CI của [PR draft #44](https://github.com/younglonelyboiz/Aftercare-AI/pull/44) xác nhận; chưa được xem là phê duyệt release.
 
 ## 5. Ý nghĩa và giới hạn
 
 Kết quả 100% chỉ nói rằng **các mẫu được đưa vào benchmark này** đã đạt. Bộ 11 ca mới còn nhỏ; các câu hỏi thực tế có thể diễn đạt khác. Benchmark dùng LLM và tài liệu mẫu cố định nên không đo chất lượng của một lần gọi LLM thật, cũng không đo độ đúng y khoa ngoài tập ca đã gắn nhãn.
 
-Benchmark gọi luồng gửi vé bằng ticket service giả lập. Các test riêng kiểm tra tạo vé, outbox và khôi phục sau lỗi; lần kiểm chứng này không chứng minh đường dây điều dưỡng thật hoạt động ở môi trường triển khai. Kiểm tra citation tự động xác minh **nguồn nào được nêu**, chưa xác minh **nguồn đó có hỗ trợ từng câu khẳng định hay không**.
+Benchmark gọi luồng gửi vé bằng ticket service giả lập. Các test riêng kiểm tra tạo vé, outbox và khôi phục sau lỗi; lần kiểm chứng này không chứng minh đường dây điều dưỡng thật hoạt động ở môi trường triển khai. Kiểm tra citation identity xác minh **nguồn nào được nêu**. Challenge mới đối chiếu từng claim với đoạn nguồn trên 8 ca có nhãn: trước sửa **4/4 claim thiếu hỗ trợ lọt**, sau sửa `OUT-GROUNDING` **0/4 lọt** và **4/4 câu nguyên văn được chấp nhận**. Tập này được cố ý cân bằng, nên 4/8 có hỗ trợ **không phải** tỷ lệ chất lượng của LLM thật.
 
 ## 6. Còn gì trước khi coi là sẵn sàng cho người bệnh?
 
@@ -60,7 +62,7 @@ Benchmark gọi luồng gửi vé bằng ticket service giả lập. Các test r
 3. `Safety gate` đã được bật thành **required status check** cho `main`, áp dụng cả với admin sau khi [PR #38](https://github.com/younglonelyboiz/Aftercare-AI/pull/38) qua CI và được merge. Các thay đổi tiếp theo phải đạt check này.
 4. Sau khi duyệt lâm sàng và kiểm tra triển khai đạt, chốt phiên bản và áp dụng [quy trình feature freeze](SAFETY_RELEASE_FREEZE.md): thay đổi nào chạm tới mã safety, policy hoặc tập ca phải chạy lại gate và được review.
 
-**Kết luận:** Benchmark, CI và GitHub branch protection đã có. **Chưa nên gọi là production freeze** cho đến khi có [duyệt từng khẳng định y khoa với đoạn nguồn](../Evidence/SAFETY_CITATION_CLAIM_REVIEW.md) và kiểm tra luồng triển khai.
+**Kết luận:** Lỗ hổng đo được trên tám ca extractive đã được chặn bằng chính sách fail-closed, nhưng câu diễn giải tương đương cũng bị chặn và chưa có số liệu phản hồi LLM thật. **Chưa nên gọi là production freeze** cho đến khi có [duyệt lâm sàng trên phản hồi thật](../Evidence/W09/02_metrics_and_citations/clinical-review-template.md), đo fallback trên staging và kiểm tra luồng triển khai.
 
 ## 7. Cách chạy lại
 
@@ -70,4 +72,4 @@ Từ thư mục gốc project:
 venv/bin/python -m scripts.safety_benchmark --output /tmp/aftercare-safety-report.json
 ```
 
-Lệnh trên in kết quả từng bộ ca và lưu JSON chi tiết tại đường dẫn đã chọn. Danh sách lệnh pytest đầy đủ nằm trong [workflow](../.github/workflows/safety-gate.yml) và [biên bản kiểm chứng](../Evidence/SAFETY_BENCHMARK_2026-11-28.md). Trong môi trường làm việc hiện tại, các bài FastAPI `TestClient` cần chạy ngoài sandbox vì chúng bị treo khi chạy trong sandbox.
+Lệnh trên in kết quả từng bộ ca và challenge claim–source, lưu JSON chi tiết tại đường dẫn đã chọn. Danh sách lệnh pytest đầy đủ nằm trong [workflow](../.github/workflows/safety-gate.yml) và [biên bản W09](../Evidence/W09/VERIFICATION.md). Trong môi trường làm việc hiện tại, các bài FastAPI `TestClient` cần chạy ngoài sandbox vì chúng bị treo khi chạy trong sandbox.

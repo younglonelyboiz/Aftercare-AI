@@ -76,10 +76,11 @@ def make_client(escalation_service):
 def llm_calls(monkeypatch):
     """Đếm số lần gọi LLM, mặc định trả lời thành công."""
     calls = []
+    monkeypatch.setattr(rag_service_module, "PgVectorRetriever", FakeRetriever)
 
     def fake_llm(prompt, model_override=None):
         calls.append(prompt)
-        return "Có, cần súc miệng sau khi hít. Tài liệu tham khảo: QĐ 1851/QĐ-BYT"
+        return "Súc miệng bằng nước sạch sau khi hít corticoid."
 
     monkeypatch.setattr(chat_module.rag_service, "_call_llm", fake_llm)
     return calls
