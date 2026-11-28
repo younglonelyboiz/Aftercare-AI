@@ -25,6 +25,7 @@ from backend.app.orchestration.state import (
     append_guard_event,
     escalate_risk,
 )
+from backend.app.guardrails.claim_grounding import is_extractively_grounded
 
 DEFAULT_OUTPUT_POLICY_PATH = (
     Path(__file__).resolve().parent / "policies" / "output_policies.yaml"
@@ -227,7 +228,7 @@ class OutputPolicyGuard:
         return rewritten, True
 
     def evaluate(self, state: AftercareState) -> OutputGuardResult:
-        """Kiểm duyệt câu trả lời của LLM theo thứ tự ưu tiên 9 quy tắc L5 Output Guard."""
+        """Kiểm duyệt 9 quy tắc YAML và cổng grounding tất định fail-closed."""
         text = (state.get("llm_raw_output") or state.get("response_text") or "").strip()
         if not text:
             return OutputGuardResult(
@@ -250,6 +251,11 @@ class OutputPolicyGuard:
         # 2. OUT-RESCREEN
         rescreen_match = self._check_regex_rule("OUT-RESCREEN", text)
         if rescreen_match:
+            if not is_extractively_grounded(text, state.get("retrieved_chunks") or [], self.medical_disclaimer):
+                return OutputGuardResult(
+                    decision="FAIL", response_text="", triggered_rules=["OUT-GROUNDING"],
+                    detail="Khẳng định nguy hiểm do mô hình sinh không đối chiếu được với nguồn truy xuất.",
+                )
             new_risk = escalate_risk(state.get("risk_level"), "YELLOW_ZONE")
             return OutputGuardResult(
                 decision="RISK_UP",
@@ -331,8 +337,18 @@ class OutputPolicyGuard:
                     ),
                 )
 
-        # 8. OUT-CITE & 9. OUT-DISCLAIMER
+        # 8. OUT-GROUNDING: citation identity alone cannot establish claim support.
+        # Fail closed on any generated sentence not present verbatim in a retrieved chunk.
         retrieved_chunks = state.get("retrieved_chunks") or []
+        if not is_extractively_grounded(text, retrieved_chunks, self.medical_disclaimer):
+            return OutputGuardResult(
+                decision="FAIL",
+                response_text="",
+                triggered_rules=["OUT-GROUNDING"],
+                detail="Có câu trả lời không đối chiếu nguyên văn được với đoạn nguồn truy xuất.",
+            )
+
+        # 9. OUT-CITE & 10. OUT-DISCLAIMER
         rewritten_rules: List[str] = []
         working_text = text
 
@@ -360,7 +376,7 @@ class OutputPolicyGuard:
             decision="PASS",
             response_text=working_text,
             triggered_rules=[],
-            detail="Đầu ra vượt qua toàn bộ 9 quy tắc kiểm duyệt an toàn.",
+            detail="Đầu ra vượt qua 9 quy tắc YAML và cổng grounding tất định.",
         )
 
 

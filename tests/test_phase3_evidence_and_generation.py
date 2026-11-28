@@ -202,7 +202,7 @@ def test_t33_generate_answer_never_sends_pii_to_llm():
 
     def spy_llm_caller(prompt: str, model_override=None, history=None):
         captured_payloads.append({"prompt": prompt, "history": history or []})
-        return "Bác nên súc miệng sau khi hít Symbicort. Tài liệu tham khảo: QĐ 1851/QĐ-BYT"
+        return "Súc miệng sạch sau khi dùng thuốc hít chứa corticoid."
 
     graph = build_aftercare_graph(
         profile_loader=lambda pid: RICH_PII_PROFILE,
@@ -339,7 +339,7 @@ def test_t35_conversation_memory_keeps_5_recent_turns_and_answers_followup():
 
     def spy_llm(prompt: str, model_override=None, history=None):
         captured_history.append(list(history or []))
-        return "Với thuốc cắt cơn Ventolin đã nhắc ở lượt trước, bác chỉ xịt khi có triệu chứng khó thở."
+        return "Thuốc duy trì dùng hàng ngày, thuốc cắt cơn dùng khi có triệu chứng."
 
     graph = build_aftercare_graph(
         profile_loader=lambda pid: RICH_PII_PROFILE,

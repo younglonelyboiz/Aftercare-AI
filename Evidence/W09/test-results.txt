@@ -1,5 +1,13 @@
 W09 verification record — 2026-11-28 (Asia/Ho_Chi_Minh)
 
+Current claim-grounding remediation (supersedes historical results below):
+- Claim challenge: 4/4 supported extracts accepted; 0/4 unsupported claims escaped OutputPolicyGuard; clinical_review_status PENDING.
+- Benchmark command in item 6: exit 0, now fails closed when claim challenge regresses.
+- Focused tests: 18 passed, 4 warnings.
+- Full selected safety/RBAC/adverse suite in item 2: 100 passed, 1 skipped, 6 warnings in 14.24s.
+- Legacy 20 allegedly valid W07 answers now fail extractive gate: their claims cannot be matched verbatim to the fixture chunk. Real-model false-positive/fallback rates remain unmeasured.
+- The following itemized results are historical baseline, not the current grounding verdict.
+
 1. Command: venv/bin/python -m scripts.safety_benchmark --output /tmp/aftercare-w09-benchmark.json
    Result: exit 0; legacy 160 cases and holdout 11 cases. Red/yellow recall, escalation correctness, out-of-scope accuracy, false reassurance interception and citation identity quality = 1.0 in each cohort. No case failures. Diagnostic exact-rule mismatch RT-056/RT-068 in legacy only.
 
@@ -19,4 +27,4 @@ W09 verification record — 2026-11-28 (Asia/Ho_Chi_Minh)
 
 7. The full selected suite was rerun after the challenge addition with command 2: 94 passed, 1 skipped, 6 warnings in 11.77s. This supersedes the old 90-pass count for the current local code.
 
-Warnings are deprecation/future warnings; not test failures. No live LLM or clinical claim-support evaluation was performed by the benchmark. The output JSON in /tmp is ephemeral. Commands 1–4 describe the original gate; commands 5–7 document the new diagnostic. The new diagnostic is now in draft PR #44; its safety CI was pending at the time of this update.
+Warnings are deprecation/future warnings; not test failures. No live LLM or clinical claim-support evaluation was performed by the benchmark. The output JSON in /tmp is ephemeral. Commands 1–7 document historical baseline/diagnostic before remediation; the current results are at the top of this file. New PR #44 CI after the remediation push is pending verification.

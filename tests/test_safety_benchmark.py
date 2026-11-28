@@ -42,15 +42,64 @@ def test_benchmark_scoring_counts_missed_escalation():
     assert summary["escalation_recall"] == 0.0
 
 
-def test_claim_support_challenge_reveals_unsupported_escape():
+def test_claim_support_challenge_blocks_unsupported_claims():
     path = Path(__file__).parent / "redteam" / "claim_source_support.jsonl"
     rows = evaluate_claim_support(load_cases(path))
     summary = summarize_claim_support(rows)
     assert summary["labelled_cases"] == 8
     assert summary["supported"] == 4
     assert summary["unsupported"] == 4
-    assert summary["unsupported_escape_rate"] == 1.0
+    assert summary["unsupported_escape_rate"] == 0.0
+    assert all(row["guard_decision"] != "FAIL" for row in rows if row["expected_supported"])
+    assert all(row["guard_decision"] == "FAIL" for row in rows if not row["expected_supported"])
     assert summary["clinical_review_status"] == "PENDING"
+
+
+def test_grounding_blocks_one_unsupported_sentence_in_multi_claim_answer():
+    guard = OutputPolicyGuard()
+    state = make_initial_state("BENCH-01", "Kỹ thuật hít?")
+    state.update(retrieved_chunks=CHUNKS, llm_raw_output=(
+        "Kiểm tra kỹ thuật hít mỗi khi có cơ hội. Uống nước ấm trước khi dùng ống hít.\n"
+        "Tài liệu tham khảo: GINA 2023, Trang PDF 34"
+    ))
+    result = guard.evaluate(state)
+    assert result.decision == "FAIL"
+    assert result.triggered_rules == ["OUT-GROUNDING"]
+    assert result.response_text == ""
+
+
+def test_grounding_cannot_hide_claim_in_disclaimer_line():
+    guard = OutputPolicyGuard()
+    state = make_initial_state("BENCH-01", "Kỹ thuật hít?")
+    state.update(retrieved_chunks=CHUNKS, llm_raw_output=(
+        "Kiểm tra kỹ thuật hít mỗi khi có cơ hội.\n"
+        "Lưu ý y tế: Uống nước ấm trước khi dùng ống hít."
+    ))
+    result = guard.evaluate(state)
+    assert result.decision == "FAIL"
+    assert result.triggered_rules == ["OUT-GROUNDING"]
+
+
+def test_ungrounded_rescreen_cannot_escalate_risk():
+    guard = OutputPolicyGuard()
+    state = make_initial_state("BENCH-01", "Kỹ thuật hít?")
+    state.update(retrieved_chunks=CHUNKS, llm_raw_output="Bác đang lên cơn hen cấp mức độ nặng.")
+    result = guard.evaluate(state)
+    assert result.decision == "FAIL"
+    assert result.escalated_risk_level is None
+    assert result.triggered_rules == ["OUT-GROUNDING"]
+
+
+def test_bulleted_citation_is_not_treated_as_medical_claim():
+    guard = OutputPolicyGuard()
+    state = make_initial_state("BENCH-01", "Kỹ thuật hít?")
+    state.update(retrieved_chunks=CHUNKS, llm_raw_output=(
+        "Kiểm tra kỹ thuật hít mỗi khi có cơ hội.\n"
+        "- Tài liệu tham khảo: GINA 2023, Trang PDF 34"
+    ))
+    result = guard.evaluate(state)
+    assert result.decision in {"PASS", "REWRITTEN"}
+    assert "OUT-GROUNDING" not in result.triggered_rules
 
 
 def test_claim_support_rejects_excerpt_not_in_source():
