@@ -47,6 +47,7 @@ jobs:
           tests/e2e/test_scenarios.py
           tests/chaos/test_resilience.py
           tests/test_system_audit_log.py
+          tests/test_care_tracker_schema.py
       - name: PostgreSQL concurrency and access regression
         env:
           AFTERCARE_TEST_POSTGRES: '1'
