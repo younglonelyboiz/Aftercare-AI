@@ -19,4 +19,4 @@ W09 verification record — 2026-11-28 (Asia/Ho_Chi_Minh)
 
 7. The full selected suite was rerun after the challenge addition with command 2: 94 passed, 1 skipped, 6 warnings in 11.77s. This supersedes the old 90-pass count for the current local code.
 
-Warnings are deprecation/future warnings; not test failures. No live LLM or clinical claim-support evaluation was performed by the benchmark. The output JSON in /tmp is ephemeral. Commands 1–4 describe the original gate; commands 5–7 document the new diagnostic. No GitHub PR/CI run has been made for the new diagnostic changes.
+Warnings are deprecation/future warnings; not test failures. No live LLM or clinical claim-support evaluation was performed by the benchmark. The output JSON in /tmp is ephemeral. Commands 1–4 describe the original gate; commands 5–7 document the new diagnostic. The new diagnostic is now in draft PR #44; its safety CI was pending at the time of this update.

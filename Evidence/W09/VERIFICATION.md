@@ -20,6 +20,6 @@ Kết quả: **94 passed, 1 skipped, 6 warnings**. Skip là bài PostgreSQL row-
 
 ## 3. GitHub và giới hạn
 
-[PR #38](https://github.com/younglonelyboiz/Aftercare-AI/pull/38) và [PR #39](https://github.com/younglonelyboiz/Aftercare-AI/pull/39) đã merge, check `safety` pass; `main` yêu cầu check đó kể cả admin. **Các thay đổi claim–source ở W09 này chỉ nằm cục bộ; CI của PR #38/#39 không kiểm thử chúng.** Không có commit/push/issue/PR W09 mới từ lần rà soát này.
+[PR #38](https://github.com/younglonelyboiz/Aftercare-AI/pull/38) và [PR #39](https://github.com/younglonelyboiz/Aftercare-AI/pull/39) đã merge, check `safety` pass; `main` yêu cầu check đó kể cả admin. Các thay đổi claim–source W09 đã push trong [PR draft #44](https://github.com/younglonelyboiz/Aftercare-AI/pull/44), **không được kiểm thử bởi CI của #38/#39**. Check `safety` của #44 còn pending khi cập nhật; chưa được coi là CI pass.
 
 Lệnh và log cũ còn ở [test-results.txt](test-results.txt); [metrics.csv](metrics.csv) là bảng tử số/mẫu số máy đọc được. Không có đánh giá lâm sàng trên phản hồi LLM thật, nên không có tỷ lệ patient-facing claim support để báo cáo.
