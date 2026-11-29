@@ -138,7 +138,7 @@ def test_scenario_a_green_zone_grounded_education(e2e_env):
         screener_fn=lambda text, prof: triage.evaluate_full_text(text, prof),
         retrieve_fn=lambda q, k: E2E_CHUNKS,
         llm_caller=lambda prompt, m, history=None: llm_calls.append(prompt)
-        or "Sau khi hít thuốc kiểm soát chứa Corticosteroid, Bác cần súc miệng kỹ bằng nước sạch rồi nhổ đi để ngừa nấm họng.",
+        or E2E_CHUNKS[0]["content"],
     )
 
     final = graph.invoke(

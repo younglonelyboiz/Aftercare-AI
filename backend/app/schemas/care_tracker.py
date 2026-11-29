@@ -1,6 +1,6 @@
 from datetime import date, datetime
 from typing import List, Optional, Dict, Any
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 # [W07-T5.1] Danh sách mã loại cảnh báo sinh từ luồng hội thoại Chatbot và nhãn hiển thị tiếng Việt
 CHAT_ALERT_TYPES = {
@@ -24,6 +24,8 @@ ALERT_TYPE_LABELS_VI: Dict[str, str] = {
 }
 
 class CarePlanItemDTO(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
     id: Optional[str] = None
     item_type: str = Field(..., description="CONTROLLER_MED | RELIEVER_MED | PEF_MEASURE | COMORBIDITY_MED")
     title: str = Field(..., description="Tên thuốc hoặc nhiệm vụ đo")
@@ -32,10 +34,9 @@ class CarePlanItemDTO(BaseModel):
     schedule_times: List[str] = Field(default_factory=lambda: ["08:00", "20:00"])
     is_active: bool = True
 
-    class Config:
-        from_attributes = True
-
 class CarePlanDTO(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
     id: str
     patient_id: str
     start_date: date
@@ -47,9 +48,6 @@ class CarePlanDTO(BaseModel):
     action_plan_red: Optional[str] = None
     doctor_notes: Optional[str] = None
     items: List[CarePlanItemDTO] = []
-
-    class Config:
-        from_attributes = True
 
 class CarePlanCreateOrUpdateDTO(BaseModel):
     patient_id: str
@@ -90,15 +88,14 @@ class CheckinHistoryDTO(BaseModel):
     notes: Optional[str] = None
 
 class ReminderDTO(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
     id: str
     title: str
     message_content: str
     reminder_type: str
     scheduled_time: str
     status: str
-
-    class Config:
-        from_attributes = True
 
 class ReminderActionDTO(BaseModel):
     action: str = Field(..., description="ACKNOWLEDGE | SNOOZE")
@@ -114,6 +111,8 @@ class NursePatientOverviewDTO(BaseModel):
     latest_checkin: Optional[Dict[str, Any]] = None
 
 class AlertTicketDTO(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
     id: str
     patient_id: str
     patient_name: Optional[str] = None
@@ -146,9 +145,6 @@ class AlertTicketDTO(BaseModel):
                 self.alert_type, self.alert_type
             )
         return self
-
-    class Config:
-        from_attributes = True
 
 class AlertTicketAcknowledgeDTO(BaseModel):
     acknowledged_by: str = Field(default="Điều dưỡng trực ca")

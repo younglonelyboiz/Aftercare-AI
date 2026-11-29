@@ -1,0 +1,623 @@
+Project aftercare_ai_mvp {
+  database_type: 'PostgreSQL'
+  Note: 'Aftercare AI - Ban MVP Do an 28 bang (27 bang moi + 1 bang vector cu), dong bo 29/11/2026'
+}
+
+// ==========================================
+// 1. Tai khoan, benh nhan va dot theo doi
+// ==========================================
+
+Table users {
+  ma uuid [pk]
+  ten_dang_nhap varchar [unique, not null]
+  mat_khau_bam text [not null]
+  ten_hien_thi varchar [not null]
+  vai_tro varchar [not null, note: 'benh_nhan | dieu_duong | bac_si | quan_tri_vien']
+  dang_hoat_dong boolean [not null]
+  tao_luc timestamptz [not null]
+
+  Note: 'Tai khoan he thong (4 vai tro co dinh)'
+}
+
+Table patients {
+  ma uuid [pk]
+  ma_tai_khoan uuid [unique, null]
+  ma_benh_nhan varchar [unique, not null]
+  ho_ten varchar [not null]
+  ngay_sinh date [null]
+  so_dien_thoai varchar [null]
+
+  Note: 'Ho so benh nhan mo phong; co the tao truoc khi lien ket tai khoan'
+}
+
+Table care_episodes {
+  ma uuid [pk]
+  ma_benh_nhan uuid [not null]
+  ma_bac_si_phu_trach uuid [not null]
+  nguoi_tao uuid [not null]
+  xuat_vien_luc timestamptz [null]
+  bat_dau_luc timestamptz [null]
+  ket_thuc_du_kien timestamptz [null]
+  ket_thuc_luc timestamptz [null]
+  trang_thai varchar [not null, note: 'nhap | dang_theo_doi | da_ket_thuc']
+  ly_do_bat_dau varchar [not null, note: 'SAU_XUAT_VIEN | SAU_TAI_KHAM']
+  nguoi_quyet_dinh uuid [null]
+  ly_do_quyet_dinh text [null]
+
+  Note: 'Dot theo doi; gop thong tin phan cong bac si va quyet dinh gia han/ket thuc'
+}
+
+// ==========================================
+// 2. Ke hoach co phien ban, lich va nhiem vu
+// ==========================================
+
+Table plan_versions {
+  ma uuid [pk]
+  ma_dot uuid [not null]
+  so_phien_ban int [not null]
+  ma_ban_truoc uuid [null]
+  trang_thai varchar [not null, note: 'nhap | da_duyet | da_ngung_hieu_luc']
+  nguoi_tao uuid [not null]
+  bac_si_duyet uuid [null]
+  duyet_luc timestamptz [null]
+  hieu_luc_tu timestamptz [null]
+  hieu_luc_den timestamptz [null]
+  tom_tat_xuat_vien text [null]
+  pef_chuan numeric [null]
+  spo2_nen numeric [null]
+  nguon_chi_so_nen text [null]
+  chi_so_xac_nhan_luc timestamptz [null]
+  huong_dan_hanh_dong text [not null]
+  ly_do_thay_doi text [null]
+
+  indexes {
+    (ma_dot, so_phien_ban) [unique]
+  }
+
+  Note: 'Phien ban ke hoach cham soc; bat bien sau khi bac si duyet'
+}
+
+Table plan_items {
+  ma uuid [pk]
+  ma_phien_ban uuid [not null]
+  khoa_muc uuid [not null]
+  loai varchar [not null, note: 'thuoc | theo_doi_dinh_ky | huong_dan']
+  tieu_de varchar [not null]
+  huong_dan text [not null]
+
+  indexes {
+    (ma_phien_ban, khoa_muc) [unique]
+  }
+
+  Note: 'Muc ke hoach; khoa_muc giu danh tinh muc qua cac phien ban'
+}
+
+Table medication_details {
+  ma_muc uuid [pk]
+  ten_thuoc varchar [not null]
+  lieu_dung text [not null]
+  don_vi varchar [null]
+  duong_dung varchar [null]
+  cach_dung varchar [not null, note: 'theo_lich | khi_can']
+  dieu_kien_khi_can text [null]
+
+  Note: 'Chi tiet thuoc 1-1 voi plan_items khi loai = thuoc'
+}
+
+Table item_schedules {
+  ma uuid [pk]
+  ma_muc uuid [not null]
+  kieu_lap varchar [not null, note: 'moi_n_ngay | theo_thu_trong_tuan']
+  cach_so_ngay int [null]
+  thu_trong_tuan jsonb [null, note: 'Mang thu 1..7 khi kieu_lap = theo_thu_trong_tuan']
+  khung_gio jsonb [not null, note: 'Mang {slot_key, time}']
+  ngay_bat_dau date [not null]
+  ngay_ket_thuc date [null]
+  mui_gio varchar [not null]
+  cua_so_phan_hoi_phut int [null]
+  pham_vi_han varchar [not null, note: 'theo_dot | han_rieng']
+
+  Note: 'Quy tac lich lap gop khung gio va thu dang JSONB kiem dinh'
+}
+
+Table task_occurrences {
+  ma uuid [pk]
+  ma_lich uuid [not null]
+  khoa_khung_gio uuid [not null]
+  khoa_lan_thuc_hien uuid [not null, note: 'Toi da 1 ban ghi chua huy cho moi khoa_lan_thuc_hien']
+  du_kien_luc timestamptz [not null]
+  han_phan_hoi timestamptz [null]
+  huy_luc timestamptz [null]
+  ly_do_huy text [null]
+  ma_nhiem_vu_thay_the_moi uuid [null, note: 'Nam tren nhiem vu cu da huy, tro sang nhiem vu moi']
+
+  indexes {
+    (ma_lich, khoa_khung_gio, du_kien_luc) [unique]
+  }
+
+  Note: 'Nhiem vu tung lan thuc hien cu the (check-in hoac uong thuoc theo lich)'
+}
+
+Table medication_reports {
+  ma uuid [pk]
+  nguoi_gui uuid [not null]
+  ma_nhiem_vu uuid [null]
+  ma_thuoc_khi_can uuid [null]
+  dung_thuc_te_luc timestamptz [null]
+  ghi_nhan_luc timestamptz [not null]
+  nguon varchar [not null]
+  noi_dung_xac_nhan varchar [not null]
+  ma_ban_truoc uuid [unique, null]
+  khoa_chong_trung varchar [not null]
+  ma_bam_noi_dung varchar [not null]
+
+  indexes {
+    (nguoi_gui, khoa_chong_trung) [unique]
+  }
+
+  Note: 'Ghi nhan dung thuoc (tick dung ngay hoac tick bu); dung 1 trong ma_nhiem_vu / ma_thuoc_khi_can'
+}
+
+// ==========================================
+// 3. Theo doi dinh ky va trieu chung
+// ==========================================
+
+Table checkins {
+  ma uuid [pk]
+  nguoi_gui uuid [not null]
+  ma_ke_hoach_ngu_canh uuid [not null]
+  ma_nhiem_vu uuid [null]
+  quan_sat_luc timestamptz [null]
+  gui_luc timestamptz [not null]
+  answers jsonb [not null, note: 'PEF, SpO2, trieu chung, cat con voi trang thai chua_do/khong_thiet_bi']
+  ghi_chu text [null]
+  khoa_chong_trung varchar [not null]
+  ma_bam_noi_dung varchar [not null]
+
+  indexes {
+    (nguoi_gui, khoa_chong_trung) [unique]
+  }
+
+  Note: 'Phieu check-in dinh ky theo schema hen suyễn co dinh kiem dinh bang Pydantic'
+}
+
+Table symptom_reports {
+  ma uuid [pk]
+  nguoi_gui uuid [not null]
+  ma_ke_hoach_ngu_canh uuid [not null]
+  kenh varchar [not null, note: 'form | chat']
+  khoi_phat_luc timestamptz [null]
+  bao_luc timestamptz [not null]
+  loi_ke_goc text [null]
+  findings jsonb [not null, note: 'Du kien trieu chung kem nguon benh_nhan_khai / ai_trich_xuat']
+  trang_thai_lam_ro varchar [not null, note: 'CHO_LAM_RO | DU_DU_KIEN']
+  khoa_lan_bao uuid [not null]
+  ma_bao_cao_truoc uuid [unique, null]
+  khoa_chong_trung varchar [not null]
+  ma_bam_noi_dung varchar [not null]
+
+  indexes {
+    (nguoi_gui, khoa_chong_trung) [unique]
+  }
+
+  Note: 'Bao cao trieu chung chu dong qua form hoac chat'
+}
+
+Table symptom_message_links {
+  ma_bao_cao uuid [not null]
+  ma_tin_nhan uuid [not null]
+
+  indexes {
+    (ma_bao_cao, ma_tin_nhan) [pk]
+  }
+
+  Note: 'Lien ket bao cao trieu chung voi tin nhan chat goc'
+}
+
+// ==========================================
+// 4. Sang loc, ho so xu ly va bac si
+// ==========================================
+
+Table ruleset_versions {
+  ma uuid [pk]
+  ma_bo_quy_tac varchar [not null]
+  so_phien_ban int [not null]
+  loai varchar [not null, note: 'chuyen_mon | van_hanh']
+  noi_dung jsonb [not null]
+  trang_thai varchar [not null]
+  nguoi_duyet uuid [null]
+  duyet_luc timestamptz [null]
+  hieu_luc_tu timestamptz [null]
+
+  indexes {
+    (ma_bo_quy_tac, so_phien_ban) [unique]
+  }
+
+  Note: 'Phien ban quy tac sang loc chuyen mon va quy tac mat phan hoi'
+}
+
+Table screening_jobs {
+  ma uuid [pk]
+  khoa_tac_vu varchar [unique, not null, note: 'screen:{loai_nguon}:{ma_nguon}:{lan_danh_gia}']
+  ma_phieu uuid [null]
+  ma_bao_cao uuid [null]
+  lan_danh_gia int [not null]
+  ma_quy_tac uuid [null]
+  ban_chup_dau_vao jsonb [null]
+  trang_thai varchar [not null, note: 'CHO_CHUAN_BI | CHO_CHAY | DANG_CHAY | THANH_CONG | THAT_BAI']
+  chu_lease varchar [null]
+  lease_den timestamptz [null]
+  phien_lease int [not null]
+  loi_gan_nhat text [null]
+  tao_luc timestamptz [not null]
+  danh_gia_luc timestamptz [null]
+  ket_qua varchar [null]
+  ly_do text [null]
+  huong_dan_khan text [null]
+  so_lan_thu int [not null]
+
+  Note: 'Thuc thi sang loc va luu ket qua/snapshot cuoi cung (dung 1 trong ma_phieu/ma_bao_cao)'
+}
+
+Table care_cases {
+  ma uuid [pk]
+  ma_dot uuid [not null]
+  loai_viec varchar [not null, note: 'canh_bao | yeu_cau_lien_he | ho_tro_cham_soc']
+  uu_tien varchar [not null]
+  nguy_co_lam_sang varchar [null]
+  trang_thai varchar [not null, note: 'CHO_NHAN | DANG_XU_LY | CHO_BAC_SI | HOAN_TAT']
+  mo_luc timestamptz [not null]
+  han_phan_hoi timestamptz [null]
+  ma_quy_tac_van_hanh uuid [null]
+  nguoi_xu_ly_id uuid [null]
+  nhan_luc timestamptz [null]
+  huong_dan_tiep_theo text [null]
+  han_hoan_tat timestamptz [null]
+  bang_chung_hoan_tat text [null]
+  phien_ban_cap_nhat int [not null]
+
+  Note: 'Ho so xu ly (gop nhan doc quyen va huong dan theo doi tiep)'
+}
+
+Table case_sources {
+  ma uuid [pk]
+  ma_ho_so uuid [not null]
+  ma_danh_gia uuid [null]
+  ma_nhiem_vu uuid [null]
+  ma_tin_nhan uuid [null]
+  lien_ket_luc timestamptz [not null]
+  ly_do text [not null]
+  khoa_chuyen_ho_tro varchar [unique, null]
+  muc_dich varchar [null]
+  ma_quy_tac_van_hanh uuid [null]
+
+  Note: 'Nguon cua ho so xu ly va khoa chong mo trung ho so'
+}
+
+Table clinical_reviews {
+  ma uuid [pk]
+  ma_ho_so uuid [not null]
+  ma_bac_si uuid [not null]
+  yeu_cau_luc timestamptz [not null]
+  nhan_luc timestamptz [null]
+  quyet_dinh_luc timestamptz [null]
+  trang_thai varchar [not null, note: 'CHO_NHAN | DANG_DANH_GIA | DA_QUYET_DINH | DA_HUY']
+  quyet_dinh text [null]
+  can_cu text [null]
+  ma_ke_hoach_moi uuid [null]
+  ma_danh_gia_truoc uuid [null]
+  ma_tom_tat_da_dung uuid [null]
+
+  Note: 'Quyet dinh chuyen mon cua bac si cho ho so duoc chuyen'
+}
+
+Table case_events {
+  ma uuid [pk]
+  ma_ho_so uuid [not null]
+  nguoi_thuc_hien uuid [null]
+  loai_tac_nhan varchar [not null]
+  loai_su_kien varchar [not null]
+  xay_ra_luc timestamptz [not null]
+  noi_dung text [not null]
+  ly_do text [null]
+  trang_thai_truoc varchar [null]
+  trang_thai_sau varchar [null]
+  ma_ho_so_lien_quan uuid [null]
+  ket_qua_ra_soat varchar [null, note: 'HOAN_TAT | DA_CHUYEN']
+
+  Note: 'Lich su xu ly bat bien (chuyen trang thai, nhan viec, dong/chuyen khi ket thuc dot)'
+}
+
+// ==========================================
+// 5. Hoi thoai RAG, tri thuc, tom tat va cache
+// ==========================================
+
+Table chat_conversations {
+  ma uuid [pk]
+  ma_benh_nhan uuid [not null]
+  tieu_de varchar [not null]
+  tao_luc timestamptz [not null]
+
+  Note: 'Cuoc hoi thoai chatbot cua benh nhan'
+}
+
+Table chat_messages {
+  ma uuid [pk]
+  ma_hoi_thoai uuid [not null]
+  thu_tu int [not null]
+  vai_tro_nguoi_gui varchar [not null, note: 'benh_nhan | ai | he_thong']
+  ma_nguoi_gui uuid [null]
+  noi_dung text [not null]
+  tao_luc timestamptz [not null]
+  ma_ke_hoach_ngu_canh uuid [null]
+  trang_thai_an_toan varchar [not null, note: 'CHUA_KIEM_TRA | DUOC_PHEP | CAN_LAM_RO | BI_CHAN | LOI_KIEM_TRA']
+  ai_trace_id varchar [null]
+
+  indexes {
+    (ma_hoi_thoai, thu_tu) [unique]
+  }
+
+  Note: 'Tin nhan hoi thoai kem trang thai kiem tra va trace Langfuse'
+}
+
+Table knowledge_releases {
+  ma uuid [pk]
+  khoa_tai_lieu varchar [not null]
+  nhan_phien_ban varchar [not null]
+  dia_chi_nguon text [null]
+  ma_bam_noi_dung varchar [null]
+  trang_thai varchar [not null, note: 'NHAP | DA_DUYET | THU_HOI | HET_HIEU_LUC']
+  nguoi_duyet uuid [null]
+  duyet_luc timestamptz [null]
+  phien_duyet int [not null]
+  hieu_luc_tu timestamptz [null]
+  hieu_luc_den timestamptz [null]
+  thu_hoi_luc timestamptz [null]
+
+  indexes {
+    (khoa_tai_lieu, nhan_phien_ban) [unique]
+  }
+
+  Note: 'Quan ly duyet/thu hoi tai lieu tri thuc theo phien_duyet'
+}
+
+Table medical_knowledge_chunks {
+  id int [pk]
+  chunk_id varchar [unique, not null]
+  content text [not null]
+  embedding vector [not null, note: 'vector(1024) - bang vector cu giu nguyen']
+  metadata jsonb [null]
+
+  Note: 'Bang kho tri thuc vector cu giu nguyen (legacy boundary)'
+}
+
+Table knowledge_chunk_links {
+  ma uuid [pk]
+  ma_phien_ban_tai_lieu uuid [not null]
+  ma_doan varchar [not null]
+  ma_bam_luc_lien_ket varchar [not null]
+
+  indexes {
+    (ma_phien_ban_tai_lieu, ma_doan) [unique]
+  }
+
+  Note: 'Lien ket phien ban tai lieu voi chunk_id cua kho vector cu'
+}
+
+Table message_citations {
+  ma uuid [pk]
+  ma_tin_nhan uuid [not null]
+  ma_ke_hoach uuid [null]
+  ma_lien_ket_doan uuid [null]
+  noi_dung_trich_tai_thoi_diem text [not null]
+  trang varchar [null]
+  ma_bam_noi_dung varchar [not null]
+
+  Note: 'Trich dan snapshot tai thoi diem tra loi (dung 1 trong ma_ke_hoach / ma_lien_ket_doan)'
+}
+
+Table ai_summaries {
+  ma uuid [pk]
+  ma_dot uuid [null]
+  ma_ho_so uuid [null]
+  muc_dich varchar [not null]
+  noi_dung_ai text [not null]
+  source_refs jsonb [not null, note: 'Mang {type, id} cac ban ghi nguon da dung']
+  tao_luc timestamptz [not null]
+  nguoi_kiem_tra uuid [null]
+  kiem_tra_luc timestamptz [null]
+  noi_dung_da_kiem_tra text [null]
+  ai_trace_id varchar [null]
+
+  Note: 'Ban tom tat AI kem xac nhan cua nhan vien y te'
+}
+
+Table query_cache_entries {
+  ma uuid [pk]
+  khoa_exact varchar [unique, not null]
+  cau_hoi_doc_lap text [not null]
+  embedding vector [not null, note: 'vector(1024) BGE-M3']
+  intent varchar [not null]
+  ngon_ngu varchar [not null]
+  cau_tra_loi text [not null]
+  source_snapshot jsonb [not null, note: 'Mang {chunk_link_id, chunk_id, content_hash, phien_duyet}']
+  guard_version varchar [not null]
+  prompt_version varchar [not null]
+  whitelist_version varchar [not null]
+  embedding_version varchar [not null]
+  nli_version varchar [not null]
+  tao_luc timestamptz [not null]
+  het_han_luc timestamptz [not null]
+  vo_hieu_luc timestamptz [null]
+
+  Note: 'Cache ngu nghia L2 theo ADR-001 (tach khoi bang vector cu)'
+}
+
+// ==========================================
+// 6. Thong bao va nhat ky kiem toan
+// ==========================================
+
+Table notifications {
+  ma uuid [pk]
+  nguoi_nhan uuid [not null]
+  ma_nhiem_vu uuid [null]
+  ma_ho_so uuid [null]
+  ma_dot uuid [null]
+  loai varchar [not null]
+  du_kien_gui timestamptz [not null]
+  noi_dung_gui text [not null]
+  khoa_chong_trung varchar [unique, not null]
+  trang_thai_phat_hanh varchar [not null, note: 'CHO_PHAT_HANH | DA_PHAT_HANH | THAT_BAI | DA_HUY']
+  so_lan_thu int [not null]
+  loi_gan_nhat text [null]
+  huy_luc timestamptz [null]
+  phat_hanh_luc timestamptz [null]
+  da_doc_luc timestamptz [null]
+
+  Note: 'Thong bao trong ung dung (toi da 1 FK nguon; theo doi loi phat hành cho UC-NR-01)'
+}
+
+Table audit_events {
+  ma uuid [pk]
+  nguoi_thuc_hien uuid [null]
+  loai_tac_nhan varchar [not null]
+  hanh_dong varchar [not null]
+  loai_doi_tuong varchar [not null]
+  ma_doi_tuong varchar [not null]
+  xay_ra_luc timestamptz [not null]
+  ly_do text [null]
+  ma_theo_doi varchar [not null]
+  tom_tat_thay_doi jsonb [not null]
+
+  Note: 'Nhat ky kiem toan bat bien (gom tu choi quyen, gia han/ket thuc dot, duyet rule/tai lieu)'
+}
+
+// ==========================================
+// Quan he khoa ngoai (Relationships)
+// ==========================================
+
+// 1. Identity & Episodes
+Ref: patients.ma_tai_khoan - users.ma
+Ref: care_episodes.ma_benh_nhan > patients.ma
+Ref: care_episodes.ma_bac_si_phu_trach > users.ma
+Ref: care_episodes.nguoi_tao > users.ma
+Ref: care_episodes.nguoi_quyet_dinh > users.ma
+
+// 2. Plans, Schedules, Tasks & Medications
+Ref: plan_versions.ma_dot > care_episodes.ma
+Ref: plan_versions.ma_ban_truoc - plan_versions.ma
+Ref: plan_versions.nguoi_tao > users.ma
+Ref: plan_versions.bac_si_duyet > users.ma
+Ref: plan_items.ma_phien_ban > plan_versions.ma
+Ref: medication_details.ma_muc - plan_items.ma
+Ref: item_schedules.ma_muc > plan_items.ma
+Ref: task_occurrences.ma_lich > item_schedules.ma
+Ref: task_occurrences.ma_nhiem_vu_thay_the_moi > task_occurrences.ma
+Ref: medication_reports.nguoi_gui > users.ma
+Ref: medication_reports.ma_nhiem_vu > task_occurrences.ma
+Ref: medication_reports.ma_thuoc_khi_can > medication_details.ma_muc
+Ref: medication_reports.ma_ban_truoc - medication_reports.ma
+
+// 3. Check-ins & Symptoms
+Ref: checkins.nguoi_gui > users.ma
+Ref: checkins.ma_ke_hoach_ngu_canh > plan_versions.ma
+Ref: checkins.ma_nhiem_vu > task_occurrences.ma
+Ref: symptom_reports.nguoi_gui > users.ma
+Ref: symptom_reports.ma_ke_hoach_ngu_canh > plan_versions.ma
+Ref: symptom_reports.ma_bao_cao_truoc - symptom_reports.ma
+Ref: symptom_message_links.ma_bao_cao > symptom_reports.ma
+Ref: symptom_message_links.ma_tin_nhan > chat_messages.ma
+
+// 4. Screening, Cases & Doctor Reviews
+Ref: ruleset_versions.nguoi_duyet > users.ma
+Ref: screening_jobs.ma_phieu > checkins.ma
+Ref: screening_jobs.ma_bao_cao > symptom_reports.ma
+Ref: screening_jobs.ma_quy_tac > ruleset_versions.ma
+Ref: care_cases.ma_dot > care_episodes.ma
+Ref: care_cases.ma_quy_tac_van_hanh > ruleset_versions.ma
+Ref: care_cases.nguoi_xu_ly_id > users.ma
+Ref: case_sources.ma_ho_so > care_cases.ma
+Ref: case_sources.ma_danh_gia > screening_jobs.ma
+Ref: case_sources.ma_nhiem_vu > task_occurrences.ma
+Ref: case_sources.ma_tin_nhan > chat_messages.ma
+Ref: case_sources.ma_quy_tac_van_hanh > ruleset_versions.ma
+Ref: clinical_reviews.ma_ho_so > care_cases.ma
+Ref: clinical_reviews.ma_bac_si > users.ma
+Ref: clinical_reviews.ma_ke_hoach_moi > plan_versions.ma
+Ref: clinical_reviews.ma_danh_gia_truoc > clinical_reviews.ma
+Ref: clinical_reviews.ma_tom_tat_da_dung > ai_summaries.ma
+Ref: case_events.ma_ho_so > care_cases.ma
+Ref: case_events.nguoi_thuc_hien > users.ma
+Ref: case_events.ma_ho_so_lien_quan > care_cases.ma
+
+// 5. Chat, Knowledge, Summaries & Cache
+Ref: chat_conversations.ma_benh_nhan > patients.ma
+Ref: chat_messages.ma_hoi_thoai > chat_conversations.ma
+Ref: chat_messages.ma_nguoi_gui > users.ma
+Ref: chat_messages.ma_ke_hoach_ngu_canh > plan_versions.ma
+Ref: knowledge_releases.nguoi_duyet > users.ma
+Ref: knowledge_chunk_links.ma_phien_ban_tai_lieu > knowledge_releases.ma
+Ref: knowledge_chunk_links.ma_doan > medical_knowledge_chunks.chunk_id
+Ref: message_citations.ma_tin_nhan > chat_messages.ma
+Ref: message_citations.ma_ke_hoach > plan_versions.ma
+Ref: message_citations.ma_lien_ket_doan > knowledge_chunk_links.ma
+Ref: ai_summaries.ma_dot > care_episodes.ma
+Ref: ai_summaries.ma_ho_so > care_cases.ma
+Ref: ai_summaries.nguoi_kiem_tra > users.ma
+
+// 6. Notifications & Audit
+Ref: notifications.nguoi_nhan > users.ma
+Ref: notifications.ma_nhiem_vu > task_occurrences.ma
+Ref: notifications.ma_ho_so > care_cases.ma
+Ref: notifications.ma_dot > care_episodes.ma
+Ref: audit_events.nguoi_thuc_hien > users.ma
+
+// ==========================================
+// Nhom bang tren dbdiagram.io (6 nhom, 28 bang)
+// ==========================================
+
+TableGroup identity_and_episodes {
+  users
+  patients
+  care_episodes
+}
+
+TableGroup plans_schedules_meds {
+  plan_versions
+  plan_items
+  medication_details
+  item_schedules
+  task_occurrences
+  medication_reports
+}
+
+TableGroup checkins_and_symptoms {
+  checkins
+  symptom_reports
+  symptom_message_links
+}
+
+TableGroup screening_and_cases {
+  ruleset_versions
+  screening_jobs
+  care_cases
+  case_sources
+  clinical_reviews
+  case_events
+}
+
+TableGroup chat_rag_cache {
+  chat_conversations
+  chat_messages
+  knowledge_releases
+  medical_knowledge_chunks
+  knowledge_chunk_links
+  message_citations
+  ai_summaries
+  query_cache_entries
+}
+
+TableGroup notifications_and_audit {
+  notifications
+  audit_events
+}
