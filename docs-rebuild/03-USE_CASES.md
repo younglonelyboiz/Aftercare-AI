@@ -1,6 +1,6 @@
 # 03 — Use cases và quy tắc nghiệp vụ
 
-> Cập nhật đã chốt ngày 29/11/2026 (bản 28 bảng MVP Đồ án): giữ **một đội điều dưỡng chung** và **bác sĩ phụ trách trực tiếp trên đợt theo dõi (`care_episodes`)**. Quản lý ca trực 24/7 và bàn giao ca (`UC-SH-01` / `F-11`) được hoãn sang **Hướng phát triển sau đồ án** cùng với `UC-FU-01` (`F-13`). Quyền dựa trên vai trò và phạm vi đợt theo dõi.
+> Cập nhật đã chốt ngày 29/11/2026 (bản 18 bảng MVP Đồ án): giữ **một đội điều dưỡng chung** và **bác sĩ phụ trách trực tiếp trên đợt theo dõi (`care_episodes`)**. Quản lý ca trực 24/7 và bàn giao ca (`UC-SH-01` / `F-11`) được hoãn sang **Hướng phát triển sau đồ án** cùng với `UC-FU-01` (`F-13`). Quyền dựa trên vai trò và phạm vi đợt theo dõi.
 
 Trạng thái: đặc tả nghiệp vụ mục tiêu cho bản xây lại (9 use case MVP đồ án); giữ mã use case để truy vết. Quyền và quy tắc dưới đây mô tả hành vi cần đạt, không khẳng định code hiện tại đã thực thi đầy đủ.
 
@@ -13,7 +13,7 @@ Trạng thái: đặc tả nghiệp vụ mục tiêu cho bản xây lại (9 use
 | Hỏi chatbot về kế hoạch cá nhân | Của mình | Chat dành cho nhân viên chưa đặc tả | Chat dành cho nhân viên chưa đặc tả | Không mặc định |
 | Lập, xác nhận và đổi kế hoạch điều trị | Không | Không | Có, đúng bác sĩ phụ trách đợt | Không |
 | Nhận, liên hệ và xử lý cảnh báo | Xem phản hồi liên quan mình | Có (danh sách chung, nhận độc quyền) | Đánh giá trường hợp được chuyển | Không |
-| Chuyển trường hợp cần bác sĩ | Không | Có | Theo quy trình chuyên môn (`clinical_reviews`) | Không |
+| Chuyển trường hợp cần bác sĩ | Không | Có | Theo quy trình chuyên môn (quyết định trên `care_cases`) | Không |
 | Kết thúc/gia hạn đợt theo dõi | Không | Hỗ trợ rà soát | Có (bác sĩ phụ trách đợt) | Không |
 | Quản lý tài khoản và cấp quyền | Không | Không | Không | Có |
 | Duyệt nguồn RAG và bộ quy tắc | Không | Chưa chốt người có quyền | Chưa chốt người có quyền | Chưa chốt người có quyền |
@@ -40,13 +40,13 @@ Chỉ có bốn vai trò (`benh_nhan`, `dieu_duong`, `bac_si`, `quan_tri_vien`).
 | BR-14 | Chat trả lời từ kế hoạch hiện hành và nguồn được duyệt; thiếu căn cứ thì nói rõ, mâu thuẫn thì chuyển hỗ trợ, không tự suy đoán. |
 | BR-15 | Cảnh báo có mức ưu tiên, lý do, dữ liệu gốc và trách nhiệm xử lý; nhận đồng thời chỉ một người thành công. Quyền đóng theo mức cần chốt. |
 | BR-16 | MVP đồ án dùng một đội điều dưỡng chung (nhận việc độc quyền qua `nguoi_xu_ly_id`), không tách ca trực hay loại điều dưỡng phụ. |
-| BR-17 | Trường hợp chuyển bác sĩ (`clinical_reviews`) vẫn giữ nguyên điều dưỡng điều phối và tiếp tục được theo dõi; ghi rõ hướng dẫn và bằng chứng hoàn tất trên `care_cases`. *(Bàn giao ca `UC-SH-01` hoãn sang Hướng phát triển.)* |
+| BR-17 | Trường hợp chuyển bác sĩ (`CHO_BAC_SI`) vẫn giữ nguyên điều dưỡng điều phối và tiếp tục được theo dõi; ghi rõ hướng dẫn và bằng chứng hoàn tất trên `care_cases`. *(Bàn giao ca `UC-SH-01` hoãn sang Hướng phát triển.)* |
 | BR-18 | Check-in mới có vẻ tốt hơn không tự đóng cảnh báo đang cần đánh giá; không liên hệ được cũng không phải lý do tự động đóng. |
 | BR-19 | Quản lý tái khám ngoài phạm vi. Sau tái khám, tiếp nhận chỉ định theo dõi tiếp bằng đợt nháp mới và kế hoạch mới; bác sĩ duyệt trước kích hoạt. Không tự đóng đợt cũ hoặc sao chép chỉ định. |
 | BR-20 | Bác sĩ xác nhận kết thúc hoặc gia hạn; không tự đóng khi hết ngày/thiếu dữ liệu. Kết thúc theo dõi không đồng nghĩa ngừng thuốc. |
 | BR-21 | Tóm tắt AI giữ nguồn (`source_refs`) và phân biệt tự khai/đã xác nhận; nhân viên y tế kiểm tra trước khi dùng cho quyết định lâm sàng. |
 | BR-22 | Gửi lại do lỗi không tạo trùng (`UNIQUE (nguoi_gui, khoa_chong_trung)` + `ma_bam_noi_dung`); phân biệt đã lưu, đã phát hành thông báo, đã nhận và hoàn tất. Lỗi phát hành không được quy thành bệnh nhân không tuân thủ. |
-| BR-23 | Quyền theo bệnh nhân/vai trò/đợt theo dõi; mọi hành động quan trọng lưu người thực hiện, thời điểm, lý do và phiên bản liên quan trong `audit_events` / `case_events`. |
+| BR-23 | Quyền theo bệnh nhân/vai trò/đợt theo dõi; mọi hành động quan trọng lưu người thực hiện, thời điểm, lý do và phiên bản liên quan trong `care_events`. |
 | BR-24 | Thời gian hiển thị theo Asia/Ho_Chi_Minh; giữ lịch sử khi sửa kế hoạch, cập nhật phản hồi hoặc kết thúc đợt. |
 
 ## Sơ đồ tổng thể
@@ -176,9 +176,9 @@ flowchart LR
 
 **Tác nhân:** bác sĩ phụ trách đợt. **Đầu vào:** lý do chuyển, diễn biến và việc điều dưỡng đã làm.
 
-**Luồng chính:** mở trường hợp `CHO_BAC_SI` → xem thông tin gốc/tóm tắt → yêu cầu bổ sung nếu cần → ký quyết định trên `clinical_reviews` → xác nhận phiên bản kế hoạch mới nếu có thay đổi → ghi hướng dẫn/hạn hoàn tất trên `care_cases` → hoàn tất khi đủ điều kiện.
+**Luồng chính:** mở trường hợp `CHO_BAC_SI` → xem thông tin gốc/tóm tắt → yêu cầu bổ sung nếu cần → ghi quyết định trên `care_cases` → xác nhận phiên bản kế hoạch mới nếu có thay đổi → ghi hướng dẫn/hạn hoàn tất trên `care_cases` → hoàn tất khi đủ điều kiện.
 
-**Ngoại lệ:** thiếu dữ liệu giữ mở và chỉ rõ cần bổ sung; đính chính quyết định đã ký phải tạo bản `clinical_reviews` mới liên kết `ma_danh_gia_truoc`; sửa đồng thời phải phát hiện xung đột phiên bản kế hoạch.
+**Ngoại lệ:** thiếu dữ liệu giữ mở và chỉ rõ cần bổ sung; đính chính quyết định đã ký ghi đè quyết định và lưu bản cũ trong `care_events`; sửa đồng thời phải phát hiện xung đột phiên bản kế hoạch.
 
 **Nghiệm thu:** mọi quyết định truy được bác sĩ và thời điểm; chỉ bác sĩ xác nhận thay đổi điều trị; phân biệt đã gửi, đã xác nhận và đã thực hiện; yêu cầu đi khám/cấp cứu không được coi là đã hoàn tất chỉ vì gửi thông báo.
 
@@ -188,7 +188,7 @@ flowchart LR
 
 **Tác nhân:** bác sĩ phụ trách đợt; điều dưỡng hỗ trợ rà soát.
 
-**Luồng chính:** đến hạn dự kiến hoặc bác sĩ đánh giá sớm → tổng hợp diễn biến và công việc mở → bác sĩ xem xét → cập nhật kết thúc/gia hạn và lý do trực tiếp trên `care_episodes` (kèm bản ghi `audit_events`) → thông báo bệnh nhân → đóng các hồ sơ liên quan hoặc cập nhật nhiệm vụ tương lai.
+**Luồng chính:** đến hạn dự kiến hoặc bác sĩ đánh giá sớm → tổng hợp diễn biến và công việc mở → bác sĩ xem xét → cập nhật kết thúc/gia hạn và lý do trực tiếp trên `care_episodes` (kèm bản ghi `care_events`) → thông báo bệnh nhân → đóng các hồ sơ liên quan hoặc cập nhật nhiệm vụ tương lai.
 
 **Nghiệm thu:** không tự đóng vì hết ngày hoặc thiếu dữ liệu; cảnh báo mở phải được xử lý hoặc đóng có lý do trước khi kết thúc; lịch sử được giữ; kết thúc theo dõi không đồng nghĩa ngừng thuốc; gia hạn không tạo nhiệm vụ trùng.
 
@@ -200,6 +200,6 @@ flowchart LR
 
 Quyền đóng từng mức cảnh báo, thời hạn phản hồi, ngưỡng mất liên lạc, số đợt hoạt động đồng thời và quản trị nguồn/rule còn mở. Danh sách chi tiết nằm trong [Scope](01-SCOPE.md#các-điểm-cần-chốt-trước-triển-khai). Không tự coi các ngưỡng của code cũ là yêu cầu đã duyệt.
 
-**9 use case** ở trên bao phủ quy trình chăm sóc MVP đồ án (tương ứng DB 28 bảng); quản trị tài khoản và duyệt nguồn/rule cần đặc tả riêng. Hai use case **`UC-SH-01` (Bàn giao ca)** và **`UC-FU-01` (Quản lý tái khám)** đã hoãn/bỏ khỏi phạm vi MVP đồ án và giữ nguyên mã các use case còn lại để không đổi ID. Thiết kế DB nằm trong [DATABASE_DESIGN.md](DATABASE_DESIGN.md).
+**9 use case** ở trên bao phủ quy trình chăm sóc MVP đồ án (tương ứng DB 18 bảng); quản trị tài khoản và duyệt nguồn/rule cần đặc tả riêng. Hai use case **`UC-SH-01` (Bàn giao ca)** và **`UC-FU-01` (Quản lý tái khám)** đã hoãn/bỏ khỏi phạm vi MVP đồ án và giữ nguyên mã các use case còn lại để không đổi ID. Thiết kế DB nằm trong [DATABASE_DESIGN.md](DATABASE_DESIGN.md).
 
 Tham chiếu: [Scope](01-SCOPE.md), [Features và đối chiếu hiện trạng](02-FEATURES.md).

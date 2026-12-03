@@ -4,7 +4,7 @@ Ngày chốt: 29/11/2026 (Asia/Ho_Chi_Minh).
 
 Trạng thái: **Đã chốt kiến trúc (Phương án A), áp dụng cho bản xây lại** — chưa triển khai vào mã nguồn. Không chỉ là tối ưu code cũ và không hoãn ngầm sang sau MVP. `CACHE_ENABLED` mặc định tắt đến khi các gate và đánh giá an toàn của ADR đạt; đây là điều kiện bật tính năng, không phải đổi trạng thái quyết định.
 
-Phạm vi đồng bộ: [C2](../C4Architechture/C2-CONTAINER.md), [C3](../C4Architechture/C3-COMPONENT.md), [DB](../DATABASE_DESIGN.md) và [Data Flow](../DATA_FLOW.md). Các tên hàm/mô hình code cũ dưới đây là nguồn tham khảo; bản xây lại tuân theo trách nhiệm module mới A09/A12–A16 và registry A10. L2 dùng bảng `query_cache_entries` mới (lưu danh sách nguồn ngay trong cột `source_snapshot jsonb`), tách logic khỏi `medical_knowledge_chunks` giữ nguyên; không nạp cache vào bảng tri thức cũ.
+Phạm vi đồng bộ: [C2](../C4Architecture/C2-CONTAINER.md), [C3](../C4Architecture/C3-COMPONENT.md), [DB](../DATABASE_DESIGN.md) và [Data Flow](../DATA_FLOW.md). Các tên hàm/mô hình code cũ dưới đây là nguồn tham khảo; bản xây lại tuân theo trách nhiệm module mới A09/A12–A16 và registry A10. L2 dùng bảng `query_cache_entries` mới (lưu danh sách nguồn ngay trong cột `source_snapshot jsonb`), tách logic khỏi `medical_knowledge_chunks` giữ nguyên; không nạp cache vào bảng tri thức cũ.
 
 Tham chiếu: [Phạm vi (01-SCOPE)](../01-SCOPE.md), [Chức năng (02-FEATURES)](../02-FEATURES.md), [Use cases và BR (03-USE_CASES)](../03-USE_CASES.md), [Luồng dữ liệu (DATA_FLOW)](../DATA_FLOW.md), [Safety Release Freeze](../../docs/SAFETY_RELEASE_FREEZE.md).
 
@@ -131,7 +131,7 @@ Trước khi chạy mô hình NLI trên Top-3 ứng viên từ `pgvector`, phả
 
 ### 4.6. Duyệt nguồn, invalidation và tranh chấp
 
-- `knowledge_releases` có `phien_duyet`, `hieu_luc_tu/den` và `thu_hoi_luc`; thay đổi duyệt/thu hồi/hiệu lực tăng phiên trong giao dịch, đồng thời API cập nhật dấu thời gian `vo_hieu_luc` (`timestamptz`) trực tiếp trên `query_cache_entries` (theo `source_snapshot jsonb`) và xóa khóa L1 liên quan đồng bộ. `source_snapshot jsonb` giữ danh sách `{chunk_link_id, chunk_id, content_hash, phien_duyet}` lúc ghi, không FK tới hồ sơ bệnh nhân.
+- `knowledge_documents` có `phien_duyet` và trạng thái `DA_DUYET`/`THU_HOI`/`HET_HIEU_LUC`; thay đổi duyệt/thu hồi/hiệu lực tăng phiên trong giao dịch, đồng thời API cập nhật dấu thời gian `vo_hieu_luc` (`timestamptz`) trực tiếp trên `query_cache_entries` (theo `source_snapshot jsonb`) và xóa khóa L1 liên quan đồng bộ. `source_snapshot jsonb` giữ danh sách `{chunk_id, ma_tai_lieu, phien_duyet, content_hash}` lúc ghi, không FK tới hồ sơ bệnh nhân.
 - W08 đóng vai trò dọn định kỳ các entry L2 đã hết hạn/vô hiệu và dọn bổ sung L1 (bao gồm các alias đã promote từ L2) nếu bước xóa đồng bộ gặp lỗi mạng. Đến hạn hiệu lực cũng làm entry không hợp lệ dù chưa có thao tác sửa bản ghi. TTL và xử lý dọn nền chỉ giúp tối ưu dung lượng, không phải hàng rào duy nhất.
 - Mỗi hit và trước trả lời/write-back phải kiểm tra registry hiện hành; không dùng bản sao trạng thái duyệt bên trong Redis làm bằng chứng. Không đọc được registry thì không phục vụ hit, cũng không dùng nguồn chưa xác minh cho RAG.
 - Điểm kiểm tra nguồn cuối cùng là điểm quyết định phục vụ: thu hồi đã commit trước đó chặn kết quả; thu hồi xảy ra sau khi quyết định/phát hành không giả vờ thu hồi câu trả lời đã gửi. Lưu phiên nguồn và thời điểm kiểm tra trong audit để truy vết.

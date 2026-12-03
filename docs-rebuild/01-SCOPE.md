@@ -1,6 +1,6 @@
 # 01 — Phạm vi Aftercare-AI
 
-> Cập nhật đã chốt ngày 29/11/2026 (bản rút gọn 28 bảng MVP Đồ án): hệ thống dùng **một đội điều dưỡng chung** và gắn **bác sĩ phụ trách trực tiếp trên từng đợt theo dõi (`care_episodes`)**. Quản lý ca trực 24/7 và bàn giao ca (`UC-SH-01` / `F-11`) được chuyển sang **Hướng phát triển sau đồ án** cùng với `UC-FU-01` (`F-13`) để tập trung nguồn lực vào lõi sàng lọc lâm sàng, quy tắc an toàn, guardrails và đánh giá. Quyền dựa trên vai trò (`benh_nhan`, `dieu_duong`, `bac_si`, `quan_tri_vien`) và phạm vi đợt theo dõi.
+> Cập nhật đã chốt ngày 29/11/2026 (bản rút gọn 18 bảng MVP Đồ án): hệ thống dùng **một đội điều dưỡng chung** và gắn **bác sĩ phụ trách trực tiếp trên từng đợt theo dõi (`care_episodes`)**. Quản lý ca trực 24/7 và bàn giao ca (`UC-SH-01` / `F-11`) được chuyển sang **Hướng phát triển sau đồ án** cùng với `UC-FU-01` (`F-13`) để tập trung nguồn lực vào lõi sàng lọc lâm sàng, quy tắc an toàn, guardrails và đánh giá. Quyền dựa trên vai trò (`benh_nhan`, `dieu_duong`, `bac_si`, `quan_tri_vien`) và phạm vi đợt theo dõi.
 
 Ngày tổng hợp: 29/11/2026 (Asia/Ho_Chi_Minh).
 
@@ -16,7 +16,7 @@ Mục tiêu là kết nối kế hoạch của bác sĩ với việc thực hi�
 
 - **Bệnh nhân:** xem kế hoạch, nhận nhắc thuốc, check-in, báo triệu chứng bằng form hoặc chat, hỏi đáp có nguồn.
 - **Điều dưỡng:** theo dõi bệnh nhân trong danh sách chung của đội chăm sóc, tiếp nhận cảnh báo và yêu cầu liên hệ, xử lý, ghi hướng dẫn tiếp theo và chuyển bác sĩ khi cần quyết định chuyên môn.
-- **Bác sĩ:** lập và xác nhận kế hoạch xuất viện (phụ trách đợt), đánh giá trường hợp được chuyển (`clinical_reviews`), quyết định điều trị, kết thúc hoặc gia hạn đợt theo dõi.
+- **Bác sĩ:** lập và xác nhận kế hoạch xuất viện (phụ trách đợt), đánh giá trường hợp được chuyển (`care_cases` trạng thái `CHO_BAC_SI`), quyết định điều trị, kết thúc hoặc gia hạn đợt theo dõi.
 - **Quản trị viên:** quản lý tài khoản, phiên bản tài liệu RAG, bộ quy tắc và quyền truy cập; không mặc định có quyền quyết định chuyên môn hoặc đọc mọi hồ sơ.
 
 Chỉ có **một vai trò điều dưỡng** thuộc đội điều dưỡng chung trong phạm vi MVP đồ án; chức năng phụ trách ca và bàn giao đổi ca được đưa vào hướng phát triển sau đồ án.
@@ -56,13 +56,13 @@ Các lựa chọn đã thống nhất:
 
 ## Đầu ra đợt này
 
-Bộ tài liệu phạm vi, chức năng, ma trận quyền, quy tắc nghiệp vụ và **9 use case cốt lõi** (MVP đồ án, tương ứng kiến trúc DB 28 bảng) cho bản xây lại. Có đối chiếu mã nguồn và kết quả kiểm thử chọn lọc để xác định phần có thể giữ lại. Đợt chỉnh tài liệu này không triển khai chức năng mới.
+Bộ tài liệu phạm vi, chức năng, ma trận quyền, quy tắc nghiệp vụ và **9 use case cốt lõi** (MVP đồ án, tương ứng kiến trúc DB 18 bảng) cho bản xây lại. Có đối chiếu mã nguồn và kết quả kiểm thử chọn lọc để xác định phần có thể giữ lại. Đợt chỉnh tài liệu này không triển khai chức năng mới.
 
 ## Không làm và phân kỳ
 
 | Giai đoạn | Phạm vi |
 |---|---|
-| Hiện tại | Chuẩn hóa yêu cầu, 9 use case và thiết kế 28 bảng MVP đồ án; đối chiếu phần mềm đang có. |
+| Hiện tại | Chuẩn hóa yêu cầu, 9 use case và thiết kế 18 bảng MVP đồ án; đối chiếu phần mềm đang có. |
 | MVP mục tiêu | Quy trình theo dõi hen hoàn chỉnh trên dữ liệu mô phỏng: bác sĩ xác nhận kế hoạch, các nhiệm vụ bệnh nhân, sàng lọc tự động, xử lý cảnh báo, đánh giá bác sĩ và hỏi đáp RAG + Cache. |
 | Hướng phát triển sau đồ án | Quản lý ca trực 24/7 và bàn giao ca (`UC-SH-01` / `F-11`), quản lý tái khám (`UC-FU-01` / `F-13`), trích xuất giấy xuất viện, tích hợp hệ thống bệnh viện, thiết bị đo và kênh thông báo bổ sung. |
 | Ngoài phạm vi bản đầu | Toàn bộ bệnh án bệnh viện, hệ thống đặt lịch khám đầy đủ, dữ liệu bệnh nhân thật, hỗ trợ nhiều bệnh lý. |
@@ -88,7 +88,7 @@ Các rủi ro đã xác định: nhầm thiếu tick với bỏ thuốc; mặc �
 
 Hồ sơ bệnh nhân; đợt theo dõi (kèm bác sĩ phụ trách và quyết định kết thúc/gia hạn); kế hoạch và phiên bản; nhiệm vụ thuốc/check-in; phản hồi (JSONB chuẩn hóa); báo cáo triệu chứng (JSONB chuẩn hóa); hội thoại và tin nhắn; cảnh báo/yêu cầu liên hệ; ghi nhận xử lý và đánh giá bác sĩ; tài liệu/rule phiên bản; cache truy vấn kiến thức chung; thông báo trong ứng dụng; nhật ký kiểm toán.
 
-Mỗi lần tick bù gắn đúng nhiệm vụ ngày trước, lưu thời điểm xác nhận riêng. Mỗi thay đổi kế hoạch giữ phiên bản cũ; lịch tương lai áp dụng bản mới, lịch sử không bị ghi đè. Thời gian hiển thị theo Asia/Ho_Chi_Minh; lưu trữ chuẩn `timestamptz` (xem thiết kế DB 28 bảng).
+Mỗi lần tick bù gắn đúng nhiệm vụ ngày trước, lưu thời điểm xác nhận riêng. Mỗi thay đổi kế hoạch giữ phiên bản cũ; lịch tương lai áp dụng bản mới, lịch sử không bị ghi đè. Thời gian hiển thị theo Asia/Ho_Chi_Minh; lưu trữ chuẩn `timestamptz` (xem thiết kế DB 18 bảng).
 
 ## Fallback và an toàn dữ liệu
 

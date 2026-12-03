@@ -9,7 +9,7 @@ flowchart LR
     PAT["Person: Bệnh nhân<br/>Thực hiện kế hoạch tại nhà"]
     NUR["Person: Điều dưỡng<br/>Tiếp nhận và xử lý hồ sơ trong đội chung"]
     DOC["Person: Bác sĩ<br/>Phụ trách đợt, duyệt kế hoạch và đánh giá"]
-    ADM["Person: Quản trị viên<br/>Quản lý tài khoản và quyền"]
+    ADM["Person: Quản trị viên<br/>Quản lý tài khoản và quyền bổ sung"]
     SYS["Software System: Aftercare-AI<br/>Theo dõi hen sau xuất viện<br/>Kế hoạch, nhiệm vụ, sàng lọc, xử lý và hỏi đáp có nguồn"]
     AI["External Software System: Dịch vụ mô hình AI<br/>Sinh câu trả lời và hỗ trợ tóm tắt<br/>Nhà cung cấp chưa chốt"]
     PAT -->|"Xem kế hoạch; check-in; xác nhận thuốc; báo triệu chứng; hỏi đáp"| SYS
@@ -34,7 +34,9 @@ flowchart LR
 | Bệnh nhân | Thực hiện kế hoạch; nhận hướng dẫn, nhắc và phản hồi | Chỉ dữ liệu của mình; thông tin tự khai không mặc nhiên là kết luận chuyên môn. |
 | Điều dưỡng | Theo dõi danh sách chung của đội chăm sóc, nhận việc độc quyền, liên hệ, ghi hướng dẫn tiếp theo | Một đội điều dưỡng chung theo phân quyền vai trò (ca trực 24/7 và bàn giao ca hoãn sang Hướng phát triển). |
 | Bác sĩ | Xác nhận kế hoạch, đánh giá trường hợp được chuyển, quyết định vòng đời đợt | Theo đợt phụ trách (`ma_bac_si_phu_trach`); thay đổi điều trị phải có xác nhận và phiên bản. |
-| Quản trị viên | Quản lý tài khoản và quyền | Không mặc nhiên xem mọi hồ sơ hoặc phê duyệt nội dung chuyên môn. |
+| Quản trị viên | Quản lý tài khoản và cấp quyền bổ sung (`tiep_nhan`, `duyet_nguon`) | Không mặc nhiên xem mọi hồ sơ hoặc phê duyệt nội dung chuyên môn. |
+
+Duyệt tài liệu RAG do bác sĩ được cấp quyền `duyet_nguon` thực hiện; quy tắc sàng lọc là file YAML có version, duyệt qua Git.
 
 ## Trách nhiệm hệ thống
 
@@ -54,5 +56,3 @@ Nguồn: [Scope](../01-SCOPE.md), [Use cases](../03-USE_CASES.md).
 Redis và L2 là kho nội bộ của Aftercare-AI, được thể hiện ở C2; không phải hệ thống bên ngoài hoặc người dùng mới ở C1. Cache chỉ dùng cho kiến thức chung sau kiểm tra an toàn và quyền, không làm thay đổi ranh giới dữ liệu cá nhân.
 
 Langfuse lưu trace kỹ thuật AI, không thay audit nghiệp vụ hoặc hồ sơ chăm sóc. Self-host/cloud chưa chốt; không mặc nhiên cho phép xuất dữ liệu bệnh nhân.
-
-Quản lý tái khám ngoài phạm vi. Tiếp nhận sau tái khám tạo đợt nháp mới cùng bệnh nhân và gắn bác sĩ phụ trách, sau đó bác sĩ lập/duyệt kế hoạch mới; việc mở của đợt cũ vẫn theo quy trình xử lý/kết thúc đợt.

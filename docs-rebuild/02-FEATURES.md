@@ -1,8 +1,8 @@
 # 02 — Chức năng và functional mind map
 
-> Cập nhật đã chốt ngày 29/11/2026 (bản 28 bảng MVP Đồ án): giữ **một đội điều dưỡng chung** và **bác sĩ phụ trách trực tiếp trên đợt theo dõi**; tạm hoãn phần ca trực 24/7 và bàn giao ca (`F-11` / `UC-SH-01`) sang **Hướng phát triển sau đồ án** cùng với `F-13` (`UC-FU-01`). Quyền dựa trên vai trò và phạm vi đợt theo dõi.
+> Cập nhật đã chốt ngày 29/11/2026 (bản 18 bảng MVP Đồ án): giữ **một đội điều dưỡng chung** và **bác sĩ phụ trách trực tiếp trên đợt theo dõi**; tạm hoãn phần ca trực 24/7 và bàn giao ca (`F-11` / `UC-SH-01`) sang **Hướng phát triển sau đồ án** cùng với `F-13` (`UC-FU-01`). Quyền dựa trên vai trò và phạm vi đợt theo dõi.
 
-Trạng thái: năng lực mục tiêu của bản xây lại 28 bảng, đối chiếu mã nguồn đã đọc ngày 29/11/2026. “Có trong code” không đồng nghĩa đã kiểm thử đầy đủ. Các mục “chưa thấy” chỉ phản ánh phạm vi đã kiểm tra.
+Trạng thái: năng lực mục tiêu của bản xây lại 18 bảng, đối chiếu mã nguồn đã đọc ngày 29/11/2026. “Có trong code” không đồng nghĩa đã kiểm thử đầy đủ. Các mục “chưa thấy” chỉ phản ánh phạm vi đã kiểm tra.
 
 ## Sơ đồ chức năng
 
@@ -31,7 +31,7 @@ flowchart TB
 
 ## Danh mục chức năng
 
-| ID | Năng lực | MVP mục tiêu (28 bảng) | Hiện trạng đã đối chiếu |
+| ID | Năng lực | MVP mục tiêu (18 bảng) | Hiện trạng đã đối chiếu |
 |---|---|---|---|
 | F-01 | Định danh, hồ sơ và quyền truy cập | Bốn vai trò; phạm vi bệnh nhân và đợt theo dõi | Có xác thực, quyền bệnh nhân/nhân viên và quản trị; cần đồng bộ ràng buộc đợt theo dõi mới. |
 | F-02 | Lập và xác nhận kế hoạch xuất viện | Form bác sĩ, nháp, kích hoạt, phiên bản bất biến | Có API và giao diện cập nhật; quyền nhân viên chung chưa khớp luồng bác sĩ phụ trách xác nhận. |
@@ -41,15 +41,15 @@ flowchart TB
 | F-06 | Báo triệu chứng | Form hoặc chat (`findings` JSONB) dùng chung quy trình | Chat có sàng lọc và chuyển cảnh báo; chưa xác nhận báo cáo có cấu trúc và liên kết tin nhắn đầy đủ. |
 | F-07 | Chatbot hỏi đáp có nguồn | Kế hoạch cá nhân + tài liệu được duyệt + Two-Layer Cache; hỏi thêm khi cần | Có RAG, citation, xem trang nguồn, ngữ cảnh và bộ nhớ; cần sửa ngữ cảnh sàng lọc, cổng bằng chứng và thêm cache ADR-001. |
 | F-08 | Sàng lọc và tạo cảnh báo | Quy tắc được duyệt, lý do, dữ liệu gốc, hướng dẫn khẩn | Có nhánh tạo cảnh báo từ chat/check-in; cần đối chiếu tính nhất quán với nghiệp vụ mới. |
-| F-09 | Điều dưỡng nhận và xử lý | Danh sách chung của đội điều dưỡng, nhận độc quyền, theo dõi việc tiếp theo, chuyển bác sĩ | Có tổng quan, API nhận/đóng và lịch sử; cần bổ sung `case_sources`, `clinical_reviews` và hướng dẫn tiếp theo. |
-| F-10 | Bác sĩ đánh giá và cập nhật | Quyết định có người xác nhận (`clinical_reviews`), phiên bản kế hoạch mới, việc tiếp theo | Chưa thấy luồng bác sĩ riêng đáp ứng đầy đủ trong phần đã đọc. |
+| F-09 | Điều dưỡng nhận và xử lý | Danh sách chung của đội điều dưỡng, nhận độc quyền, theo dõi việc tiếp theo, chuyển bác sĩ | Có tổng quan, API nhận/đóng và lịch sử; cần bổ sung nguồn hồ sơ, quyết định bác sĩ và hướng dẫn tiếp theo trên `care_cases`. |
+| F-10 | Bác sĩ đánh giá và cập nhật | Quyết định có người xác nhận (`care_cases.quyet_dinh_bac_si`), phiên bản kế hoạch mới, việc tiếp theo | Chưa thấy luồng bác sĩ riêng đáp ứng đầy đủ trong phần đã đọc. |
 | F-12 | Theo dõi mất phản hồi | Nhắc tự động (`notifications`); kéo dài thì tạo `care_cases` yêu cầu liên hệ | Có worker bỏ lỡ theo dõi; phải rà lại ngưỡng và cách phân loại theo quyết định mới. |
-| F-14 | Kết thúc/gia hạn đợt | Bác sĩ phụ trách xác nhận trên `care_episodes` + `audit_events`, bảo toàn lịch sử | Chưa xác minh có đầy đủ vòng đời đợt và xử lý nhiệm vụ tương lai. |
+| F-14 | Kết thúc/gia hạn đợt | Bác sĩ phụ trách xác nhận trên `care_episodes` + `care_events`, bảo toàn lịch sử | Chưa xác minh có đầy đủ vòng đời đợt và xử lý nhiệm vụ tương lai. |
 | F-15 | Tóm tắt cho nhân viên y tế | Dữ liệu gốc (`source_refs` JSONB), phân biệt tự khai/đã xác nhận, người dùng kiểm tra | Có hiển thị thông tin và bộ nhớ chat; chưa xác minh tóm tắt lâm sàng có kiểm chứng theo yêu cầu mới. |
 | F-16 | Nhật ký, nguồn và quy tắc | Truy vết thay đổi, nguồn/phiên bản, cache và quyền truy cập | Có audit và guardrails; quản trị phê duyệt nguồn/quy tắc chưa đặc tả chi tiết. |
 
 > **Chức năng hoãn sang Hướng phát triển (giữ nguyên mã để không đánh số lại):**
-> - **F-11 (Ca trực 24/7 và bàn giao ca):** thay bằng một đội điều dưỡng chung trong MVP 28 bảng.
+> - **F-11 (Ca trực 24/7 và bàn giao ca):** thay bằng một đội điều dưỡng chung trong MVP 18 bảng.
 > - **F-13 (Quản lý tái khám):** xử lý ngoài hệ thống; khi cần theo dõi tiếp thì tạo đợt mới lý do `SAU_TAI_KHAM`.
 
 ## Phụ thuộc và truy vết
@@ -65,7 +65,7 @@ flowchart TB
 | F-10 | UC-DR-01 | Thông tin chuyển từ điều dưỡng; F-02 nếu cần đổi kế hoạch. |
 | F-12 | UC-NR-01 | Lịch check-in, lịch sử phản hồi và trạng thái phát hành `notifications`; không suy ra từ thiếu tick thuốc. |
 | F-14 | UC-EP-01 | Tổng hợp diễn biến, rà công việc mở và bác sĩ phụ trách xác nhận. |
-| F-15, F-16 | Xuyên suốt | Nguồn, phân quyền, phiên bản và dấu vết hành động (`audit_events`). |
+| F-15, F-16 | Xuyên suốt | Nguồn, phân quyền, phiên bản và dấu vết hành động (`care_events`). |
 
 F-01 và quản trị trong F-16 mới được xác định ở mức năng lực; cần đặc tả chi tiết sau, không coi **9 use case** là danh sách đã bao phủ toàn bộ quản trị.
 
@@ -85,4 +85,4 @@ Mã nguồn tham chiếu: [form check-in](../frontend/src/components/Patient/Pat
 
 Tham chiếu: [Scope](01-SCOPE.md), [Use cases](03-USE_CASES.md).
 
-F-11 (ca trực và bàn giao ca) và F-13 (quản lý tái khám) được đưa sang **Hướng phát triển sau đồ án** theo quyết định rút gọn MVP 28 bảng; giữ mã trống để không đổi ID các chức năng còn lại. Sau tái khám cần theo dõi tiếp thì dùng luồng tạo đợt mới và kế hoạch mới.
+F-11 (ca trực và bàn giao ca) và F-13 (quản lý tái khám) được đưa sang **Hướng phát triển sau đồ án** theo quyết định rút gọn MVP 18 bảng; giữ mã trống để không đổi ID các chức năng còn lại. Sau tái khám cần theo dõi tiếp thì dùng luồng tạo đợt mới và kế hoạch mới.
