@@ -9,7 +9,11 @@ def after_classify(s: ChatState) -> str:
     ir = s["intent_result"]
     if ir.intent == Intent.KHAN_CAP or ir.is_emergency:
         return "emergency_response"  # khẩn cấp thắng cả policy (vd. injection kèm khó thở thật)
-    if ir.blocked or ir.intent == Intent.NGOAI_PHAM_VI:
+    if ir.blocked:
+        return "policy_response"
+    if ir.degraded:
+        return "fallback"  # không đoán intent khi classifier lỗi
+    if ir.intent == Intent.NGOAI_PHAM_VI:
         return "policy_response"
     if ir.intent == Intent.BAO_TRIEU_CHUNG:
         return "symptom_intake"

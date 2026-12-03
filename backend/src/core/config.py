@@ -59,7 +59,7 @@ class Settings(BaseSettings):
     # Feature flags (ADR-001, ADR-002)
     CACHE_ENABLED: bool = False
     PLAN_CACHE_ENABLED: bool = False
-    CACHE_L2_THRESHOLD: float = Field(default=0.92, ge=0.0, le=1.0)
+    CACHE_L2_THRESHOLD: float = Field(default=0.82, ge=0.0, le=1.0)  # B1 tuned, benchmarks/cache/.../dev/lock.json
 
     @property
     def database_url(self) -> str:

@@ -63,6 +63,11 @@ class LLMGateway:
                 self._env("GEMINI_MODEL", self._env("LLM_CLINICAL_MODEL", "gemini-2.5-flash")),
                 *extra}
 
+    def _gemini_models(self) -> list[str]:
+        primary = self._env("GEMINI_MODEL", self._env("LLM_CLINICAL_MODEL", "gemini-2.5-flash"))
+        extra = [m.strip() for m in self._env("GEMINI_FALLBACK_MODELS", "gemini-2.5-flash").split(",") if m.strip()]
+        return list(dict.fromkeys([primary, *extra]))
+
     def resolve_model(self, model: str | None) -> str | None:
         if not model:
             return None
@@ -117,12 +122,12 @@ class LLMGateway:
             if text:
                 return Generation(text=text, model=target, trace_id=span.trace_id)
 
-            # 2. Gemini dự phòng
-            gem_model = self._env("GEMINI_MODEL", self._env("LLM_CLINICAL_MODEL", "gemini-2.5-flash"))
-            text, to = self._invoke_gemini(gem_model, prompt, system, timeout_s)
-            timed_out = timed_out or to
-            if text:
-                return Generation(text=text, model=gem_model, trace_id=span.trace_id)
+            # 2. Gemini: model chính rồi các model dự phòng (GEMINI_FALLBACK_MODELS, cách nhau dấu phẩy)
+            for gem_model in self._gemini_models():
+                text, to = self._invoke_gemini(gem_model, prompt, system, timeout_s)
+                timed_out = timed_out or to
+                if text:
+                    return Generation(text=text, model=gem_model, trace_id=span.trace_id)
 
         if timed_out:
             raise GatewayTimeout(f"LLM không phản hồi trong {timeout_s}s")

@@ -11,7 +11,6 @@ from src.modules.assistant.orchestrator import ChatOrchestrator
 from src.modules.assistant.planning.executor import PlanExecutor
 from src.modules.assistant.planning.plan_cache import PlanCache
 from src.modules.assistant.planning.planner import PROMPT_VERSION, Planner
-from src.modules.assistant.planning.repository import InMemoryPlanTemplateStore
 from src.modules.assistant.planning.validator import PlanTemplateValidator
 from src.modules.assistant.tools.registry import ToolRegistry, default_registry
 from src.modules.cache.l1_redis import RedisExactCache
@@ -69,21 +68,46 @@ class DbChatStore:
             repo.add_reply(uow.session, turn.conversation_id, reply)
 
 
+def _cache_output_check(output_guard: OutputGuard):
+    """A15 chạy lại trên câu trả lời đã cache, đối chiếu nội dung chunk HIỆN HÀNH (C4-CODE: QueryCache → OutputGuard)."""
+    def check(cand) -> bool:
+        from src.modules.knowledge import service as knowledge_service
+        ids = list((cand.source_snapshot or {}).get("chunks", {}))
+        if not ids:
+            return False
+        try:
+            evidence = knowledge_service.evidence_for(ids)
+        except Exception:
+            return False
+        g = output_guard.check(cand.response, evidence)
+        return g.passed and "OUT-RESCREEN" not in g.rule_ids
+    return check
+
+
 def build_orchestrator(gateway=None, registry: ToolRegistry | None = None) -> ChatOrchestrator:
     from src.core.config import get_settings
     from src.modules.assistant.llm.gateway import LLMGateway
+    from src.modules.knowledge import service as knowledge_service
 
     s = get_settings()
     registry = registry or default_registry()
     gateway = gateway or LLMGateway()
     versions = {"tools": ToolRegistry.VERSION, "planner": PROMPT_VERSION}
+    output_guard = OutputGuard()
+    plan_store = None
+    if s.PLAN_CACHE_ENABLED:
+        from src.modules.assistant.planning.repository import DbPlanTemplateStore
+        plan_store = DbPlanTemplateStore()
     deps = Deps(
         input_guard=InputGuard(PolicyChecker(), gateway),
-        query_cache=QueryCache([RedisExactCache(), PgSemanticCache()], enabled=s.CACHE_ENABLED),
-        plan_cache=PlanCache(InMemoryPlanTemplateStore(), PlanTemplateValidator([t.name for t in registry.specs()]),
+        query_cache=QueryCache(
+            [RedisExactCache(), PgSemanticCache(threshold=s.CACHE_L2_THRESHOLD)], enabled=s.CACHE_ENABLED,
+            snapshot_validator=knowledge_service.is_snapshot_valid,
+            output_check=_cache_output_check(output_guard)),
+        plan_cache=PlanCache(plan_store, PlanTemplateValidator([t.name for t in registry.specs()]),
                              versions, enabled=s.PLAN_CACHE_ENABLED),
         planner=Planner(gateway), executor=PlanExecutor(registry), registry=registry,
-        gateway=gateway, output_guard=OutputGuard(), messages=ApprovedMessages(),
+        gateway=gateway, output_guard=output_guard, messages=ApprovedMessages(),
         versions=versions,
         symptom_intake=ServiceSymptomIntake(), case_opener=ServiceCaseOpener(), store=DbChatStore(),
     )

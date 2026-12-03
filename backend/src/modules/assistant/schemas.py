@@ -59,6 +59,8 @@ class IntentResult:
     # Tín hiệu tất định độc lập với intent (guards/personal_reference.py):
     # True → không dùng query cache, plan luôn có get_active_plan.
     personal_ref: bool = False
+    red_flags: tuple[str, ...] = ()  # nhóm cờ đỏ lexicon khớp (guards/red_flags.py)
+    degraded: bool = False  # classifier LLM lỗi và không có cờ đỏ → orchestrator fallback
 
     @property
     def blocked(self) -> bool:

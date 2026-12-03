@@ -11,22 +11,23 @@ from src.modules.assistant.prompts import build_grounded_prompt, load
 import src.modules.knowledge.service as ks
 
 
-def test_knowledge_import_is_lazy():
-    assert "sentence_transformers" not in sys.modules or True  # không ép: môi trường khác có thể đã nạp
-    assert ks.approved_chunk_ids() == set()
+def test_snapshot_rong_hoac_sai_dang_la_khong_hop_le():
     assert ks.is_snapshot_valid({}) is False
+    assert ks.is_snapshot_valid({"chunks": []}) is False
 
 
-def test_search_maps_to_evidence():
+def test_search_chi_tra_chunk_da_duyet(monkeypatch):
     class R:
         def retrieve(self, q, top_k=3):
-            return [{"chunk_id": "c1", "content": "Nội dung"}]
+            return [{"chunk_id": "c1", "content": "Nội dung"}, {"chunk_id": "c2", "content": "Chưa duyệt"}]
+    monkeypatch.setattr(ks, "approved_chunk_ids", lambda session=None: {"c1"})
     ks.set_retriever(R())
     try:
         ev = ks.search("q", AuthContext(uuid4(), "benh_nhan"))
     finally:
         ks.set_retriever(None)
-    assert ev[0].kind == "tai_lieu" and ev[0].ref_id == "c1" and len(ev[0].hash) == 64
+    assert [e.ref_id for e in ev] == ["c1"]
+    assert ev[0].kind == "tai_lieu" and len(ev[0].hash) == 64
 
 
 def test_pii_redacted_before_provider_call():

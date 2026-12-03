@@ -32,7 +32,8 @@ def normalize(text: str, intent: str, versions: dict[str, str] | None = None) ->
     s = re.sub(r"\s+", " ", s).strip()
     v = versions or {}
     key = s + "|" + intent + "|" + "|".join(f"{k}={v[k]}" for k in sorted(v))
-    return NormalizedQuery(text=s, query_hash=hashlib.sha256(key.encode()).hexdigest(), intent=intent, versions=v)
+    return NormalizedQuery(text=s, query_hash=hashlib.sha256(key.encode()).hexdigest(), intent=intent, versions=v,
+                           raw_text=" ".join(text.split()))
 
 
 class QueryCache:
@@ -56,7 +57,7 @@ class QueryCache:
     def lookup(self, q: NormalizedQuery) -> CacheHit | None:
         if not self._enabled:
             return None
-        for layer in self._layers:
+        for i, layer in enumerate(self._layers):
             try:
                 cand = layer.get(q)
             except Exception:  # lỗi hạ tầng → MISS
@@ -64,10 +65,23 @@ class QueryCache:
             if cand is None:
                 continue
             if self._snapshot_ok(cand.source_snapshot) and self._output_ok(cand):
-                # TODO(ADR-001): promote alias L2 → L1
+                self._promote(q, cand, self._layers[:i])  # ADR-001: alias hash(Q_new) → L1
                 return CacheHit(cand)
             return None  # có ứng viên nhưng không xác minh được → MISS, không thử tầng sau
         return None
+
+    @staticmethod
+    def _promote(q: NormalizedQuery, cand: CacheCandidate, upper: Sequence[CacheLayer]) -> None:
+        entry = CacheEntry(query=q, response=cand.response, citations=cand.citations,
+                           source_snapshot=cand.source_snapshot)
+        for layer in upper:
+            try:
+                try:
+                    layer.put(entry, entry_id=cand.entry_id)
+                except TypeError:
+                    layer.put(entry)
+            except Exception:
+                pass
 
     def write(self, entry: CacheEntry) -> None:
         if not self._enabled:
@@ -87,8 +101,13 @@ class QueryCache:
 
 
 def purge_expired(session) -> int:
-    """W04: xóa query_cache_entries hết hạn hoặc khác versions hiện tại. KHUNG: chưa làm, trả 0.
+    """W04: xóa query_cache_entries đã hết hạn (`het_han_luc < now()`). Trả số dòng đã xóa.
 
-    TODO(ADR-001): DELETE ... WHERE het_han_luc < now() OR versions <> hiện tại; dọn plan template cũ (ADR-002).
+    TODO(ADR-001): dọn thêm entry khác `versions` hiện tại và plan template cũ (ADR-002).
     """
-    return 0
+    from sqlalchemy import delete, func
+
+    from src.modules.cache.models import QueryCacheEntry
+
+    result = session.execute(delete(QueryCacheEntry).where(QueryCacheEntry.het_han_luc < func.now()))
+    return int(result.rowcount or 0)

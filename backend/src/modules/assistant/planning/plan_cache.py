@@ -10,6 +10,7 @@ from __future__ import annotations
 import hashlib
 import json
 import uuid
+from datetime import date, timedelta
 from typing import Any, Callable, Protocol
 
 from src.core.security import AuthContext
@@ -24,6 +25,7 @@ class PlanTemplateStore(Protocol):
     """Hiện thực ở planning/repository.py (bảng agent_plan_templates)."""
 
     def get_by_key(self, khoa_plan: str) -> PlanTemplate | None: ...
+    def get_nearest(self, intent: Intent, keywords: list[str], versions: dict) -> PlanTemplate | None: ...
     def save(self, khoa_plan: str, template: PlanTemplate, task_keywords: list[str]) -> None: ...
     def record_outcome(self, template_id: uuid.UUID, success: bool) -> None: ...
 
@@ -51,7 +53,7 @@ class PlanCache:
         self._validator = validator
         self._versions = {**versions, "template_schema": TEMPLATE_SCHEMA_VERSION}
         self._enabled = enabled and store is not None
-        self._extract_slots = slot_extractor or (lambda _text, _slots: {})
+        self._extract_slots = slot_extractor or rule_slots
 
     @property
     def enabled(self) -> bool:
@@ -61,8 +63,10 @@ class PlanCache:
         if not self._enabled or intent not in APPLICABLE_INTENTS:
             return None
         try:
-            return self._store.get_by_key(plan_key(intent, keywords, self._versions))
-            # TODO(ADR-002 bước 2): tra gần đúng theo embedding task_keywords
+            t = self._store.get_by_key(plan_key(intent, keywords, self._versions))
+            if t is None and keywords:  # ADR-002 bước 2: gần đúng theo embedding task_keywords
+                t = self._store.get_nearest(intent, list(keywords), self._versions)
+            return t
         except Exception:
             return None
 
@@ -80,16 +84,16 @@ class PlanCache:
         return ExecutionPlan(steps=steps, source="CACHE", template_id=t.id)
 
     def store_from_trace(self, trace: ExecutionTrace, intent: Intent, keywords: tuple[str, ...],
-                         ctx: AuthContext) -> None:
+                         ctx: AuthContext, text: str = "") -> None:
         """Chỉ gọi khi plan từ PLANNER và lượt thành công (Output Guard đạt)."""
         if not self._enabled or trace.plan.source != "PLANNER" or intent not in APPLICABLE_INTENTS:
             return
-        steps = abstract_steps(trace.plan.steps, ctx)
+        steps, slots = abstract_steps(trace.plan.steps, ctx, text)
         try:
-            self._validator.validate(steps, {})
+            self._validator.validate(steps, slots)
         except TemplateRejected:
             return  # còn literal → không lưu
-        tpl = PlanTemplate(id=uuid.uuid4(), intent=intent, steps=steps, slots={}, versions=self._versions)
+        tpl = PlanTemplate(id=uuid.uuid4(), intent=intent, steps=steps, slots=slots, versions=self._versions)
         try:
             self._store.save(plan_key(intent, keywords, self._versions), tpl, list(keywords))
         except Exception:
@@ -103,14 +107,53 @@ class PlanCache:
                 pass
 
 
-def abstract_steps(steps: tuple[PlanStep, ...], ctx: AuthContext) -> tuple[PlanStep, ...]:
-    """Thay giá trị trùng ctx bằng placeholder. Literal khác giữ nguyên để validator từ chối.
+SLOT_SPECS = {
+    "cau_hoi": {"type": "text", "extract": "rule:cau_hoi"},
+    "ngay": {"type": "date", "extract": "rule:relative_date"},
+}
+_REL_DAYS = {"hom kia": -2, "hom qua": -1, "ngay mai": 1, "hom nay": 0, "toi nay": 0, "sang nay": 0}
 
-    TODO(ADR-002): nhận diện ngày tương đối → {slot.ngay}.
-    """
+
+def _relative_date(text: str) -> date:
+    from src.modules.assistant.guards.personal_reference import _fold
+
+    s = _fold(text)
+    for k, d in _REL_DAYS.items():
+        if k in s:
+            return date.today() + timedelta(days=d)
+    return date.today()
+
+
+def rule_slots(text: str, slots: dict[str, Any]) -> dict[str, Any]:
+    """Điền slot bằng luật. Slot không biết cách điền → không đưa vào (bind sẽ MISS)."""
+    out: dict[str, Any] = {}
+    for name in slots:
+        if name == "cau_hoi":
+            out[name] = text
+        elif name == "ngay":
+            out[name] = _relative_date(text).isoformat()
+    return out
+
+
+def abstract_steps(steps: tuple[PlanStep, ...], ctx: AuthContext, text: str = "") -> tuple[tuple[PlanStep, ...], dict]:
+    """Thay giá trị cụ thể bằng placeholder: id trong ctx → {ctx.*}, câu hỏi gốc → {slot.cau_hoi},
+    ngày bằng ngày suy từ câu → {slot.ngay}. Literal khác giữ nguyên để validator từ chối."""
     reverse = {str(v): f"{{ctx.{k}}}" for k, v in
                {"ma_dot": ctx.ma_dot, "patient_id": ctx.patient_id, "user_id": ctx.user_id}.items() if v is not None}
-    return tuple(PlanStep(s.tool, {k: reverse.get(str(v), v) for k, v in s.args.items()}) for s in steps)
+    if text:
+        reverse[text] = "{slot.cau_hoi}"
+        reverse[_relative_date(text).isoformat()] = "{slot.ngay}"
+    used: dict[str, Any] = {}
+    out = []
+    for s in steps:
+        args = {}
+        for k, v in s.args.items():
+            nv = reverse.get(str(v), v)
+            if isinstance(nv, str) and nv.startswith("{slot."):
+                used[nv[6:-1]] = SLOT_SPECS[nv[6:-1]]
+            args[k] = nv
+        out.append(PlanStep(s.tool, args))
+    return tuple(out), used
 
 
 def _fill(val: Any, ctx_vals: dict[str, Any], slots: dict[str, Any]) -> Any:

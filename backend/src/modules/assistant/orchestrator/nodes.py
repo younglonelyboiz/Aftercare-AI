@@ -193,7 +193,7 @@ def write_back(d: Deps) -> Node:
     def node(s: ChatState) -> dict:
         ir, trace = s["intent_result"], s["trace"]
         if trace.plan.source == "PLANNER":
-            d.plan_cache.store_from_trace(trace, ir.intent, ir.task_keywords, s["ctx"])
+            d.plan_cache.store_from_trace(trace, ir.intent, ir.task_keywords, s["ctx"], s["turn"].text)
         if (ir.intent == Intent.KIEN_THUC_CHUNG and not ir.personal_ref and s.get("query") is not None
                 and _only_documents(trace)):
             d.query_cache.write(CacheEntry(
@@ -236,6 +236,8 @@ def finalize(d: Deps) -> Node:
             guard_result={
                 "policy_hits": [h.rule_id for h in ir.policy_hits] if ir else [],
                 "personal_ref": bool(ir and ir.personal_ref),
+                "red_flags": list(ir.red_flags) if ir else [],
+                "classifier_degraded": bool(ir and ir.degraded),
                 "output": None if g is None else {"passed": g.passed, "rule_ids": list(g.rule_ids)},
                 "fallback_reason": s.get("fallback_reason"),
             },

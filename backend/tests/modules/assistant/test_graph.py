@@ -49,6 +49,7 @@ class FakeGuard(InputGuard):
     def __init__(self, intent, hits=(), personal=False):
         self._r = (intent, tuple(hits))
         self._personal = personal
+        self._gateway = None  # trích triệu chứng trả rỗng
 
     def classify_intent(self, text, ctx):
         return self._r[0], ("thuoc",)
@@ -208,11 +209,29 @@ def test_khong_co_bang_chung_thi_fallback_khong_goi_llm():
 
 def test_plan_cache_luu_roi_hit_o_luot_sau():
     store = InMemoryPlanTemplateStore()
-    pc = PlanCache(store, PlanTemplateValidator(["search_knowledge"]), {"tools": "t1"}, enabled=True,
-                   slot_extractor=lambda text, slots: {"query": text})
-    # Planner mặc định đưa câu hỏi literal vào args → validator phải từ chối, không lưu.
-    o, *_ = make(Intent.KIEN_THUC_CHUNG, plan_cache=pc)
-    assert ask(o).plan_cache == PlanCacheStatus.MISS
+    pc = PlanCache(store, PlanTemplateValidator(["search_knowledge"]), {"tools": "t1"}, enabled=True)
+    o, d, search = make(Intent.KIEN_THUC_CHUNG, plan_cache=pc)
+    r1 = ask(o, "cách vệ sinh buồng đệm?")
+    assert r1.plan_cache == PlanCacheStatus.MISS and len(store._by_key) == 1
+    tpl = next(iter(store._by_key.values()))
+    assert tpl.steps[0].args == {"query": "{slot.cau_hoi}"}, "câu hỏi gốc phải thành slot, không lưu literal"
+    r2 = ask(o, "bảo quản ống hít thế nào?")
+    assert r2.plan_cache == PlanCacheStatus.HIT
+    assert store.stats[tpl.id] == [1, 1]
+
+
+def test_plan_cache_khong_luu_literal_du_lieu_benh_nhan():
+    from src.modules.assistant.schemas import ExecutionPlan, PlanStep
+
+    class LeakyPlanner(Planner):
+        def plan(self, text, intent, ctx, tools):
+            return ExecutionPlan((PlanStep("search_knowledge", {"query": "Symbicort 160/4.5 của Nguyễn Văn An"}),),
+                                 "PLANNER")
+    store = InMemoryPlanTemplateStore()
+    pc = PlanCache(store, PlanTemplateValidator(["search_knowledge"]), {}, enabled=True)
+    o, d, _ = make(Intent.KIEN_THUC_CHUNG, plan_cache=pc)
+    d.planner = LeakyPlanner()
+    ask(ChatOrchestrator(d), "thuốc của tôi")
     assert store._by_key == {}
 
 

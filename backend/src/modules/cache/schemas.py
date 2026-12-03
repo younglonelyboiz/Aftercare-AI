@@ -12,6 +12,7 @@ class NormalizedQuery:
     intent: str
     versions: dict[str, str] = field(default_factory=dict)
     embedding: tuple[float, ...] | None = None  # tính ở L2, tái dùng cho A13 khi MISS
+    raw_text: str = ""  # câu gốc (giữ dấu) — Guard v3 và embedding bge-m3 dùng dạng này, như benchmark
 
 
 @dataclass(frozen=True)

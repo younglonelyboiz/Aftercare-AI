@@ -36,7 +36,7 @@ def build_chat_graph(d: Deps):
     g.add_edge(START, "classify_input")
     g.add_conditional_edges("classify_input", edges.after_classify,
                             ["emergency_response", "policy_response", "symptom_intake",
-                             "query_cache_lookup", "plan_cache_match"])
+                             "query_cache_lookup", "plan_cache_match", "fallback"])
     g.add_conditional_edges("query_cache_lookup", edges.after_query_cache, ["finalize", "plan_cache_match"])
     g.add_conditional_edges("plan_cache_match", edges.after_plan_cache, ["execute_plan", "plan"])
     g.add_conditional_edges("plan", edges.after_plan, ["execute_plan", "fallback"])

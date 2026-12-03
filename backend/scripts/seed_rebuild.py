@@ -52,6 +52,10 @@ def main() -> None:
                 uow.session.merge(model(**_coerce(model, row)))
             uow.session.flush()
             print(f"{key}: {len(data.get(key, []))}")
+        # Đăng ký chunk đã ingest thành tài liệu DA_DUYET (chỉ ghi knowledge_documents/links).
+        from src.modules.knowledge import service as knowledge_service
+        admin = next((UUID(u["ma"]) for u in data.get("users", []) if u.get("vai_tro") == "quan_tri_vien"), None)
+        print("knowledge:", knowledge_service.register_existing_chunks(uow.session, nguoi_duyet=admin))
 
 
 if __name__ == "__main__":
