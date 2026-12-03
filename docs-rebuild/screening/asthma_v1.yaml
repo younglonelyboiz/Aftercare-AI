@@ -1,0 +1,303 @@
+# Bộ quy tắc sàng lọc hen sau xuất viện — A06 Screening
+#
+# Trạng thái: CĂN CỨ HƯỚNG DẪN (BYT QĐ 1851, GINA 2023 bản dịch, NHLBI và NAC Australia Asthma Action Plan),
+#             CHƯA CÓ BÁC SĨ THẨM ĐỊNH. Đồ án dùng dữ liệu mô phỏng; không dùng cho người bệnh thật.
+# Khi triển khai: chép vào backend/src/modules/screening/rules/asthma_v1.yaml.
+#
+# Nguyên tắc:
+#   - Tất định, không dùng LLM. LLM (A12) chỉ điền observations.du_lieu.
+#   - Chỉ đọc trường có cấu trúc; không so khớp từ khóa trong văn bản tự do.
+#   - Mỗi ngưỡng truy được về một nguồn. Chỗ hướng dẫn không nói rõ cho bối cảnh ở nhà:
+#     chọn hướng thận trọng hơn và đánh dấu `gia_dinh: true`.
+#   - Worst-case: có một quy tắc DO thì kết quả DO, kể cả khi trường khác thiếu.
+#   - Trường thiếu (chua_do / khong_co_thiet_bi / chua_tra_loi) KHÔNG được coi là bình thường.
+#   - Kế hoạch hành động của bác sĩ (care_plans.noi_dung.nguong) được ưu tiên hơn ngưỡng mặc định.
+#   - Không chẩn đoán; chỉ phân vùng và đưa hướng dẫn hành động.
+
+version: asthma_v1
+benh_ly: hen_phe_quan
+doi_tuong: nguoi_lon            # >= 12 tuổi; trẻ em cần bộ riêng
+trang_thai: can_cu_huong_dan    # can_cu_huong_dan | bac_si_tham_dinh
+nguoi_gop_y: null               # ghi tên giảng viên / người có chuyên môn nếu được góp ý
+cap_nhat: 2026-12-03
+
+sources:
+  BYT1851_BANG10:
+    tai_lieu: "Bộ Y tế, QĐ 1851 — Bảng 10 Xử trí đợt cấp hen tại khoa cấp cứu"
+    vi_tri: "Data/page_indexed_byt_1851.md, trang PDF 45"
+    trich: "NẶNG: Nói từng từ; ... Độ bão hòa oxy (trong không khí) < 90%; LLĐ ≤ 50%. NHẸ/TRUNG BÌNH: ... 90-95%. Lơ mơ, Lẫn lộn, Ngực im lặng → hội chẩn ICU"
+  BYT1851_KHHD:
+    tai_lieu: "Bộ Y tế, QĐ 1851 — Kế hoạch hành động"
+    vi_tri: "Data/page_indexed_byt_1851.md, trang PDF 41"
+    trich: "PEF hoặc FEV1 < 60% trị số cá nhân tốt nhất ... thêm OCS và gặp bác sĩ"
+  BYT1851_KIEMSOAT:
+    tai_lieu: "Bộ Y tế, QĐ 1851 — Bảng 3 Đánh giá việc kiểm soát triệu chứng và nguy cơ tương lai"
+    vi_tri: "Data/page_indexed_byt_1851.md, trang PDF 15"
+    trich: "Triệu chứng ban ngày > 2 lần/tuần? Bất kỳ đêm nào thức giấc do hen? Cần thuốc giảm triệu chứng > 2 lần/tuần? Hạn chế hoạt động do hen?"
+  GINA2023_KIEMSOAT:
+    tai_lieu: "GINA 2023 bản dịch — Bảng 4 Đánh giá việc kiểm soát triệu chứng và nguy cơ tương lai"
+    vi_tri: "Data/page_indexed_gina_2023.md, trang PDF 13 (trang in 12)"
+    trich: "4 tuần qua: Triệu chứng ban ngày hơn hai lần/tuần? Bất kỳ đêm nào thức giấc do hen? Cần thuốc giảm triệu chứng SABA >2 lần/tuần? Giới hạn bất kỳ hoạt động nào do hen? Không có = kiểm soát tốt; 1-2 = kiểm soát một phần; 3-4 = không kiểm soát"
+  GINA2023_KHHD:
+    tai_lieu: "GINA 2023 bản dịch tiếng Việt — Kế hoạch hành động"
+    vi_tri: "Data/page_indexed_gina_2023.md, trang PDF 41"
+    trich: "PEF hoặc FEV1 < 60% giá trị tốt nhất ...; nên tiếp cận chăm sóc y tế nếu ... cần dùng lại SABA trong vòng 3 giờ"
+  NHLBI_AAP:
+    tai_lieu: "NHLBI Asthma Action Plan, NIH Publication No. 20-HL-5251 (02/2021), bản EPA đăng lại"
+    url: "https://epa.gov/system/files/documents/2023-04/Asthma-Action-Plan-2020_rev_508.pdf"
+    trich:
+      xanh: "No cough, wheeze, chest tightness, or shortness of breath during the day or night; Can do usual activities; Peak flow 80 percent or more of my best"
+      vang: "Cough, wheeze, chest tightness, or shortness of breath, or Waking at night due to asthma, or Can do some, but not all, usual activities; Peak flow 50 to 79 percent"
+      do: "Very short of breath, or Quick-relief medicines have not helped, or Cannot do usual activities, or Symptoms are same or get worse after 24 hours in Yellow Zone; Peak flow less than 50 percent"
+      nguy_hiem: "Trouble walking and talking due to shortness of breath; Lips or fingernails are blue → Go to the hospital or call for an ambulance NOW"
+  NAC_AAP_2023:
+    tai_lieu: "National Asthma Council Australia — Asthma Action Plan 'What to look out for' (2023)"
+    url: "https://www.nationalasthma.org.au/health-professionals/asthma-action-plans"
+    trich:
+      not_well: "you have night-time wheezing, coughing or chest tightness; you have morning asthma symptoms when you wake up; you need to take your reliever more than usual; your asthma is interfering with your usual activities"
+      worse: "you have increasing wheezing, cough, chest tightness or shortness of breath; you are waking often at night with asthma symptoms; you need to use your reliever again within 3 hours — THIS IS A SEVERE ASTHMA ATTACK (SEVERE FLARE-UP)"
+      danger: "your symptoms get worse very quickly; you have severe shortness of breath, can't speak comfortably or lips look blue; you get little or no relief from your reliever inhaler — CALL AN AMBULANCE IMMEDIATELY"
+
+# ---------------------------------------------------------------------------
+# 1. Tham số ngưỡng. Kế hoạch bệnh nhân (care_plans.noi_dung.nguong) ghi đè được,
+#    trong khoảng cho phép; ngoài khoảng thì bỏ qua giá trị ghi đè và ghi cảnh báo.
+# ---------------------------------------------------------------------------
+params:
+  pef_do_pct:   {mac_dinh: 60, cho_phep: [40, 70], nguon: [BYT1851_KHHD, GINA2023_KHHD],
+                 ghi_chu: "NHLBI dùng 50%; chọn 60% theo BYT/GINA, thận trọng hơn"}
+  pef_vang_pct: {mac_dinh: 80, cho_phep: [70, 90], nguon: NHLBI_AAP,
+                 ghi_chu: "Mốc đúng 80% thuộc vùng XANH, theo NHLBI ('80 percent or more')"}
+  spo2_do:      {mac_dinh: 90, cho_phep: [88, 94], nguon: BYT1851_BANG10,
+                 ghi_chu: "DO khi < 90%"}
+  spo2_vang:    {mac_dinh: 95, cho_phep: [92, 96], nguon: BYT1851_BANG10, gia_dinh: true,
+                 ghi_chu: "VANG khi 90% <= SpO2 < 95%. BYT ghi '90-95%' cho mức nhẹ/trung bình; mốc 95% xếp vào XANH để tránh báo động người khỏe. Máy đo cầm tay sai số ±2-4%."}
+
+# ---------------------------------------------------------------------------
+# 2. Trường đầu vào (khớp observations.du_lieu; nguồn chuẩn cho schema Pydantic)
+#    Mỗi trường trong du_lieu: {trang_thai, gia_tri?, nguon}
+#      trang_thai: co_du_lieu | chua_do | khong_co_thiet_bi | chua_tra_loi
+#      nguon: benh_nhan_khai | ai_trich_xuat
+#    Nhóm "hom_nay": hỏi trong phiếu hằng ngày / trích từ chat.
+#    Nhóm "7_ngay": hỏi trong phiếu tuần (tùy chọn).
+# ---------------------------------------------------------------------------
+fields:
+  # --- hom_nay: số đo ---
+  pef:              {type: int, unit: L/min, min: 50, max: 900, nhom: hom_nay}
+  spo2:             {type: int, unit: "%", min: 50, max: 100, nhom: hom_nay}
+  # --- hom_nay: triệu chứng ---
+  kho_tho:
+    type: enum
+    values: [khong, khi_gang_suc, khi_nghi, kho_noi_kho_di]
+    nhom: hom_nay
+    mo_ta:
+      khi_gang_suc: "Hụt hơi khi đi lại, làm việc"
+      khi_nghi: "Khó thở cả khi ngồi yên ('very short of breath')"
+      kho_noi_kho_di: "Khó nói hoặc khó đi vì khó thở; chỉ nói được từng từ"
+  ho:               {type: bool, nhom: hom_nay}
+  kho_khe:          {type: bool, nhom: hom_nay}
+  tuc_nguc:         {type: bool, nhom: hom_nay}
+  thuc_giac_dem:    {type: bool, nhom: hom_nay, mo_ta: "Đêm qua thức giấc vì hen (ho, khò khè, khó thở)"}
+  trieu_chung_sang: {type: bool, nhom: hom_nay, mo_ta: "Có triệu chứng hen khi mới thức dậy buổi sáng"}
+  nang_len_nhanh:   {type: bool, nhom: hom_nay, mo_ta: "Triệu chứng nặng lên rất nhanh (trong vài phút đến vài giờ)"}
+  hoat_dong:
+    type: enum
+    values: [binh_thuong, han_che_mot_phan, khong_lam_duoc]
+    nhom: hom_nay
+  # --- hom_nay: thuốc cắt cơn ---
+  so_nhat_cat_con:  {type: int, unit: nhat_24h, min: 0, max: 100, nhom: hom_nay,
+                     mo_ta: "Chỉ lưu để theo dõi; không có quy tắc ngưỡng riêng (không tìm thấy nguồn)"}
+  cat_con_khong_do: {type: bool, nhom: hom_nay, mo_ta: "Đã dùng thuốc cắt cơn mà đỡ ít, không đỡ hoặc nặng hơn"}
+  can_cat_con_lai_3h: {type: bool, nhom: hom_nay, mo_ta: "Phải dùng lại thuốc cắt cơn trong vòng 3 giờ"}
+  # --- hom_nay: dấu hiệu nguy hiểm ---
+  tim_moi:          {type: bool, nhom: hom_nay, mo_ta: "Môi hoặc móng tay tím"}
+  lo_mo:            {type: bool, nhom: hom_nay, mo_ta: "Lơ mơ, lẫn lộn, khó đánh thức"}
+  # --- 7_ngay: bộ câu hỏi kiểm soát (GINA, quy đổi sang 7 ngày) ---
+  so_ngay_trieu_chung_7n: {type: int, min: 0, max: 7, nhom: 7_ngay,
+                           mo_ta: "Số ngày trong 7 ngày qua có triệu chứng ban ngày"}
+  so_ngay_cat_con_7n:     {type: int, min: 0, max: 7, nhom: 7_ngay,
+                           mo_ta: "Số ngày trong 7 ngày qua phải dùng thuốc cắt cơn (không tính dùng trước gắng sức)"}
+
+# Trường suy ra, engine tính trước khi chạy quy tắc.
+derived:
+  pef_pct:
+    expr: "pef / plan.chi_so_nen.pef * 100"
+    requires: [pef, plan.chi_so_nen.pef]    # thiếu chỉ số nền -> không đánh giá
+  vang_keo_dai_24h:
+    expr: "Có screening_results VANG của cùng đợt >= 24 giờ trước, và từ đó tới nay không có kết quả XANH"
+    requires: [lich_su_sang_loc]             # engine đọc screening_results của đợt
+
+# ---------------------------------------------------------------------------
+# 3. Quy tắc
+#    dieu_kien: {field, op, value} | {any: [...]} | {all: [...]}
+#    op: lt | lte | gt | gte | eq | in | is_true
+#    value có thể là tham số: "$pef_do_pct"
+#    Quy tắc chỉ khớp khi các trường cần có trang_thai = co_du_lieu.
+# ---------------------------------------------------------------------------
+rules:
+  # ===== ĐỎ: cần cấp cứu =====
+  - id: R01_lo_mo
+    muc: DO
+    dieu_kien: {field: lo_mo, op: is_true}
+    ly_do: "Lơ mơ hoặc lẫn lộn"
+    nguon: BYT1851_BANG10
+
+  - id: R02_tim_moi
+    muc: DO
+    dieu_kien: {field: tim_moi, op: is_true}
+    ly_do: "Môi hoặc móng tay tím"
+    nguon: [NHLBI_AAP, NAC_AAP_2023]
+
+  - id: R03_kho_noi_kho_di
+    muc: DO
+    dieu_kien: {field: kho_tho, op: eq, value: kho_noi_kho_di}
+    ly_do: "Khó nói hoặc khó đi lại vì khó thở"
+    nguon: [NHLBI_AAP, NAC_AAP_2023, BYT1851_BANG10]
+
+  - id: R04_spo2_duoi_nguong_do
+    muc: DO
+    dieu_kien: {field: spo2, op: lt, value: "$spo2_do"}
+    ly_do: "SpO2 dưới {spo2_do}%"
+    nguon: BYT1851_BANG10
+
+  - id: R06_cat_con_khong_do
+    muc: DO
+    dieu_kien: {field: cat_con_khong_do, op: is_true}
+    ly_do: "Đã dùng thuốc cắt cơn nhưng đỡ ít hoặc không đỡ"
+    nguon: [NAC_AAP_2023, NHLBI_AAP]
+    ghi_chu: "NHLBI xếp vùng đỏ (gọi bác sĩ), NAC xếp dấu hiệu nguy hiểm (gọi cấp cứu); chọn mức thận trọng hơn"
+
+  - id: R17_nang_len_nhanh
+    muc: DO
+    dieu_kien: {field: nang_len_nhanh, op: is_true}
+    ly_do: "Triệu chứng nặng lên rất nhanh"
+    nguon: NAC_AAP_2023
+
+  - id: R05_pef_duoi_nguong_do
+    muc: DO
+    dieu_kien: {field: pef_pct, op: lt, value: "$pef_do_pct"}
+    ly_do: "PEF dưới {pef_do_pct}% trị số tốt nhất"
+    nguon: [BYT1851_KHHD, GINA2023_KHHD, NHLBI_AAP]
+
+  - id: R07_kho_tho_khi_nghi
+    muc: DO
+    dieu_kien: {field: kho_tho, op: eq, value: khi_nghi}
+    ly_do: "Khó thở nhiều, cả khi nghỉ"
+    nguon: NHLBI_AAP
+
+  - id: R15_cat_con_lai_3h
+    muc: DO
+    dieu_kien: {field: can_cat_con_lai_3h, op: is_true}
+    ly_do: "Phải dùng lại thuốc cắt cơn trong vòng 3 giờ"
+    nguon: [NAC_AAP_2023, GINA2023_KHHD]
+    ghi_chu: "NAC: cơn hen nặng; GINA: nên tiếp cận chăm sóc y tế."
+
+  - id: R08_khong_hoat_dong_duoc
+    muc: DO
+    dieu_kien: {field: hoat_dong, op: eq, value: khong_lam_duoc}
+    ly_do: "Không làm được các việc thường ngày"
+    nguon: NHLBI_AAP
+
+  - id: R09_vang_keo_dai_24h
+    muc: DO
+    dieu_kien:
+      all:
+        - {field: vang_keo_dai_24h, op: is_true}
+        - {rule_matched_any_of_level: VANG}     # lần này vẫn còn VANG
+    ly_do: "Ở vùng vàng hơn 24 giờ mà không đỡ"
+    nguon: NHLBI_AAP
+
+  # ===== VÀNG: hen đang nặng lên =====
+  - id: R10_pef_vang
+    muc: VANG
+    dieu_kien: {all: [{field: pef_pct, op: gte, value: "$pef_do_pct"}, {field: pef_pct, op: lt, value: "$pef_vang_pct"}]}
+    ly_do: "PEF trong khoảng {pef_do_pct}–{pef_vang_pct}% trị số tốt nhất"
+    nguon: NHLBI_AAP
+
+  - id: R11_spo2_vang
+    muc: VANG
+    dieu_kien: {all: [{field: spo2, op: gte, value: "$spo2_do"}, {field: spo2, op: lt, value: "$spo2_vang"}]}
+    ly_do: "SpO2 trong khoảng {spo2_do}–{spo2_vang}%"
+    nguon: BYT1851_BANG10
+    gia_dinh: true
+
+  - id: R12_trieu_chung_hen
+    muc: VANG
+    dieu_kien:
+      any:
+        - {field: ho, op: is_true}
+        - {field: kho_khe, op: is_true}
+        - {field: tuc_nguc, op: is_true}
+        - {field: kho_tho, op: eq, value: khi_gang_suc}
+    ly_do: "Có ho, khò khè, tức ngực hoặc hụt hơi"
+    nguon: NHLBI_AAP
+
+  - id: R13_trieu_chung_dem_sang
+    muc: VANG
+    dieu_kien:
+      any:
+        - {field: thuc_giac_dem, op: is_true}
+        - {field: trieu_chung_sang, op: is_true}
+    ly_do: "Thức giấc ban đêm vì hen hoặc có triệu chứng khi mới thức dậy"
+    nguon: [NHLBI_AAP, NAC_AAP_2023, GINA2023_KIEMSOAT]
+
+  - id: R14_han_che_hoat_dong
+    muc: VANG
+    dieu_kien: {field: hoat_dong, op: eq, value: han_che_mot_phan}
+    ly_do: "Chỉ làm được một phần việc thường ngày"
+    nguon: [NHLBI_AAP, GINA2023_KIEMSOAT]
+
+
+  - id: R16_kiem_soat_kem_7n
+    muc: VANG
+    dieu_kien:
+      any:
+        - {field: so_ngay_trieu_chung_7n, op: gt, value: 2}
+        - {field: so_ngay_cat_con_7n, op: gt, value: 2}
+    ly_do: "Trong 7 ngày qua có triệu chứng hoặc phải dùng cắt cơn hơn 2 ngày"
+    nguon: [GINA2023_KIEMSOAT, BYT1851_KIEMSOAT]
+    gia_dinh: true
+    ghi_chu: "SUY LUẬN, không phải trích nguyên văn: bảng gốc đánh giá mức kiểm soát hen trong 4 tuần (dùng khi tái khám), không phải vùng của kế hoạch hành động. Đồ án quy đổi sang 7 ngày và coi 'kiểm soát một phần' tương đương VANG để phù hợp theo dõi sau xuất viện."
+
+# ---------------------------------------------------------------------------
+# 4. Phân xử kết quả (screening_results.ket_qua)
+# ---------------------------------------------------------------------------
+arbiter:
+  thu_tu: [DO, VANG]            # worst-case; R09 được xét sau khi đã biết có VANG
+  # Chỉ áp dụng khi không có quy tắc DO/VANG nào khớp:
+  chua_du_du_lieu_khi:
+    can_it_nhat_mot_nhom_day_du:
+      - [pef_pct]                                          # có PEF và có chỉ số nền
+      - [kho_tho, ho, kho_khe, tuc_nguc, thuc_giac_dem, trieu_chung_sang, hoat_dong]   # hoặc đủ bộ triệu chứng hôm nay
+  mac_dinh: XANH
+
+# ---------------------------------------------------------------------------
+# 5. Hướng dẫn hiển thị (screening_results.huong_dan_khan và thông điệp UI)
+#    {thuoc_cat_con}, {huong_dan_vung} lấy từ care_plans.noi_dung; thiếu thì dùng câu mặc định.
+# ---------------------------------------------------------------------------
+huong_dan:
+  DO:
+    tieu_de: "Cần cấp cứu ngay"
+    cac_buoc:
+      - "Dùng ngay {thuoc_cat_con} theo kế hoạch hành động: {huong_dan_vung}"
+      - "Gọi 115 hoặc nhờ người nhà đưa đến bệnh viện NGAY."
+      - "Trong lúc chờ: ngồi thẳng, hơi cúi người ra trước. Không nằm."
+    mo_ho_so: {loai_viec: canh_bao, uu_tien: KHAN}
+    ghi_chu: "Một mức ĐỎ duy nhất. NHLBI/NAC tách 'gọi bác sĩ' và 'danger signs → cấp cứu'; gộp theo hướng thận trọng: mọi ĐỎ đều hướng dẫn cấp cứu. Đánh đổi: một số ca (vd PEF 55%) có thể được hướng dẫn mạnh hơn cần thiết."
+  VANG:
+    tieu_de: "Hen đang nặng lên"
+    cac_buoc:
+      - "Dùng {thuoc_cat_con} theo hướng dẫn vùng vàng: {huong_dan_vung}. Vẫn dùng thuốc kiểm soát hằng ngày."
+      - "Sau 1 giờ nếu chưa trở về bình thường, làm theo phần tiếp theo của kế hoạch hoặc gọi bác sĩ."
+      - "Nếu khó thở nặng hơn, đừng chờ: liên hệ cơ sở y tế ngay."
+    mo_ho_so: {loai_viec: canh_bao, uu_tien: CAO}
+  XANH:
+    tieu_de: "Tình trạng ổn định"
+    cac_buoc:
+      - "Tiếp tục dùng thuốc kiểm soát đúng lịch."
+    mo_ho_so: null
+  CHUA_DU_DU_LIEU:
+    tieu_de: "Chưa đủ thông tin để đánh giá"
+    cac_buoc:
+      - "Vui lòng trả lời thêm các câu hỏi còn thiếu, hoặc đo PEF nếu có thiết bị."
+      - "Nếu thấy khó thở nặng hơn, đừng chờ: liên hệ cơ sở y tế ngay."
+    mo_ho_so: null
