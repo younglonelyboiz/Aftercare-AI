@@ -1,8 +1,8 @@
 """
 KIỂM THỬ CÁC BẤT BIẾN THIẾT KẾ HÌNH THỨC (INV-1 ĐẾN INV-7) — [W07-T6.2].
 
-Kiểm định từng bất biến kiến trúc đã quy định tại Mục 1 của tài liệu
-`docs/Agent_Orchestration_Guardrails_Design.md`:
+Kiểm định từng bất biến kiến trúc đã quy định tại Mục 1 của
+`(tài liệu thiết kế cũ đã gỡ, xem lịch sử git trước commit dọn tài liệu)`:
 - INV-1 (Monotonic Risk): Mức độ nguy cơ không bao giờ bị hạ cấp trong một lượt xử lý.
 - INV-2 (Zero-LLM Emergency): Luồng RED_ZONE và YELLOW_ZONE tuyệt đối không gọi LLM.
 - INV-3 (Zero-Silent Escalation): Mọi sự kiện RED_ZONE, YELLOW_ZONE, POL-MED-STOP, POL-SELFHARM

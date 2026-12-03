@@ -3,8 +3,7 @@ Mô hình cơ sở dữ liệu cho Nhật ký Kiểm toán Toàn Hệ thống (`
 Nhật ký Hành động Agent (`AgentActionLog`), Nhật ký Hàng rào An toàn (`AuditLog`)
 và Hàng đợi Leo thang Dự phòng (`EscalationOutbox`) — [W07-T5.2, T5.3, AUD-3].
 
-Tuân thủ đặc tả `TongQuanHeThong.md` §4.13–4.14, `Agent_Orchestration_Guardrails_Design.md` §4.7–4.8
-và `ThietKe_CoChe_AuditLog_ToanHeThong.md`:
+Tuân thủ đặc tả `(tài liệu thiết kế cũ đã gỡ, xem lịch sử git trước commit dọn tài liệu)`:
 - `SystemAuditLog` (`system_audit_logs`), `AgentActionLog` (`agent_actions_log`) và `AuditLog` (`audit_logs`)
   là các bảng chỉ thêm mới (append-only): mọi thao tác UPDATE hoặc DELETE đều bị chặn bằng sự kiện ORM.
 - Không lưu thông tin định danh cá nhân (PII) hoặc mật khẩu/khóa bí mật ở dạng thô.

@@ -1,8 +1,8 @@
 """
 KIỂM THỬ CƠ CHẾ NHẬT KÝ KIỂM TOÁN BẤT BIẾN TOÀN HỆ THỐNG (SYSTEM-WIDE IMMUTABLE AUDIT LOG) — [AUD-1 ĐẾN AUD-5].
 
-Kiểm định toàn diện 6 bất biến kiểm toán (`AUD-INV-1` đến `AUD-INV-6`) theo tài liệu
-`docs/ThietKe_CoChe_AuditLog_ToanHeThong.md`:
+Kiểm định toàn diện 6 bất biến kiểm toán (`AUD-INV-1` đến `AUD-INV-6`) theo
+`(tài liệu thiết kế cũ đã gỡ, xem lịch sử git trước commit dọn tài liệu)`:
 1. `AUD-INV-1` (Strict Append-Only): Bảng `system_audit_logs` chặn cứng mọi thao tác UPDATE / DELETE bằng `ImmutableAuditRecordError`.
 2. `AUD-INV-2` (Complete Action Coverage): Ghi nhận đầy đủ các nhóm hành động `AUTH`, `CLINICAL`, `AGENT`, `ESCALATION`, `CHAT`, `DOCUMENT` qua cả `AuditService` và `AuditRequestMiddleware`.
 3. `AUD-INV-3` (Zero Raw PII & Secret Redaction): Tự động che mật khẩu, token, họ tên, số điện thoại, căn cước công dân, email trong `before_state`, `after_state`, `metadata_json`.

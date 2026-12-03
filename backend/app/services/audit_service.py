@@ -1,8 +1,8 @@
 """
 Dịch vụ Nhật ký Kiểm toán Bất biến Toàn Hệ thống (`AuditService` & `AuditRequestMiddleware`) — [AUD-4].
 
-Thực thi đầy đủ 6 bất biến kiểm toán (`AUD-INV-1` đến `AUD-INV-6`) theo tài liệu
-`docs/ThietKe_CoChe_AuditLog_ToanHeThong.md`:
+Thực thi đầy đủ 6 bất biến kiểm toán (`AUD-INV-1` đến `AUD-INV-6`) theo
+`(tài liệu thiết kế cũ đã gỡ, xem lịch sử git trước commit dọn tài liệu)`:
 1. Mọi hành động (Xác thực, Hồ sơ lâm sàng, Check-in PEF, Điều phối Agent, Vé cảnh báo, Hội thoại, Tài liệu)
    đều được ghi vào bảng append-only `system_audit_logs`.
 2. Tự động ẩn danh PII (`PIIRedactor`) và che mật khẩu/khóa bí mật trước khi lưu.
