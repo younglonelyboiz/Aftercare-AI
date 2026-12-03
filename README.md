@@ -30,7 +30,7 @@ Các lựa chọn nghiệp vụ đã thống nhất:
 - **Báo triệu chứng bằng form hoặc chat:** Cùng một luồng xử lý, không bắt điền lại form khi đã cung cấp đủ thông tin qua chat.
 - **Nhắc thuốc và tick bù:** Nhắc theo lịch độc lập với check-in. Thiếu tick chỉ là chưa xác nhận; cho xác nhận bù đúng lần dùng của ngày trước, không tự tạo cảnh báo bỏ thuốc.
 - **Mất phản hồi:** Bỏ lỡ một check-in được nhắc tự động; kéo dài theo ngưỡng cần chốt thì tạo yêu cầu điều dưỡng liên hệ, không tự kết luận nguy cơ lâm sàng.
-- **Một đội điều dưỡng chung & bác sĩ phụ trách theo đợt (MVP Đồ án 28 bảng):** Bỏ chia nhiều nhóm bệnh nhân/nhân viên; điều dưỡng thuộc một đội chung nhận xử lý hồ sơ độc quyền, bác sĩ phụ trách được gắn trực tiếp trên đợt theo dõi. Quản lý ca trực 24/7 và bàn giao ca (`UC-SH-01`) hoãn sang hướng phát triển sau đồ án.
+- **Một đội điều dưỡng chung & bác sĩ phụ trách theo đợt (MVP Đồ án 18 bảng):** Bỏ chia nhiều nhóm bệnh nhân/nhân viên; điều dưỡng thuộc một đội chung nhận xử lý hồ sơ độc quyền, bác sĩ phụ trách được gắn trực tiếp trên đợt theo dõi. Quản lý ca trực 24/7 và bàn giao ca (`UC-SH-01`) hoãn sang hướng phát triển sau đồ án.
 - **Tái khám:** Quản lý tái khám (đặt/đổi/nhắc lịch, xác nhận đi khám) nằm ngoài phạm vi bản đầu; sau tái khám nếu cần theo dõi tiếp sẽ lập đợt chăm sóc mới và kế hoạch mới do bác sĩ duyệt.
 - **Kết thúc theo dõi:** Bác sĩ xác nhận kết thúc hoặc gia hạn. Hết ngày dự kiến không tự đóng đợt; kết thúc theo dõi không đồng nghĩa ngừng thuốc.
 
@@ -66,8 +66,8 @@ Chi tiết phạm vi, chức năng, luồng dữ liệu, thiết kế DB và ki�
 - [02-FEATURES.md — Chức năng và hiện trạng](docs-rebuild/02-FEATURES.md)
 - [03-USE_CASES.md — 9 Use cases MVP và BR](docs-rebuild/03-USE_CASES.md)
 - [DATA_FLOW.md — Luồng dữ liệu](docs-rebuild/DATA_FLOW.md)
-- [DATABASE_DESIGN.md — Thiết kế DB 28 bảng MVP](docs-rebuild/DATABASE_DESIGN.md)
-- [Kiến trúc C4 (C1–C3)](docs-rebuild/C4Architechture/README.md) và [ADR-001 Query Caching](docs-rebuild/decisions/ADR-001-TWO-LAYER-QUERY-CACHING.md)
+- [DATABASE_DESIGN.md — Thiết kế DB 18 bảng MVP](docs-rebuild/DATABASE_DESIGN.md)
+- [Kiến trúc C4 (C1–C3)](docs-rebuild/C4Architecture/README.md) và [ADR-001 Query Caching](docs-rebuild/decisions/ADR-001-TWO-LAYER-QUERY-CACHING.md)
 
 Chatbot hiện có được giữ làm nền. Các điểm cần hoàn thiện gồm phân biệt câu hỏi kiến thức/phủ định với triệu chứng hiện tại, sử dụng kế hoạch cá nhân làm bằng chứng và liên kết báo cáo/cảnh báo với tin nhắn gốc. Đối chiếu code và giới hạn kiểm thử được ghi trong tài liệu chức năng.
 
@@ -112,7 +112,7 @@ flowchart TB
     style system fill:#f8fbff,stroke:#1168bd,stroke-dasharray:5 5
 ```
 
-**9 use case cốt lõi** (MVP đồ án 28 bảng) bao phủ từ kế hoạch xuất viện tới kết thúc đợt theo dõi (`UC-SH-01` bàn giao ca và `UC-FU-01` quản lý tái khám được đưa sang hướng phát triển sau đồ án; giữ nguyên ID các UC còn lại). Các tác vụ tự động như nhắc lịch và sàng lọc nằm trong luồng hệ thống; AI không phải một vai trò có quyền quyết định chuyên môn. Quản trị tài khoản và phê duyệt nguồn/quy tắc còn cần đặc tả chi tiết.
+**9 use case cốt lõi** (MVP đồ án 18 bảng) bao phủ từ kế hoạch xuất viện tới kết thúc đợt theo dõi (`UC-SH-01` bàn giao ca và `UC-FU-01` quản lý tái khám được đưa sang hướng phát triển sau đồ án; giữ nguyên ID các UC còn lại). Các tác vụ tự động như nhắc lịch và sàng lọc nằm trong luồng hệ thống; AI không phải một vai trò có quyền quyết định chuyên môn. Quản trị tài khoản và phê duyệt nguồn/quy tắc còn cần đặc tả chi tiết.
 
 Luồng liên kết chính: **kế hoạch được xác nhận → nhiệm vụ theo dõi → dữ liệu bệnh nhân → sàng lọc → điều dưỡng xử lý → bác sĩ đánh giá khi cần → tiếp tục theo dõi hoặc kết thúc**. Hướng dẫn khẩn cho bệnh nhân không phụ thuộc việc điều dưỡng đã nhận cảnh báo.
 
@@ -154,11 +154,11 @@ Tiêu chí nghiệm thu theo từng use case nằm trong [03-USE_CASES.md](docs-
 | Hỏi chatbot về kế hoạch cá nhân | Của mình | Chat cho nhân viên chưa đặc tả | Chat cho nhân viên chưa đặc tả | Không mặc định |
 | Lập, xác nhận hoặc thay đổi kế hoạch điều trị | Không | Không | Có (bác sĩ phụ trách đợt) | Không |
 | Nhận và xử lý cảnh báo | Xem phản hồi liên quan mình | Có (danh sách chung, nhận độc quyền) | Trường hợp chuyển đánh giá (`CHO_BAC_SI`) | Không |
-| Chuyển trường hợp cần bác sĩ | Không | Có | Theo quy trình `clinical_reviews` | Không |
+| Chuyển trường hợp cần bác sĩ | Không | Có | Theo quy trình đánh giá trên `care_cases` | Không |
 | Kết thúc hoặc gia hạn đợt theo dõi | Không | Hỗ trợ rà soát | Có (bác sĩ phụ trách đợt) | Không |
 | Quản lý tài khoản và cấp quyền | Không | Không | Không | Có |
 | Duyệt nguồn tri thức và bộ quy tắc | Không | Chưa chốt người có quyền | Chưa chốt người có quyền | Chưa chốt người có quyền |
 
-Đây là quyền **mục tiêu của bản xây lại (MVP 28 bảng)**, cần được kiểm tra ở backend theo từng bệnh nhân, vai trò và đợt theo dõi. Quản trị viên không mặc nhiên đọc toàn bộ hồ sơ/hội thoại. Ca trực 24/7 và bàn giao ca (`UC-SH-01`) thuộc hướng phát triển sau đồ án.
+Đây là quyền **mục tiêu của bản xây lại (MVP 18 bảng)**, cần được kiểm tra ở backend theo từng bệnh nhân, vai trò và đợt theo dõi. Quản trị viên không mặc nhiên đọc toàn bộ hồ sơ/hội thoại. Ca trực 24/7 và bàn giao ca (`UC-SH-01`) thuộc hướng phát triển sau đồ án.
 
-Bộ tài liệu thiết kế trong `docs-rebuild` hiện đã hoàn chỉnh ở mức phạm vi, chức năng, 9 use case, [luồng dữ liệu](docs-rebuild/DATA_FLOW.md), [thiết kế cơ sở dữ liệu 28 bảng](docs-rebuild/DATABASE_DESIGN.md), [kiến trúc C4 (C1–C3)](docs-rebuild/C4Architechture/README.md) và [ADR-001](docs-rebuild/decisions/ADR-001-TWO-LAYER-QUERY-CACHING.md). Đặc tả UI/UX, API chi tiết và triển khai DDL/code sẽ thực hiện sau khi chốt các điểm nghiệp vụ còn mở.
+Bộ tài liệu thiết kế trong `docs-rebuild` hiện đã hoàn chỉnh ở mức phạm vi, chức năng, 9 use case, [luồng dữ liệu](docs-rebuild/DATA_FLOW.md), [thiết kế cơ sở dữ liệu 18 bảng](docs-rebuild/DATABASE_DESIGN.md), [kiến trúc C4 (C1–C3)](docs-rebuild/C4Architecture/README.md) [ADR-001](docs-rebuild/decisions/ADR-001-TWO-LAYER-QUERY-CACHING.md) và [ADR-002](docs-rebuild/decisions/ADR-002-AGENTIC-PLAN-CACHING.md). Đặc tả UI/UX, API chi tiết và triển khai DDL/code sẽ thực hiện sau khi chốt các điểm nghiệp vụ còn mở.
