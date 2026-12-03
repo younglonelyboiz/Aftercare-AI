@@ -41,7 +41,7 @@ Form check-in ────────────▶ du_lieu {pef: 310, spo2: k
 
 Nhánh khẩn trong chat: A12 phát hiện dấu hiệu nguy hiểm thì hiển thị hướng dẫn khẩn **ngay**, không chờ trích xuất đủ trường. A06 vẫn chạy sau để ghi kết quả và mở hồ sơ.
 
-Các danh sách từ khóa của screener cũ (`backend/app/clinical_agents/screener/symptom_screener.py`) chuyển thành ca kiểm thử trích xuất cho A12, xem [CHORES_FOR_SONNET.md](../CHORES_FOR_SONNET.md) việc 3.
+Các danh sách từ khóa của screener cũ (`backend/app/clinical_agents/screener/symptom_screener.py`) chuyển thành ca kiểm thử trích xuất cho A12.
 
 ## Ca kiểm thử tối thiểu
 
