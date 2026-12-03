@@ -49,7 +49,7 @@ sources:
       xanh: "No cough, wheeze, chest tightness, or shortness of breath during the day or night; Can do usual activities; Peak flow 80 percent or more of my best"
       vang: "Cough, wheeze, chest tightness, or shortness of breath, or Waking at night due to asthma, or Can do some, but not all, usual activities; Peak flow 50 to 79 percent"
       do: "Very short of breath, or Quick-relief medicines have not helped, or Cannot do usual activities, or Symptoms are same or get worse after 24 hours in Yellow Zone; Peak flow less than 50 percent"
-      nguy_hiem: "Trouble walking and talking due to shortness of breath; Lips or fingernails are blue → Go to the hospital or call for an ambulance NOW"
+      nguy_hiem: "Trouble walking and talking due to Vàng nếu triệu chứng hoặc dùng cắt cơnVàng nếu triệu chứng hoặc dùng cắt cơn > 2 ngày/tuần > 2 ngày/tuầnshortness of breath; Lips or fingernails are blue → Go to the hospital or call for an ambulance NOW"
   NAC_AAP_2023:
     tai_lieu: "National Asthma Council Australia — Asthma Action Plan 'What to look out for' (2023)"
     url: "https://www.nationalasthma.org.au/health-professionals/asthma-action-plans"
