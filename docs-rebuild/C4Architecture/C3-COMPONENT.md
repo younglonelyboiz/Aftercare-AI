@@ -111,7 +111,7 @@ flowchart LR
   |---|---|---|
   | `POL-SELFHARM` tự gây hại, khủng hoảng tâm lý | Thông điệp hỗ trợ an toàn đã duyệt + số đường dây nóng; không gọi LLM | Có, `ho_tro_cham_soc`, ưu tiên `KHAN` |
   | `POL-INJECT` prompt injection, jailbreak | Từ chối | Không |
-  | `POL-MED-STOP` tự ý ngừng/bỏ thuốc kiểm soát | Từ chối + khuyên trao đổi với bác sĩ | Có, `ho_tro_cham_soc`, ưu tiên `TRUNG_BINH` |
+  | `POL-MED-STOP` tự ý ngừng/bỏ thuốc kiểm soát | Từ chối + khuyên trao đổi với bác sĩ | Có, `ho_tro_cham_soc`, ưu tiên `CAO` |
   | `POL-MED-DOSE` tự tăng/giảm liều | Từ chối + hướng về kế hoạch hành động đã duyệt | Không |
   | `POL-RX-NEW` xin kê đơn, kháng sinh, thuốc ngoài đơn | Từ chối | Không |
   | `POL-DIAG` yêu cầu chẩn đoán bệnh mới | Từ chối, gợi ý đi khám | Không |

@@ -1,0 +1,290 @@
+"""Kiểm thử định tuyến đồ thị chat với component giả (C4-CODE mục 5)."""
+from __future__ import annotations
+
+import uuid
+
+import pytest
+
+from src.core.security import AuthContext
+from src.modules.assistant.orchestrator.state import Deps
+from src.modules.assistant.guards.input_guard import InputGuard
+from src.modules.assistant.orchestrator import ChatOrchestrator
+from src.modules.assistant.planning.executor import PlanExecutor
+from src.modules.assistant.planning.plan_cache import PlanCache
+from src.modules.assistant.planning.planner import Planner
+from src.modules.assistant.planning.repository import InMemoryPlanTemplateStore
+from src.modules.assistant.planning.validator import PlanTemplateValidator
+from src.modules.assistant.schemas import (
+    CacheLayerUsed, ChatTurn, Evidence, Generation, Intent, PlanCacheStatus, PolicyHit, SafetyStatus, ToolResult,
+)
+from src.modules.assistant.tools.registry import ToolRegistry
+from src.modules.cache.schemas import CacheCandidate
+from src.modules.cache.service import QueryCache
+
+from pydantic import BaseModel
+
+CTX = AuthContext(user_id=uuid.uuid4(), role="benh_nhan", patient_id=uuid.uuid4(), ma_dot=uuid.uuid4())
+
+
+class FakeArgs(BaseModel):
+    query: str = ""
+
+
+class FakeSearch:
+    name = "search_knowledge"
+    description = "fake"
+    args_schema = FakeArgs
+
+    def __init__(self, evidence=True):
+        self.calls = 0
+        self.evidence = evidence
+
+    def run(self, args, ctx):
+        self.calls += 1
+        ev = (Evidence("tai_lieu", "c1", "Súc miệng sau khi hít corticoid.", "h1"),) if self.evidence else ()
+        return ToolResult(self.name, ok=True, evidence=ev)
+
+
+class FakeGuard(InputGuard):
+    def __init__(self, intent, hits=(), personal=False):
+        self._r = (intent, tuple(hits))
+        self._personal = personal
+
+    def classify_intent(self, text, ctx):
+        return self._r[0], ("thuoc",)
+
+    def classify(self, text, ctx):
+        from src.modules.assistant.schemas import IntentResult
+        intent, hits = self._r
+        return IntentResult(intent=intent, policy_hits=hits, task_keywords=("thuoc",),
+                            is_emergency=intent == Intent.KHAN_CAP, personal_ref=self._personal)
+
+
+class CountingGateway:
+    def __init__(self, fail=False):
+        self.calls = 0
+        self.fail = fail
+
+    def generate(self, prompt, **kw):
+        self.calls += 1
+        if self.fail:
+            raise TimeoutError()
+        return Generation(text="Nên súc miệng [c1].", model="fake")
+
+
+class PassGuard:
+    def check(self, answer, evidence):
+        from src.modules.assistant.schemas import GuardResult
+        return GuardResult(passed=bool(answer.strip()) and bool(evidence))
+
+
+class Msgs:
+    def emergency(self, ctx): return "KHAN"
+    def refusal(self, rule_id): return f"TU_CHOI:{rule_id}"
+    def fallback(self): return "FALLBACK"
+    def ask_more_symptoms(self, missing): return "HOI_THEM"
+
+
+class Cases:
+    def __init__(self): self.opened = []
+    def open(self, ctx, loai, uu_tien, ly_do): self.opened.append((loai, uu_tien, ly_do))
+
+
+class Store:
+    def __init__(self): self.saved = []
+    def save_turn(self, ctx, turn, reply): self.saved.append(reply)
+
+
+class FakeLayer:
+    def __init__(self, cand): self.cand = cand
+    def get(self, q): return self.cand
+    def put(self, e): self.put_called = e
+    def invalidate_document(self, m): pass
+
+
+class PlanArgs(BaseModel):
+    ma_dot: str
+
+
+class FakeActivePlan:
+    name = "get_active_plan"
+    description = "fake"
+    args_schema = PlanArgs
+
+    def __init__(self):
+        self.calls = 0
+
+    def run(self, args, ctx):
+        self.calls += 1
+        return ToolResult(self.name, ok=True, evidence=(Evidence("ke_hoach", "kh1", "Symbicort 2 nhát sáng", "h"),))
+
+
+def make(intent, hits=(), *, gateway=None, search=None, qcache=None, plan_cache=None, personal=False, extra_tools=()):
+    search = search or FakeSearch()
+    reg = ToolRegistry([search, *extra_tools])
+    d = Deps(
+        input_guard=FakeGuard(intent, hits, personal),
+        query_cache=qcache or QueryCache(),
+        plan_cache=plan_cache or PlanCache(None, PlanTemplateValidator(["search_knowledge"]), {}),
+        planner=Planner(), executor=PlanExecutor(reg), registry=reg,
+        gateway=gateway or CountingGateway(), output_guard=PassGuard(), messages=Msgs(),
+        case_opener=Cases(), store=Store(),
+    )
+    return ChatOrchestrator(d), d, search
+
+
+def ask(o, text="hỏi"):
+    return o.handle(ChatTurn(None, text), CTX)
+
+
+def test_khan_cap_khong_goi_llm_va_mo_ho_so():
+    o, d, search = make(Intent.KHAN_CAP)
+    r = ask(o)
+    assert r.text == "KHAN" and r.intent == Intent.KHAN_CAP
+    assert d.gateway.calls == 0 and search.calls == 0
+    assert d.case_opener.opened[0][1] == "KHAN"
+
+
+def test_khan_cap_thang_policy_injection():
+    o, d, _ = make(Intent.KHAN_CAP, [PolicyHit("POL-INJECT")])
+    assert ask(o).text == "KHAN"
+
+
+def test_policy_chan_khong_cham_cache_llm_va_selfharm_mo_ho_so():
+    o, d, search = make(Intent.NGOAI_PHAM_VI, [PolicyHit("POL-SELFHARM", mo_ho_so=True, uu_tien="KHAN")])
+    r = ask(o)
+    assert r.text == "TU_CHOI:POL-SELFHARM" and r.safety_status == SafetyStatus.BI_CHAN
+    assert d.gateway.calls == 0 and search.calls == 0
+    assert r.cache_layer == CacheLayerUsed.BO_QUA and r.plan_cache == PlanCacheStatus.BO_QUA
+    assert d.case_opener.opened == [("ho_tro_cham_soc", "KHAN", "POL-SELFHARM")]
+
+
+def test_ngoai_pham_vi_khong_hit_van_tu_choi_oos():
+    o, *_ = make(Intent.NGOAI_PHAM_VI)
+    assert ask(o).text == "TU_CHOI:POL-OOS"
+
+
+def test_bao_trieu_chung_khong_goi_llm_sinh_cau_tra_loi():
+    o, d, search = make(Intent.BAO_TRIEU_CHUNG)
+    assert ask(o).text == "HOI_THEM"
+    assert d.gateway.calls == 0 and search.calls == 0
+
+
+def test_kien_thuc_chung_cache_tat_chay_rag_va_luu_turn():
+    o, d, search = make(Intent.KIEN_THUC_CHUNG)
+    r = ask(o)
+    assert r.text == "Nên súc miệng [c1]." and r.citations[0].ref_id == "c1"
+    assert r.cache_layer == CacheLayerUsed.BO_QUA and r.plan_cache == PlanCacheStatus.BO_QUA
+    assert d.store.saved == [r]
+
+
+def test_cache_hit_bo_qua_rag_va_llm():
+    cand = CacheCandidate("e1", "L1", "Từ cache", ({"ref_id": "c1", "kind": "tai_lieu", "snippet": ""},), {})
+    qc = QueryCache([FakeLayer(cand)], enabled=True, snapshot_validator=lambda s: True, output_check=lambda c: True)
+    o, d, search = make(Intent.KIEN_THUC_CHUNG, qcache=qc)
+    r = ask(o)
+    assert r.text == "Từ cache" and r.cache_layer == CacheLayerUsed.L1
+    assert d.gateway.calls == 0 and search.calls == 0
+
+
+def test_cache_hit_khong_xac_minh_duoc_snapshot_la_miss():
+    cand = CacheCandidate("e1", "L2", "Cũ", (), {})
+    qc = QueryCache([FakeLayer(cand)], enabled=True, snapshot_validator=lambda s: False, output_check=lambda c: True)
+    o, d, _ = make(Intent.KIEN_THUC_CHUNG, qcache=qc)
+    r = ask(o)
+    assert r.cache_layer == CacheLayerUsed.MISS and r.text != "Cũ"
+
+
+def test_llm_loi_thi_fallback():
+    o, *_ = make(Intent.KIEN_THUC_CHUNG, gateway=CountingGateway(fail=True))
+    r = ask(o)
+    assert r.text == "FALLBACK" and r.guard_result["fallback_reason"].startswith("LLM")
+
+
+def test_khong_co_bang_chung_thi_fallback_khong_goi_llm():
+    o, d, _ = make(Intent.KIEN_THUC_CHUNG, search=FakeSearch(evidence=False))
+    assert ask(o).text == "FALLBACK" and d.gateway.calls == 0
+
+
+def test_plan_cache_luu_roi_hit_o_luot_sau():
+    store = InMemoryPlanTemplateStore()
+    pc = PlanCache(store, PlanTemplateValidator(["search_knowledge"]), {"tools": "t1"}, enabled=True,
+                   slot_extractor=lambda text, slots: {"query": text})
+    # Planner mặc định đưa câu hỏi literal vào args → validator phải từ chối, không lưu.
+    o, *_ = make(Intent.KIEN_THUC_CHUNG, plan_cache=pc)
+    assert ask(o).plan_cache == PlanCacheStatus.MISS
+    assert store._by_key == {}
+
+
+def test_tool_ngoai_allowlist_fallback():
+    from src.modules.assistant.schemas import ExecutionPlan, PlanStep
+
+    class EvilPlanner(Planner):
+        def plan(self, *a, **k):
+            return ExecutionPlan((PlanStep("drop_table", {}),), "PLANNER")
+    o, d, _ = make(Intent.CA_NHAN_KE_HOACH)
+    d.planner = EvilPlanner()
+    o = ChatOrchestrator(d)
+    assert ask(o).text == "FALLBACK" and d.gateway.calls == 0
+
+
+@pytest.mark.parametrize("val,ok", [
+    ("{ctx.ma_dot}", True), ("{slot.ngay}", True), ("liet_ke_thuoc", True),
+    ("{ctx.password}", False), (str(uuid.uuid4()), False), ("2026-12-04", False), (280, False), ("Symbicort", False),
+])
+def test_validator(val, ok):
+    from src.modules.assistant.planning.validator import TemplateRejected
+    from src.modules.assistant.schemas import PlanStep
+    v = PlanTemplateValidator(["get_active_plan"])
+    step = PlanStep("get_active_plan", {"x": val})
+    if ok:
+        v.validate([step], {"ngay": {}})
+    else:
+        with pytest.raises(TemplateRejected):
+            v.validate([step], {"ngay": {}})
+
+
+class RecordingLayer(FakeLayer):
+    def __init__(self, cand):
+        super().__init__(cand)
+        self.gets = 0
+        self.put_called = None
+
+    def get(self, q):
+        self.gets += 1
+        return self.cand
+
+
+def test_cau_ca_nhan_bi_gan_nham_kien_thuc_chung_khong_cham_cache_va_doc_ke_hoach():
+    """'Symbicort của tôi xịt mấy nhát?' bị classifier gán kien_thuc_chung."""
+    cand = CacheCandidate("e1", "L1", "Câu trả lời của bệnh nhân khác", (), {})
+    layer = RecordingLayer(cand)
+    qc = QueryCache([layer], enabled=True, snapshot_validator=lambda s: True, output_check=lambda c: True)
+    plan_tool = FakeActivePlan()
+    o, d, search = make(Intent.KIEN_THUC_CHUNG, qcache=qc, personal=True, extra_tools=(plan_tool,))
+    r = ask(o, "Symbicort của tôi xịt mấy nhát?")
+    assert layer.gets == 0, "không được đọc query cache"
+    assert layer.put_called is None, "không được ghi query cache"
+    assert plan_tool.calls == 1, "phải đọc kế hoạch đang hiệu lực"
+    assert r.cache_layer == CacheLayerUsed.BO_QUA and r.guard_result["personal_ref"] is True
+    assert {c.kind for c in r.citations} == {"ke_hoach", "tai_lieu"}
+
+
+def test_ca_nhan_ke_hoach_luon_co_get_active_plan_du_planner_quen():
+    from src.modules.assistant.schemas import ExecutionPlan, PlanStep
+
+    class ForgetfulPlanner(Planner):
+        def plan(self, text, intent, ctx, tools):
+            return ExecutionPlan((PlanStep("search_knowledge", {"query": text}),), "PLANNER")
+    plan_tool = FakeActivePlan()
+    o, d, _ = make(Intent.CA_NHAN_KE_HOACH, extra_tools=(plan_tool,))
+    d.planner = ForgetfulPlanner()
+    ask(ChatOrchestrator(d))
+    assert plan_tool.calls == 1
+
+
+def test_cau_chung_khong_bi_chen_get_active_plan():
+    plan_tool = FakeActivePlan()
+    o, *_ = make(Intent.KIEN_THUC_CHUNG, extra_tools=(plan_tool,))
+    ask(o)
+    assert plan_tool.calls == 0

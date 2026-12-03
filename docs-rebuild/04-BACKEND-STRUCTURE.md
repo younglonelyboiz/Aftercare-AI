@@ -1,6 +1,6 @@
 # Cấu trúc mã nguồn backend — bản xây lại
 
-Ngày 03/12/2026. Trạng thái: **thiết kế mục tiêu**, chưa tạo thư mục. Đi kèm [C3 Component](C4Architecture/C3-COMPONENT.md), [C4 Code](C4Architecture/C4-CODE.md) và [DB 18 bảng](DATABASE_DESIGN.md).
+Ngày 03/12/2026. Trạng thái: **đã dựng khung** trong `backend/src/` (04/12/2026); `backend/app/` cũ giữ nguyên đến khi thay thế xong. Đi kèm [C3 Component](C4Architecture/C3-COMPONENT.md), [C4 Code](C4Architecture/C4-CODE.md) và [DB 18 bảng](DATABASE_DESIGN.md).
 
 ## 1. Nguyên tắc
 
@@ -85,9 +85,16 @@ A01 (HTTP Controllers) phân tán thành `router.py` của từng module cùng p
 
 ```
 assistant/
-├── router.py              # POST /chat, GET /conversations, POST /summaries
-├── orchestrator.py        # ChatOrchestrator (A09)
-├── summarizer.py          # tạo ai_summaries
+├── router.py              # POST /chat, GET /conversations, GET /conversations/{ma}/messages
+├── orchestrator/          # A09, LangGraph (tách thư mục vì > 300 dòng)
+│   ├── state.py           # ChatState + Deps (component tiêm vào)
+│   ├── nodes.py           # 13 node theo C4-CODE mục 3
+│   ├── edges.py           # hàm định tuyến tất định
+│   ├── builder.py         # nối node/cạnh
+│   └── orchestrator.py    # ChatOrchestrator.handle()
+├── factory.py             # lắp component thật, đọc cờ CACHE_ENABLED / PLAN_CACHE_ENABLED
+├── messages.py            # thông điệp cố định đã duyệt (khẩn, từ chối, fallback)
+├── summarizer.py          # tạo ai_summaries (chưa làm)
 ├── repository.py          # chat_*, ai_summaries
 ├── models.py
 ├── schemas.py             # ChatTurn, ChatReply, AuthContext dùng lại từ core
@@ -113,6 +120,23 @@ assistant/
 │   └── tracer.py          # Langfuse adapter
 └── prompts/               # prompt có version, file .md hoặc .jinja
 ```
+
+Đồ thị chat (13 node):
+
+```
+classify_input ─┬─ khan_cap → emergency_response ─────────────┐
+                ├─ BLOCK/OOS → policy_response ────────────────┤
+                ├─ bao_trieu_chung → symptom_intake ───────────┤
+                ├─ kien_thuc_chung → query_cache_lookup ─HIT───┤
+                │                      └─MISS┐                 │
+                └─ ca_nhan_ke_hoach → plan_cache_match ─HIT┐   │
+                                        └─MISS→ plan ──────┤   │
+                     execute_plan → generate_answer → output_guard → write_back ┤
+                     (lỗi bất kỳ) → fallback ──────────────────┤
+                                                     finalize → END
+```
+
+Pattern dùng: Strategy (`CacheLayer` L1/L2), Registry (`ToolRegistry` = allowlist), Dependency Injection (`Deps`), Factory (`factory.build_orchestrator`), Repository/Service (module nghiệp vụ).
 
 Ánh xạ với [C4 Code](C4Architecture/C4-CODE.md): mỗi lớp trong sơ đồ lớp nằm ở đúng một file trên. Riêng `QueryCache` nằm ở module `cache/`, còn `Retriever` và `KnowledgeRegistry` nằm ở `knowledge/`.
 
