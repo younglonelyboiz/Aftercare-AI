@@ -8,6 +8,7 @@ from __future__ import annotations
 import inspect
 import logging
 import os
+from functools import lru_cache
 import time
 from typing import Any, Protocol
 
@@ -44,6 +45,16 @@ def _is_timeout(exc: BaseException) -> bool:
     return isinstance(exc, TimeoutError) or "timeout" in name
 
 
+@lru_cache(maxsize=1)
+def _dotenv() -> dict[str, str]:
+    from dotenv import dotenv_values
+
+    from src.core.config import Settings
+
+    path = Settings.model_config.get("env_file")
+    return {k: v for k, v in dotenv_values(path).items() if v} if path else {}
+
+
 class LLMGateway:
     def __init__(self, openrouter_client: Any = None, gemini_client: Any = None,
                  tracer: Tracer | None = None, temperature: float = 0.2) -> None:
@@ -55,7 +66,8 @@ class LLMGateway:
     # --- cấu hình (đọc lười) ---
     @staticmethod
     def _env(name: str, default: str = "") -> str:
-        return os.environ.get(name, default)
+        """Biến môi trường, nếu không có thì đọc file .env của dự án (pydantic-settings không export ra os.environ)."""
+        return os.environ.get(name) or _dotenv().get(name) or default
 
     def _allowed_models(self) -> set[str]:
         extra = {m.strip() for m in self._env("ALLOWED_LLM_MODELS").split(",") if m.strip()}

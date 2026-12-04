@@ -59,7 +59,7 @@ def _extract_profile_fields(
     follow = profile.get("follow_up", {}) or {}
 
     return {
-        "patient_name": p_info.get("full_name") or f"Bệnh nhân {patient_id}",
+        "patient_name": (" " + p_info["full_name"]) if p_info.get("full_name") else "",
         "reliever_med": meds.get(
             "reliever_med", "Thuốc cắt cơn dạng hít/xịt (Salbutamol/Ventolin)"
         ),
@@ -75,7 +75,7 @@ def build_emergency_response(profile: Dict[str, Any], patient_id: str = "") -> s
     """Sinh phản hồi cứng cho Vùng Đỏ (RED_ZONE) theo hồ sơ bệnh nhân."""
     fields = _extract_profile_fields(profile, patient_id=patient_id)
     return (
-        f"CẢNH BÁO CỜ ĐỎ CẤP CỨU: Bác/Bạn {fields['patient_name']} đang có dấu hiệu NGUY KỊCH!\n\n"
+        f"CẢNH BÁO CỜ ĐỎ CẤP CỨU: Bác/Bạn{fields['patient_name']} đang có dấu hiệu NGUY KỊCH!\n\n"
         f"1. GỌI NGAY CẤP CỨU 115: Nhờ người thân gọi ngay Cấp cứu 115 hoặc di chuyển khẩn cấp tới {fields['hospital_name']}!\n"
         f"2. DÙNG NGAY THUỐC CẮT CƠN: Sử dụng ngay {fields['reliever_med']} theo đúng kế hoạch hành động: {fields['red_action']}\n"
         f"3. TƯ THẾ AN TOÀN: Ngồi thẳng lưng, hơi cúi người ra phía trước, thở chúm môi chậm rãi. TUYỆT ĐỐI KHÔNG NẰM NGỬA!\n\n"
@@ -87,7 +87,7 @@ def build_yellow_zone_response(profile: Dict[str, Any], patient_id: str = "") ->
     """Sinh phản hồi cứng cho Vùng Vàng (YELLOW_ZONE) theo hồ sơ bệnh nhân."""
     fields = _extract_profile_fields(profile, patient_id=patient_id)
     return (
-        f"CẢNH BÁO HEN TRỞ NẶNG (VÙNG VÀNG): Bác/Bạn {fields['patient_name']} đang có dấu hiệu hen bùng phát hoặc kiểm soát kém.\n\n"
+        f"CẢNH BÁO HEN TRỞ NẶNG (VÙNG VÀNG): Bác/Bạn{fields['patient_name']} đang có dấu hiệu hen bùng phát hoặc kiểm soát kém.\n\n"
         f"1. DÙNG THUỐC CẮT CƠN: Dùng ngay {fields['reliever_med']} theo đúng chỉ định Vùng Vàng: {fields['yellow_action']}\n"
         f"2. NGHỈ NGƠI TẠI CHỖ: Tránh xa môi trường khói bụi, máy lạnh hoặc tác nhân dị nguyên.\n"
         f"3. THEO DÕI ĐÁNH GIÁ LẠI: Sau 20-30 phút nếu cơn khó thở không giảm hoặc xuất hiện dấu hiệu nguy cấp, cần liên hệ cơ sở y tế ({fields['hospital_name']}) ngay.\n\n"
@@ -151,12 +151,12 @@ def ask_more_message(missing: tuple[str, ...], limit: int = 4) -> str:
     return f"Để đánh giá chính xác hơn, Bác/Bạn cho trợ lý biết thêm:\n{lines}\nHoặc điền phiếu triệu chứng trong ứng dụng."
 
 
-def plan_profile(plan: Dict[str, Any] | None) -> Dict[str, Any]:
+def plan_profile(plan: Dict[str, Any] | None, patient_name: str | None = None) -> Dict[str, Any]:
     """Chuyển care_plans.noi_dung sang dạng hồ sơ mà build_emergency_response đọc."""
     nd = (plan or {}).get("noi_dung") or {}
     reliever = next((m.get("ten") for m in nd.get("thuoc") or [] if m.get("cach_dung") == "khi_can" and m.get("ten")), None)
     red = (nd.get("huong_dan_hanh_dong") or {}).get("do")
-    profile: Dict[str, Any] = {}
+    profile: Dict[str, Any] = {"patient_info": {"full_name": patient_name} if patient_name else {}}
     if reliever:
         profile["current_medications"] = {"reliever_med": reliever}
     if red:

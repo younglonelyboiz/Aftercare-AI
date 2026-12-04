@@ -23,16 +23,19 @@ class ApprovedMessages:
 
     def emergency(self, ctx: AuthContext) -> str:
         """Điền thuốc cắt cơn và hướng dẫn vùng đỏ từ kế hoạch đã duyệt của đợt; lỗi -> bản mặc định."""
-        plan = None
-        if ctx.ma_dot is not None:
-            try:
-                from src.core.db import UnitOfWork
-                from src.modules.care import service as care_service
-                with UnitOfWork() as uow:
+        plan, name = None, None
+        try:
+            from src.core.db import UnitOfWork
+            from src.modules.care import service as care_service
+            from src.modules.identity import service as identity_service
+            with UnitOfWork() as uow:
+                if ctx.ma_dot is not None:
                     plan = care_service.get_active_plan_internal(uow.session, ctx.ma_dot)
-            except Exception:
-                plan = None  # không để lỗi DB chặn thông điệp khẩn
-        return msg.build_emergency_response(msg.plan_profile(plan))
+                if ctx.patient_id is not None:
+                    name = (identity_service.patient_brief(uow.session, ctx.patient_id) or {}).get("ho_ten")
+        except Exception:
+            pass  # không để lỗi DB chặn thông điệp khẩn: dùng bản mặc định
+        return msg.build_emergency_response(msg.plan_profile(plan, name))
 
     def refusal(self, rule_id: str) -> str:
         return msg.refusal_for(rule_id)
