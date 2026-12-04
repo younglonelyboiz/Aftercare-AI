@@ -4,7 +4,8 @@ Node nào chưa hoàn thiện thì gọi component khung (trả MISS / rỗng), 
 Bất biến:
 - khan_cap và policy BLOCK không chạm cache, plan cache hay LLM.
 - generate_answer chỉ đạt tới sau execute_plan thành công.
-- Mọi nhánh hội tụ về finalize (dựng ChatReply + lưu chat_messages).
+- Mọi nhánh hội tụ về finalize (ghi cache nếu Output Guard đạt, dựng ChatReply, lưu chat_messages).
+- canned_reply là node duy nhất trả thông điệp đã duyệt (khẩn / chính sách / fallback).
 """
 from __future__ import annotations
 
@@ -41,7 +42,32 @@ def classify_input(d: Deps) -> Node:
     return node
 
 
-def emergency_response(d: Deps) -> Node:
+def canned_kind(ir: IntentResult | None) -> str:
+    """Loại thông điệp đã duyệt; cùng thứ tự ưu tiên với edges.after_classify."""
+    if ir is None:
+        return "fallback"
+    if ir.intent == Intent.KHAN_CAP or ir.is_emergency:
+        return "emergency"  # khẩn cấp thắng cả policy
+    if ir.blocked:
+        return "policy"
+    if ir.degraded:
+        return "fallback"
+    if ir.intent == Intent.NGOAI_PHAM_VI:
+        return "policy"
+    return "fallback"  # lỗi ở các bước sau (planner, tool, LLM, output guard)
+
+
+def canned_reply(d: Deps) -> Node:
+    """Mọi phản hồi KHÔNG qua LLM: khẩn cấp, từ chối chính sách, fallback. Chỉ dùng thông điệp đã duyệt."""
+    emergency, policy, fallback = _emergency(d), _policy(d), _fallback(d)
+
+    def node(s: ChatState) -> dict:
+        kind = canned_kind(s.get("intent_result"))
+        return {"emergency": emergency, "policy": policy, "fallback": fallback}[kind](s)
+    return node
+
+
+def _emergency(d: Deps) -> Node:
     """Thông điệp khẩn đã duyệt, không gọi LLM; mở hồ sơ ưu tiên KHAN."""
     def node(s: ChatState) -> dict:
         ctx = s["ctx"]
@@ -52,7 +78,7 @@ def emergency_response(d: Deps) -> Node:
     return node
 
 
-def policy_response(d: Deps) -> Node:
+def _policy(d: Deps) -> Node:
     """Từ chối theo chính sách; POL-SELFHARM / POL-MED-STOP mở care_cases."""
     def node(s: ChatState) -> dict:
         ir = s["intent_result"]
@@ -184,25 +210,23 @@ def output_guard(d: Deps) -> Node:
             # TODO: chuyển sang luồng báo triệu chứng / mở hồ sơ thay vì chỉ fallback.
             return {"guard": g, "fallback_reason": "OUTPUT_GUARD:OUT-RESCREEN"}
         cits = tuple(Citation(ref_id=e.ref_id, kind=e.kind, snippet=e.text[:160]) for e in evidence)
-        return {"guard": g, "response_text": g.rewritten_text or s["generation"].text, "citations": cits}
+        return {"guard": g, "response_text": g.rewritten_text or s["generation"].text, "citations": cits,
+                "answer_ok": True}
     return node
 
 
-def write_back(d: Deps) -> Node:
-    """Chỉ chạy khi Output Guard đạt. Plan cache lưu template từ PLANNER; query cache chỉ cho kien_thuc_chung."""
-    def node(s: ChatState) -> dict:
-        ir, trace = s["intent_result"], s["trace"]
-        if trace.plan.source == "PLANNER":
-            d.plan_cache.store_from_trace(trace, ir.intent, ir.task_keywords, s["ctx"], s["turn"].text)
-        if (ir.intent == Intent.KIEN_THUC_CHUNG and not ir.personal_ref and s.get("query") is not None
-                and _only_documents(trace)):
-            d.query_cache.write(CacheEntry(
-                query=s["query"], response=s["response_text"],
-                citations=tuple({"ref_id": c.ref_id, "kind": c.kind, "snippet": c.snippet} for c in s["citations"]),
-                source_snapshot={"chunks": {e.ref_id: e.hash for e in trace.evidence}, **d.versions},
-            ))
-        return {}
-    return node
+def _write_back(d: Deps, s: ChatState) -> None:
+    """Chỉ gọi khi Output Guard đạt. Plan cache lưu template từ PLANNER; query cache chỉ cho kien_thuc_chung."""
+    ir, trace = s["intent_result"], s["trace"]
+    if trace.plan.source == "PLANNER":
+        d.plan_cache.store_from_trace(trace, ir.intent, ir.task_keywords, s["ctx"], s["turn"].text)
+    if (ir.intent == Intent.KIEN_THUC_CHUNG and not ir.personal_ref and s.get("query") is not None
+            and _only_documents(trace)):
+        d.query_cache.write(CacheEntry(
+            query=s["query"], response=s["response_text"],
+            citations=tuple({"ref_id": c.ref_id, "kind": c.kind, "snippet": c.snippet} for c in s["citations"]),
+            source_snapshot={"chunks": {e.ref_id: e.hash for e in trace.evidence}, **d.versions},
+        ))
 
 
 def _only_documents(trace: ExecutionTrace) -> bool:
@@ -210,7 +234,7 @@ def _only_documents(trace: ExecutionTrace) -> bool:
     return all(e.kind == "tai_lieu" for e in trace.evidence)
 
 
-def fallback(d: Deps) -> Node:
+def _fallback(d: Deps) -> Node:
     def node(s: ChatState) -> dict:
         return {"response_text": d.messages.fallback(), "citations": (), "safety_status": SafetyStatus.LOI_KIEM_TRA,
                 "events": _events(s, loai="FALLBACK", reason=s.get("fallback_reason"))}
@@ -220,7 +244,10 @@ def fallback(d: Deps) -> Node:
 # ---------- kết thúc ----------
 
 def finalize(d: Deps) -> Node:
+    """Ghi cache (nếu câu trả lời đã qua Output Guard), dựng ChatReply, lưu lượt chat."""
     def node(s: ChatState) -> dict:
+        if s.get("answer_ok") and not s.get("fallback_reason"):
+            _write_back(d, s)
         tpl = s.get("template")
         plan_ = s.get("plan")
         if tpl is not None and plan_ is not None and plan_.source == "CACHE":

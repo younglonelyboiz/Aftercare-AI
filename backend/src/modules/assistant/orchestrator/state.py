@@ -44,6 +44,7 @@ class ChatState(TypedDict, total=False):
     citations: tuple
     safety_status: SafetyStatus
     fallback_reason: str | None
+    answer_ok: bool  # output_guard đạt -> finalize được ghi cache
     events: list[dict[str, Any]]  # sự kiện nghiệp vụ cần ghi care_events
     reply: ChatReply
 

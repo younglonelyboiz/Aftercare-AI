@@ -4,17 +4,13 @@ from __future__ import annotations
 from src.modules.assistant.orchestrator.state import ChatState
 from src.modules.assistant.schemas import Intent
 
+CANNED = "canned_reply"  # khẩn cấp / chính sách / fallback: thông điệp đã duyệt, không LLM
+
 
 def after_classify(s: ChatState) -> str:
     ir = s["intent_result"]
-    if ir.intent == Intent.KHAN_CAP or ir.is_emergency:
-        return "emergency_response"  # khẩn cấp thắng cả policy (vd. injection kèm khó thở thật)
-    if ir.blocked:
-        return "policy_response"
-    if ir.degraded:
-        return "fallback"  # không đoán intent khi classifier lỗi
-    if ir.intent == Intent.NGOAI_PHAM_VI:
-        return "policy_response"
+    if ir.intent in (Intent.KHAN_CAP, Intent.NGOAI_PHAM_VI) or ir.is_emergency or ir.blocked or ir.degraded:
+        return CANNED  # loại thông điệp chọn trong nodes.canned_kind
     if ir.intent == Intent.BAO_TRIEU_CHUNG:
         return "symptom_intake"
     if ir.intent == Intent.KIEN_THUC_CHUNG and not ir.personal_ref:
@@ -32,16 +28,16 @@ def after_plan_cache(s: ChatState) -> str:
 
 def after_plan(s: ChatState) -> str:
     p = s.get("plan")
-    return "execute_plan" if p is not None and p.steps else "fallback"
+    return "execute_plan" if p is not None and p.steps else CANNED
 
 
 def after_execute(s: ChatState) -> str:
-    return "fallback" if s.get("fallback_reason") else "generate_answer"
+    return CANNED if s.get("fallback_reason") else "generate_answer"
 
 
 def after_generate(s: ChatState) -> str:
-    return "fallback" if s.get("generation") is None else "output_guard"
+    return CANNED if s.get("generation") is None else "output_guard"
 
 
 def after_output_guard(s: ChatState) -> str:
-    return "fallback" if s.get("fallback_reason") else "write_back"
+    return CANNED if s.get("fallback_reason") else "finalize"

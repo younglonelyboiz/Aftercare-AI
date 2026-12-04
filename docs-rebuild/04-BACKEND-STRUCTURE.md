@@ -88,7 +88,7 @@ assistant/
 ├── router.py              # POST /chat, GET /conversations, GET /conversations/{ma}/messages
 ├── orchestrator/          # A09, LangGraph (tách thư mục vì > 300 dòng)
 │   ├── state.py           # ChatState + Deps (component tiêm vào)
-│   ├── nodes.py           # 13 node theo C4-CODE mục 3
+│   ├── nodes.py           # 10 node theo C4-CODE mục 3
 │   ├── edges.py           # hàm định tuyến tất định
 │   ├── builder.py         # nối node/cạnh
 │   └── orchestrator.py    # ChatOrchestrator.handle()
@@ -121,20 +121,23 @@ assistant/
 └── prompts/               # prompt có version, file .md hoặc .jinja
 ```
 
-Đồ thị chat (13 node):
+Đồ thị chat (10 node):
 
 ```
-classify_input ─┬─ khan_cap → emergency_response ─────────────┐
-                ├─ BLOCK/OOS → policy_response ────────────────┤
+classify_input ─┬─ khẩn / BLOCK / OOS / lỗi → canned_reply ───┐
                 ├─ bao_trieu_chung → symptom_intake ───────────┤
                 ├─ kien_thuc_chung → query_cache_lookup ─HIT───┤
                 │                      └─MISS┐                 │
                 └─ ca_nhan_ke_hoach → plan_cache_match ─HIT┐   │
                                         └─MISS→ plan ──────┤   │
-                     execute_plan → generate_answer → output_guard → write_back ┤
-                     (lỗi bất kỳ) → fallback ──────────────────┤
-                                                     finalize → END
+                     execute_plan → generate_answer → output_guard ┤
+                     (lỗi bất kỳ) → canned_reply ──────────────┤
+                                  finalize (ghi cache + lưu) → END
 ```
+
+- `canned_reply`: node duy nhất trả thông điệp đã duyệt, không gọi LLM. `nodes.canned_kind` chọn loại: khẩn cấp (mở hồ sơ KHAN), từ chối chính sách (POL-*), hoặc fallback.
+- `finalize`: nếu Output Guard đạt (`answer_ok`) thì ghi plan cache / query cache trước, rồi dựng `ChatReply` và lưu lượt chat.
+- `plan_cache_match` tách khỏi `plan` có chủ đích: HIT/MISS của plan cache (ADR-002) hiện rõ trên đồ thị và trong log.
 
 Pattern dùng: Strategy (`CacheLayer` L1/L2), Registry (`ToolRegistry` = allowlist), Dependency Injection (`Deps`), Factory (`factory.build_orchestrator`), Repository/Service (module nghiệp vụ).
 
