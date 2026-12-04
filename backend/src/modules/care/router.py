@@ -8,7 +8,7 @@ from sqlalchemy.orm import Session
 from src.core.db import get_db
 from src.core.security import AuthContext, get_ctx
 from src.modules.care import service
-from src.modules.care.schemas import ChangeDoctorIn, EndIn, EpisodeCreate, ExtendIn, PlanDraftIn
+from src.modules.care.schemas import ChangeDoctorIn, DischargeIn, EndIn, EpisodeCreate, ExtendIn, PlanDraftIn
 
 router = APIRouter(tags=["care"])
 
@@ -68,3 +68,17 @@ def change_doctor(ma_dot: UUID, body: ChangeDoctorIn, ctx: AuthContext = Depends
     out = service.change_attending_doctor(ctx, ma_dot, body.ma_bac_si, db)
     db.commit()
     return out
+
+
+@router.post("/discharge", status_code=201)
+def discharge(body: DischargeIn, ctx: AuthContext = Depends(get_ctx), db: Session = Depends(get_db)):
+    """Bác sĩ xuất viện bệnh nhân: tạo đợt + kế hoạch đã duyệt (+ tài khoản, mật khẩu tạm trả một lần)."""
+    out = service.discharge(ctx, body, db)
+    db.commit()
+    return out
+
+
+@router.get("/my-episodes")
+def my_episodes(ctx: AuthContext = Depends(get_ctx), db: Session = Depends(get_db)):
+    """Bác sĩ: các đợt mình phụ trách (kèm tên bệnh nhân) để xem lại sau xuất viện."""
+    return service.list_my_episodes(ctx, db)

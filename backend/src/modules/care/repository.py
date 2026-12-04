@@ -23,6 +23,11 @@ def list_episodes_by_state(session: Session, trang_thai: str) -> list[CareEpisod
     return list(session.scalars(select(CareEpisode).where(CareEpisode.trang_thai == trang_thai)))
 
 
+def list_episodes_by_doctor(session: Session, ma_bac_si: UUID) -> list[CareEpisode]:
+    return list(session.scalars(select(CareEpisode).where(CareEpisode.ma_bac_si_phu_trach == ma_bac_si)
+                                .order_by(CareEpisode.tao_luc.desc())))
+
+
 def add_episode(session: Session, **kw) -> CareEpisode:
     ep = CareEpisode(**kw)
     session.add(ep)

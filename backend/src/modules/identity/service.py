@@ -237,3 +237,43 @@ def grant_extra_permission(ctx: AuthContext, ma_user: UUID, quyen: str):
             user.quyen_bo_sung = [*(user.quyen_bo_sung or []), quyen]
             s.flush()
         return UserOut.model_validate(user)
+
+
+# ---- Nội bộ cho use case xuất viện (care.discharge); người gọi đã kiểm quyền bác sĩ ----
+
+def find_patient_id(session: Session, ma: UUID | None = None, ma_benh_nhan: str | None = None) -> UUID | None:
+    p = repo.get_patient(session, ma) if ma else repo.get_patient_by_code(session, ma_benh_nhan or "")
+    return p.ma if p else None
+
+
+def create_patient_record(session: Session, *, ma_benh_nhan: str, ho_ten: str, ngay_sinh=None,
+                          so_dien_thoai: str | None = None) -> UUID:
+    if repo.get_patient_by_code(session, ma_benh_nhan) is not None:
+        raise Conflict(f"Mã bệnh nhân {ma_benh_nhan} đã tồn tại.")
+    return repo.add_patient(session, ma_benh_nhan=ma_benh_nhan, ho_ten=ho_ten, ngay_sinh=ngay_sinh,
+                            so_dien_thoai=so_dien_thoai).ma
+
+
+def issue_patient_account(session: Session, ma_benh_nhan: UUID, ten_dang_nhap: str) -> dict | None:
+    """Cấp tài khoản cho hồ sơ chưa có tài khoản, mật khẩu tạm ngẫu nhiên (chỉ trả về một lần).
+    Hồ sơ đã có tài khoản -> None (bệnh nhân dùng tài khoản cũ)."""
+    import secrets
+
+    patient = repo.get_patient(session, ma_benh_nhan)
+    if patient is None:
+        raise NotFound("Không tìm thấy hồ sơ bệnh nhân.")
+    if patient.ma_tai_khoan is not None:
+        return None
+    if repo.get_user_by_username(session, ten_dang_nhap) is not None:
+        raise Conflict("Tên đăng nhập đã tồn tại.")
+    mat_khau_tam = secrets.token_urlsafe(6)
+    user = repo.add_user(session, ten_dang_nhap=ten_dang_nhap, mat_khau_bam=hash_password(mat_khau_tam),
+                         ten_hien_thi=patient.ho_ten, vai_tro="benh_nhan", quyen_bo_sung=[], dang_hoat_dong=True)
+    patient.ma_tai_khoan = user.ma
+    session.flush()
+    return {"ten_dang_nhap": ten_dang_nhap, "mat_khau_tam": mat_khau_tam}
+
+
+def patient_brief(session: Session, ma: UUID) -> dict | None:
+    p = repo.get_patient(session, ma)
+    return {"ma": p.ma, "ma_benh_nhan": p.ma_benh_nhan, "ho_ten": p.ho_ten, "co_tai_khoan": p.ma_tai_khoan is not None} if p else None

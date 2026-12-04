@@ -41,3 +41,14 @@ def add_user(session: Session, **kw) -> User:
 
 def list_users(session: Session) -> list[User]:
     return list(session.scalars(select(User).order_by(User.vai_tro, User.ten_hien_thi)))
+
+
+def get_patient_by_code(session: Session, ma_benh_nhan: str) -> Patient | None:
+    return session.scalar(select(Patient).where(Patient.ma_benh_nhan == ma_benh_nhan))
+
+
+def add_patient(session: Session, **kw) -> Patient:
+    p = Patient(**kw)
+    session.add(p)
+    session.flush()
+    return p

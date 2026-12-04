@@ -13,7 +13,7 @@ from src.core.events import record_event
 from src.core.security import AuthContext
 from src.modules.care import repository as repo
 from src.modules.care.models import CarePlan
-from src.modules.care.schemas import CarePlanContent, EpisodeCreate, PlanOut
+from src.modules.care.schemas import CarePlanContent, DischargeIn, EpisodeCreate, PlanOut
 from src.modules.identity import policy
 from src.modules.notifications import service as notifications_service
 
@@ -203,3 +203,56 @@ def change_attending_doctor(ctx: AuthContext, ma_dot: UUID, ma_bac_si: UUID, ses
                      chi_tiet={"bac_si_cu": str(cu), "bac_si_moi": str(ma_bac_si)})
         s.flush()
         return _info(ep)
+
+
+# ---- Xuất viện: một giao dịch ----
+def discharge(ctx: AuthContext, data: DischargeIn, session: Session | None = None) -> dict:
+    """Bác sĩ chốt lúc xuất viện: (tạo hồ sơ) -> đợt (bác sĩ này phụ trách) -> kế hoạch -> duyệt -> (cấp tài khoản).
+
+    Tất cả trong một giao dịch: lỗi ở bất kỳ bước nào thì không có gì được ghi. Ngưỡng và chỉ số nền
+    do bác sĩ đặt (nguồn giấy ra viện); AI và bệnh nhân không đặt được.
+    """
+    from src.modules.identity import service as identity_service
+
+    policy.ensure_role(ctx, "bac_si")
+    plan = data.noi_dung
+    if plan.chi_so_nen.pef is None and plan.chi_so_nen.spo2 is None:
+        raise Invalid("Cần ít nhất một chỉ số nền (PEF hoặc SpO2) để sàng lọc.")
+    if not any(t.cach_dung == "khi_can" for t in plan.thuoc):
+        raise Invalid("Kế hoạch cần ít nhất một thuốc cắt cơn (khi_can) cho hướng dẫn khẩn cấp.")
+    if not plan.huong_dan_hanh_dong.do:
+        raise Invalid("Cần hướng dẫn vùng đỏ.")
+    now = datetime.now(timezone.utc)
+    plan = plan.model_copy(update={"chi_so_nen": plan.chi_so_nen.model_copy(update={
+        "nguon": plan.chi_so_nen.nguon or "giay_ra_vien",
+        "xac_nhan_luc": plan.chi_so_nen.xac_nhan_luc or now.isoformat()})})
+
+    with _scope(session) as s:
+        if data.benh_nhan_moi is not None:
+            nb = data.benh_nhan_moi
+            ma_bn = identity_service.create_patient_record(s, ma_benh_nhan=nb.ma_benh_nhan, ho_ten=nb.ho_ten,
+                                                           ngay_sinh=nb.ngay_sinh, so_dien_thoai=nb.so_dien_thoai)
+        else:
+            ma_bn = identity_service.find_patient_id(s, ma=data.ma_benh_nhan)
+            if ma_bn is None:
+                raise NotFound("Không tìm thấy hồ sơ bệnh nhân.")
+        if repo.get_open_episode_for_patient(s, ma_bn):
+            raise Conflict("Bệnh nhân đã có đợt chưa kết thúc.")
+        ep = repo.add_episode(s, ma_benh_nhan=ma_bn, ma_bac_si_phu_trach=ctx.user_id, nguoi_tao=ctx.user_id,
+                              ly_do_bat_dau="SAU_XUAT_VIEN", trang_thai="nhap", ket_thuc_du_kien=data.ket_thuc_du_kien)
+        record_event(s, "TAO_DOT", ma_dot=ep.ma, nguoi_thuc_hien=ctx.user_id,
+                     chi_tiet={"ly_do_bat_dau": "SAU_XUAT_VIEN", "nguon": "xuat_vien"})
+        draft = draft_plan(ctx, ep.ma, plan, "Kế hoạch lúc xuất viện", session=s)
+        approved = approve_plan(ctx, draft["id"], session=s)
+        account = identity_service.issue_patient_account(s, ma_bn, data.ten_dang_nhap) if data.ten_dang_nhap else None
+        s.flush()
+        return {"ma_benh_nhan": ma_bn, "episode": _info(ep), "plan": approved, "tai_khoan": account}
+
+
+def list_my_episodes(ctx: AuthContext, session: Session | None = None) -> list[dict]:
+    from src.modules.identity import service as identity_service
+
+    policy.ensure_role(ctx, "bac_si")
+    with _scope(session) as s:
+        return [{**_info(ep), "benh_nhan": identity_service.patient_brief(s, ep.ma_benh_nhan)}
+                for ep in repo.list_episodes_by_doctor(s, ctx.user_id)]

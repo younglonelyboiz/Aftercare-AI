@@ -137,3 +137,26 @@ class EndIn(BaseModel):
 
 class ChangeDoctorIn(BaseModel):
     ma_bac_si: UUID
+
+
+class NewPatientIn(BaseModel):
+    ma_benh_nhan: str = Field(min_length=1, max_length=50)
+    ho_ten: str = Field(min_length=1, max_length=200)
+    ngay_sinh: date | None = None
+    so_dien_thoai: str | None = None
+
+
+class DischargeIn(BaseModel):
+    """Xuất viện: bác sĩ chốt kế hoạch ngay lúc bệnh nhân về nhà (UC tiếp nhận + duyệt kế hoạch gộp một bước).
+    Chọn hồ sơ có sẵn (`ma_benh_nhan`) hoặc tạo mới (`benh_nhan_moi`)."""
+    ma_benh_nhan: UUID | None = None
+    benh_nhan_moi: NewPatientIn | None = None
+    ket_thuc_du_kien: date | None = None
+    noi_dung: CarePlanContent
+    ten_dang_nhap: str | None = Field(default=None, min_length=3, max_length=100)  # cấp tài khoản nếu chưa có
+
+    @model_validator(mode="after")
+    def _one_patient(self) -> "DischargeIn":
+        if (self.ma_benh_nhan is None) == (self.benh_nhan_moi is None):
+            raise ValueError("chon dung mot: ma_benh_nhan hoac benh_nhan_moi")
+        return self
