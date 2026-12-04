@@ -34,3 +34,13 @@ def test_create_idempotent(monkeypatch):
     kw = dict(nguoi_nhan=uuid4(), loai="nhac_thuoc", noi_dung="x", du_kien_gui=datetime.now(timezone.utc), khoa="k1")
     a, b = service.create(None, **kw), service.create(None, **kw)
     assert a["ma"] == b["ma"] and len(store) == 1
+
+
+def test_cancel_pending(monkeypatch):
+    calls = []
+    monkeypatch.setattr(repo, "cancel_pending", lambda s, **kw: calls.append(kw) or 3)
+    assert service.cancel_pending(None, "nhac:abc:") == 3
+    assert service.cancel_pending_for_episode(None, uuid4()) == 3
+    assert calls[0] == {"khoa_prefix": "nhac:abc:"} and "ma_dot" in calls[1]
+    with pytest.raises(ValueError):                      # tiền tố rỗng sẽ hủy hết
+        service.cancel_pending(None, "")

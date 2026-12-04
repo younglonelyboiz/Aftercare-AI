@@ -38,3 +38,9 @@ def claim(session: Session, ma: UUID, nguoi: UUID, at: datetime) -> bool:
         update(CareCase).where(CareCase.ma == ma, CareCase.trang_thai == "CHO_NHAN", CareCase.nguoi_xu_ly_id.is_(None))
         .values(nguoi_xu_ly_id=nguoi, trang_thai="DANG_XU_LY", nhan_luc=at))
     return res.rowcount == 1
+
+
+def list_open_for_episode(session: Session, ma_dot: UUID) -> list[CareCase]:
+    return list(session.scalars(
+        select(CareCase).where(CareCase.ma_dot == ma_dot,
+                               CareCase.trang_thai.in_(("CHO_NHAN", "DANG_XU_LY", "CHO_BAC_SI")))))

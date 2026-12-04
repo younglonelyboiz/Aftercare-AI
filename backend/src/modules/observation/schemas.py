@@ -127,6 +127,14 @@ class SymptomIn(BaseModel):
     quan_sat_luc: datetime | None = None
 
 
+class MedicationCorrectIn(BaseModel):
+    dung_thuc_te_luc: datetime
+
+
+class FollowupIn(BaseModel):
+    du_lieu: dict[str, Any]
+
+
 class ObservationOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     ma: UUID

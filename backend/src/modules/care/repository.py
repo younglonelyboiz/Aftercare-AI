@@ -3,7 +3,7 @@ from __future__ import annotations
 from datetime import datetime
 from uuid import UUID
 
-from sqlalchemy import func, select, update
+from sqlalchemy import func, select, text, update
 from sqlalchemy.orm import Session
 
 from src.modules.care.models import CareEpisode, CarePlan
@@ -65,3 +65,8 @@ def supersede_approved(session: Session, ma_dot: UUID) -> None:
 def approve(session: Session, plan: CarePlan, bac_si: UUID, at: datetime) -> None:
     plan.trang_thai, plan.bac_si_duyet, plan.duyet_luc = "da_duyet", bac_si, at
     session.flush()
+
+
+def get_user_role(session: Session, ma_user: UUID) -> str | None:
+    """Vai trò của tài khoản đang hoạt động (SQL thô: không import models của identity)."""
+    return session.scalar(text("SELECT vai_tro FROM users WHERE ma = :m AND dang_hoat_dong"), {"m": ma_user})

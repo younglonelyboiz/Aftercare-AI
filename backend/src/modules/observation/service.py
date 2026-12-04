@@ -68,7 +68,7 @@ def _own_episode(ctx: AuthContext, s: Session, ma_dot: UUID) -> dict:
 
 def _store(s: Session, ctx: AuthContext, ma_dot: UUID, *, loai: str, nguon: str, du_lieu: dict, khoa: str,
            ngay_lich: date | None = None, loi_ke_goc: str | None = None, ma_tin_nhan_goc: UUID | None = None,
-           quan_sat_luc: datetime | None = None, ma_ke_hoach: UUID | None = None):
+           quan_sat_luc: datetime | None = None, ma_ke_hoach: UUID | None = None, ma_ban_truoc: UUID | None = None):
     """Chống trùng: cùng (nguoi_gui, khoa) + cùng hash -> bản cũ (created False); khác hash -> Conflict."""
     digest = _hash(loai, nguon, du_lieu, ngay_lich, loi_ke_goc)
     old = repo.find_by_key(s, ctx.user_id, khoa)
@@ -79,7 +79,7 @@ def _store(s: Session, ctx: AuthContext, ma_dot: UUID, *, loai: str, nguon: str,
     obs = repo.add_observation(
         s, ma_dot=ma_dot, ma_ke_hoach=ma_ke_hoach, nguoi_gui=ctx.user_id, loai=loai, nguon=nguon, du_lieu=du_lieu,
         loi_ke_goc=loi_ke_goc, ma_tin_nhan_goc=ma_tin_nhan_goc, ngay_lich=ngay_lich, quan_sat_luc=quan_sat_luc,
-        khoa_chong_trung=khoa, ma_bam_noi_dung=digest)
+        khoa_chong_trung=khoa, ma_bam_noi_dung=digest, ma_ban_truoc=ma_ban_truoc)
     return obs, True
 
 
@@ -195,11 +195,42 @@ def last_response_at(session: Session, ma_dot: UUID) -> datetime | None:
     return obs.tao_luc if obs else None
 
 
-def correct_medication_log(ctx: AuthContext, ma_log: UUID, dung_thuc_te_luc: datetime):
-    """Sửa ghi nhận thuốc + care_events(SUA_GHI_NHAN_THUOC). TODO."""
-    raise NotImplementedError("TODO")
+def correct_medication_log(ctx: AuthContext, ma_log: UUID, dung_thuc_te_luc: datetime,
+                           session: Session | None = None) -> dict:
+    """Bệnh nhân của đợt sửa giờ dùng thuốc đã ghi: cập nhật bản ghi + care_events(SUA_GHI_NHAN_THUOC) (giờ cũ/mới)."""
+    now = datetime.now(timezone.utc)
+    if dung_thuc_te_luc.tzinfo is None:
+        dung_thuc_te_luc = dung_thuc_te_luc.replace(tzinfo=timezone.utc)
+    if dung_thuc_te_luc > now:
+        raise Invalid("Giờ dùng thuốc không được ở tương lai.")
+    with _scope(session) as s:
+        log = repo.get_log(s, ma_log)
+        if log is None:
+            raise NotFound("Không tìm thấy ghi nhận thuốc.")
+        _own_episode(ctx, s, log.ma_dot)
+        cu = log.dung_thuc_te_luc
+        log.dung_thuc_te_luc = dung_thuc_te_luc
+        record_event(s, "SUA_GHI_NHAN_THUOC", ma_dot=log.ma_dot, nguoi_thuc_hien=ctx.user_id,
+                     chi_tiet={"ma_log": str(log.ma), "med_key": log.med_key,
+                               "dung_thuc_te_luc_cu": cu.isoformat() if cu else None,
+                               "dung_thuc_te_luc_moi": dung_thuc_te_luc.isoformat()})
+        s.flush()
+        return _log_dict(log)
 
 
-def submit_followup(ctx: AuthContext, ma_ban_truoc: UUID, du_lieu: dict, session: Session | None = None):
-    """Bổ sung làm rõ: tạo bản mới trỏ ma_ban_truoc, không ghi đè. TODO."""
-    raise NotImplementedError("TODO")
+def submit_followup(ctx: AuthContext, ma_ban_truoc: UUID, du_lieu: dict, session: Session | None = None) -> dict:
+    """Bổ sung làm rõ triệu chứng: tạo quan sát MỚI trỏ `ma_ban_truoc` rồi sàng lọc lại; không ghi đè bản cũ.
+    Mỗi bản chỉ bổ sung một lần: gửi lại cùng nội dung trả bản đã tạo, khác nội dung -> Conflict."""
+    with _scope(session) as s:
+        prev = repo.get_observation(s, ma_ban_truoc)
+        if prev is None:
+            raise NotFound("Không tìm thấy phiếu cần bổ sung.")
+        _own_episode(ctx, s, prev.ma_dot)
+        if prev.loai != "symptom":
+            raise Invalid("Chỉ bổ sung được phiếu triệu chứng.")
+        du_lieu = _validate(du_lieu)
+        plan = care_service.get_active_plan_internal(s, prev.ma_dot)
+        obs, created = _store(s, ctx, prev.ma_dot, loai="symptom", nguon="form", du_lieu=du_lieu,
+                              khoa=f"followup:{ma_ban_truoc}", quan_sat_luc=datetime.now(timezone.utc),
+                              ma_ke_hoach=plan["id"] if plan else None, ma_ban_truoc=ma_ban_truoc)
+        return _obs_dict(obs, _screen(s, obs), created)

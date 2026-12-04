@@ -104,3 +104,65 @@ def test_list_medication_logs_permissions(monkeypatch):
     for bad in (ctx(patient_id=uuid4()), ctx("bac_si"), ctx("quan_tri_vien")):
         with pytest.raises(Forbidden):
             service.list_medication_logs(bad, DOT, None, session=object())
+
+
+# ---- correct_medication_log / submit_followup ----
+def _log(**kw):
+    d = dict(ma=uuid4(), ma_dot=DOT, med_key="s", cach_dung="theo_lich", ngay_du_kien=date(2026, 12, 4),
+             gio_du_kien="08:00", dung_thuc_te_luc=datetime(2026, 12, 4, 1, 0, tzinfo=timezone.utc), ma_observation=None)
+    d.update(kw)
+    return SimpleNamespace(**d)
+
+
+def test_correct_medication_log(monkeypatch):
+    log, events = _log(), []
+    monkeypatch.setattr(service.care_service, "get_episode_info", lambda s, ma: EP)
+    monkeypatch.setattr(repo, "get_log", lambda s, ma: log if ma == log.ma else None)
+    monkeypatch.setattr(service, "record_event", lambda s, loai, **kw: events.append((loai, kw)))
+    s = SimpleNamespace(flush=lambda: None)
+    new = datetime(2026, 12, 4, 2, 30, tzinfo=timezone.utc)
+    out = service.correct_medication_log(ctx(patient_id=PATIENT), log.ma, new, session=s)
+    assert out["dung_thuc_te_luc"] == new and log.dung_thuc_te_luc == new
+    loai, kw = events[0]
+    assert loai == "SUA_GHI_NHAN_THUOC" and kw["chi_tiet"]["dung_thuc_te_luc_cu"].startswith("2026-12-04T01:00")
+    for bad in (ctx(patient_id=uuid4()), ctx("dieu_duong"), ctx("bac_si", user_id=DOC)):
+        with pytest.raises(Forbidden):
+            service.correct_medication_log(bad, log.ma, new, session=s)
+    with pytest.raises(NotFound):
+        service.correct_medication_log(ctx(patient_id=PATIENT), uuid4(), new, session=s)
+    with pytest.raises(service.Invalid):                 # tương lai
+        service.correct_medication_log(ctx(patient_id=PATIENT), log.ma, datetime(2099, 1, 1, tzinfo=timezone.utc), session=s)
+    assert len(events) == 1
+
+
+TIM = {"tim_moi": {"trang_thai": "co_du_lieu", "gia_tri": True, "nguon": "benh_nhan_khai"}}
+HO = {"ho": {"trang_thai": "co_du_lieu", "gia_tri": True, "nguon": "benh_nhan_khai"}}
+
+
+def test_submit_followup(fake, monkeypatch):
+    prev = SimpleNamespace(ma=uuid4(), ma_dot=DOT, loai="symptom")
+    monkeypatch.setattr(repo, "get_observation", lambda s, ma: prev if ma == prev.ma else None)
+    c = ctx(patient_id=PATIENT)
+    out = service.submit_followup(c, prev.ma, TIM, session=object())
+    new = fake[0]
+    assert new.ma_ban_truoc == prev.ma and new.nguon == "form" and new.khoa_chong_trung == f"followup:{prev.ma}"
+    assert out["screening"]["ket_qua"] == "DO" and out["created"] is True
+    again = service.submit_followup(c, prev.ma, TIM, session=object())
+    assert again["created"] is False and len(fake) == 1                      # retry không tạo trùng
+    with pytest.raises(Conflict):                                            # khác nội dung: không ghi đè
+        service.submit_followup(c, prev.ma, HO, session=object())
+
+
+def test_submit_followup_rules(fake, monkeypatch):
+    prev = SimpleNamespace(ma=uuid4(), ma_dot=DOT, loai="symptom")
+    checkin = SimpleNamespace(ma=uuid4(), ma_dot=DOT, loai="checkin")
+    monkeypatch.setattr(repo, "get_observation", lambda s, ma: {prev.ma: prev, checkin.ma: checkin}.get(ma))
+    with pytest.raises(NotFound):
+        service.submit_followup(ctx(patient_id=PATIENT), uuid4(), {}, session=object())
+    with pytest.raises(Forbidden):
+        service.submit_followup(ctx(patient_id=uuid4()), prev.ma, HO, session=object())
+    with pytest.raises(service.Invalid):
+        service.submit_followup(ctx(patient_id=PATIENT), checkin.ma, HO, session=object())
+    with pytest.raises(service.Invalid):
+        service.submit_followup(ctx(patient_id=PATIENT), prev.ma, {"khong_co_truong": 1}, session=object())
+    assert fake == []

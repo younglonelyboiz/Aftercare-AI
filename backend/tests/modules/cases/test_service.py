@@ -95,3 +95,38 @@ def test_open_from_screening_idempotent(fake):
 def test_list_requires_staff(fake):
     with pytest.raises(Forbidden):
         service.list_open_cases(ctx(patient_id=PATIENT), session=fake.s)
+
+
+def test_cancel_case(fake):
+    nurse, other = ctx("dieu_duong"), ctx("dieu_duong")
+    waiting = mk_case(trang_thai="CHO_NHAN")
+    fake.cases[waiting.ma] = waiting
+    out = service.cancel_case(nurse, waiting.ma, "mo nham", session=fake.s)      # CHO_NHAN: điều dưỡng nào cũng hủy được
+    assert out["trang_thai"] == "DA_HUY" and fake.events == ["HUY_HO_SO"] and waiting.dong_luc is not None
+    with pytest.raises(Conflict):
+        service.cancel_case(nurse, waiting.ma, "lai", session=fake.s)
+
+    mine = mk_case(trang_thai="DANG_XU_LY", nguoi_xu_ly_id=nurse.user_id)
+    fake.cases[mine.ma] = mine
+    with pytest.raises(Forbidden):                       # đang có người xử lý: chỉ người đó
+        service.cancel_case(other, mine.ma, "x", session=fake.s)
+    assert service.cancel_case(nurse, mine.ma, "x", session=fake.s)["trang_thai"] == "DA_HUY"
+
+
+def test_cancel_case_rules(fake):
+    c = mk_case()
+    fake.cases[c.ma] = c
+    with pytest.raises(Forbidden):
+        service.cancel_case(ctx("bac_si"), c.ma, "x", session=fake.s)
+    with pytest.raises(service.Invalid):
+        service.cancel_case(ctx("dieu_duong"), c.ma, "  ", session=fake.s)
+    with pytest.raises(NotFound):
+        service.cancel_case(ctx("dieu_duong"), uuid4(), "x", session=fake.s)
+    assert c.trang_thai == "CHO_NHAN"
+
+
+def test_close_open_for_episode(fake, monkeypatch):
+    a, b = mk_case(trang_thai="CHO_NHAN"), mk_case(trang_thai="CHO_BAC_SI")
+    monkeypatch.setattr(repo, "list_open_for_episode", lambda s, dot: [a, b])
+    assert service.close_open_for_episode(fake.s, DOT, "het benh", uuid4()) == 2
+    assert a.trang_thai == b.trang_thai == "HOAN_TAT" and "het benh" in a.ket_qua_dong and fake.events == ["DONG_HO_SO"] * 2

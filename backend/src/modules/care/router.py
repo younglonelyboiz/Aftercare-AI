@@ -8,7 +8,7 @@ from sqlalchemy.orm import Session
 from src.core.db import get_db
 from src.core.security import AuthContext, get_ctx
 from src.modules.care import service
-from src.modules.care.schemas import EpisodeCreate, PlanDraftIn
+from src.modules.care.schemas import ChangeDoctorIn, EndIn, EpisodeCreate, ExtendIn, PlanDraftIn
 
 router = APIRouter(tags=["care"])
 
@@ -45,5 +45,26 @@ def draft_plan(ma_dot: UUID, body: PlanDraftIn, ctx: AuthContext = Depends(get_c
 @router.post("/plans/{ma_ke_hoach}/approve")
 def approve_plan(ma_ke_hoach: UUID, ctx: AuthContext = Depends(get_ctx), db: Session = Depends(get_db)):
     out = service.approve_plan(ctx, ma_ke_hoach, db)
+    db.commit()
+    return out
+
+
+@router.post("/episodes/{ma_dot}/extend")
+def extend_episode(ma_dot: UUID, body: ExtendIn, ctx: AuthContext = Depends(get_ctx), db: Session = Depends(get_db)):
+    out = service.extend_episode(ctx, ma_dot, body.ket_thuc_du_kien, body.ly_do, db)
+    db.commit()
+    return out
+
+
+@router.post("/episodes/{ma_dot}/end")
+def end_episode(ma_dot: UUID, body: EndIn, ctx: AuthContext = Depends(get_ctx), db: Session = Depends(get_db)):
+    out = service.end_episode(ctx, ma_dot, body.ly_do, db)
+    db.commit()
+    return out
+
+
+@router.post("/episodes/{ma_dot}/attending-doctor")
+def change_doctor(ma_dot: UUID, body: ChangeDoctorIn, ctx: AuthContext = Depends(get_ctx), db: Session = Depends(get_db)):
+    out = service.change_attending_doctor(ctx, ma_dot, body.ma_bac_si, db)
     db.commit()
     return out

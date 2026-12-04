@@ -81,6 +81,32 @@ def backfill_missing(session: Session, limit: int = 100) -> int:
     return n
 
 
-def rescreen(ctx: AuthContext, ma_observation: UUID):
-    """Đánh giá lại (lan_danh_gia + 1) sau khi bổ sung làm rõ. TODO."""
-    raise NotImplementedError("TODO")
+def rescreen(ctx: AuthContext, ma_observation: UUID, session: Session | None = None) -> dict:
+    """Đánh giá lại cùng một observation (lan_danh_gia + 1) với kế hoạch/lịch sử hiện tại; giữ nguyên các lần trước.
+    Chỉ điều dưỡng hoặc bác sĩ phụ trách đợt. Chỉ mở hồ sơ mới khi kết quả đổi sang DO/VANG khác lần trước
+    (không tự đóng hồ sơ đang mở)."""
+    with _scope(session) as s:
+        obs = repo.observation_scope(s, ma_observation)
+        if obs is None:
+            raise NotFound("Không tìm thấy phiếu.")
+        ep = care_service.get_episode_info(s, obs["ma_dot"])
+        if ctx.role == "bac_si":
+            policy.ensure_attending_doctor(ctx, ma_bac_si_phu_trach=ep["ma_bac_si_phu_trach"])
+        else:
+            policy.ensure_role(ctx, "dieu_duong")
+        prev = repo.get_latest_for_observation(s, ma_observation)
+        if prev is None:
+            raise NotFound("Chưa sàng lọc lần đầu; không thể đánh giá lại.")
+        plan_row = care_service.get_active_plan_internal(s, obs["ma_dot"])
+        plan = plan_row["noi_dung"] if plan_row else None
+        outcome = engine.evaluate(obs["du_lieu"], plan, repo.history_for_episode(s, obs["ma_dot"], exclude_observation=ma_observation))
+        guide = engine.guidance(outcome.ket_qua, plan)
+        row = repo.add_result(
+            s, ma_observation=ma_observation, lan_danh_gia=repo.next_round(s, ma_observation),
+            rule_version=outcome.rule_version, ket_qua=outcome.ket_qua, ly_do=outcome.to_ly_do(),
+            huong_dan_khan="\n".join(guide["cac_buoc"]) if outcome.ket_qua in ("DO", "VANG") else None)
+        if guide["mo_ho_so"] and outcome.ket_qua != prev.ket_qua:
+            cases_service.open_from_screening(
+                s, ma_dot=obs["ma_dot"], ma_sang_loc=row.ma, loai_viec=guide["mo_ho_so"]["loai_viec"],
+                uu_tien=guide["mo_ho_so"]["uu_tien"], huong_dan=row.huong_dan_khan)
+        return _result_dict(row, guide)

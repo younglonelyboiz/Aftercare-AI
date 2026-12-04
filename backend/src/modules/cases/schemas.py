@@ -25,6 +25,10 @@ class CloseIn(BaseModel):
     ket_qua_dong: str
 
 
+class CancelIn(BaseModel):
+    ly_do: str
+
+
 class EscalateIn(BaseModel):
     huong_dan_tiep_theo: str | None = None
 

@@ -63,3 +63,8 @@ def list_logs(session: Session, ma_dot: UUID, ngay: date | None = None) -> list[
     if ngay is not None:
         q = q.where(MedicationLog.ngay_du_kien == ngay)
     return list(session.scalars(q.order_by(MedicationLog.ngay_du_kien, MedicationLog.gio_du_kien, MedicationLog.tao_luc)))
+
+
+def get_log(session: Session, ma: UUID) -> MedicationLog | None:
+    return session.get(MedicationLog, ma)
+

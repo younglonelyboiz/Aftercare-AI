@@ -2,19 +2,25 @@
 from __future__ import annotations
 
 from contextlib import contextmanager
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from uuid import UUID
 
 from sqlalchemy.orm import Session
 
 from src.core.db import UnitOfWork
-from src.core.errors import Conflict, Forbidden, NotFound
+from src.core.errors import Conflict, DomainError, Forbidden, NotFound
 from src.core.events import record_event
 from src.core.security import AuthContext
 from src.modules.care import repository as repo
 from src.modules.care.models import CarePlan
 from src.modules.care.schemas import CarePlanContent, EpisodeCreate, PlanOut
 from src.modules.identity import policy
+from src.modules.notifications import service as notifications_service
+
+
+class Invalid(DomainError):
+    status_code = 422
+    code = "invalid"
 
 
 @contextmanager
@@ -135,16 +141,65 @@ def list_plans(ctx: AuthContext, ma_dot: UUID, session: Session | None = None) -
         return [_plan_dict(p) for p in repo.list_plans(s, ma_dot)]
 
 
-def extend_episode(ctx: AuthContext, ma_dot: UUID, ket_thuc_du_kien, ly_do: str):
-    """Gia hạn đợt (bác sĩ phụ trách, ghi GIA_HAN). TODO."""
-    raise NotImplementedError("TODO")
+def _attending_episode(ctx: AuthContext, s: Session, ma_dot: UUID):
+    ep = repo.get_episode(s, ma_dot)
+    if ep is None:
+        raise NotFound("Không tìm thấy đợt theo dõi.")
+    policy.ensure_attending_doctor(ctx, ma_bac_si_phu_trach=ep.ma_bac_si_phu_trach)
+    if ep.trang_thai == "da_ket_thuc":
+        raise Conflict("Đợt đã kết thúc.")
+    return ep
 
 
-def end_episode(ctx: AuthContext, ma_dot: UUID, ly_do: str):
-    """Kết thúc đợt (bác sĩ phụ trách, ghi KET_THUC_DOT). TODO."""
-    raise NotImplementedError("TODO")
+def extend_episode(ctx: AuthContext, ma_dot: UUID, ket_thuc_du_kien: date, ly_do: str,
+                   session: Session | None = None) -> dict:
+    """Gia hạn đợt: bác sĩ phụ trách đặt `ket_thuc_du_kien` mới (phải sau ngày cũ) + care_events(GIA_HAN).
+    Thuốc có `den_ngay` riêng không tự kéo dài: muốn kéo dài phải duyệt kế hoạch mới."""
+    if not ly_do.strip():
+        raise Invalid("Gia hạn cần lý do.")
+    with _scope(session) as s:
+        ep = _attending_episode(ctx, s, ma_dot)
+        cu = ep.ket_thuc_du_kien
+        if cu is not None and ket_thuc_du_kien <= cu:
+            raise Invalid("Ngày kết thúc dự kiến mới phải sau ngày cũ.")
+        ep.ket_thuc_du_kien = ket_thuc_du_kien
+        record_event(s, "GIA_HAN", ma_dot=ma_dot, nguoi_thuc_hien=ctx.user_id, ly_do=ly_do,
+                     chi_tiet={"ket_thuc_du_kien_cu": cu.isoformat() if cu else None,
+                               "ket_thuc_du_kien_moi": ket_thuc_du_kien.isoformat()})
+        s.flush()
+        return _info(ep)
 
 
-def change_attending_doctor(ctx: AuthContext, ma_dot: UUID, ma_bac_si: UUID):
-    """Đổi bác sĩ phụ trách (ghi DOI_BAC_SI). TODO."""
-    raise NotImplementedError("TODO")
+def end_episode(ctx: AuthContext, ma_dot: UUID, ly_do: str, session: Session | None = None) -> dict:
+    """Kết thúc đợt (bác sĩ phụ trách), một giao dịch: đợt -> da_ket_thuc, đóng mọi hồ sơ còn mở,
+    hủy thông báo CHO_GUI, ghi care_events(KET_THUC_DOT). Không đồng nghĩa dừng thuốc."""
+    from src.modules.cases import service as cases_service  # import muộn: cases đã phụ thuộc care
+
+    if not ly_do.strip():
+        raise Invalid("Kết thúc đợt cần lý do.")
+    with _scope(session) as s:
+        ep = _attending_episode(ctx, s, ma_dot)
+        truoc = ep.trang_thai
+        ep.trang_thai, ep.ket_thuc_luc = "da_ket_thuc", datetime.now(timezone.utc)
+        n_cases = cases_service.close_open_for_episode(s, ma_dot, ly_do, ctx.user_id)
+        n_notif = notifications_service.cancel_pending_for_episode(s, ma_dot)
+        record_event(s, "KET_THUC_DOT", ma_dot=ma_dot, nguoi_thuc_hien=ctx.user_id, ly_do=ly_do,
+                     chi_tiet={"trang_thai_truoc": truoc, "ho_so_da_dong": n_cases, "thong_bao_da_huy": n_notif})
+        s.flush()
+        return _info(ep)
+
+
+def change_attending_doctor(ctx: AuthContext, ma_dot: UUID, ma_bac_si: UUID, session: Session | None = None) -> dict:
+    """Đổi bác sĩ phụ trách: bác sĩ đang phụ trách chuyển cho bác sĩ khác + care_events(DOI_BAC_SI)."""
+    with _scope(session) as s:
+        ep = _attending_episode(ctx, s, ma_dot)
+        if ma_bac_si == ep.ma_bac_si_phu_trach:
+            raise Invalid("Bác sĩ mới trùng bác sĩ hiện tại.")
+        if repo.get_user_role(s, ma_bac_si) != "bac_si":
+            raise Invalid("Người nhận phải là bác sĩ đang hoạt động.")
+        cu = ep.ma_bac_si_phu_trach
+        ep.ma_bac_si_phu_trach = ma_bac_si
+        record_event(s, "DOI_BAC_SI", ma_dot=ma_dot, nguoi_thuc_hien=ctx.user_id,
+                     chi_tiet={"bac_si_cu": str(cu), "bac_si_moi": str(ma_bac_si)})
+        s.flush()
+        return _info(ep)

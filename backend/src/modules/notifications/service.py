@@ -70,6 +70,14 @@ def dispatch_due(session: Session, now: datetime | None = None) -> int:
     return n
 
 
-def cancel_pending(session: Session, khoa_prefix: str):
-    """Hủy nhắc chưa gửi khi kế hoạch đổi (mục hết hiệu lực). TODO."""
-    raise NotImplementedError("TODO")
+def cancel_pending(session: Session, khoa_prefix: str) -> int:
+    """Hủy nhắc chưa gửi (CHO_GUI -> DA_HUY) có khóa chống trùng bắt đầu bằng `khoa_prefix`,
+    ví dụ `nhac:{ma_dot}:{med_key}:` khi mục thuốc hết hiệu lực. Nội bộ, không kiểm quyền. Trả số thông báo đã hủy."""
+    if not khoa_prefix:
+        raise ValueError("khoa_prefix khong duoc rong")
+    return repo.cancel_pending(session, khoa_prefix=khoa_prefix)
+
+
+def cancel_pending_for_episode(session: Session, ma_dot: UUID) -> int:
+    """Hủy mọi thông báo CHO_GUI của đợt (khi kết thúc đợt). Nội bộ."""
+    return repo.cancel_pending(session, ma_dot=ma_dot)

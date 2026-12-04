@@ -37,7 +37,8 @@ def _scope(session: Session | None):
 def _dict(c) -> dict:
     return {"id": c.ma, "ma_dot": c.ma_dot, "loai_viec": c.loai_viec, "uu_tien": c.uu_tien, "trang_thai": c.trang_thai,
             "nguoi_xu_ly_id": c.nguoi_xu_ly_id, "huong_dan_tiep_theo": c.huong_dan_tiep_theo,
-            "quyet_dinh_bac_si": c.quyet_dinh_bac_si, "ket_qua_dong": c.ket_qua_dong}
+            "quyet_dinh_bac_si": c.quyet_dinh_bac_si, "ket_qua_dong": c.ket_qua_dong,
+            "tao_luc": getattr(c, "tao_luc", None)}
 
 
 def _get(s: Session, ma: UUID):
@@ -186,6 +187,32 @@ def close_case(ctx: AuthContext, ma_ho_so: UUID, ket_qua_dong: str, session: Ses
         return _dict(c)
 
 
-def cancel_case(ctx: AuthContext, ma_ho_so: UUID, ly_do: str):
-    """Hủy hồ sơ mở nhầm (DA_HUY). TODO."""
-    raise NotImplementedError("TODO")
+def cancel_case(ctx: AuthContext, ma_ho_so: UUID, ly_do: str, session: Session | None = None) -> dict:
+    """Hủy hồ sơ mở nhầm (-> DA_HUY, cần lý do). Điều dưỡng: hồ sơ CHO_NHAN hoặc hồ sơ mình đang xử lý."""
+    policy.ensure_role(ctx, "dieu_duong")
+    if not ly_do.strip():
+        raise Invalid("Hủy hồ sơ cần lý do.")
+    with _scope(session) as s:
+        c = _get(s, ma_ho_so)
+        if c.trang_thai in ("HOAN_TAT", "DA_HUY"):
+            raise Conflict("Hồ sơ đã đóng hoặc đã hủy.")
+        if c.trang_thai != "CHO_NHAN":
+            _assigned_nurse(ctx, c)
+        before = c.trang_thai
+        c.trang_thai, c.dong_luc = "DA_HUY", datetime.now(timezone.utc)
+        record_event(s, "HUY_HO_SO", ma_dot=c.ma_dot, ma_ho_so=c.ma, nguoi_thuc_hien=ctx.user_id, ly_do=ly_do,
+                     chi_tiet={"trang_thai_truoc": before})
+        s.flush()
+        return _dict(c)
+
+
+def close_open_for_episode(session: Session, ma_dot: UUID, ly_do: str, actor: UUID | None = None) -> int:
+    """Nội bộ (kết thúc đợt): đóng mọi hồ sơ còn mở của đợt (HOAN_TAT, có ket_qua_dong). Trả số hồ sơ đã đóng."""
+    ket_qua = f"Đóng do kết thúc đợt: {ly_do}"
+    n = 0
+    for c in repo.list_open_for_episode(session, ma_dot):
+        c.trang_thai, c.ket_qua_dong, c.dong_luc = "HOAN_TAT", ket_qua, datetime.now(timezone.utc)
+        record_event(session, "DONG_HO_SO", ma_dot=ma_dot, ma_ho_so=c.ma, nguoi_thuc_hien=actor, ly_do=ket_qua)
+        n += 1
+    session.flush()
+    return n

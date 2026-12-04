@@ -48,3 +48,47 @@ def test_plan_threshold_override_used(monkeypatch):
     setup(monkeypatch, plan)
     out = service.screen_observation(None, ma_observation=OBS, ma_dot=DOT, ma_ke_hoach=None, du_lieu={"pef": v(260)})
     assert out["ket_qua"] == "DO"
+
+
+# ---- rescreen ----
+import pytest  # noqa: E402
+
+from src.core.errors import Forbidden, NotFound  # noqa: E402
+from src.core.security import AuthContext  # noqa: E402
+
+DOC = uuid4()
+
+
+def _setup_rescreen(monkeypatch, prev_ket_qua, du_lieu):
+    rows, opened = setup(monkeypatch)
+    prev = SimpleNamespace(ma=uuid4(), ket_qua=prev_ket_qua)
+    monkeypatch.setattr(repo, "get_latest_for_observation", lambda s, o: prev if o == OBS else None)
+    monkeypatch.setattr(repo, "observation_scope",
+                        lambda s, o: {"ma": OBS, "ma_dot": DOT, "ma_ke_hoach": None, "du_lieu": du_lieu} if o == OBS else None)
+    monkeypatch.setattr(repo, "next_round", lambda s, o: 1)
+    monkeypatch.setattr(service.care_service, "get_episode_info",
+                        lambda s, d: {"ma": DOT, "ma_benh_nhan": uuid4(), "ma_bac_si_phu_trach": DOC})
+    return rows, opened
+
+
+def test_rescreen_adds_round_and_opens_case_when_changed(monkeypatch):
+    rows, opened = _setup_rescreen(monkeypatch, "XANH", {"tim_moi": v(True)})
+    out = service.rescreen(AuthContext(user_id=uuid4(), role="dieu_duong"), OBS, session=None)
+    assert out["ket_qua"] == "DO" and rows[0].lan_danh_gia == 1 and len(opened) == 1
+
+
+def test_rescreen_same_result_opens_no_new_case(monkeypatch):
+    rows, opened = _setup_rescreen(monkeypatch, "DO", {"tim_moi": v(True)})
+    service.rescreen(AuthContext(user_id=DOC, role="bac_si"), OBS, session=None)
+    assert len(rows) == 1 and opened == []
+
+
+def test_rescreen_permissions(monkeypatch):
+    rows, _ = _setup_rescreen(monkeypatch, "XANH", {"tim_moi": v(True)})
+    for bad in (AuthContext(user_id=uuid4(), role="benh_nhan"), AuthContext(user_id=uuid4(), role="bac_si"),
+                AuthContext(user_id=uuid4(), role="quan_tri_vien")):
+        with pytest.raises(Forbidden):
+            service.rescreen(bad, OBS, session=None)
+    with pytest.raises(NotFound):
+        service.rescreen(AuthContext(user_id=uuid4(), role="dieu_duong"), uuid4(), session=None)
+    assert rows == []

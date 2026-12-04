@@ -8,7 +8,7 @@ from sqlalchemy.orm import Session
 from src.core.db import get_db
 from src.core.security import AuthContext, get_ctx
 from src.modules.cases import service
-from src.modules.cases.schemas import CloseIn, DecisionIn, EscalateIn, OpenCaseIn
+from src.modules.cases.schemas import CancelIn, CloseIn, DecisionIn, EscalateIn, OpenCaseIn
 
 router = APIRouter(prefix="/cases", tags=["cases"])
 
@@ -56,5 +56,12 @@ def decide(ma: UUID, body: DecisionIn, ctx: AuthContext = Depends(get_ctx), db: 
 @router.post("/{ma}/close")
 def close(ma: UUID, body: CloseIn, ctx: AuthContext = Depends(get_ctx), db: Session = Depends(get_db)):
     out = service.close_case(ctx, ma, body.ket_qua_dong, db)
+    db.commit()
+    return out
+
+
+@router.post("/{ma}/cancel")
+def cancel(ma: UUID, body: CancelIn, ctx: AuthContext = Depends(get_ctx), db: Session = Depends(get_db)):
+    out = service.cancel_case(ctx, ma, body.ly_do, db)
     db.commit()
     return out

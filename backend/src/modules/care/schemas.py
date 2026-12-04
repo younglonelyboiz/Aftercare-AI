@@ -124,3 +124,16 @@ class PlanOut(BaseModel):
     trang_thai: str
     noi_dung: dict[str, Any]
     duyet_luc: datetime | None = None
+
+
+class ExtendIn(BaseModel):
+    ket_thuc_du_kien: date
+    ly_do: str
+
+
+class EndIn(BaseModel):
+    ly_do: str
+
+
+class ChangeDoctorIn(BaseModel):
+    ma_bac_si: UUID
