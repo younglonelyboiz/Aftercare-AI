@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { mockBackend } from './mockBackend.js';
 
 const SCREENSHOT_DIR = '../docs/design-handoff/screenshots';
 
@@ -21,7 +22,6 @@ async function setupAg011Portal(page) {
   ];
 
   const carePlan = {
-    patient_id: 'BN001',
     personal_best_pef: 500,
     items: [
       { id: 'cp-1', item_type: 'CONTROLLER_MED', title: 'Symbicort 160/4.5mcg', dosage: '1 nhát x 2 lần/ngày', instructions: 'Súc miệng sau khi xịt', schedule_times: ['07:00', '19:00'] },
@@ -34,52 +34,13 @@ async function setupAg011Portal(page) {
       id: 'rem-1',
       title: 'Đến giờ xịt Symbicort buổi tối',
       message_content: 'Hãy hít 1 nhát duy trì và súc miệng sạch sau khi dùng.',
-      scheduled_time: '19:00',
       status: 'PENDING',
       is_overdue: false,
       reminder_type: 'MEDICATION',
     },
   ];
 
-  await page.addInitScript(() => {
-    localStorage.setItem('aftercare_token', 'mock-jwt-token');
-  });
-
-  await page.route('**/api/v1/auth/me', async (route) => {
-    await route.fulfill({ json: { id: 1, username: 'bn001', full_name: 'Nguyễn Văn An', role: 'patient', patient_id: 'BN001' } });
-  });
-
-  await page.route('**/api/v1/patients/*', async (route) => {
-    const url = route.request().url();
-    if (url.endsWith('/patients/') || url.endsWith('/patients')) {
-      return route.fulfill({ json: [{ patient_id: 'BN001', full_name: 'Nguyễn Văn An', personal_best_pef: 500 }] });
-    }
-    return route.fulfill({
-      json: {
-        patient_info: { patient_id: 'BN001', full_name: 'Nguyễn Văn An', age: 58, gender: 'Nam', discharge_date: '2026-10-01' },
-        clinical_status: { personal_best_pef: 500, baseline_spo2: 98, asthma_severity: 'Hen nhẹ - vừa (GINA Bậc 2)', diagnosis: 'Hen phế quản ngoại trú' },
-        current_medications: { controller_med: 'Symbicort 160/4.5mcg', reliever_med: 'Ventolin HFA 100mcg' },
-        follow_up: { next_appointment: '18/11/2026', doctor_in_charge: 'BS. Trần Minh Khoa', hospital: 'Bệnh viện Phổi Trung ương' },
-        action_plan_rules: { green_zone: 'Duy trì thuốc hằng ngày', yellow_zone: 'Dùng thuốc cắt cơn', red_zone: 'Gọi 115 ngay' },
-      },
-    });
-  });
-
-  await page.route('**/api/v1/care-tracker/care-plans/**', async (route) => route.fulfill({ json: carePlan }));
-  await page.route('**/api/v1/care-tracker/checkin/**', async (route) => {
-    if (route.request().url().includes('/checkin/history/')) return route.fulfill({ json: history });
-    return route.fulfill({ json: { id: 'ok' } });
-  });
-  await page.route('**/api/v1/care-tracker/reminders/active/**', async (route) => route.fulfill({ json: reminders }));
-  await page.route('**/api/v1/chat/conversations*', async (route) => route.fulfill({ json: [] }));
-  await page.route('**/api/v1/screener/evaluate', async (route) => {
-    const pef = Number(route.request().postDataJSON()?.pef_value ?? 450);
-    await route.fulfill({
-      json: pef < 400
-        ? { safety_status: 'YELLOW_ZONE', risk_score: 2, matched_reasons: ['PEF 67% mức tốt nhất'], action_instructions: 'Dùng thuốc cắt cơn.' }
-        : { safety_status: 'GREEN_ZONE', risk_score: 0, matched_reasons: ['Chỉ số an toàn'], action_instructions: 'Tiếp tục duy trì.' },
-    });
-  });
+  return mockBackend(page, { history, carePlan, reminders });
 }
 
 test.describe('Patient Portal Cleanup & URL Sync (AG-011)', () => {

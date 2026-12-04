@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { mockBackend } from './mockBackend.js';
 
 function getVnDateOffset(daysAgo = 0) {
   const now = new Date(Date.now() - daysAgo * 86400000);
@@ -10,155 +11,8 @@ function getVnDateOffset(daysAgo = 0) {
   }).format(now);
 }
 
-async function setupMockPortal(
-  page,
-  { history = [], carePlan = undefined, reminders = undefined, onPostCheckin = null } = {}
-) {
-  const resolvedCarePlan =
-    carePlan === undefined
-      ? {
-          patient_id: 'BN001',
-          personal_best_pef: 500,
-          items: [
-            {
-              id: 'cp-1',
-              item_type: 'CONTROLLER_MED',
-              title: 'Symbicort 160/4.5mcg',
-              dosage: '1 nhát x 2 lần/ngày',
-              instructions: 'Súc miệng sạch sau khi xịt thuốc',
-              schedule_times: ['07:00', '19:00'],
-            },
-            {
-              id: 'cp-2',
-              item_type: 'PEF_MEASURE',
-              title: 'Đo lưu lượng đỉnh (PEF) buổi sáng',
-              dosage: 'Trước khi dùng thuốc',
-              instructions: 'Thổi mạnh 3 lần, chọn mức cao nhất',
-              schedule_times: ['07:30'],
-            },
-          ],
-        }
-      : carePlan;
-
-  const resolvedReminders =
-    reminders === undefined
-      ? [
-          {
-            id: 'rem-1',
-            title: 'Đến giờ xịt Symbicort buổi sáng',
-            message_content: 'Hãy hít 1 nhát duy trì và súc miệng sạch sau khi dùng.',
-            scheduled_time: '07:00',
-            status: 'PENDING',
-            is_overdue: false,
-            reminder_type: 'MEDICATION',
-          },
-        ]
-      : reminders;
-
-  await page.addInitScript(() => {
-    localStorage.setItem('aftercare_token', 'mock-jwt-token');
-  });
-
-  await page.route('**/api/v1/auth/me', async (route) => {
-    await route.fulfill({
-      json: { id: 1, username: 'bn001', full_name: 'Nguyễn Văn An', role: 'patient', patient_id: 'BN001' },
-    });
-  });
-
-  await page.route('**/api/v1/patients/*', async (route) => {
-    const url = route.request().url();
-    if (url.endsWith('/patients/') || url.endsWith('/patients')) {
-      return route.fulfill({
-        json: [{ patient_id: 'BN001', full_name: 'Nguyễn Văn An', personal_best_pef: 500 }],
-      });
-    }
-    return route.fulfill({
-      json: {
-        patient_info: {
-          patient_id: 'BN001',
-          full_name: 'Nguyễn Văn An',
-          age: 58,
-          gender: 'Nam',
-          discharge_date: '2026-10-01',
-        },
-        clinical_status: {
-          personal_best_pef: 500,
-          baseline_spo2: 98,
-          asthma_severity: 'Hen nhẹ - vừa (GINA Bậc 2)',
-          diagnosis: 'Hen phế quản ngoại trú',
-        },
-        current_medications: {
-          controller_med: 'Symbicort 160/4.5mcg',
-          reliever_med: 'Ventolin HFA 100mcg',
-        },
-        follow_up: {
-          next_appointment: '18/11/2026',
-          doctor_in_charge: 'BS. Trần Minh Khoa',
-          hospital: 'Bệnh viện Phổi Trung ương',
-        },
-        action_plan_rules: {
-          green_zone: 'Duy trì thuốc hằng ngày',
-          yellow_zone: 'Dùng thuốc cắt cơn và theo dõi 20 phút',
-          red_zone: 'Xịt cắt cơn khẩn cấp và gọi 115',
-        },
-      },
-    });
-  });
-
-  await page.route('**/api/v1/care-tracker/care-plans/**', async (route) => {
-    if (resolvedCarePlan === null) {
-      return route.fulfill({ status: 404, json: { detail: 'Chưa thiết lập kế hoạch' } });
-    }
-    return route.fulfill({ json: resolvedCarePlan });
-  });
-
-  await page.route('**/api/v1/care-tracker/checkin/**', async (route) => {
-    const url = route.request().url();
-    if (url.includes('/checkin/history/')) {
-      return route.fulfill({ json: history });
-    }
-    if (route.request().method() === 'POST') {
-      const body = route.request().postDataJSON();
-      if (onPostCheckin) onPostCheckin(body);
-      return route.fulfill({
-        json: {
-          id: 'checkin-new',
-          patient_id: 'BN001',
-          pef_value: body.pef_value,
-          spo2_value: body.spo2_value,
-          action_zone: 'GREEN',
-        },
-      });
-    }
-    return route.continue();
-  });
-
-  await page.route('**/api/v1/care-tracker/reminders/active/**', async (route) => {
-    return route.fulfill({ json: resolvedReminders });
-  });
-
-  await page.route('**/api/v1/care-tracker/reminders/*/ack', async (route) => {
-    return route.fulfill({ json: { status: 'ACKNOWLEDGED' } });
-  });
-
-  await page.route('**/api/v1/care-tracker/reminders/*/snooze', async (route) => {
-    return route.fulfill({ json: { status: 'SNOOZED' } });
-  });
-
-  await page.route('**/api/v1/chat/conversations*', async (route) => {
-    return route.fulfill({ json: [] });
-  });
-
-  await page.route('**/api/v1/screener/evaluate', async (route) => {
-    return route.fulfill({
-      json: {
-        safety_status: 'GREEN_ZONE',
-        risk_score: 0,
-        matched_reasons: ['Chỉ số an toàn bình thường.'],
-        action_instructions: 'Tiếp tục duy trì phác đồ.',
-      },
-    });
-  });
+async function setupMockPortal(page, { history = [], carePlan = undefined, reminders = undefined, onPostCheckin = null } = {}) {
+  return mockBackend(page, { history, carePlan, reminders, onCheckin: onPostCheckin });
 }
 
 test.describe('Patient Portal 4-Tab Architecture (AG-008)', () => {
@@ -205,7 +59,7 @@ test.describe('Patient Portal 4-Tab Architecture (AG-008)', () => {
     // Consistent saved metrics (PEF + SpO2 + timestamp from yesterday) and follow-up date
     await expect(overview).toContainText('460');
     await expect(overview).toContainText('98%');
-    await expect(overview).toContainText('18/11/2026');
+    await expect(overview).toContainText('01/12/2026'); // ngày tái khám = ket_thuc_du_kien của đợt
   });
 
   test('tabs_route_actions_to_owned_content', async ({ page }) => {
@@ -327,7 +181,7 @@ test.describe('Patient Portal 4-Tab Architecture (AG-008)', () => {
       await page.locator('.pw-sidebar').getByRole('button', { name: tabLabel, exact: true }).click();
       await expect(page.locator('.pw-priority-zone.red')).toHaveCount(0);
       await expect(page.locator('.pw-overdue-strip')).toBeVisible();
-      await expect(page.locator('.pw-overdue-strip')).toContainText('Đã quá giờ xịt Symbicort sáng');
+      await expect(page.locator('.pw-overdue-strip')).toContainText('Nhắc uống thuốc'); // adapter dựng tiêu đề cố định từ notifications.loai (không có title riêng)
     }
 
     // Full reminder card with ACK/SNOOZE is in Plan tab

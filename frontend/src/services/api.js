@@ -222,7 +222,7 @@ export const getPatientDetail = async patientId => {
       controller_med: medsOf(plan).filter(m => m.cach_dung === 'theo_lich').map(describe).join('; ') || null,
       reliever_med: medsOf(plan).filter(m => m.cach_dung === 'khi_can').map(describe).join('; ') || null,
     },
-    follow_up: { next_appointment: ep?.ket_thuc_du_kien || null, hospital: null, doctor_in_charge: null },
+    follow_up: { next_appointment: ep?.ket_thuc_du_kien ? ep.ket_thuc_du_kien.split('-').reverse().join('/') : null, hospital: null, doctor_in_charge: null },
     action_plan_rules: { green_zone: guide.xanh || null, yellow_zone: guide.vang || null, red_zone: guide.do || null },
   };
 };
@@ -435,7 +435,7 @@ export const getActiveReminders = async patientId => {
         reminder_type: n.loai === 'nhac_thuoc' ? 'MEDICATION' : 'PEF_MEASURE',
         title: n.loai === 'nhac_thuoc' ? 'Nhắc uống thuốc' : 'Nhắc đo PEF và theo dõi',
         message_content: n.noi_dung,
-        scheduled_time: n.du_kien_gui,
+        scheduled_time: n.du_kien_gui ? vnTimeFmt.format(new Date(n.du_kien_gui)) : null, // HH:MM giờ VN
         status: overdue ? 'OVERDUE' : 'PENDING',
         is_overdue: overdue,
       };
