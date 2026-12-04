@@ -1,5 +1,8 @@
-"""FastAPI app: gắn router các module."""
+"""FastAPI app: gắn router các module, chạy scheduler W01-W04 trong lifespan."""
 from __future__ import annotations
+
+import logging
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -16,9 +19,27 @@ from src.modules.observation.router import router as observation_router
 from src.modules.screening.router import router as screening_router
 
 
+log = logging.getLogger(__name__)
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    sched = None
+    if get_settings().SCHEDULER_ENABLED:
+        try:
+            from src.workers.scheduler import build_scheduler
+            sched = build_scheduler()
+            sched.start()
+        except Exception as exc:  # thiếu apscheduler / lỗi cấu hình: API vẫn chạy
+            log.warning("Không khởi động được scheduler: %s", exc)
+    yield
+    if sched is not None:
+        sched.shutdown(wait=False)
+
+
 def create_app() -> FastAPI:
     settings = get_settings()
-    app = FastAPI(title=settings.PROJECT_NAME)
+    app = FastAPI(title=settings.PROJECT_NAME, lifespan=lifespan)
     register_exception_handlers(app)
     app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origins, allow_credentials=True,
                        allow_methods=["*"], allow_headers=["*"])

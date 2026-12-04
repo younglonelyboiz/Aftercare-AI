@@ -22,10 +22,12 @@ def _wrap(fn: Callable) -> Callable[[], None]:
 
 
 def build_scheduler():
-    """TODO: cần `apscheduler` (chưa trong môi trường); import lười để module vẫn import được."""
+    """Import lười để module vẫn import được khi thiếu apscheduler. Job chạy ngay một lần lúc khởi động (W01, W03)."""
     from apscheduler.schedulers.background import BackgroundScheduler
 
     sched = BackgroundScheduler(timezone="Asia/Ho_Chi_Minh")
     for name, (fn, cron) in JOBS.items():
         sched.add_job(_wrap(fn), "cron", id=name, **cron)
+    for name in ("W01_reminder", "W03_screening_backfill"):
+        sched.add_job(_wrap(JOBS[name][0]), id=f"{name}_boot")  # không đợi tới mốc cron đầu tiên
     return sched

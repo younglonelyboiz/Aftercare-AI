@@ -38,6 +38,7 @@ class Settings(BaseSettings):
     JWT_ALGORITHM: str = "HS256"
     SESSION_HOURS: int = 8
     COOKIE_SECURE: bool = False
+    SCHEDULER_ENABLED: bool = True  # chạy W01-W04 trong tiến trình API (tắt khi chạy nhiều worker uvicorn)
     DEMO_MODE: bool = True  # bật /auth/demo-accounts và /auth/demo-login (tắt khi triển khai thật)
 
     # LLM
