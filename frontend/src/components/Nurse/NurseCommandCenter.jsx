@@ -21,6 +21,7 @@ import LiveAlertBanner from './LiveAlertBanner';
 import TicketResolveModal from './TicketResolveModal';
 import NotificationToast from '../Common/NotificationToast';
 import { medicalAudioAlert } from '../../utils/audioAlert';
+import './nurse.css';
 
 // Danh mục nhãn cảnh báo sinh từ Chatbot (W07-T5.1)
 const CHATBOT_ALERT_TYPES = new Set([
@@ -60,8 +61,6 @@ export default function NurseCommandCenter({ patients = [], selectedPatientId, o
   const closeToast = () => {
     setToast((prev) => ({ ...prev, show: false }));
   };
-
-
 
   // Map tên bệnh nhân theo ID
   const patientNameMap = React.useMemo(() => {
@@ -219,15 +218,14 @@ export default function NurseCommandCenter({ patients = [], selectedPatientId, o
     fetchOverview();
   }, []);
 
-
   const selectedPatientName = patientNameMap[selectedPid] || selectedPid;
 
   return (
     <div className="nurse-command-center">
-      {/* 0. Toast Notification UI chuyên nghiệp thay thế window.alert */}
+      {/* Toast Notification UI */}
       <NotificationToast toast={toast} onClose={closeToast} />
 
-      {/* 0. Live Escalation Alert Banner (W06 Real-Time Siren & Flash) */}
+      {/* Vùng 1 (Trên cùng): Banner hồ sơ đang cần xử lý */}
       <LiveAlertBanner
         tickets={tickets}
         onAcknowledge={handleAcknowledgeTicket}
@@ -236,66 +234,33 @@ export default function NurseCommandCenter({ patients = [], selectedPatientId, o
         onToggleMute={handleToggleMute}
       />
 
-      {/* 1. Header & Triage Stats */}
-      <div className="nurse-header">
-        <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 4 }}>
-            <span
-              style={{
-                width: 32,
-                height: 32,
-                borderRadius: '8px',
-                backgroundColor: 'var(--primary-subtle)',
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: 'var(--primary)'
-              }}
-            >
-              <Activity size={18} />
-            </span>
-            <h2 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 600, color: '#0f172a' }}>
-              Trung Tâm Điều Dưỡng Giám Sát Sau Xuất Viện (Asthma Care)
-            </h2>
+      {/* Thanh tiêu đề cổng điều dưỡng */}
+      <section className="nurse-header" aria-label="Tổng quan điều dưỡng">
+        <div className="nurse-header-title-row">
+          <span className="nurse-header-icon" aria-hidden="true">
+            <Activity size={18} />
+          </span>
+          <div>
+            <h2>Trung tâm điều dưỡng theo dõi sau xuất viện</h2>
+            <p>Phân loại mức độ ưu tiên theo phác đồ GINA và tiếp nhận cảnh báo lâm sàng.</p>
           </div>
-          <p style={{ margin: 0, fontSize: '0.85rem', color: '#64748b' }}>
-            Phân loại mức độ ưu tiên theo chuẩn GINA & Tự động phát hiện ca nguy kịch tức thời (Escalation Engine W06)
-          </p>
         </div>
 
-
-        <div style={{ display: 'flex', gap: 8 }}>
-
-          <button className="btn-refresh" onClick={fetchOverview} disabled={loading}>
-            <RefreshCw size={14} className={loading ? 'spin' : ''} style={{ marginRight: 6, verticalAlign: 'middle' }} />
-            Làm mới dữ liệu
-          </button>
-        </div>
-      </div>
-
+        <button type="button" className="btn-refresh" onClick={fetchOverview} disabled={loading}>
+          <RefreshCw size={14} className={loading ? 'spin' : ''} aria-hidden="true" />
+          <span>Làm mới dữ liệu</span>
+        </button>
+      </section>
 
       <div className="nurse-layout-grid">
-        {/* CỘT TRÁI: DANH SÁCH BỆNH NHÂN THEO ĐỘ ƯU TIÊN */}
-        <div className="nurse-patient-list-card">
-          <div className="card-header" style={{ marginBottom: 12 }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 600, color: '#0f172a' }}>
-                Danh Sách Bệnh Nhân ({patientsOverview.length})
-              </h3>
-              <span
-                style={{
-                  fontSize: '0.72rem',
-                  fontWeight: 500,
-                  backgroundColor: '#f1f5f9',
-                  color: '#475569',
-                  padding: '2px 8px',
-                  borderRadius: 4
-                }}
-              >
-                Ưu tiên Triage
-              </span>
+        {/* Vùng 2 (Trái): Danh sách bệnh nhân theo độ ưu tiên */}
+        <section className="nurse-patient-list-card" aria-label="Danh sách bệnh nhân">
+          <div className="nurse-list-header">
+            <div className="nurse-list-title-row">
+              <h3>Danh sách bệnh nhân ({patientsOverview.length})</h3>
+              <span className="nurse-triage-pill">Ưu tiên phân tầng</span>
             </div>
-            <span className="sort-hint">Sắp xếp tự động: Cấp cứu ➔ Cảnh báo ➔ Ổn định</span>
+            <span className="sort-hint">Thứ tự: Cấp cứu · Cảnh báo · Ổn định</span>
           </div>
 
           <div className="patient-cards-scroll">
@@ -307,27 +272,27 @@ export default function NurseCommandCenter({ patients = [], selectedPatientId, o
               const chatTicket = patientTickets.find((t) => isChatbotTicket(t));
 
               return (
-                <div
+                <button
+                  type="button"
                   key={item.patient_id}
+                  aria-pressed={isSelected}
                   className={`nurse-p-card zone-border-${zone.toLowerCase()} ${isSelected ? 'active' : ''}`}
                   onClick={() => handleSelectPatient(item.patient_id)}
                 >
                   <div className="p-card-top">
-                    <div>
-                      <div style={{ fontWeight: 600, fontSize: '0.92rem', color: '#0f172a' }}>
-                        {nameDisplay}
-                      </div>
-                      <span className="p-card-id" style={{ fontSize: '0.76rem', color: '#64748b' }}>
-                        {codeMap[item.patient_id] || item.patient_id}
-                      </span>
+                    <div className="p-card-name-group">
+                      <div className="p-card-name">{nameDisplay}</div>
+                      <span className="p-card-id">{codeMap[item.patient_id] || item.patient_id}</span>
                     </div>
 
                     <span className={`zone-chip zone-${zone.toLowerCase()}`}>
-                      <span className={`status-circle status-${zone.toLowerCase()}`} style={{ marginRight: 4 }}></span>
-                      {zone === 'RED' && 'Cấp cứu'}
-                      {zone === 'YELLOW' && 'Cảnh báo'}
-                      {zone === 'GREEN' && 'Ổn định'}
-                      {zone === 'UNKNOWN' && 'Chưa đo'}
+                      <span className={`status-circle status-${zone.toLowerCase()}`} aria-hidden="true" />
+                      <span>
+                        {zone === 'RED' && 'Cấp cứu'}
+                        {zone === 'YELLOW' && 'Cảnh báo'}
+                        {zone === 'GREEN' && 'Ổn định'}
+                        {zone === 'UNKNOWN' && 'Chưa đo'}
+                      </span>
                     </span>
                   </div>
 
@@ -342,96 +307,75 @@ export default function NurseCommandCenter({ patients = [], selectedPatientId, o
 
                     <div className="stat-col">
                       <span className="lbl">SpO2</span>
-                      <strong className="val" style={{ color: (item.latest_checkin?.spo2_value && item.latest_checkin.spo2_value < 92) ? '#dc2626' : 'inherit' }}>
+                      <strong className={`val ${(item.latest_checkin?.spo2_value && item.latest_checkin.spo2_value < 92) ? 'is-low' : ''}`}>
                         {item.latest_checkin?.spo2_value ? `${item.latest_checkin.spo2_value}%` : '---'}
                       </strong>
-                      <small className="sub">{item.latest_checkin?.spo2_value ? (item.latest_checkin.spo2_value < 92 ? 'Thiếu oxy' : 'Bình thường') : 'Chưa đo'}</small>
+                      <small className="sub">
+                        {item.latest_checkin?.spo2_value ? (item.latest_checkin.spo2_value < 92 ? 'Thiếu oxy' : 'Bình thường') : 'Chưa đo'}
+                      </small>
                     </div>
 
                     <div className="stat-col">
                       <span className="lbl">Tuân thủ 7 ngày</span>
-                      <strong className="val text-primary">{item.adherence_rate_7d}%</strong>
+                      <strong className="val is-primary">{item.adherence_rate_7d}%</strong>
                       <div className="adherence-bar-bg">
-                        <div className="adherence-bar-fill" style={{ width: `${item.adherence_rate_7d}%` }}></div>
+                        <div className="adherence-bar-fill" style={{ width: `${item.adherence_rate_7d}%` }} />
                       </div>
                     </div>
                   </div>
 
                   {chatTicket && (
-                    <div
-                      className="chatbot-alert-badge"
-                      style={{
-                        marginTop: 8,
-                        padding: '6px 8px',
-                        borderRadius: 6,
-                        backgroundColor: chatTicket.priority === 'P0_CRITICAL' ? '#fef2f2' : '#fffbeb',
-                        border: chatTicket.priority === 'P0_CRITICAL' ? '1px solid #fecaca' : '1px solid #fde68a',
-                        fontSize: '0.74rem',
-                        color: chatTicket.priority === 'P0_CRITICAL' ? '#991b1b' : '#92400e',
-                        fontWeight: 600,
-                      }}
-                    >
+                    <div className={`chatbot-alert-badge ${chatTicket.priority === 'P0_CRITICAL' ? 'is-critical' : ''}`}>
                       <span>Nguồn: Chatbot ({chatTicket.priority})</span> — <span>{chatTicket.trigger_reason}</span>
                     </div>
                   )}
 
                   {item.has_overdue_reminders && (
-                    <div
-                      style={{
-                        marginTop: 10,
-                        paddingTop: 8,
-                        borderTop: '1px dashed #fcd34d',
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: 6,
-                        fontSize: '0.74rem',
-                        color: '#b45309',
-                        fontWeight: 500
-                      }}
-                    >
-                      <Clock size={12} /> Có lịch xịt thuốc / đo PEF chưa xác nhận
+                    <div className="overdue-reminder-note">
+                      <Clock size={12} aria-hidden="true" />
+                      <span>Có lịch xịt thuốc / đo PEF chưa xác nhận</span>
                     </div>
                   )}
-                </div>
+                </button>
               );
             })}
           </div>
-        </div>
+        </section>
 
-        {/* CỘT PHẢI: CHI TIẾT LÂM SÀNG & CẤU HÌNH PHÁC ĐỒ */}
-        <div className="nurse-detail-panel">
+        {/* Vùng 3 (Giữa): Chi tiết bệnh nhân và phác đồ chỉ đọc */}
+        <section className="nurse-detail-panel" aria-label="Chi tiết bệnh nhân">
           {selectedPlan ? (
             <div>
               <div className="detail-top-bar">
                 <div>
-                  <h3 style={{ margin: 0, fontSize: '1.2rem', color: '#0f172a', fontWeight: 600 }}>
-                    Hồ Sơ Giám Sát: <span style={{ color: '#0284c7' }}>{selectedPatientName}</span>
+                  <h3 className="detail-patient-title">
+                    Hồ sơ giám sát: <span>{selectedPatientName}</span>
                   </h3>
-                  <span style={{ fontSize: '0.8rem', color: '#64748b' }}>
-                    Mã hồ sơ: <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 600, color: '#334155' }}>{selectedPid}</span> • Phác đồ theo chuẩn GINA 2024
+                  <span className="detail-patient-meta">
+                    Mã hồ sơ: <code>{selectedPid}</code> • Phác đồ theo chuẩn GINA 2024
                   </span>
                 </div>
                 <span className="tag-best">
-                  Personal Best PEF: <strong>{selectedPlan.personal_best_pef} L/phút</strong>
+                  PEF tốt nhất: <strong>{selectedPlan.personal_best_pef} L/phút</strong>
                 </span>
               </div>
 
               {/* Biểu đồ xu hướng PEF 14 ngày */}
               <div className="trend-box">
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-                  <h4 style={{ margin: 0, display: 'flex', alignItems: 'center', gap: 6, fontSize: '0.92rem', color: '#1e293b' }}>
-                    <TrendingUp size={16} color="var(--primary)" />
-                    Biến Thiên Lưu Lượng Đỉnh PEF (14 Ngày Gần Nhất)
+                <div className="trend-header-row">
+                  <h4>
+                    <TrendingUp size={16} className="trend-header-icon" aria-hidden="true" />
+                    <span>Biến thiên lưu lượng đỉnh PEF (14 ngày gần nhất)</span>
                   </h4>
-                  <div style={{ display: 'flex', gap: 12, fontSize: '0.72rem', color: '#64748b' }}>
-                    <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-                      <span style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: '#10b981' }}></span> &ge; 80% (Xanh)
+                  <div className="trend-legend-row">
+                    <span className="trend-legend-item">
+                      <span className="trend-dot green" aria-hidden="true" /> ≥ 80% (Xanh)
                     </span>
-                    <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-                      <span style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: '#f59e0b' }}></span> 60-80% (Vàng)
+                    <span className="trend-legend-item">
+                      <span className="trend-dot yellow" aria-hidden="true" /> 60–80% (Vàng)
                     </span>
-                    <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-                      <span style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: '#ef4444' }}></span> &lt; 60% (Đỏ)
+                    <span className="trend-legend-item">
+                      <span className="trend-dot red" aria-hidden="true" /> &lt; 60% (Đỏ)
                     </span>
                   </div>
                 </div>
@@ -441,74 +385,72 @@ export default function NurseCommandCenter({ patients = [], selectedPatientId, o
                     {patientHistory.map((h, i) => {
                       const ratio = Math.min(100, Math.round((h.pef_value / (selectedPlan.personal_best_pef || 500)) * 100));
                       return (
-                        <div key={i} className="trend-bar-wrapper" title={`${h.date}: ${h.pef_value} L/min (${ratio}% chuẩn)`}>
+                        <div key={i} className="trend-bar-wrapper" title={`${h.date}: ${h.pef_value} L/phút (${ratio}% chuẩn)`}>
                           <div className="trend-bar-val">{h.pef_value}</div>
                           <div
                             className={`trend-bar-fill bar-zone-${(h.action_zone || 'green').toLowerCase()}`}
                             style={{ height: `${ratio}%` }}
-                          ></div>
+                          />
                           <div className="trend-bar-date">{h.date ? h.date.slice(5) : ''}</div>
                         </div>
                       );
                     })}
                   </div>
                 ) : (
-                  <div style={{ padding: '30px 20px', textAlign: 'center', color: '#94a3b8', fontSize: '0.85rem' }}>
+                  <div className="trend-empty">
                     Bệnh nhân chưa có dữ liệu đo PEF trong 14 ngày qua.
                   </div>
                 )}
               </div>
 
               {/* Kế hoạch (chỉ đọc): ngưỡng do bác sĩ chốt lúc xuất viện */}
-              <div className="care-plan-edit-form">
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
-                  <Settings size={15} color="var(--primary)" />
-                  <h4 style={{ margin: 0, fontSize: '0.98rem', fontWeight: 600, color: '#0f172a' }}>
-                    Ngưỡng & kế hoạch (bác sĩ chốt lúc xuất viện)
-                  </h4>
+              <div className="care-plan-readonly">
+                <div className="plan-section-heading">
+                  <Settings size={15} className="trend-header-icon" aria-hidden="true" />
+                  <h4>Ngưỡng và kế hoạch (bác sĩ chốt lúc xuất viện)</h4>
                 </div>
                 {selectedPlan.personal_best_pef ? (
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, fontSize: '0.82rem' }}>
+                  <div className="plan-thresholds-row">
                     <span>PEF nền: <strong>{selectedPlan.personal_best_pef} L/phút</strong></span>
-                    <span style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', color: '#166534', padding: '2px 8px', borderRadius: 4 }}>
+                    <span className="threshold-pill green">
                       Xanh ≥ {selectedPlan.pef_yellow_pct}%: ≥ {Math.round(selectedPlan.personal_best_pef * selectedPlan.pef_yellow_pct / 100)} L/phút
                     </span>
-                    <span style={{ background: '#fef2f2', border: '1px solid #fecaca', color: '#991b1b', padding: '2px 8px', borderRadius: 4 }}>
+                    <span className="threshold-pill red">
                       Đỏ &lt; {selectedPlan.pef_red_pct}%: &lt; {Math.round(selectedPlan.personal_best_pef * selectedPlan.pef_red_pct / 100)} L/phút
                     </span>
                   </div>
                 ) : (
-                  <p style={{ fontSize: '0.85rem', color: '#64748b' }}>Chưa có PEF nền: sàng lọc dựa trên triệu chứng và SpO2.</p>
+                  <p className="plan-muted-note">Chưa có PEF nền: sàng lọc dựa trên triệu chứng và SpO2.</p>
                 )}
                 {selectedPlan.doctor_notes && (
-                  <p style={{ fontSize: '0.85rem', color: '#334155', whiteSpace: 'pre-line', marginTop: 10 }}>{selectedPlan.doctor_notes}</p>
+                  <p className="plan-doctor-notes">{selectedPlan.doctor_notes}</p>
                 )}
                 <div className="current-meds-summary">
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 8 }}>
-                    <Pill size={15} color="var(--primary)" />
-                    <h5 style={{ margin: 0, fontSize: '0.88rem', fontWeight: 600, color: '#1e293b' }}>Thuốc & lịch đo</h5>
+                  <div className="meds-heading">
+                    <Pill size={15} className="trend-header-icon" aria-hidden="true" />
+                    <h5>Thuốc và lịch đo</h5>
                   </div>
-                  <ul style={{ margin: 0, paddingLeft: 20 }}>
+                  <ul className="meds-list-clean">
                     {selectedPlan.items?.length ? selectedPlan.items.map((it, idx) => (
-                      <li key={idx} style={{ marginBottom: 6, fontSize: '0.85rem', color: '#334155' }}>
+                      <li key={idx}>
                         <strong>{it.title}</strong>{it.dosage ? `: ${it.dosage}` : ''} ({it.schedule_times?.join(', ') || 'khi cần'})
-                        {it.instructions && <span style={{ color: '#64748b' }}> — {it.instructions}</span>}
+                        {it.instructions && <span className="med-item-instructions"> — {it.instructions}</span>}
                       </li>
-                    )) : <li style={{ color: '#94a3b8', fontSize: '0.85rem' }}>Chưa có thuốc.</li>}
+                    )) : <li className="med-item-empty">Chưa có thuốc.</li>}
                   </ul>
                 </div>
               </div>
             </div>
           ) : (
-            <div style={{ padding: '60px 20px', textAlign: 'center', color: '#64748b' }}>
-              <User size={36} color="#cbd5e1" style={{ marginBottom: 12 }} />
+            <div className="nurse-empty-detail">
+              <User size={36} aria-hidden="true" />
               <p className="select-prompt">Vui lòng chọn một bệnh nhân từ danh sách để xem chi tiết.</p>
             </div>
           )}
-        </div>
+        </section>
       </div>
 
-      {/* MODAL BIÊN BẢN GIẢI QUYẾT VÉ CẢNH BÁO LÂM SÀNG */}
+      {/* Modal biên bản giải quyết cảnh báo lâm sàng */}
       {resolvingTicket && (
         <TicketResolveModal
           ticket={resolvingTicket}
