@@ -147,35 +147,20 @@ python pipeline/ingest_to_pgvector.py
 
 ---
 
-### Bước 4.3: Chạy MIGRATION & SEED Dữ Liệu Care Plan, Nhắc Thuốc & Check-in (Asthma Tracker)
+### Bước 4.3: Chạy MIGRATION & SEED dữ liệu mô phỏng (backend mới `backend/src`)
 
-Hệ thống cung cấp sẵn bộ script khởi tạo bảng và seed dữ liệu chuẩn GINA cho 3 bệnh nhân mẫu (nhẹ, nặng, kèm GERD) cùng lịch sử 14 ngày:
+Schema do Alembic quản lý (`backend/migrations`); DB của backend mới là `REBUILD_POSTGRES_DB` (mặc định `aftercare_rebuild`, cấu hình trong `.env`).
 
 #### 1. Khởi tạo cấu trúc bảng (Migration):
-* **Trên Linux:**
-  ```bash
-  PYTHONPATH=. python3 backend/app/db/migrate_asthma_tables.py
-  ```
-* **Trên Windows:**
-  ```powershell
-  $env:PYTHONPATH="."
-  python backend/app/db/migrate_asthma_tables.py
-  ```
+```bash
+cd backend && alembic upgrade head
+```
 
-#### 2. Nạp dữ liệu mẫu (Care Plans, Reminders, 14-day Checkin Logs):
-* **Trên Linux:**
-  ```bash
-  PYTHONPATH=. python3 backend/app/db/seed_asthma_care_plans.py
-  ```
-* **Trên Windows:**
-  ```powershell
-  $env:PYTHONPATH="."
-  python backend/app/db/seed_asthma_care_plans.py
-  ```
-
-> **Kết quả thành công sẽ hiển thị:**
-> `✓ Khởi tạo bảng Asthma thành công 100%!`  
-> `✓ Seed dữ liệu Care Plans & Checkin cho 3 bệnh nhân Hen phế quản thành công 100%!`
+#### 2. Nạp dữ liệu mô phỏng (`Data/seeds/rebuild_seed.json`):
+```bash
+cd backend && python -m scripts.seed_rebuild
+```
+> Chạy từ thư mục `backend/` để `src` nằm trên `sys.path` (chạy trực tiếp `python backend/scripts/seed_rebuild.py` sẽ lỗi `No module named 'src'`). Mật khẩu dev mặc định `Demo@123` (đổi bằng biến `SEED_PASSWORD`).
 
 ---
 
@@ -183,16 +168,10 @@ Hệ thống cung cấp sẵn bộ script khởi tạo bảng và seed dữ li�
 
 Backend chạy tại cổng mặc định: `http://localhost:8000` (Tài liệu API Swagger tại `http://localhost:8000/docs`).
 
-#### 👉 Khởi chạy trên Linux:
 ```bash
-source venv/bin/activate
-python3 -m uvicorn backend.app.main:app --host 0.0.0.0 --port 8000 --reload
-```
-
-#### 👉 Khởi chạy trên Windows (PowerShell):
-```powershell
-.\venv\Scripts\Activate.ps1
-python -m uvicorn backend.app.main:app --host 0.0.0.0 --port 8000 --reload
+source venv/bin/activate          # Windows: .\venv\Scripts\Activate.ps1
+cd backend
+uvicorn src.main:app --host 0.0.0.0 --port 8000 --reload
 ```
 
 ---
