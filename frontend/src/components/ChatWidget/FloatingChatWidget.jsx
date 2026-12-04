@@ -122,8 +122,8 @@ export default function FloatingChatWidget({
     try { await deleteMemory(id); setMemory(prev => prev.filter(n => n.id !== id)); }
     catch (err) { setError(errorMessage(err)); }
   };
-  const getConciseCitationLabel = c => `${c.document_tag?.includes('byt') || c.citation?.includes('1851') ? 'BYT QĐ 1851' : 'GINA 2023'} • Tr. ${c.pdf_page || 1}`;
-  const handleOpenPdf = c => setActivePdfModal({ isOpen: true, documentTag: c.document_tag || (c.citation?.includes('1851') ? 'byt_1851' : 'gina_2023'), documentName: c.document_name || c.citation || 'Tài liệu y khoa', pdfPage: c.pdf_page || 1 });
+  const getConciseCitationLabel = c => c.label || `${c.document_tag?.includes('byt') || c.citation?.includes('1851') ? 'BYT QĐ 1851' : 'GINA 2023'} • Tr. ${c.pdf_page || 1}`;
+  const handleOpenPdf = c => c.no_pdf ? null : setActivePdfModal({ isOpen: true, documentTag: c.document_tag || (c.citation?.includes('1851') ? 'byt_1851' : 'gina_2023'), documentName: c.document_name || c.citation || 'Tài liệu y khoa', pdfPage: c.pdf_page || 1 });
 
   const handleSend = async textToSend => {
     const query = (textToSend || inputText).trim();
