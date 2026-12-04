@@ -323,6 +323,8 @@ const mapPlan = (patientId, plan) => {
   return {
     id: plan.id,
     patient_id: patientId,
+    pef_red_pct: nd.nguong?.pef_do_pct ?? 60,
+    pef_yellow_pct: nd.nguong?.pef_vang_pct ?? 80,
     status: plan.trang_thai,
     version: plan.phien_ban,
     personal_best_pef: nd.chi_so_nen?.pef ?? 500,
@@ -339,17 +341,8 @@ export const getCarePlan = async patientId => {
   return mapPlan(patientId, await getActivePlan(maDot));
 };
 
-// Soạn bản mới từ kế hoạch đang hiệu lực (đổi PEF nền + ghi chú) rồi duyệt.
-export const updateCarePlan = async carePlanData => {
-  const maDot = await episodeOf(carePlanData.patient_id);
-  if (!maDot) return unsupported('Chưa xác định được đợt theo dõi của bệnh nhân này.');
-  const current = await getActivePlan(maDot);
-  const nd = JSON.parse(JSON.stringify(current?.noi_dung || {}));
-  nd.chi_so_nen = { ...(nd.chi_so_nen || {}), pef: carePlanData.personal_best_pef, spo2: carePlanData.baseline_spo2 ?? nd.chi_so_nen?.spo2 ?? null };
-  nd.huong_dan_khac = (carePlanData.doctor_notes || '').split('\n').map(s => s.trim()).filter(Boolean);
-  const draft = await post(`/episodes/${maDot}/plans`, { noi_dung: nd, ly_do_thay_doi: 'Cập nhật từ cổng điều dưỡng' });
-  return post(`/plans/${draft.id}/approve`);
-};
+// Ngưỡng và kế hoạch do bác sĩ chốt lúc xuất viện (POST /discharge); điều dưỡng không sửa.
+export const updateCarePlan = () => unsupported('Chỉ bác sĩ phụ trách được thay đổi kế hoạch và ngưỡng.');
 
 // -------------------------------------------------------------
 // CHECK-IN / LỊCH SỬ

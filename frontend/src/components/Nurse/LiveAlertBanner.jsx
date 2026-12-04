@@ -23,7 +23,10 @@ export default function LiveAlertBanner({
   // Lọc vé ưu tiên cao nhất
   const p0Ticket = tickets.find(t => t.priority === 'P0_CRITICAL' && t.status === 'OPEN');
   const p1Ticket = !p0Ticket ? tickets.find(t => t.priority === 'P1_HIGH' && t.status === 'OPEN') : null;
-  const currentTicket = p0Ticket || p1Ticket || tickets.find(t => t.status === 'OPEN');
+  // Chưa có ca mới chờ nhận thì hiện ca mình đang xử lý để còn ký biên bản đóng ca.
+  const currentTicket = p0Ticket || p1Ticket || tickets.find(t => t.status === 'OPEN')
+    || tickets.find(t => t.status === 'ACKNOWLEDGED');
+  const isOpen = currentTicket?.status === 'OPEN';
 
   useEffect(() => {
     if (!currentTicket) {
@@ -70,7 +73,7 @@ export default function LiveAlertBanner({
         </div>
         <div>
           <div className="banner-headline">
-            <strong>{isP0 ? '🚨 BÁO ĐỘNG ĐỎ CẤP CỨU P0:' : '⚠️ CẢNH BÁO LEO THANG P1:'}</strong>{' '}
+            <strong>{!isOpen ? 'Đang xử lý:' : isP0 ? '🚨 BÁO ĐỘNG ĐỎ CẤP CỨU P0:' : '⚠️ CẢNH BÁO LEO THANG P1:'}</strong>{' '}
             <span>{currentTicket.patient_name || currentTicket.patient_id}</span>
             {isChatbotSource && (
               <span
@@ -88,9 +91,6 @@ export default function LiveAlertBanner({
                 Nguồn: Chatbot
               </span>
             )}
-            <span className="latency-tag">
-              Độ trễ: {currentTicket.escalation_latency_ms || '<50'}ms
-            </span>
           </div>
           <div className="banner-subtext">
             <span>{currentTicket.trigger_reason}</span>
@@ -112,14 +112,14 @@ export default function LiveAlertBanner({
           <span>{isMuted ? 'Đã tắt tiếng' : 'Tắt tiếng'}</span>
         </button>
 
-        <button
+        {isOpen && <button
           className="btn-banner-ack"
           onClick={() => onAcknowledge(currentTicket.id)}
           title="Tiếp nhận ca & ngắt chuông báo động"
         >
           <Bell size={15} style={{ marginRight: 6, verticalAlign: 'middle' }} />
           Tiếp Nhận Ca
-        </button>
+        </button>}
 
         <button
           className="btn-banner-resolve"
