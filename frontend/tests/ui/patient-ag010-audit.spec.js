@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { mockBackend } from './mockBackend.js';
 
 const SCREENSHOT_DIR = '../docs/design-handoff/screenshots';
 
@@ -51,71 +52,7 @@ test.describe('AG-010 End-to-End Audit & Comparison Evidence', () => {
       ],
     };
 
-    await page.addInitScript(() => {
-      localStorage.setItem('aftercare_token', 'mock-jwt-token');
-    });
-
-    await page.route('**/api/v1/auth/me', async (route) => {
-      await route.fulfill({ json: { id: 1, username: 'bn001', full_name: 'Nguyễn Văn An', role: 'patient', patient_id: 'BN001' } });
-    });
-
-    await page.route('**/api/v1/patients/*', async (route) => {
-      const url = route.request().url();
-      if (url.endsWith('/patients/') || url.endsWith('/patients')) {
-        return route.fulfill({ json: [{ patient_id: 'BN001', full_name: 'Nguyễn Văn An', personal_best_pef: 500 }] });
-      }
-      return route.fulfill({
-        json: {
-          patient_info: { patient_id: 'BN001', full_name: 'Nguyễn Văn An', age: 58, gender: 'Nam', discharge_date: '2026-10-01' },
-          clinical_status: { personal_best_pef: 500, baseline_spo2: 98, asthma_severity: 'Hen nhẹ - vừa (GINA Bậc 2)', diagnosis: 'Hen phế quản ngoại trú' },
-          current_medications: { controller_med: 'Symbicort 160/4.5mcg', reliever_med: 'Ventolin HFA 100mcg' },
-          follow_up: { next_appointment: '18/11/2026', doctor_in_charge: 'BS. Trần Minh Khoa', hospital: 'Bệnh viện Phổi Trung ương' },
-          action_plan_rules: { green_zone: 'Duy trì thuốc hằng ngày', yellow_zone: 'Dùng thuốc cắt cơn', red_zone: 'Gọi 115 ngay' },
-        },
-      });
-    });
-
-    await page.route('**/api/v1/care-tracker/care-plans/**', async (route) => {
-      await route.fulfill({ json: carePlan });
-    });
-
-    await page.route('**/api/v1/care-tracker/checkin/**', async (route) => {
-      if (route.request().url().includes('/checkin/history/')) {
-        return route.fulfill({ json: history });
-      }
-      return route.fulfill({ json: { id: 'ok' } });
-    });
-
-    await page.route('**/api/v1/care-tracker/reminders/active/**', async (route) => {
-      await route.fulfill({ json: activeReminders });
-    });
-
-    await page.route('**/api/v1/care-tracker/reminders/*/action', async (route) => {
-      const parts = route.request().url().split('/');
-      const remId = parts[parts.length - 2];
-      const body = route.request().postDataJSON();
-      if (body?.action === 'ACKNOWLEDGE') {
-        activeReminders = activeReminders.filter((r) => r.id !== remId);
-      } else if (body?.action === 'SNOOZE') {
-        activeReminders = activeReminders.map((r) =>
-          r.id === remId ? { ...r, is_overdue: false, status: 'SNOOZED' } : r
-        );
-      }
-      await route.fulfill({ json: { status: body?.action } });
-    });
-
-    await page.route('**/api/v1/chat/conversations*', async (route) => {
-      await route.fulfill({ json: [] });
-    });
-
-    await page.route('**/api/v1/screener/evaluate', async (route) => {
-      const pef = Number(route.request().postDataJSON()?.pef_value ?? 450);
-      await route.fulfill({
-        json: pef < 300
-          ? { safety_status: 'RED_ZONE', risk_score: 5, matched_reasons: ['PEF < 60% mức tốt nhất'], action_instructions: 'Gọi 115.' }
-          : { safety_status: 'GREEN_ZONE', risk_score: 0, matched_reasons: ['Chỉ số an toàn'], action_instructions: 'Tiếp tục duy trì.' },
-      });
-    });
+    await mockBackend(page, { history, carePlan, reminders: activeReminders });
 
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
@@ -123,7 +60,8 @@ test.describe('AG-010 End-to-End Audit & Comparison Evidence', () => {
 
     // Verify DOM single instance invariants (1 form input, 1 checklist group)
     expect(await page.locator('#pef-number-input').count()).toBe(1);
-    expect(await page.locator('.medication-reminder-container').count()).toBe(1);
+    // Overview và Kế hoạch đều mount banner (tab ẩn dùng `hidden`), nên chỉ đếm bản đang hiển thị.
+    expect(await page.locator('.medication-reminder-container:visible').count()).toBe(1);
     expect(await page.locator('#patient-plan-section input[type="checkbox"]').count()).toBe(2);
 
     // Capture AG-010 comparison desktop screenshots at 1440 & 1920
@@ -173,7 +111,7 @@ test.describe('AG-010 End-to-End Audit & Comparison Evidence', () => {
     await expect(page.getByRole('button', { name: 'Thông báo nhắc nhở (1)' })).toBeVisible();
 
     await nav.getByRole('button', { name: 'Tổng quan', exact: true }).click();
-    await expect(page.locator('#patient-overview-section')).toContainText('Đo lưu lượng đỉnh (PEF) chiều');
+    await expect(page.locator('#patient-overview-section')).toContainText('Thổi 3 lần và nhập kết quả vào Check-in.'); // adapter không giữ title riêng của nhắc nhở
 
     // Stateful ACK on remaining reminder #2 -> count drops to 0 and empty reminder state renders cleanly
     await nav.getByRole('button', { name: 'Kế hoạch', exact: true }).click();

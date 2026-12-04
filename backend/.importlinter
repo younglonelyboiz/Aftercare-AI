@@ -1,0 +1,45 @@
+[importlinter]
+root_package = src
+
+[importlinter:contract:core-independent]
+name = core khong phu thuoc modules
+type = forbidden
+source_modules = src.core
+forbidden_modules = src.modules
+
+[importlinter:contract:module-layers]
+name = layer mot chieu trong moi module
+type = layers
+layers =
+    (router)
+    (service)
+    (repository)
+    (models)
+containers =
+    src.modules.identity
+    src.modules.care
+    src.modules.observation
+    src.modules.screening
+    src.modules.cases
+    src.modules.notifications
+    src.modules.knowledge
+    src.modules.cache
+
+[importlinter:contract:workers-service-only]
+name = workers chi goi service, khong cham repository/models
+type = forbidden
+allow_indirect_imports = True
+source_modules = src.workers
+forbidden_modules =
+    src.modules.identity.repository
+    src.modules.care.repository
+    src.modules.observation.repository
+    src.modules.screening.repository
+    src.modules.cases.repository
+    src.modules.notifications.repository
+    src.modules.identity.models
+    src.modules.care.models
+    src.modules.observation.models
+    src.modules.screening.models
+    src.modules.cases.models
+    src.modules.notifications.models

@@ -1,12 +1,23 @@
-import React, { useState } from 'react';
-import { X, CheckCircle, ShieldAlert, Phone, UserCheck, FileText } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { X, CheckCircle, ShieldAlert } from 'lucide-react';
 
-export default function TicketResolveModal({ ticket, onClose, onResolve }) {
+export default function TicketResolveModal({ ticket, onClose, onResolve, onEscalate }) {
   const [nurseName, setNurseName] = useState('ĐD. Nguyễn Thu Hà (Kíp trực Hô Hấp)');
   const [actionCategory, setActionCategory] = useState('Đã gọi điện thoại trực tiếp cho bệnh nhân');
   const [notes, setNotes] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
+
+  useEffect(() => {
+    if (!ticket) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        onClose();
+      }
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [ticket, onClose]);
 
   if (!ticket) return null;
 
@@ -36,47 +47,72 @@ export default function TicketResolveModal({ ticket, onClose, onResolve }) {
     }
   };
 
+  // Cần quyết định chuyên môn (đổi thuốc, đổi kế hoạch...): chuyển bác sĩ phụ trách, hồ sơ chưa đóng.
+  const handleEscalate = async () => {
+    setErrorMessage('');
+    if (!notes.trim()) {
+      setErrorMessage('Ghi rõ tình trạng và điều cần bác sĩ quyết định trước khi chuyển.');
+      return;
+    }
+    setSubmitting(true);
+    try {
+      await onEscalate(ticket.id, `[${actionCategory}] ${notes.trim()}`);
+      onClose();
+    } catch (err) {
+      setErrorMessage('Lỗi chuyển bác sĩ: ' + err.message);
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   return (
-    <div className="modal-backdrop-escalation">
-      <div className="modal-card-escalation">
+    <div className="modal-backdrop-escalation" onClick={onClose}>
+      <div
+        className="modal-card-escalation"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="resolve-modal-title"
+        onClick={(e) => e.stopPropagation()}
+      >
         <div className="modal-header-escalation">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <span className="badge-p0-modal">
+          <div className="modal-title-group">
+            <span className="badge-p0-modal" aria-hidden="true">
               <ShieldAlert size={20} />
             </span>
             <div>
-              <h3 style={{ margin: 0, fontSize: '1.15rem', color: '#0f172a', fontWeight: 600 }}>
-                Biên Bản Xử Lý Cảnh Báo Lâm Sàng
-              </h3>
-              <span style={{ fontSize: '0.8rem', color: '#64748b' }}>
-                Mã vé: <strong>{ticket.id}</strong> • Bệnh nhân: <strong style={{ color: '#0284c7' }}>{ticket.patient_name || ticket.patient_id}</strong>
+              <h3 id="resolve-modal-title">Biên Bản Xử Lý Cảnh Báo Lâm Sàng</h3>
+              <span className="modal-ticket-meta">
+                Mã vé: <strong>{ticket.id}</strong> • Bệnh nhân:{' '}
+                <strong className="patient-highlight">{ticket.patient_name || ticket.patient_id}</strong>
               </span>
             </div>
           </div>
-          <button className="btn-close-modal" onClick={onClose}>
-            <X size={18} />
+          <button
+            type="button"
+            className="btn-close-modal"
+            onClick={onClose}
+            aria-label="Đóng biên bản"
+          >
+            <X size={18} aria-hidden="true" />
           </button>
         </div>
 
         <form onSubmit={handleSubmit} className="modal-body-escalation">
           {/* Thông tin lâm sàng tóm tắt */}
           <div className="clinical-alert-summary">
-            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
-              <span style={{ fontSize: '0.8rem', fontWeight: 600, color: '#991b1b' }}>
-                LÝ DO KÍCH HOẠT LEO THANG:
-              </span>
-              <span style={{ fontSize: '0.78rem', color: '#64748b' }}>
+            <div className="clinical-summary-top">
+              <span className="clinical-summary-label">Lý do kích hoạt cảnh báo</span>
+              <span className="clinical-summary-time">
                 {new Date(ticket.created_at).toLocaleTimeString('vi-VN')}
               </span>
             </div>
-            <p style={{ margin: 0, fontSize: '0.88rem', color: '#7f1d1d', lineHeight: 1.4, fontWeight: 500 }}>
-              {ticket.trigger_reason}
-            </p>
+            <p className="clinical-summary-reason">{ticket.trigger_reason}</p>
           </div>
 
           <div className="form-group-esc">
-            <label>Điều dưỡng / Bác sĩ trực phụ trách:</label>
+            <label htmlFor="esc-nurse-name">Điều dưỡng / Bác sĩ trực phụ trách</label>
             <input
+              id="esc-nurse-name"
               type="text"
               value={nurseName}
               onChange={(e) => setNurseName(e.target.value)}
@@ -86,23 +122,25 @@ export default function TicketResolveModal({ ticket, onClose, onResolve }) {
           </div>
 
           <div className="form-group-esc">
-            <label>Hình thức can thiệp y tế:</label>
+            <label htmlFor="esc-action-category">Hình thức can thiệp y tế</label>
             <select
+              id="esc-action-category"
               value={actionCategory}
               onChange={(e) => setActionCategory(e.target.value)}
               className="input-esc"
             >
-              <option value="Đã gọi điện thoại trực tiếp cho bệnh nhân">📞 Đã gọi điện thoại trực tiếp cho bệnh nhân</option>
-              <option value="Đã liên hệ số điện thoại người nhà khẩn cấp">👨‍👩‍👧 Đã liên hệ số điện thoại người nhà khẩn cấp</option>
-              <option value="Đã hướng dẫn sơ cứu xịt cắt cơn & theo dõi tiếp">💨 Đã hướng dẫn sơ cứu xịt cắt cơn & theo dõi tiếp</option>
-              <option value="Đã kích hoạt điều động Cấp cứu 115 / Chuyển viện khẩn cấp">🚑 Đã kích hoạt điều động Cấp cứu 115 / Chuyển viện khẩn cấp</option>
-              <option value="Bệnh nhân phản hồi do nhầm lẫn / Đã đo lại an toàn">✅ Bệnh nhân phản hồi do nhầm lẫn / Đã đo lại an toàn</option>
+              <option value="Đã gọi điện thoại trực tiếp cho bệnh nhân">Đã gọi điện thoại trực tiếp cho bệnh nhân</option>
+              <option value="Đã liên hệ số điện thoại người nhà khẩn cấp">Đã liên hệ số điện thoại người nhà khẩn cấp</option>
+              <option value="Đã hướng dẫn sơ cứu xịt cắt cơn & theo dõi tiếp">Đã hướng dẫn sơ cứu xịt cắt cơn &amp; theo dõi tiếp</option>
+              <option value="Đã kích hoạt điều động Cấp cứu 115 / Chuyển viện khẩn cấp">Đã kích hoạt điều động Cấp cứu 115 / Chuyển viện khẩn cấp</option>
+              <option value="Bệnh nhân phản hồi do nhầm lẫn / Đã đo lại an toàn">Bệnh nhân phản hồi do nhầm lẫn / Đã đo lại an toàn</option>
             </select>
           </div>
 
           <div className="form-group-esc">
-            <label>Biên bản can thiệp & Kết quả lâm sàng (Bắt buộc):</label>
+            <label htmlFor="esc-notes-textarea">Biên bản can thiệp &amp; Kết quả lâm sàng (Bắt buộc)</label>
             <textarea
+              id="esc-notes-textarea"
               rows={4}
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
@@ -114,10 +152,8 @@ export default function TicketResolveModal({ ticket, onClose, onResolve }) {
 
           {/* Mẫu gợi ý nhanh */}
           <div className="quick-templates-box">
-            <span style={{ fontSize: '0.74rem', fontWeight: 600, color: '#475569', display: 'block', marginBottom: 4 }}>
-              Gợi ý mẫu biên bản nhanh:
-            </span>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+            <span className="quick-templates-label">Gợi ý mẫu biên bản nhanh</span>
+            <div className="quick-templates-list">
               {quickTemplates.map((tmpl, idx) => (
                 <button
                   type="button"
@@ -132,8 +168,8 @@ export default function TicketResolveModal({ ticket, onClose, onResolve }) {
           </div>
 
           {errorMessage && (
-            <div style={{ padding: '8px 12px', background: '#fef2f2', border: '1px solid #fecaca', borderRadius: '6px', color: '#b91c1c', fontSize: '0.84rem' }}>
-              ⚠️ {errorMessage}
+            <div className="modal-error-box" role="alert">
+              {errorMessage}
             </div>
           )}
 
@@ -141,9 +177,14 @@ export default function TicketResolveModal({ ticket, onClose, onResolve }) {
             <button type="button" className="btn-cancel-esc" onClick={onClose} disabled={submitting}>
               Đóng
             </button>
+            {onEscalate && !ticket.doctor_decision && (
+              <button type="button" className="btn-cancel-esc" onClick={handleEscalate} disabled={submitting}>
+                Chuyển bác sĩ quyết định
+              </button>
+            )}
             <button type="submit" className="btn-submit-resolve" disabled={submitting}>
-              <CheckCircle size={16} style={{ marginRight: 6, verticalAlign: 'middle' }} />
-              {submitting ? 'Đang lưu biên bản...' : 'Ký Biên Bản & Hoàn Tất Xử Lý'}
+              <CheckCircle size={15} aria-hidden="true" />
+              <span>{submitting ? 'Đang lưu biên bản...' : 'Ký Biên Bản & Hoàn Tất Xử Lý'}</span>
             </button>
           </div>
         </form>
@@ -151,4 +192,3 @@ export default function TicketResolveModal({ ticket, onClose, onResolve }) {
     </div>
   );
 }
-

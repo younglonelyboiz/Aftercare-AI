@@ -1,10 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import Header from './components/Header';
-import PatientSummaryCard from './components/PatientSummaryCard';
-import DailyCheckInForm from './components/DailyCheckInForm';
 import FloatingChatWidget from './components/ChatWidget/FloatingChatWidget';
-import CareCalendar from './components/CareTracker/CareCalendar';
-import CarePlanChecklist from './components/CareTracker/CarePlanChecklist';
 import NurseCommandCenter from './components/Nurse/NurseCommandCenter';
 import AdminPanel from './components/Auth/AdminPanel';
 import AuthenticatedShell from './components/Layout/AuthenticatedShell';
@@ -16,15 +12,13 @@ import {
   getCheckinHistory,
   getActiveReminders,
   actOnReminder,
-  submitCheckin,
-  resetDemoData
+  submitCheckin
 } from './services/api';
 
 export default function App({ user, onLogout }) {
   const [currentPortal, setCurrentPortal] = useState(user.role === 'admin' ? 'admin' : user.role === 'nurse' ? 'nurse' : 'patient');
   const [patients, setPatients] = useState([]);
   const [selectedPatientId, setSelectedPatientId] = useState(user.patient_id || '');
-  const [isResetting, setIsResetting] = useState(false);
   const [patientProfile, setPatientProfile] = useState(null);
   const [carePlan, setCarePlan] = useState(null);
   const [history, setHistory] = useState([]);
@@ -61,7 +55,8 @@ export default function App({ user, onLogout }) {
       try {
         const data = await getPatients();
         setPatients(data);
-        const initialId = user.patient_id || data[0]?.patient_id || '';
+        // Quản trị viên chỉ quản lý tài khoản: không mở hồ sơ lâm sàng nào.
+        const initialId = user.role === 'admin' ? '' : user.patient_id || data[0]?.patient_id || '';
         setSelectedPatientId(initialId);
         if (!initialId) setLoading(false);
       } catch (err) {
@@ -211,26 +206,10 @@ export default function App({ user, onLogout }) {
     }
   };
 
-  // Reset Demo Data cho cả 3 bệnh nhân
-  const handleResetDemo = async () => {
-    if (!window.confirm('Khôi phục lại dữ liệu mẫu ban đầu cho cả 3 bệnh nhân để trình diễn demo?')) {
-      return;
-    }
-    setIsResetting(true);
-    try {
-      const res = await resetDemoData();
-      alert('✓ ' + (res.message || 'Đã reset dữ liệu demo thành công!'));
-      await loadPatientData(selectedPatientId);
-    } catch (err) {
-      alert('Lỗi khi reset demo: ' + (err.response?.data?.detail || err.message));
-    } finally {
-      setIsResetting(false);
-    }
-  };
 
   if (loading) {
     return (
-      <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh', color: 'var(--text-secondary)' }}>
+      <div className="app-loading-state">
         Đang khởi động hệ thống Aftercare-AI...
       </div>
     );
@@ -253,8 +232,6 @@ export default function App({ user, onLogout }) {
           onSelectPatient={selectPatient}
           currentPortal={currentPortal}
           onSwitchPortal={setCurrentPortal}
-          onResetDemo={handleResetDemo}
-          isResetting={isResetting}
         />
       )}
 
@@ -288,8 +265,6 @@ export default function App({ user, onLogout }) {
           onSelectPatient={selectPatient}
           currentPortal={currentPortal}
           onSwitchPortal={setCurrentPortal}
-          onResetDemo={handleResetDemo}
-          isResetting={isResetting}
           onLogout={onLogout}
           reminders={reminders}
           onAcknowledgeReminder={handleAcknowledgeReminder}
@@ -300,7 +275,8 @@ export default function App({ user, onLogout }) {
       )}
 
       {/* 3. Floating Popup Chatbot Widget */}
-      {selectedPatientId && <FloatingChatWidget
+      {/* Trợ lý chỉ dành cho bệnh nhân (backend /chat từ chối vai trò khác). */}
+      {user.role === 'patient' && selectedPatientId && <FloatingChatWidget
         key={`${user.id}:${selectedPatientId}`}
         patientId={selectedPatientId}
         patientName={patientProfile?.patient_info?.full_name}

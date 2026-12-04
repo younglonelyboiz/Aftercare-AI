@@ -59,8 +59,6 @@ export default function PatientDashboard({
   onSelectPatient,
   currentPortal = 'patient',
   onSwitchPortal,
-  onResetDemo,
-  isResetting = false,
   onLogout,
   reminders = [],
   onAcknowledgeReminder,
@@ -193,8 +191,6 @@ export default function PatientDashboard({
         user={user}
         currentPortal={currentPortal}
         onSwitchPortal={onSwitchPortal}
-        onResetDemo={onResetDemo}
-        isResetting={isResetting}
         onLogout={onLogout}
       />
 

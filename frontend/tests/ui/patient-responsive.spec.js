@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { mockBackend } from './mockBackend.js';
 
 const SCREENSHOT_DIR = '../docs/design-handoff/screenshots';
 
@@ -20,7 +21,6 @@ async function setupResponsivePortal(
     carePlanItems = undefined,
     reminders = undefined,
     onAck = null,
-    onSnooze = null,
   } = {}
 ) {
   const resolvedItems = carePlanItems ?? [
@@ -87,120 +87,13 @@ async function setupResponsivePortal(
     },
   ];
 
-  await page.addInitScript(() => {
-    localStorage.setItem('aftercare_token', 'mock-jwt-token');
-  });
-
-  await page.route('**/api/v1/auth/me', async (route) => {
-    await route.fulfill({
-      json: { id: 1, username: 'bn001', full_name: patientName, role: 'patient', patient_id: 'BN001' },
-    });
-  });
-
-  await page.route('**/api/v1/patients/*', async (route) => {
-    const url = route.request().url();
-    if (url.endsWith('/patients/') || url.endsWith('/patients')) {
-      return route.fulfill({
-        json: [{ patient_id: 'BN001', full_name: patientName, personal_best_pef: 500 }],
-      });
-    }
-    return route.fulfill({
-      json: {
-        patient_info: {
-          patient_id: 'BN001',
-          full_name: patientName,
-          age: 58,
-          gender: 'Nữ',
-          discharge_date: '2026-10-01',
-        },
-        clinical_status: {
-          personal_best_pef: 500,
-          baseline_spo2: 98,
-          asthma_severity: 'Hen nhẹ - vừa (GINA Bậc 2)',
-          diagnosis: 'Hen phế quản ngoại trú kèm viêm mũi dị ứng',
-        },
-        current_medications: {
-          controller_med: 'Symbicort Turbuhaler 160/4.5mcg',
-          reliever_med: 'Ventolin HFA 100mcg',
-        },
-        follow_up: {
-          next_appointment: '18/11/2026',
-          doctor_in_charge: 'PGS.TS.BS. Trần Minh Khoa Nguyên',
-          hospital: 'Bệnh viện Phổi Trung ương',
-        },
-        action_plan_rules: {
-          green_zone: 'Duy trì thuốc hằng ngày đúng giờ',
-          yellow_zone: 'Dùng thuốc cắt cơn và theo dõi 20 phút',
-          red_zone: 'Xịt cắt cơn khẩn cấp và gọi 115 ngay',
-        },
-      },
-    });
-  });
-
-  await page.route('**/api/v1/care-tracker/care-plans/**', async (route) => {
-    return route.fulfill({
-      json: {
-        patient_id: 'BN001',
-        personal_best_pef: 500,
-        items: resolvedItems,
-      },
-    });
-  });
-
-  await page.route('**/api/v1/care-tracker/checkin/**', async (route) => {
-    const url = route.request().url();
-    if (url.includes('/checkin/history/')) {
-      return route.fulfill({ json: history });
-    }
-    if (route.request().method() === 'POST') {
-      const body = route.request().postDataJSON();
-      return route.fulfill({
-        json: {
-          id: 'checkin-new',
-          patient_id: 'BN001',
-          pef_value: body.pef_value,
-          spo2_value: body.spo2_value,
-          action_zone: 'YELLOW',
-        },
-      });
-    }
-    return route.continue();
-  });
-
-  await page.route('**/api/v1/care-tracker/reminders/active/**', async (route) => {
-    return route.fulfill({ json: resolvedReminders });
-  });
-
-  await page.route('**/api/v1/care-tracker/reminders/*/action', async (route) => {
-    const body = route.request().postDataJSON();
-    if (body?.action === 'ACKNOWLEDGE' && onAck) onAck(route.request().url());
-    if (body?.action === 'SNOOZE' && onSnooze) onSnooze(route.request().url());
-    return route.fulfill({ json: { status: body?.action || 'OK' } });
-  });
-
-  await page.route('**/api/v1/chat/conversations*', async (route) => {
-    return route.fulfill({ json: [] });
-  });
-
-  await page.route('**/api/v1/screener/evaluate', async (route) => {
-    const body = route.request().postDataJSON();
-    const pef = Number(body?.pef_value ?? 450);
-    const isYellow = pef > 0 && pef < 400;
-    return route.fulfill({
-      json: isYellow
-        ? {
-            safety_status: 'YELLOW_ZONE',
-            risk_score: 2,
-            matched_reasons: ['PEF giảm còn 67% mức tốt nhất (335/500 L/phút).'],
-            action_instructions: 'Dùng thuốc cắt cơn và theo dõi 20 phút.',
-          }
-        : {
-            safety_status: 'GREEN_ZONE',
-            risk_score: 0,
-            matched_reasons: ['Chỉ số an toàn bình thường.'],
-            action_instructions: 'Tiếp tục duy trì phác đồ.',
-          },
-    });
+  return mockBackend(page, {
+    patientName,
+    history,
+    carePlan: { personal_best_pef: 500, items: resolvedItems },
+    reminders: resolvedReminders,
+    checkinZone: 'YELLOW',
+    onRead: onAck,
   });
 }
 
@@ -383,11 +276,9 @@ test.describe('Patient Portal Responsive & Keyboard Focus Audit (AG-009)', () =>
 
   test('reminder action buttons fit cleanly inside card boundaries from 320px to 1440px (pending & overdue)', async ({ page }) => {
     const ackedUrls = [];
-    const snoozedUrls = [];
     await setupResponsivePortal(page, {
       history: buildWeekHistory(),
       onAck: (u) => ackedUrls.push(u),
-      onSnooze: (u) => snoozedUrls.push(u),
     });
 
     await page.setViewportSize({ width: 1440, height: 900 });
@@ -467,15 +358,15 @@ test.describe('Patient Portal Responsive & Keyboard Focus Audit (AG-009)', () =>
     }
 
     // Verify both reminder actions remain genuinely clickable at 320px
-    const firstCard = page.locator('#patient-plan-section .reminder-alert-card').first();
+    const cards = page.locator('#patient-plan-section .reminder-alert-card');
+    const before = await cards.count();
+    // SNOOZE: backend mới chưa có endpoint hoãn (adapter chỉ gỡ nhắc nhở khỏi UI), nên không có request để chờ.
+    await cards.first().locator('.btn-snooze').click();
+    await expect(cards).toHaveCount(before - 1);
+    // ACK gọi POST /notifications/{id}/read
     await Promise.all([
-      page.waitForResponse((res) => res.url().includes('/care-tracker/reminders/') && res.request().method() === 'POST'),
-      firstCard.locator('.btn-snooze').click(),
-    ]);
-    expect(snoozedUrls.length).toBe(1);
-    await Promise.all([
-      page.waitForResponse((res) => res.url().includes('/care-tracker/reminders/') && res.request().method() === 'POST'),
-      page.locator('#patient-plan-section .reminder-alert-card').first().locator('.btn-ack').click(),
+      page.waitForResponse((res) => res.url().includes('/notifications/') && res.request().method() === 'POST'),
+      cards.first().locator('.btn-ack').click(),
     ]);
     expect(ackedUrls.length).toBe(1);
     console.log('MEASURED_REMINDER_CONTAINMENT:', JSON.stringify(reminderContainment));

@@ -15,8 +15,6 @@ export default function PatientWellnessSidebar({
   zone = 'green',
   user,
   onSwitchPortal,
-  onResetDemo,
-  isResetting = false,
   onLogout,
 }) {
   const showAlertTag = zone === 'yellow' || zone === 'red';
@@ -74,25 +72,13 @@ export default function PatientWellnessSidebar({
                 Điều dưỡng
               </button>
               {user.role === 'admin' && (
-                <>
-                  <button
-                    type="button"
-                    className="pw-staff-pill"
-                    onClick={() => onSwitchPortal?.('admin')}
-                  >
-                    Quản trị
-                  </button>
-                  {onResetDemo && (
-                    <button
-                      type="button"
-                      className="pw-staff-pill"
-                      onClick={onResetDemo}
-                      disabled={isResetting}
-                    >
-                      {isResetting ? 'Đang reset...' : 'Reset Demo'}
-                    </button>
-                  )}
-                </>
+                <button
+                  type="button"
+                  className="pw-staff-pill"
+                  onClick={() => onSwitchPortal?.('admin')}
+                >
+                  Quản trị
+                </button>
               )}
             </div>
           </div>

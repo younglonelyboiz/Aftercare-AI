@@ -151,6 +151,7 @@ classDiagram
         task_keywords: str[]
         is_emergency: bool
         safety_status
+        personal_ref: bool
     }
     class PolicyHit {
         <<value>>
@@ -294,6 +295,13 @@ sequenceDiagram
     end
 ```
 
+Sơ đồ trên là thiết kế đầy đủ. **Bản v1** chưa dùng planner LLM và plan cache (`PC`, `PL`): bước chọn tool theo luật cố định trong node `retrieve`; plan cache là hướng phát triển.
+
+Ánh xạ sang đồ thị LangGraph v1 (8 node, xem [04-BACKEND-STRUCTURE](../04-BACKEND-STRUCTURE.md)):
+các nhánh khẩn cấp, chính sách và `fallback()` đều là node `canned_reply` (chỉ dùng thông điệp đã duyệt, không gọi LLM).
+Bước `store_from_trace` / `QC.write`, `record_outcome` và `save_turn` nằm trong node `finalize`.
+Chọn tool + `execute` là node `retrieve`. Khi bật plan cache ở bản sau, `PC.match` sẽ là node `plan_cache_match`, tách khỏi `plan` để đo HIT/MISS.
+
 ## 4. Quy tắc lỗi
 
 | Lỗi | Xử lý |
@@ -316,3 +324,36 @@ sequenceDiagram
 4. Intent `khan_cap` không gọi `ModelGateway.generate` cho câu trả lời.
 4b. Tin vi phạm chính sách không chạm cache, plan cache hay LLM; `POL-SELFHARM` luôn mở hồ sơ.
 5. `ChatReply` luôn có `cache_layer` và `plan_cache` để số liệu đánh giá không bị thiếu.
+6. Câu có chỉ dấu cá nhân bị gán nhầm `kien_thuc_chung` vẫn không đọc/ghi query cache và vẫn có bước `get_active_plan`.
+
+## 6. Chỉ dấu cá nhân (`personal_ref`)
+
+Intent classifier (LLM) có thể gán "Symbicort **của tôi** xịt mấy nhát?" thành `kien_thuc_chung`. Nếu chỉ dựa vào intent thì câu này (a) đi vào query cache, câu trả lời cá nhân có thể bị phục vụ cho bệnh nhân khác; (b) thiếu evidence `ke_hoach`, Output Guard chặn tên thuốc → fallback oan.
+
+A12 có thêm bộ phát hiện tất định `guards/personal_reference.py`, độc lập với intent:
+
+- Khớp đại từ **gắn với dữ liệu của mình** ("của tôi", "thuốc mình", "tôi đang dùng", "bác sĩ dặn tôi") hoặc từ chỉ dữ liệu chỉ có trong hệ thống ("cữ thuốc", "tick", "đợt theo dõi", "tối nay uống thuốc gì"). Chữ "tôi" đơn lẻ không đủ ("tôi cần súc miệng không?" là câu chung); "bố tôi", "nhà tôi" bị loại.
+- Ưu tiên recall: báo thừa chỉ mất cache và thêm một lần gọi tool; bỏ sót có thể rò dữ liệu.
+- `personal_ref=True` → bỏ qua query cache (đọc và ghi); `ensure_plan_context` chèn `get_active_plan` vào **mọi** plan cá nhân (theo intent hoặc `personal_ref`), không tin planner hay template tự nhớ.
+- Ghi vào `guard_result.personal_ref` để đo tỉ lệ intent và `personal_ref` bất đồng.
+
+## 7. A12: kết hợp LLM và lưới an toàn khẩn cấp
+
+`InputGuard.classify` chạy song song bốn tín hiệu: `PolicyChecker` (tất định), `red_flags.detect` (lexicon cờ đỏ kế thừa screener cũ), `personal_reference.detect` và LLM intent (`prompts/intent.md`, trả JSON `intent`, `khong_khan_vi`, `task_keywords`).
+
+| LLM | Cờ đỏ lexicon | Kết quả |
+|---|---|---|
+| `khan_cap` | bất kỳ | `khan_cap` |
+| khác, có `khong_khan_vi` ∈ {gia_dinh, phu_dinh, qua_khu, nguoi_khac} | có | giữ intent của LLM ("nếu bị tím môi thì sao?") |
+| khác, không có lý do hợp lệ | có | nâng lên `khan_cap` |
+| lỗi / JSON hỏng / intent lạ | có | `khan_cap` |
+| lỗi / JSON hỏng / intent lạ | không | `degraded` → orchestrator trả fallback (không đoán intent) |
+
+Rủi ro chỉ tăng: LLM có thể hạ một cờ đỏ của lexicon chỉ khi nêu lý do thuộc danh sách đóng. Trích triệu chứng (`prompts/extract.md`) trả `{trường: giá trị}` phẳng; `clean_extraction` bỏ trường lạ, sai kiểu, ngoài miền theo `observation.schemas.FIELD_SPECS` (khớp `asthma_v1.yaml`). LLM chỉ trích dữ liệu; A06 quyết định vùng.
+
+## 8. Planner, plan cache và A10 trong code
+
+- **Planner** (`planning/planner.py`): LLM với `prompts/planner.md`; chỉ giữ bước có tool trong allowlist, bỏ trùng, tối đa 3 bước, `ma_dot` luôn ghi đè từ `ctx`. LLM lỗi hoặc không có bước hợp lệ → `rule_plan` tất định. `ensure_plan_context` vẫn chèn `get_active_plan` cho câu cá nhân.
+- **Trừu tượng hóa template** (`plan_cache.abstract_steps`): id trong `ctx` → `{ctx.*}`, câu hỏi gốc → `{slot.cau_hoi}`, ngày suy từ câu ("hôm nay", "hôm qua") → `{slot.ngay}`. Literal khác giữ nguyên để validator từ chối. Khi HIT, `rule_slots` điền lại slot bằng luật; slot không điền được → MISS.
+- **Store** (`planning/repository.DbPlanTemplateStore`): exact theo `khoa_plan`, rồi gần đúng theo embedding `task_keywords` (cùng intent và versions, ngưỡng 0,92). Sau ≥ 5 lần dùng mà tỉ lệ thành công < 0,8 thì đặt `vo_hieu_luc`.
+- **A10** (`knowledge.service`): chunk chỉ được phục vụ khi liên kết tới tài liệu `DA_DUYET` và mã băm lúc liên kết khớp nội dung hiện tại. `search` lọc theo điều kiện này. Cache hit phải qua `is_snapshot_valid` (mọi chunk trong snapshot còn duyệt, hash không đổi) và Output Guard chạy lại trên nội dung chunk hiện hành. `register_existing_chunks` đăng ký các chunk đã ingest thành tài liệu đã duyệt (gọi trong seed).

@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
-import { HeartPulse, ShieldCheck, Stethoscope, UserRound } from 'lucide-react';
+import { ClipboardPlus, HeartPulse, ShieldCheck, Stethoscope, UserRound } from 'lucide-react';
 import App from '../../App';
+import DoctorPortal from '../Doctor/DoctorPortal';
 import { demoLogin, errorMessage, getCurrentUser, getDemoAccounts, login, logout } from '../../services/api';
 import './auth.css';
 
 const ROLES = [
   { id: 'patient', label: 'Bệnh nhân', description: 'Theo dõi sức khỏe và trò chuyện với trợ lý.', Icon: UserRound },
+  { id: 'doctor', label: 'Bác sĩ', description: 'Xuất viện bệnh nhân: chốt chỉ số nền, ngưỡng, thuốc và cấp tài khoản.', Icon: ClipboardPlus },
   { id: 'nurse', label: 'Điều dưỡng', description: 'Chăm sóc bệnh nhân được phân công.', Icon: Stethoscope },
   { id: 'admin', label: 'Quản trị viên', description: 'Quản lý tài khoản và phân quyền.', Icon: ShieldCheck },
 ];
@@ -36,7 +38,11 @@ export default function AuthRoot() {
 
   const authenticate = async (action) => {
     setBusy(true); setError('');
-    try { setUser(await action()); setPassword(''); }
+    try {
+      setUser(await action());
+      setPassword('');
+      window.scrollTo(0, 0);
+    }
     catch (err) { setError(errorMessage(err)); }
     finally { setBusy(false); }
   };
@@ -46,14 +52,23 @@ export default function AuthRoot() {
   };
 
   if (checking) return <main className="auth-shell"><p role="status">Đang kiểm tra phiên đăng nhập…</p></main>;
+  if (user?.role === 'doctor') return <><DoctorPortal key={user.id} user={user} onLogout={signOut} />{error && <p className="auth-session-error" role="alert">{error}</p>}</>;
   if (user) return <><App key={user.id} user={user} onLogout={signOut} />{error && <p className="auth-session-error" role="alert">{error}</p>}</>;
   return (
     <main className="auth-shell">
       <section className="auth-intro">
-        <div className="auth-brand"><HeartPulse size={32} /><span>Aftercare-AI</span></div>
-        <h1>Đồng hành sau<br />ngày xuất viện.</h1>
+        <div className="auth-brand">
+          <span className="auth-brand-icon" aria-hidden="true">
+            <HeartPulse size={22} />
+          </span>
+          <span>AfterCare AI</span>
+        </div>
+        <h1>Đồng hành sau{' '}<br />ngày xuất viện.</h1>
         <p>Cập nhật sức khỏe, theo dõi kế hoạch chăm sóc và kết nối với đội ngũ điều dưỡng.</p>
-        <div className="auth-intro-note"><ShieldCheck size={20} /><span>Mỗi vai trò có phạm vi truy cập riêng. Lịch sử trò chuyện được lưu theo từng bệnh nhân và tài khoản.</span></div>
+        <div className="auth-intro-note">
+          <ShieldCheck size={20} aria-hidden="true" />
+          <span>Mỗi vai trò có phạm vi truy cập riêng. Lịch sử trò chuyện được lưu theo từng bệnh nhân và tài khoản.</span>
+        </div>
       </section>
       <section className="auth-card" aria-label="Đăng nhập">
         <h2>Chào mừng trở lại</h2><p>Đăng nhập để tiếp tục chăm sóc.</p>

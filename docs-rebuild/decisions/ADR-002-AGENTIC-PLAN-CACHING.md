@@ -1,6 +1,6 @@
 # ADR-002 — Agentic Plan Caching
 
-Ngày: 03/12/2026. Trạng thái: **Đề xuất**, thiết kế cho bản xây lại; mặc định tắt đến khi đạt gate (mục 6).
+Ngày: 03/12/2026. Trạng thái: **Hoãn sang hướng phát triển** (04/12/2026): bản v1 chọn tool theo luật cố định trong node `retrieve` vì 3 tool hiện có suy ra được từ intent; code plan cache giữ ở `planning/` nhưng chưa nối vào đồ thị.
 
 ## 1. Bối cảnh
 

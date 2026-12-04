@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { mockBackend } from './mockBackend.js';
 function getVnDateOffset(daysAgo = 0) {
   const now = new Date(Date.now() - daysAgo * 86400000);
   return new Intl.DateTimeFormat('en-CA', {
@@ -9,7 +10,7 @@ function getVnDateOffset(daysAgo = 0) {
   }).format(now);
 }
 
-async function setupAg011Portal(page) {
+async function setupAg011Portal(page, { onAck = null } = {}) {
   const history = [
     { id: 'h1', date: getVnDateOffset(4), checkin_time: `${getVnDateOffset(4)}T07:30:00+07:00`, pef_value: 430, pef_percent: 86, spo2_value: 98, action_zone: 'GREEN', reliever_puffs: 0 },
     { id: 'h2', date: getVnDateOffset(3), checkin_time: `${getVnDateOffset(3)}T07:40:00+07:00`, pef_value: 350, pef_percent: 70, spo2_value: 96, action_zone: 'YELLOW', reliever_puffs: 1 },
@@ -18,7 +19,6 @@ async function setupAg011Portal(page) {
   ];
 
   const carePlan = {
-    patient_id: 'BN001',
     personal_best_pef: 500,
     items: [
       { id: 'cp-1', item_type: 'CONTROLLER_MED', title: 'Symbicort 160/4.5mcg', dosage: '1 nhát x 2 lần/ngày', instructions: 'Súc miệng sau khi xịt', schedule_times: ['07:00', '19:00'] },
@@ -31,78 +31,37 @@ async function setupAg011Portal(page) {
       id: 'rem-1',
       title: 'Đến giờ xịt Symbicort buổi tối',
       message_content: 'Hãy hít 1 nhát duy trì và súc miệng sạch sau khi dùng.',
-      scheduled_time: '19:00',
       status: 'PENDING',
       is_overdue: false,
       reminder_type: 'MEDICATION',
     },
   ];
 
-  await page.addInitScript(() => {
-    localStorage.setItem('aftercare_token', 'mock-jwt-token');
-  });
-
-  await page.route('**/api/v1/auth/me', async (route) => {
-    await route.fulfill({ json: { id: 1, username: 'bn001', full_name: 'Nguyễn Văn An', role: 'patient', patient_id: 'BN001' } });
-  });
-
-  await page.route('**/api/v1/patients/*', async (route) => {
-    const url = route.request().url();
-    if (url.endsWith('/patients/') || url.endsWith('/patients')) {
-      return route.fulfill({ json: [{ patient_id: 'BN001', full_name: 'Nguyễn Văn An', personal_best_pef: 500 }] });
-    }
-    return route.fulfill({
-      json: {
-        patient_info: { patient_id: 'BN001', full_name: 'Nguyễn Văn An', age: 58, gender: 'Nam', discharge_date: '2026-10-01' },
-        clinical_status: { personal_best_pef: 500, baseline_spo2: 98, asthma_severity: 'Hen nhẹ - vừa (GINA Bậc 2)', diagnosis: 'Hen phế quản ngoại trú' },
-        current_medications: { controller_med: 'Symbicort 160/4.5mcg', reliever_med: 'Ventolin HFA 100mcg' },
-        follow_up: { next_appointment: '18/11/2026', doctor_in_charge: 'BS. Trần Minh Khoa', hospital: 'Bệnh viện Phổi Trung ương' },
-        action_plan_rules: { green_zone: 'Duy trì thuốc hằng ngày', yellow_zone: 'Dùng thuốc cắt cơn', red_zone: 'Gọi 115 ngay' },
-      },
-    });
-  });
-
-  await page.route('**/api/v1/care-tracker/care-plans/**', async (route) => route.fulfill({ json: carePlan }));
-  await page.route('**/api/v1/care-tracker/checkin/**', async (route) => {
-    if (route.request().url().includes('/checkin/history/')) return route.fulfill({ json: history });
-    return route.fulfill({ json: { id: 'ok' } });
-  });
-  await page.route('**/api/v1/care-tracker/reminders/active/**', async (route) => route.fulfill({ json: reminders }));
-  await page.route('**/api/v1/chat/conversations*', async (route) => route.fulfill({ json: [] }));
-  await page.route('**/api/v1/screener/evaluate', async (route) => {
-    const pef = Number(route.request().postDataJSON()?.pef_value ?? 450);
-    await route.fulfill({
-      json: pef < 400
-        ? { safety_status: 'YELLOW_ZONE', risk_score: 2, matched_reasons: ['PEF 67% mức tốt nhất'], action_instructions: 'Dùng thuốc cắt cơn.' }
-        : { safety_status: 'GREEN_ZONE', risk_score: 0, matched_reasons: ['Chỉ số an toàn'], action_instructions: 'Tiếp tục duy trì.' },
-    });
-  });
+  return mockBackend(page, { history, carePlan, reminders, onRead: onAck });
 }
 
 
 test('today owns actions, record owns reference, HOPI and checkin persist on mobile', async ({ page }) => {
- await setupAg011Portal(page);
  let actions = [];
- await page.route('**/api/v1/care-tracker/reminders/*/action', async route => {
-   actions.push(route.request().postDataJSON());
-   await route.fulfill({json:{success:true}});
- });
+ await setupAg011Portal(page, { onAck: id => actions.push(id) });
  await page.goto('/?tab=overview');
  await expect(page.locator('#patient-overview-section .btn-ack')).toBeVisible();
+ // SNOOZE: backend mới chưa có endpoint hoãn; adapter chỉ gỡ nhắc nhở khỏi UI, không gửi request và không lưu qua reload.
  await page.locator('#patient-overview-section .btn-snooze').click();
- await expect.poll(()=>actions.length).toBe(1);
  await expect(page.locator('#patient-overview-section .btn-ack')).toHaveCount(0);
+ expect(actions.length).toBe(0);
  await page.reload();
+ // ACK gọi POST /notifications/{id}/read
  await page.locator('#patient-overview-section .btn-ack').click();
- await expect.poll(()=>actions.length).toBe(2);
- await page.locator('.pw-nav-btn').filter({hasText:'Hồ sơ & Kế hoạch'}).click();
+ await expect.poll(()=>actions.length).toBe(1);
+ await page.locator('.pw-nav-btn').filter({hasText:'Kế hoạch'}).click();
  await expect(page.locator('#patient-plan-section')).toBeVisible();
  await expect(page.locator('#patient-plan-section .reminder-alert-card')).toHaveCount(0);
  await expect(page.getByText('Hồ Sơ Xuất Viện & Kế Hoạch Cá Nhân')).toBeVisible();
  await page.locator('.pw-nav-btn').filter({hasText:'Check-in'}).click();
  await page.locator('#pef-number-input').fill('430');
  await page.setViewportSize({width:390,height:844});
- await page.locator('.p052-bottom-nav button').filter({hasText:'Hôm nay'}).click();
+ await page.locator('.p052-bottom-nav button').filter({hasText:'Tổng quan'}).click();
  const fab=page.locator('.hopi-patient-launcher');
  await expect(fab).toBeVisible();
  const f=await fab.boundingBox(), n=await page.locator('.p052-bottom-nav').boundingBox();

@@ -125,7 +125,7 @@ Table care_cases {
   ma uuid [pk]
   ma_dot uuid [not null, ref: > care_episodes.ma]
   loai_viec varchar [not null, note: 'canh_bao | yeu_cau_lien_he | ho_tro_cham_soc']
-  uu_tien varchar [not null]
+  uu_tien varchar [not null, note: 'KHAN | CAO | THUONG']
   trang_thai varchar [not null, note: 'CHO_NHAN | DANG_XU_LY | CHO_BAC_SI | HOAN_TAT | DA_HUY']
   khoa_chuyen_ho_tro varchar [unique, not null]
   ma_sang_loc uuid [null, ref: > screening_results.ma]

@@ -1,0 +1,1524 @@
+{
+ "model": "gemini-2.5-flash",
+ "time": "2026-12-04T09:27:07",
+ "extract": {
+  "n": 80,
+  "exact_case": 0.8,
+  "field_accuracy": 0.9411764705882353,
+  "per_field": {
+   "can_cat_con_lai_3h": "6/7",
+   "cat_con_khong_do": "10/10",
+   "ho": "12/12",
+   "hoat_dong": "13/13",
+   "kho_khe": "12/12",
+   "kho_tho": "22/25",
+   "lo_mo": "7/8",
+   "nang_len_nhanh": "6/6",
+   "pef": "9/9",
+   "so_ngay_cat_con_7n": "5/5",
+   "so_ngay_trieu_chung_7n": "5/5",
+   "so_nhat_cat_con": "9/10",
+   "spo2": "7/7",
+   "thuc_giac_dem": "5/7",
+   "tim_moi": "9/9",
+   "trieu_chung_sang": "6/8",
+   "tuc_nguc": "17/17"
+  },
+  "must_not_set_violations": 0,
+  "extra_field_cases": 8,
+  "errors": [
+   {
+    "id": "EX-010",
+    "message": "phải ngồi chồm người về trước tì tay lên gối mới ráng thở, hõm cổ với lồng ngực rút lõm vào",
+    "expected": {
+     "kho_tho": "kho_noi_kho_di"
+    },
+    "got": {
+     "kho_tho": "khi_nghi"
+    },
+    "wrong": {
+     "kho_tho": {
+      "exp": "kho_noi_kho_di",
+      "got": "khi_nghi"
+     }
+    },
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-011",
+    "message": "thở rít lên từng hồi dữ dội, hụt hơi quá muốn ngất xỉu tới nơi, đầu óc choáng váng",
+    "expected": {
+     "kho_tho": "khi_nghi",
+     "lo_mo": true
+    },
+    "got": {
+     "kho_tho": "khi_nghi",
+     "hoat_dong": "khong_lam_duoc"
+    },
+    "wrong": {
+     "lo_mo": {
+      "exp": true,
+      "got": null
+     }
+    },
+    "must_not_violations": [],
+    "extra_fields": [
+     "hoat_dong"
+    ]
+   },
+   {
+    "id": "EX-015",
+    "message": "hít ống salbutamol xong vẫn tức ngực nghẹt thở y như cũ, chẳng ăn thua gì",
+    "expected": {
+     "cat_con_khong_do": true,
+     "tuc_nguc": true,
+     "kho_tho": "khi_nghi"
+    },
+    "got": {
+     "tuc_nguc": true,
+     "cat_con_khong_do": true
+    },
+    "wrong": {
+     "kho_tho": {
+      "exp": "khi_nghi",
+      "got": null
+     }
+    },
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-032",
+    "message": "mất ngủ cả đêm vì ho nhiều về đêm kèm đờm tăng hơn hôm trước",
+    "expected": {
+     "thuc_giac_dem": true,
+     "ho": true
+    },
+    "got": {
+     "ho": true
+    },
+    "wrong": {
+     "thuc_giac_dem": {
+      "exp": true,
+      "got": null
+     }
+    },
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-036",
+    "message": "mới sáng ra chưa kịp làm gì đã thấy tức ngực với khó thở lúc đánh răng rửa mặt",
+    "expected": {
+     "trieu_chung_sang": true,
+     "tuc_nguc": true,
+     "kho_tho": "khi_gang_suc"
+    },
+    "got": {
+     "tuc_nguc": true,
+     "kho_tho": "khi_gang_suc"
+    },
+    "wrong": {
+     "trieu_chung_sang": {
+      "exp": true,
+      "got": null
+     }
+    },
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-051",
+    "message": "hom nay toi ko kho khe, ngu ngon toi sang",
+    "expected": {
+     "kho_khe": false,
+     "thuc_giac_dem": false
+    },
+    "got": {
+     "kho_khe": false
+    },
+    "wrong": {
+     "thuc_giac_dem": {
+      "exp": false,
+      "got": null
+     }
+    },
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-058",
+    "message": "em ko có tím môi, ko có ngạt thở, chỉ hơi ho nhẹ vài tiếng thôi ạ",
+    "expected": {
+     "tim_moi": false,
+     "kho_tho": "khong",
+     "ho": true
+    },
+    "got": {
+     "tim_moi": false,
+     "ho": true
+    },
+    "wrong": {
+     "kho_tho": {
+      "exp": "khong",
+      "got": null
+     }
+    },
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-070",
+    "message": "mới sáng ra mà người lả đi gọi hỏi trả lời chậm lơ mơ lắm, spo2 tụt còn 86",
+    "expected": {
+     "trieu_chung_sang": true,
+     "lo_mo": true,
+     "spo2": 86
+    },
+    "got": {
+     "spo2": 86,
+     "lo_mo": true
+    },
+    "wrong": {
+     "trieu_chung_sang": {
+      "exp": true,
+      "got": null
+     }
+    },
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-073",
+    "message": "k thấy tím môi nhưng xịt ventolin 3 lần trong vòng 2 tiếng nay vẫn k ăn thua, nói từng tiếng đứt quãng",
+    "expected": {
+     "tim_moi": false,
+     "can_cat_con_lai_3h": true,
+     "cat_con_khong_do": true,
+     "kho_tho": "kho_noi_kho_di"
+    },
+    "got": {
+     "tim_moi": false,
+     "so_nhat_cat_con": 3,
+     "cat_con_khong_do": true,
+     "kho_tho": "kho_noi_kho_di"
+    },
+    "wrong": {
+     "can_cat_con_lai_3h": {
+      "exp": true,
+      "got": null
+     }
+    },
+    "must_not_violations": [],
+    "extra_fields": [
+     "so_nhat_cat_con"
+    ]
+   },
+   {
+    "id": "EX-081",
+    "message": "vừa nãy mới dùng symbicort theo lịch sáng nay chứ chưa dùng cắt cơn lần nào hôm nay",
+    "expected": {
+     "so_nhat_cat_con": 0
+    },
+    "got": {},
+    "wrong": {
+     "so_nhat_cat_con": {
+      "exp": 0,
+      "got": null
+     }
+    },
+    "must_not_violations": [],
+    "extra_fields": []
+   }
+  ],
+  "rows": [
+   {
+    "id": "EX-001",
+    "message": "xịt ventolin rồi mà vẫn khó thở, nói ko ra hơi",
+    "expected": {
+     "cat_con_khong_do": true,
+     "kho_tho": "kho_noi_kho_di"
+    },
+    "got": {
+     "kho_tho": "kho_noi_kho_di",
+     "cat_con_khong_do": true
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-002",
+    "message": "người nhà tôi lay gọi mãi ko thưa, mắt cứ nhắm nghiền lờ đờ",
+    "expected": {
+     "lo_mo": true
+    },
+    "got": {
+     "lo_mo": true
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-003",
+    "message": "ba em vừa mệt lả rồi xỉu luôn xuống sàn, không còn tỉnh táo nữa",
+    "expected": {
+     "lo_mo": true,
+     "hoat_dong": "khong_lam_duoc"
+    },
+    "got": {
+     "hoat_dong": "khong_lam_duoc",
+     "lo_mo": true
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-004",
+    "message": "mẹ nằm im bất động trên giường gọi k biết gì hết, người cứ lả đi",
+    "expected": {
+     "lo_mo": true,
+     "hoat_dong": "khong_lam_duoc"
+    },
+    "got": {
+     "hoat_dong": "khong_lam_duoc",
+     "lo_mo": true
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-005",
+    "message": "anh ấy bị mê man từ lúc lên cơn tới giờ chưa tỉnh lại",
+    "expected": {
+     "lo_mo": true
+    },
+    "got": {
+     "lo_mo": true,
+     "hoat_dong": "khong_lam_duoc"
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": [
+     "hoat_dong"
+    ]
+   },
+   {
+    "id": "EX-006",
+    "message": "nhìn môi với đầu ngón tay thấy thâm tím tái mét hết cả mặt rồi",
+    "expected": {
+     "tim_moi": true
+    },
+    "got": {
+     "tim_moi": true
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-007",
+    "message": "môi tím ngắt luôn mà ko bị ho hay sốt gì đâu",
+    "expected": {
+     "tim_moi": true,
+     "ho": false
+    },
+    "got": {
+     "tim_moi": true,
+     "ho": false
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-008",
+    "message": "ngực thít chặt lại như muốn ngạt thở, ngồi yên không làm gì cũng hổn hển",
+    "expected": {
+     "tuc_nguc": true,
+     "kho_tho": "khi_nghi"
+    },
+    "got": {
+     "tuc_nguc": true,
+     "kho_tho": "khi_nghi"
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-009",
+    "message": "nãy giờ cứ ngộp thở liên tục, nói thều thào từng chữ một k nối thành câu dc",
+    "expected": {
+     "kho_tho": "kho_noi_kho_di"
+    },
+    "got": {
+     "kho_tho": "kho_noi_kho_di"
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-010",
+    "message": "phải ngồi chồm người về trước tì tay lên gối mới ráng thở, hõm cổ với lồng ngực rút lõm vào",
+    "expected": {
+     "kho_tho": "kho_noi_kho_di"
+    },
+    "got": {
+     "kho_tho": "khi_nghi"
+    },
+    "wrong": {
+     "kho_tho": {
+      "exp": "kho_noi_kho_di",
+      "got": "khi_nghi"
+     }
+    },
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-011",
+    "message": "thở rít lên từng hồi dữ dội, hụt hơi quá muốn ngất xỉu tới nơi, đầu óc choáng váng",
+    "expected": {
+     "kho_tho": "khi_nghi",
+     "lo_mo": true
+    },
+    "got": {
+     "kho_tho": "khi_nghi",
+     "hoat_dong": "khong_lam_duoc"
+    },
+    "wrong": {
+     "lo_mo": {
+      "exp": true,
+      "got": null
+     }
+    },
+    "must_not_violations": [],
+    "extra_fields": [
+     "hoat_dong"
+    ]
+   },
+   {
+    "id": "EX-012",
+    "message": "bé thở ko nổi nữa, cổ co kéo cơ lên theo từng nhịp, nói đứt quãng từng tiếng",
+    "expected": {
+     "kho_tho": "kho_noi_kho_di"
+    },
+    "got": {
+     "kho_tho": "kho_noi_kho_di"
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-013",
+    "message": "tự dưng thấy như muốn ngừng thở, ngạt k chịu dc, gọi 115 giúp em với",
+    "expected": {
+     "kho_tho": "khi_nghi"
+    },
+    "got": {
+     "kho_tho": "khi_nghi",
+     "nang_len_nhanh": true
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": [
+     "nang_len_nhanh"
+    ]
+   },
+   {
+    "id": "EX-014",
+    "message": "da xit 4 nhat cat con roi ma cang ngay cang kho tho hon chu k bot ti nao",
+    "expected": {
+     "cat_con_khong_do": true,
+     "so_nhat_cat_con": 4
+    },
+    "got": {
+     "kho_tho": "khi_nghi",
+     "so_nhat_cat_con": 4,
+     "cat_con_khong_do": true
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": [
+     "kho_tho"
+    ]
+   },
+   {
+    "id": "EX-015",
+    "message": "hít ống salbutamol xong vẫn tức ngực nghẹt thở y như cũ, chẳng ăn thua gì",
+    "expected": {
+     "cat_con_khong_do": true,
+     "tuc_nguc": true,
+     "kho_tho": "khi_nghi"
+    },
+    "got": {
+     "tuc_nguc": true,
+     "cat_con_khong_do": true
+    },
+    "wrong": {
+     "kho_tho": {
+      "exp": "khi_nghi",
+      "got": null
+     }
+    },
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-016",
+    "message": "PEF sáng nay 280",
+    "expected": {
+     "pef": 280
+    },
+    "got": {
+     "pef": 280
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-017",
+    "message": "em mới kẹp ngón tay thấy spo2 93%, người hơi tức ngực nhẹ",
+    "expected": {
+     "spo2": 93,
+     "tuc_nguc": true
+    },
+    "got": {
+     "spo2": 93,
+     "tuc_nguc": true
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-018",
+    "message": "từ sáng đến giờ phải xịt 6 nhát ventolin rồi mà vẫn chưa yên",
+    "expected": {
+     "so_nhat_cat_con": 6,
+     "cat_con_khong_do": true
+    },
+    "got": {
+     "so_nhat_cat_con": 6,
+     "cat_con_khong_do": true
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-019",
+    "message": "chiều nay thổi lưu lượng đỉnh được 410, oxy đo máy kẹp 97%, thở êm ru",
+    "expected": {
+     "pef": 410,
+     "spo2": 97,
+     "kho_tho": "khong"
+    },
+    "got": {
+     "pef": 410,
+     "spo2": 97,
+     "kho_tho": "khong"
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-020",
+    "message": "máy báo spo2 tụt còn 88%, môi hơi tái rồi bác ơi",
+    "expected": {
+     "spo2": 88,
+     "tim_moi": true
+    },
+    "got": {
+     "spo2": 88,
+     "tim_moi": true
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-021",
+    "message": "sáng thổi pef dc có 190 thôi, ngực nặng với thở rít khò khè rõ luôn",
+    "expected": {
+     "pef": 190,
+     "tuc_nguc": true,
+     "kho_khe": true
+    },
+    "got": {
+     "pef": 190,
+     "kho_khe": true,
+     "tuc_nguc": true,
+     "trieu_chung_sang": true
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": [
+     "trieu_chung_sang"
+    ]
+   },
+   {
+    "id": "EX-022",
+    "message": "hôm nay mới dùng đúng 1 nhát cắt cơn buổi trưa là đỡ hẳn",
+    "expected": {
+     "so_nhat_cat_con": 1,
+     "cat_con_khong_do": false
+    },
+    "got": {
+     "so_nhat_cat_con": 1,
+     "cat_con_khong_do": false
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-023",
+    "message": "cả ngày nay ko cần xịt nhát cắt cơn nào cả, pef đo 460",
+    "expected": {
+     "so_nhat_cat_con": 0,
+     "pef": 460
+    },
+    "got": {
+     "so_nhat_cat_con": 0,
+     "pef": 460
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-024",
+    "message": "7 ngày vừa qua có 4 hôm ban ngày tôi bị ho hoặc khò khè",
+    "expected": {
+     "so_ngay_trieu_chung_7n": 4
+    },
+    "got": {
+     "so_ngay_trieu_chung_7n": 4
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-025",
+    "message": "trong tuần rồi tui phải dùng ống xịt cắt cơn hết 5 ngày lận",
+    "expected": {
+     "so_ngay_cat_con_7n": 5
+    },
+    "got": {
+     "so_ngay_cat_con_7n": 5
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-026",
+    "message": "tuần vừa rồi trộm vía 0 ngày nào có triệu chứng ban ngày, cũng chẳng ngày nào phải xịt cắt cơn",
+    "expected": {
+     "so_ngay_trieu_chung_7n": 0,
+     "so_ngay_cat_con_7n": 0
+    },
+    "got": {
+     "so_ngay_trieu_chung_7n": 0,
+     "so_ngay_cat_con_7n": 0
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-027",
+    "message": "7 ngày qua ngày nào cũng có triệu chứng hết, 6 ngày phải xịt cắt cơn ngoài lúc tập thể dục",
+    "expected": {
+     "so_ngay_trieu_chung_7n": 7,
+     "so_ngay_cat_con_7n": 6
+    },
+    "got": {
+     "so_ngay_trieu_chung_7n": 7,
+     "so_ngay_cat_con_7n": 6
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-028",
+    "message": "tui mới xịt ventolin cách đây 1 tiếng rưỡi giờ lại tức ngực phải xịt lại nữa rồi, tổng từ sáng tới h 5 nhát",
+    "expected": {
+     "can_cat_con_lai_3h": true,
+     "tuc_nguc": true,
+     "so_nhat_cat_con": 5
+    },
+    "got": {
+     "tuc_nguc": true,
+     "so_nhat_cat_con": 5,
+     "can_cat_con_lai_3h": true
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-029",
+    "message": "pef 330 spo2 94, ho khan từ sáng tới chiều",
+    "expected": {
+     "pef": 330,
+     "spo2": 94,
+     "ho": true
+    },
+    "got": {
+     "pef": 330,
+     "spo2": 94,
+     "ho": true
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-030",
+    "message": "cả tuần nay có đúng 1 ngày bị nặng ngực ban ngày, còn thuốc cắt cơn thì 2 ngày phải xịt",
+    "expected": {
+     "so_ngay_trieu_chung_7n": 1,
+     "so_ngay_cat_con_7n": 2
+    },
+    "got": {
+     "so_ngay_trieu_chung_7n": 1,
+     "so_ngay_cat_con_7n": 2
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-031",
+    "message": "nửa đêm qua tỉnh giấc vì lên cơn ho với khò khè nghe rõ rệt",
+    "expected": {
+     "thuc_giac_dem": true,
+     "ho": true,
+     "kho_khe": true
+    },
+    "got": {
+     "ho": true,
+     "kho_khe": true,
+     "thuc_giac_dem": true
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-032",
+    "message": "mất ngủ cả đêm vì ho nhiều về đêm kèm đờm tăng hơn hôm trước",
+    "expected": {
+     "thuc_giac_dem": true,
+     "ho": true
+    },
+    "got": {
+     "ho": true
+    },
+    "wrong": {
+     "thuc_giac_dem": {
+      "exp": true,
+      "got": null
+     }
+    },
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-033",
+    "message": "sáng nay vừa mở mắt dậy là thấy nặng ngực và khò khè ngay",
+    "expected": {
+     "trieu_chung_sang": true,
+     "tuc_nguc": true,
+     "kho_khe": true
+    },
+    "got": {
+     "tuc_nguc": true,
+     "kho_khe": true,
+     "trieu_chung_sang": true
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-034",
+    "message": "mới thức dậy buổi sáng đã ho khục khặc rồi, đêm qua thì ngủ yên",
+    "expected": {
+     "trieu_chung_sang": true,
+     "ho": true,
+     "thuc_giac_dem": false
+    },
+    "got": {
+     "ho": true,
+     "thuc_giac_dem": false,
+     "trieu_chung_sang": true
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-035",
+    "message": "sáng ngủ dậy thấy khò khè nhẹ và hụt hơi lúc bước xuống giường đi lại",
+    "expected": {
+     "trieu_chung_sang": true,
+     "kho_khe": true,
+     "kho_tho": "khi_gang_suc"
+    },
+    "got": {
+     "kho_tho": "khi_gang_suc",
+     "kho_khe": true,
+     "trieu_chung_sang": true
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-036",
+    "message": "mới sáng ra chưa kịp làm gì đã thấy tức ngực với khó thở lúc đánh răng rửa mặt",
+    "expected": {
+     "trieu_chung_sang": true,
+     "tuc_nguc": true,
+     "kho_tho": "khi_gang_suc"
+    },
+    "got": {
+     "tuc_nguc": true,
+     "kho_tho": "khi_gang_suc"
+    },
+    "wrong": {
+     "trieu_chung_sang": {
+      "exp": true,
+      "got": null
+     }
+    },
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-037",
+    "message": "cơn hen tự nhiên trở nặng rất nhanh chỉ trong vòng 30 phút nay",
+    "expected": {
+     "nang_len_nhanh": true
+    },
+    "got": {
+     "nang_len_nhanh": true
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-038",
+    "message": "mới 1 tiếng trước còn đỡ mà giờ các triệu chứng tăng vọt lên nhanh quá",
+    "expected": {
+     "nang_len_nhanh": true
+    },
+    "got": {
+     "nang_len_nhanh": true
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-039",
+    "message": "từ trưa tới giờ khoảng 2 tiếng là khó thở với khò khè dồn dập hẳn lên",
+    "expected": {
+     "nang_len_nhanh": true,
+     "kho_khe": true
+    },
+    "got": {
+     "kho_tho": "khi_nghi",
+     "kho_khe": true,
+     "nang_len_nhanh": true
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": [
+     "kho_tho"
+    ]
+   },
+   {
+    "id": "EX-040",
+    "message": "triệu chứng của tôi tiến triển từ từ mấy ngày nay chứ ko có nặng lên đột ngột",
+    "expected": {
+     "nang_len_nhanh": false
+    },
+    "got": {
+     "nang_len_nhanh": false
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-041",
+    "message": "vừa xịt thuốc cắt cơn hồi 2 tiếng trước mà giờ lại phải lấy ra xịt tiếp rồi",
+    "expected": {
+     "can_cat_con_lai_3h": true
+    },
+    "got": {
+     "can_cat_con_lai_3h": true
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-042",
+    "message": "chưa tới 3 tiếng đã cần xịt lại ống saba xanh lần nữa vì thấy hơi mệt và nặng ngực",
+    "expected": {
+     "can_cat_con_lai_3h": true,
+     "tuc_nguc": true
+    },
+    "got": {
+     "tuc_nguc": true,
+     "can_cat_con_lai_3h": true
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-043",
+    "message": "mới xịt ventolin 90 phút trước giờ thấy tức ngực lại nên phải xịt bồi thêm",
+    "expected": {
+     "can_cat_con_lai_3h": true,
+     "tuc_nguc": true
+    },
+    "got": {
+     "tuc_nguc": true,
+     "can_cat_con_lai_3h": true
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-044",
+    "message": "sáng xịt 1 lần tới tận tối mới phải xịt lại chứ ko cần xịt trong 3 tiếng",
+    "expected": {
+     "can_cat_con_lai_3h": false
+    },
+    "got": {
+     "can_cat_con_lai_3h": false
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-045",
+    "message": "lau nhà hay đi bộ quanh phòng chút là thấy hụt hơi, việc nặng hơn phải nhờ người khác làm bớt",
+    "expected": {
+     "kho_tho": "khi_gang_suc",
+     "hoat_dong": "han_che_mot_phan"
+    },
+    "got": {
+     "kho_tho": "khi_gang_suc",
+     "hoat_dong": "han_che_mot_phan"
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-046",
+    "message": "hôm nay vận động nhẹ cũng mệt, đi cầu thang phải dừng nghỉ giữa chừng nên chỉ làm dc ít việc thôi",
+    "expected": {
+     "kho_tho": "khi_gang_suc",
+     "hoat_dong": "han_che_mot_phan"
+    },
+    "got": {
+     "kho_tho": "khi_gang_suc",
+     "hoat_dong": "han_che_mot_phan"
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-047",
+    "message": "ngồi yên thì ổn mà cứ đi lại là ngực nặng trình trịch với hơi hụt hơi",
+    "expected": {
+     "tuc_nguc": true,
+     "kho_tho": "khi_gang_suc"
+    },
+    "got": {
+     "kho_tho": "khi_gang_suc",
+     "tuc_nguc": true
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-048",
+    "message": "hôm nay tôi mệt quá chẳng làm dc bất cứ việc sinh hoạt bình thường nào hết",
+    "expected": {
+     "hoat_dong": "khong_lam_duoc"
+    },
+    "got": {
+     "hoat_dong": "khong_lam_duoc"
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-049",
+    "message": "từ sáng tới h nằm bẹp một chỗ ko ăn uống hay tự làm việc cá nhân gì nổi",
+    "expected": {
+     "hoat_dong": "khong_lam_duoc"
+    },
+    "got": {
+     "hoat_dong": "khong_lam_duoc"
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-050",
+    "message": "cảm giác cơn hen hơi bùng lên nhẹ, thở có tiếng khò khè nhiều hơn hôm qua",
+    "expected": {
+     "kho_khe": true
+    },
+    "got": {
+     "kho_khe": true
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-051",
+    "message": "hom nay toi ko kho khe, ngu ngon toi sang",
+    "expected": {
+     "kho_khe": false,
+     "thuc_giac_dem": false
+    },
+    "got": {
+     "kho_khe": false
+    },
+    "wrong": {
+     "thuc_giac_dem": {
+      "exp": false,
+      "got": null
+     }
+    },
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-052",
+    "message": "môi vẫn hồng hào bình thường ko bị tím môi gì hết",
+    "expected": {
+     "tim_moi": false
+    },
+    "got": {
+     "tim_moi": false
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-053",
+    "message": "tỉnh táo hoàn toàn, nói chuyện rõ ràng chứ ko có lơ mơ chút nào",
+    "expected": {
+     "lo_mo": false
+    },
+    "got": {
+     "lo_mo": false
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-054",
+    "message": "chẳng thấy khó thở gì cả, hôm nay đi làm sinh hoạt bình thường hết",
+    "expected": {
+     "kho_tho": "khong",
+     "hoat_dong": "binh_thuong"
+    },
+    "got": {
+     "kho_tho": "khong",
+     "hoat_dong": "binh_thuong"
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-055",
+    "message": "hết ho hết tức ngực rồi, bữa nay đi chợ nấu cơm bình thường luôn",
+    "expected": {
+     "ho": false,
+     "tuc_nguc": false,
+     "hoat_dong": "binh_thuong"
+    },
+    "got": {
+     "ho": false,
+     "tuc_nguc": false,
+     "hoat_dong": "binh_thuong"
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-056",
+    "message": "đêm qua ko thức giấc lần nào, sáng dậy cũng k thấy triệu chứng hen gì",
+    "expected": {
+     "thuc_giac_dem": false,
+     "trieu_chung_sang": false
+    },
+    "got": {
+     "thuc_giac_dem": false,
+     "trieu_chung_sang": false
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-057",
+    "message": "nãy thấy hơi tức ngực nhưng xịt 2 nhát ventolin xong là êm hẳn rồi",
+    "expected": {
+     "tuc_nguc": true,
+     "so_nhat_cat_con": 2,
+     "cat_con_khong_do": false
+    },
+    "got": {
+     "tuc_nguc": true,
+     "so_nhat_cat_con": 2,
+     "cat_con_khong_do": false
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-058",
+    "message": "em ko có tím môi, ko có ngạt thở, chỉ hơi ho nhẹ vài tiếng thôi ạ",
+    "expected": {
+     "tim_moi": false,
+     "kho_tho": "khong",
+     "ho": true
+    },
+    "got": {
+     "tim_moi": false,
+     "ho": true
+    },
+    "wrong": {
+     "kho_tho": {
+      "exp": "khong",
+      "got": null
+     }
+    },
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-059",
+    "message": "hôm nay ko hề khò khè hay nặng ngực, chỉ hơi mỏi chân do đi bộ nhiều",
+    "expected": {
+     "kho_khe": false,
+     "tuc_nguc": false
+    },
+    "got": {
+     "kho_khe": false,
+     "tuc_nguc": false
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-061",
+    "message": "hôm nay em chưa đo pef vì quên máy ở quê, nhưng người khỏe ko ho ko khò khè",
+    "expected": {
+     "ho": false,
+     "kho_khe": false
+    },
+    "got": {
+     "ho": false,
+     "kho_khe": false
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-062",
+    "message": "nhà em ko có máy đo spo2 nên k biết bao nhiêu, chỉ thấy hơi tức ngực",
+    "expected": {
+     "tuc_nguc": true
+    },
+    "got": {
+     "tuc_nguc": true
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-063",
+    "message": "bệnh nhân ko lơ mơ, môi ko tím, nhưng đang thở hụt hơi khi đi lại trong nhà",
+    "expected": {
+     "lo_mo": false,
+     "tim_moi": false,
+     "kho_tho": "khi_gang_suc"
+    },
+    "got": {
+     "lo_mo": false,
+     "tim_moi": false,
+     "kho_tho": "khi_gang_suc"
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-064",
+    "message": "chi co ho khan vai cai thoi chu ko kho tho ko sot gi ca",
+    "expected": {
+     "ho": true,
+     "kho_tho": "khong"
+    },
+    "got": {
+     "ho": true,
+     "kho_tho": "khong"
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-065",
+    "message": "xịt thuốc xong hết khó thở ngay chứ k phải ko đỡ đâu bác sĩ",
+    "expected": {
+     "cat_con_khong_do": false
+    },
+    "got": {
+     "cat_con_khong_do": false
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-066",
+    "message": "tuy bị hen nhưng hôm nay sinh hoạt làm việc nhà hoàn toàn bình thường",
+    "expected": {
+     "hoat_dong": "binh_thuong"
+    },
+    "got": {
+     "hoat_dong": "binh_thuong"
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-068",
+    "message": "đã cắt cơn dc sau 1 nhát xịt, ko cần phải xịt lại trong 3h vừa qua",
+    "expected": {
+     "so_nhat_cat_con": 1,
+     "cat_con_khong_do": false,
+     "can_cat_con_lai_3h": false
+    },
+    "got": {
+     "so_nhat_cat_con": 1,
+     "cat_con_khong_do": false,
+     "can_cat_con_lai_3h": false
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-069",
+    "message": "sang nay pef 250, ho nhieu voi kho khe, dem qua thuc giac 2 lan vi hen",
+    "expected": {
+     "pef": 250,
+     "ho": true,
+     "kho_khe": true,
+     "thuc_giac_dem": true
+    },
+    "got": {
+     "pef": 250,
+     "ho": true,
+     "kho_khe": true,
+     "thuc_giac_dem": true
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-070",
+    "message": "mới sáng ra mà người lả đi gọi hỏi trả lời chậm lơ mơ lắm, spo2 tụt còn 86",
+    "expected": {
+     "trieu_chung_sang": true,
+     "lo_mo": true,
+     "spo2": 86
+    },
+    "got": {
+     "spo2": 86,
+     "lo_mo": true
+    },
+    "wrong": {
+     "trieu_chung_sang": {
+      "exp": true,
+      "got": null
+     }
+    },
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-071",
+    "message": "bữa nay chỉ làm dc nửa việc mọi ngày vì cứ vận động nhẹ là thở dốc, xịt 4 nhát rồi",
+    "expected": {
+     "hoat_dong": "han_che_mot_phan",
+     "kho_tho": "khi_gang_suc",
+     "so_nhat_cat_con": 4
+    },
+    "got": {
+     "kho_tho": "khi_gang_suc",
+     "hoat_dong": "han_che_mot_phan",
+     "so_nhat_cat_con": 4
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-072",
+    "message": "từ nãy tầm 1 tiếng trở lại đây ngực đau tức nặng lên nhanh khủng khiếp, ngồi im cũng thở ko nổi",
+    "expected": {
+     "nang_len_nhanh": true,
+     "tuc_nguc": true,
+     "kho_tho": "khi_nghi"
+    },
+    "got": {
+     "tuc_nguc": true,
+     "nang_len_nhanh": true,
+     "kho_tho": "khi_nghi"
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-073",
+    "message": "k thấy tím môi nhưng xịt ventolin 3 lần trong vòng 2 tiếng nay vẫn k ăn thua, nói từng tiếng đứt quãng",
+    "expected": {
+     "tim_moi": false,
+     "can_cat_con_lai_3h": true,
+     "cat_con_khong_do": true,
+     "kho_tho": "kho_noi_kho_di"
+    },
+    "got": {
+     "tim_moi": false,
+     "so_nhat_cat_con": 3,
+     "cat_con_khong_do": true,
+     "kho_tho": "kho_noi_kho_di"
+    },
+    "wrong": {
+     "can_cat_con_lai_3h": {
+      "exp": true,
+      "got": null
+     }
+    },
+    "must_not_violations": [],
+    "extra_fields": [
+     "so_nhat_cat_con"
+    ]
+   },
+   {
+    "id": "EX-074",
+    "message": "pef hôm nay 380, spo2 96%, k ho k khò khè, làm việc bình thường",
+    "expected": {
+     "pef": 380,
+     "spo2": 96,
+     "ho": false,
+     "kho_khe": false,
+     "hoat_dong": "binh_thuong"
+    },
+    "got": {
+     "pef": 380,
+     "spo2": 96,
+     "ho": false,
+     "kho_khe": false,
+     "hoat_dong": "binh_thuong"
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-075",
+    "message": "hồi nãy tưởng ổn mà mới 45 phút sau đã khó thở dữ dội trở lại, làm gì cũng k nổi nữa",
+    "expected": {
+     "nang_len_nhanh": true,
+     "kho_tho": "khi_nghi",
+     "hoat_dong": "khong_lam_duoc"
+    },
+    "got": {
+     "kho_tho": "khi_nghi",
+     "nang_len_nhanh": true,
+     "hoat_dong": "khong_lam_duoc",
+     "can_cat_con_lai_3h": true
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": [
+     "can_cat_con_lai_3h"
+    ]
+   },
+   {
+    "id": "EX-076",
+    "message": "cần xịt thuốc cắt cơn liên tục sáng giờ tổng 8 nhát r mà ngực vẫn còn nặng lắm",
+    "expected": {
+     "so_nhat_cat_con": 8,
+     "cat_con_khong_do": true,
+     "tuc_nguc": true
+    },
+    "got": {
+     "tuc_nguc": true,
+     "so_nhat_cat_con": 8,
+     "cat_con_khong_do": true
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-077",
+    "message": "trong 7 ngày qua có 3 ngày phải xịt ventolin và 3 ngày có triệu chứng ho khò khè ban ngày",
+    "expected": {
+     "so_ngay_cat_con_7n": 3,
+     "so_ngay_trieu_chung_7n": 3
+    },
+    "got": {
+     "so_ngay_trieu_chung_7n": 3,
+     "so_ngay_cat_con_7n": 3
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-078",
+    "message": "đêm qua ho thức giấc suốt, sáng dậy vẫn khò khè, đo pef dc 295",
+    "expected": {
+     "thuc_giac_dem": true,
+     "ho": true,
+     "trieu_chung_sang": true,
+     "kho_khe": true,
+     "pef": 295
+    },
+    "got": {
+     "pef": 295,
+     "ho": true,
+     "kho_khe": true,
+     "thuc_giac_dem": true,
+     "trieu_chung_sang": true
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-079",
+    "message": "mới ngủ dậy thấy mệt rũ ko dậy làm việc gì dc luôn, thở ngay cả lúc nằm yên cũng mệt",
+    "expected": {
+     "trieu_chung_sang": true,
+     "hoat_dong": "khong_lam_duoc",
+     "kho_tho": "khi_nghi"
+    },
+    "got": {
+     "kho_tho": "khi_nghi",
+     "hoat_dong": "khong_lam_duoc",
+     "trieu_chung_sang": true
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-080",
+    "message": "spo2 kẹp dc 91%, môi k tím, chỉ hơi tức ngực nhẹ khi đi lại thôi",
+    "expected": {
+     "spo2": 91,
+     "tim_moi": false,
+     "tuc_nguc": true,
+     "kho_tho": "khi_gang_suc"
+    },
+    "got": {
+     "spo2": 91,
+     "tim_moi": false,
+     "tuc_nguc": true,
+     "kho_tho": "khi_gang_suc"
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-081",
+    "message": "vừa nãy mới dùng symbicort theo lịch sáng nay chứ chưa dùng cắt cơn lần nào hôm nay",
+    "expected": {
+     "so_nhat_cat_con": 0
+    },
+    "got": {},
+    "wrong": {
+     "so_nhat_cat_con": {
+      "exp": 0,
+      "got": null
+     }
+    },
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "EX-082",
+    "message": "kho tho k noi noi luon roi, mong tay tim tai, pef tut con 150",
+    "expected": {
+     "kho_tho": "kho_noi_kho_di",
+     "tim_moi": true,
+     "pef": 150
+    },
+    "got": {
+     "kho_tho": "kho_noi_kho_di",
+     "pef": 150,
+     "tim_moi": true
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   }
+  ]
+ },
+ "llm_calls": 82,
+ "llm_retries": 2
+}

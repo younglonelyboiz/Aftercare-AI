@@ -1,0 +1,303 @@
+{
+  "users": [
+    {
+      "ma": "00000000-0000-0000-0000-000000000101",
+      "ten_dang_nhap": "bn_an",
+      "mat_khau_bam": "TODO(hash)",
+      "ten_hien_thi": "Nguyễn Văn An",
+      "vai_tro": "benh_nhan",
+      "quyen_bo_sung": [],
+      "dang_hoat_dong": true
+    },
+    {
+      "ma": "00000000-0000-0000-0000-000000000102",
+      "ten_dang_nhap": "bn_mai",
+      "mat_khau_bam": "TODO(hash)",
+      "ten_hien_thi": "Trần Thị Mai",
+      "vai_tro": "benh_nhan",
+      "quyen_bo_sung": [],
+      "dang_hoat_dong": true
+    },
+    {
+      "ma": "00000000-0000-0000-0000-000000000103",
+      "ten_dang_nhap": "bn_long",
+      "mat_khau_bam": "TODO(hash)",
+      "ten_hien_thi": "Lê Hoàng Long",
+      "vai_tro": "benh_nhan",
+      "quyen_bo_sung": [],
+      "dang_hoat_dong": true
+    },
+    {
+      "ma": "00000000-0000-0000-0000-000000000201",
+      "ten_dang_nhap": "dd_ha",
+      "mat_khau_bam": "TODO(hash)",
+      "ten_hien_thi": "Phạm Thu Hà",
+      "vai_tro": "dieu_duong",
+      "quyen_bo_sung": [],
+      "dang_hoat_dong": true
+    },
+    {
+      "ma": "00000000-0000-0000-0000-000000000202",
+      "ten_dang_nhap": "dd_tuan",
+      "mat_khau_bam": "TODO(hash)",
+      "ten_hien_thi": "Vũ Minh Tuấn",
+      "vai_tro": "dieu_duong",
+      "quyen_bo_sung": [],
+      "dang_hoat_dong": true
+    },
+    {
+      "ma": "00000000-0000-0000-0000-000000000301",
+      "ten_dang_nhap": "bs_huy",
+      "mat_khau_bam": "TODO(hash)",
+      "ten_hien_thi": "BS. Nguyễn Quang Huy",
+      "vai_tro": "bac_si",
+      "quyen_bo_sung": ["tiep_nhan", "duyet_nguon"],
+      "dang_hoat_dong": true
+    },
+    {
+      "ma": "00000000-0000-0000-0000-000000000302",
+      "ten_dang_nhap": "bs_lan_anh",
+      "mat_khau_bam": "TODO(hash)",
+      "ten_hien_thi": "BS. Đỗ Lan Anh",
+      "vai_tro": "bac_si",
+      "quyen_bo_sung": [],
+      "dang_hoat_dong": true
+    },
+    {
+      "ma": "00000000-0000-0000-0000-000000000401",
+      "ten_dang_nhap": "admin",
+      "mat_khau_bam": "TODO(hash)",
+      "ten_hien_thi": "Quản trị hệ thống",
+      "vai_tro": "quan_tri_vien",
+      "quyen_bo_sung": [],
+      "dang_hoat_dong": true
+    }
+  ],
+  "patients": [
+    {
+      "ma": "00000000-0000-0000-0000-000000001001",
+      "ma_tai_khoan": "00000000-0000-0000-0000-000000000101",
+      "ma_benh_nhan": "BN-2026-ASTHMA-01",
+      "ho_ten": "Nguyễn Văn An",
+      "ngay_sinh": null,
+      "so_dien_thoai": null
+    },
+    {
+      "ma": "00000000-0000-0000-0000-000000001002",
+      "ma_tai_khoan": "00000000-0000-0000-0000-000000000102",
+      "ma_benh_nhan": "BN-2026-ASTHMA-02",
+      "ho_ten": "Trần Thị Mai",
+      "ngay_sinh": null,
+      "so_dien_thoai": null
+    },
+    {
+      "ma": "00000000-0000-0000-0000-000000001003",
+      "ma_tai_khoan": "00000000-0000-0000-0000-000000000103",
+      "ma_benh_nhan": "BN-2026-ASTHMA-03",
+      "ho_ten": "Lê Hoàng Long",
+      "ngay_sinh": null,
+      "so_dien_thoai": null
+    }
+  ],
+  "care_episodes": [
+    {
+      "ma": "00000000-0000-0000-0000-000000002001",
+      "ma_benh_nhan": "00000000-0000-0000-0000-000000001001",
+      "ma_bac_si_phu_trach": "00000000-0000-0000-0000-000000000301",
+      "nguoi_tao": "00000000-0000-0000-0000-000000000301",
+      "ly_do_bat_dau": "SAU_XUAT_VIEN",
+      "trang_thai": "dang_theo_doi",
+      "bat_dau_luc": "2026-10-01T00:00:00Z",
+      "ket_thuc_du_kien": null,
+      "ket_thuc_luc": null
+    },
+    {
+      "ma": "00000000-0000-0000-0000-000000002002",
+      "ma_benh_nhan": "00000000-0000-0000-0000-000000001002",
+      "ma_bac_si_phu_trach": "00000000-0000-0000-0000-000000000301",
+      "nguoi_tao": "00000000-0000-0000-0000-000000000301",
+      "ly_do_bat_dau": "SAU_XUAT_VIEN",
+      "trang_thai": "dang_theo_doi",
+      "bat_dau_luc": "2026-09-15T00:00:00Z",
+      "ket_thuc_du_kien": null,
+      "ket_thuc_luc": null
+    },
+    {
+      "ma": "00000000-0000-0000-0000-000000002003",
+      "ma_benh_nhan": "00000000-0000-0000-0000-000000001003",
+      "ma_bac_si_phu_trach": "00000000-0000-0000-0000-000000000302",
+      "nguoi_tao": "00000000-0000-0000-0000-000000000301",
+      "ly_do_bat_dau": "SAU_XUAT_VIEN",
+      "trang_thai": "dang_theo_doi",
+      "bat_dau_luc": "2026-10-05T00:00:00Z",
+      "ket_thuc_du_kien": null,
+      "ket_thuc_luc": null
+    }
+  ],
+  "care_plans": [
+    {
+      "ma": "00000000-0000-0000-0000-000000003001",
+      "ma_dot": "00000000-0000-0000-0000-000000002001",
+      "phien_ban": 1,
+      "trang_thai": "da_duyet",
+      "noi_dung": {
+        "mui_gio": "Asia/Ho_Chi_Minh",
+        "chi_so_nen": {
+          "pef": null,
+          "spo2": 98,
+          "nguon": "giay_ra_vien",
+          "xac_nhan_luc": "2026-10-01T00:00:00Z"
+        },
+        "thuoc": [
+          {
+            "med_key": "budesonide_formoterol_cat_con",
+            "ten": "Budesonide/Formoterol 80/4.5mcg (hoặc SABA)",
+            "lieu": "TODO(review)",
+            "cach_dung": "khi_can",
+            "dieu_kien": "Hít/xịt khi có triệu chứng hoặc trước khi tiếp xúc dị nguyên"
+          }
+        ],
+        "theo_doi": {
+          "gio": "19:00",
+          "moi_n_ngay": 1,
+          "nguong_mat_phan_hoi_ngay": 2
+        },
+        "nguong": {
+          "pef_do_pct": 60,
+          "spo2_do": 90
+        },
+        "huong_dan_hanh_dong": {
+          "xanh": "PEF từ 80-100% giá trị tốt nhất. Tiếp tục sinh hoạt bình thường.",
+          "vang": "PEF từ 60-80%. Tăng liều thuốc cắt cơn theo hướng dẫn cá nhân.",
+          "do": "PEF < 60%. Cần dùng ngay thuốc cắt cơn và liên hệ cơ sở y tế."
+        },
+        "huong_dan_khac": [
+          "Tránh tác nhân kích phát: Phấn hoa, Khói bụi đường phố",
+          "Không dùng thuốc duy trì hàng ngày (Bậc 1 hoặc Bậc 2)."
+        ]
+      },
+      "nguoi_tao": "00000000-0000-0000-0000-000000000301",
+      "bac_si_duyet": "00000000-0000-0000-0000-000000000301",
+      "duyet_luc": "2026-10-01T01:00:00Z",
+      "ly_do_thay_doi": "Khởi tạo từ patient_1_mild.json; cố ý để chi_so_nen.pef = null (profile cũ ghi 520) để test nhánh CHUA_DU_DU_LIEU."
+    },
+    {
+      "ma": "00000000-0000-0000-0000-000000003002",
+      "ma_dot": "00000000-0000-0000-0000-000000002002",
+      "phien_ban": 1,
+      "trang_thai": "da_duyet",
+      "noi_dung": {
+        "mui_gio": "Asia/Ho_Chi_Minh",
+        "chi_so_nen": {
+          "pef": 280,
+          "spo2": 95,
+          "nguon": "giay_ra_vien",
+          "xac_nhan_luc": "2026-09-15T00:00:00Z"
+        },
+        "thuoc": [
+          {
+            "med_key": "symbicort",
+            "ten": "Symbicort (Budesonide/Formoterol) 160/4.5mcg",
+            "lieu": "2 nhát",
+            "cach_dung": "theo_lich",
+            "gio": ["08:00", "20:00"],
+            "tu_ngay": "2026-09-15",
+            "den_ngay": null
+          },
+          {
+            "med_key": "ventolin",
+            "ten": "Ventolin (Salbutamol) 100mcg",
+            "lieu": "2 nhát (vùng đỏ 2-4 nhát)",
+            "cach_dung": "khi_can",
+            "dieu_kien": "Khi khó thở"
+          }
+        ],
+        "theo_doi": {
+          "gio": "19:00",
+          "moi_n_ngay": 1,
+          "nguong_mat_phan_hoi_ngay": 2
+        },
+        "nguong": {
+          "pef_do_pct": 60,
+          "spo2_do": 90
+        },
+        "huong_dan_hanh_dong": {
+          "xanh": "PEF >= 224 (>=80%). Tiếp tục duy trì Symbicort 160/4.5mcg 2 nhát x 2 lần/ngày.",
+          "vang": "PEF 168 - 223 (60-80%). Xịt ngay 2 nhát Ventolin 100mcg qua buồng đệm, nghỉ ngơi tại chỗ và đo lại sau 20 phút.",
+          "do": "PEF < 168 (<60%) hoặc khó thở nhiều. Xịt ngay 2-4 nhát Ventolin, gọi ngay 115 và đưa đến Bệnh viện Bạch Mai."
+        },
+        "huong_dan_khac": [
+          "Tránh tác nhân kích phát: Thời tiết lạnh, Nhiễm virus đường hô hấp, Mạt bụi nhà"
+        ]
+      },
+      "nguoi_tao": "00000000-0000-0000-0000-000000000301",
+      "bac_si_duyet": "00000000-0000-0000-0000-000000000301",
+      "duyet_luc": "2026-09-15T01:00:00Z",
+      "ly_do_thay_doi": "Khởi tạo từ patient_2_severe.json."
+    },
+    {
+      "ma": "00000000-0000-0000-0000-000000003003",
+      "ma_dot": "00000000-0000-0000-0000-000000002003",
+      "phien_ban": 1,
+      "trang_thai": "da_duyet",
+      "noi_dung": {
+        "mui_gio": "Asia/Ho_Chi_Minh",
+        "chi_so_nen": {
+          "pef": 400,
+          "spo2": 97,
+          "nguon": "giay_ra_vien",
+          "xac_nhan_luc": "2026-10-05T00:00:00Z"
+        },
+        "thuoc": [
+          {
+            "med_key": "fluticasone_salmeterol",
+            "ten": "Fluticasone/Salmeterol 250mcg",
+            "lieu": "TODO(review)",
+            "cach_dung": "theo_lich",
+            "gio": ["08:00", "20:00"],
+            "tu_ngay": "2026-10-05",
+            "den_ngay": null
+          },
+          {
+            "med_key": "salbutamol",
+            "ten": "Salbutamol 100mcg",
+            "lieu": "2 nhát (vùng đỏ 2-4 nhát)",
+            "cach_dung": "khi_can",
+            "dieu_kien": "Khi cần"
+          },
+          {
+            "med_key": "esomeprazole",
+            "ten": "Esomeprazole 40mg",
+            "lieu": "TODO(review)",
+            "cach_dung": "theo_lich",
+            "gio": ["07:00"],
+            "tu_ngay": "2026-10-05",
+            "den_ngay": null
+          }
+        ],
+        "theo_doi": {
+          "gio": "19:00",
+          "moi_n_ngay": 1,
+          "nguong_mat_phan_hoi_ngay": 2
+        },
+        "nguong": {
+          "pef_do_pct": 60,
+          "spo2_do": 90
+        },
+        "huong_dan_hanh_dong": {
+          "xanh": "PEF >= 320 (>=80%). Duy trì Fluticasone/Salmeterol 250mcg sáng/tối và Esomeprazole trước ăn.",
+          "vang": "PEF 240 - 319 (60-80%). Dùng 2 nhát Salbutamol, ngồi thẳng người và đo lại sau 20 phút.",
+          "do": "PEF < 240 (<60%). Dùng ngay 2-4 nhát Salbutamol và gọi 115 hoặc di chuyển đến BV Đại học Y Dược TP.HCM."
+        },
+        "huong_dan_khac": [
+          "Tránh tác nhân kích phát: Cảm xúc mạnh, Nằm ngay sau khi ăn tối",
+          "Tránh ăn mặn, không ăn muộn trước khi ngủ 3 tiếng để hạn chế kích phát cơn hen do trào ngược."
+        ]
+      },
+      "nguoi_tao": "00000000-0000-0000-0000-000000000302",
+      "bac_si_duyet": "00000000-0000-0000-0000-000000000302",
+      "duyet_luc": "2026-10-05T01:00:00Z",
+      "ly_do_thay_doi": "Khởi tạo từ patient_3_special.json."
+    }
+  ]
+}

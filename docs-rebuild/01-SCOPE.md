@@ -68,6 +68,18 @@ Bộ tài liệu phạm vi, chức năng, ma trận quyền, quy tắc nghiệp 
 | Ngoài phạm vi bản đầu | Toàn bộ bệnh án bệnh viện, hệ thống đặt lịch khám đầy đủ, dữ liệu bệnh nhân thật, hỗ trợ nhiều bệnh lý. |
 | Ngoài quyền của AI | Chẩn đoán, kê đơn, tự thay đổi điều trị, tự kết luận bệnh nhân ổn định hoặc tự đóng đợt theo dõi. |
 
+### Phạm vi demo (chốt 04/12/2026)
+
+Backend giữ đủ 4 vai trò và quy tắc quyền theo đợt; **bản demo** thu gọn để tập trung vào lõi AI:
+
+| Vai trò | Trong demo |
+|---|---|
+| Bệnh nhân | Chat với trợ lý, check-in, xem kế hoạch. |
+| Điều dưỡng | **Một** điều dưỡng (`dd_ha`): nhận, xử lý, đóng hồ sơ cảnh báo; xem tổng quan bệnh nhân. Không có phân công nhiều điều dưỡng. |
+| Bác sĩ | **Một** bác sĩ (`bs_huy`), làm đúng lúc **xuất viện**: chọn/tạo hồ sơ, nhập chỉ số nền (giấy ra viện), ngưỡng sàng lọc (trong khoảng cho phép của `asthma_v1.yaml`), thuốc duy trì + cắt cơn, hướng dẫn vùng xanh/vàng/đỏ, giờ check-in → `POST /discharge` tạo đợt + kế hoạch **đã duyệt** + tài khoản bệnh nhân (mật khẩu tạm hiện một lần) trong **một giao dịch**. Ngoài ra quyết định các hồ sơ điều dưỡng chuyển lên. Ngưỡng do bác sĩ đặt; AI và bệnh nhân không đặt được. |
+| Luồng demo | Bác sĩ xuất viện → bệnh nhân đăng nhập bằng mật khẩu tạm → check-in/chat → sàng lọc theo ngưỡng của bác sĩ → điều dưỡng nhận hồ sơ → (chuyển bác sĩ quyết định) → đóng hồ sơ. Kiểm thử E2E: `backend/tests/integration/test_discharge_e2e.py` (API) và `frontend/tests/ui/discharge-live.spec.js` (trình duyệt thật). |
+| Quản trị viên | Quản lý tài khoản: tạo, khóa/mở khóa (có hiệu lực ngay vì mỗi request tra DB), gắn tài khoản với hồ sơ bệnh nhân. Không xem dữ liệu lâm sàng; không đổi vai trò. |
+
 ## Thành công và rủi ro
 
 Thành công của bản thiết kế là truy vết được nhu cầu đến chức năng, use case và tiêu chí nghiệm thu; mô tả rõ cả luồng bình thường, thiếu dữ liệu, lỗi gửi và chuyển trách nhiệm. Khi triển khai, cần kiểm chứng toàn bộ quy trình, không coi việc có màn hình hoặc API là đã đạt yêu cầu.
