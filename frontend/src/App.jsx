@@ -275,7 +275,8 @@ export default function App({ user, onLogout }) {
       )}
 
       {/* 3. Floating Popup Chatbot Widget */}
-      {selectedPatientId && <FloatingChatWidget
+      {/* Trợ lý chỉ dành cho bệnh nhân (backend /chat từ chối vai trò khác). */}
+      {user.role === 'patient' && selectedPatientId && <FloatingChatWidget
         key={`${user.id}:${selectedPatientId}`}
         patientId={selectedPatientId}
         patientName={patientProfile?.patient_info?.full_name}

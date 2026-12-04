@@ -396,7 +396,7 @@ test.describe('Patient Wellness Dashboard (AG-008 4-Tab Flow)', () => {
     }
   });
 
-  test('Nurse portal keeps Header & chat-fab untouched and switches to Wellness preview cleanly', async ({ page }) => {
+  test('Nurse portal keeps Header, has no patient chat-fab, and switches to Wellness preview cleanly', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     // Điều dưỡng: /auth/me vai_tro=dieu_duong; tổng quan lấy từ /patients, /cases, /episodes/* (không còn nurse/overview, escalations).
     await mockBackend(page, { role: 'nurse', patientName: 'ĐD Trần Lan', history: [], reminders: [] });
@@ -404,7 +404,8 @@ test.describe('Patient Wellness Dashboard (AG-008 4-Tab Flow)', () => {
     await page.goto('/');
 
     await expect(page.locator('.p052-header')).toBeVisible();
-    await expect(page.locator('.chat-fab')).toBeVisible();
+    // Trợ lý chỉ dành cho bệnh nhân: backend /chat từ chối vai trò nhân viên.
+    await expect(page.locator('.chat-fab')).toHaveCount(0);
     await expect(page.locator('.pw-shell')).toHaveCount(0);
 
     await page.getByRole('button', { name: 'Bệnh nhân', exact: true }).click();

@@ -352,7 +352,7 @@ export default function NurseCommandCenter({ patients = [], selectedPatientId, o
                     Hồ sơ giám sát: <span>{selectedPatientName}</span>
                   </h3>
                   <span className="detail-patient-meta">
-                    Mã hồ sơ: <code>{selectedPid}</code> • Phác đồ theo chuẩn GINA 2024
+                    Mã bệnh nhân: <code>{codeMap[selectedPid] || selectedPid}</code> • Phác đồ theo chuẩn GINA 2024
                   </span>
                 </div>
                 <span className="tag-best">
