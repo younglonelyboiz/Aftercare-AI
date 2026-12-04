@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { ShieldCheck, UserPlus, Users } from 'lucide-react';
 import { createUser, errorMessage, getUsers, updateUser } from '../../services/api';
 
 // Quản trị viên chỉ quản lý tài khoản (tạo, khóa/mở khóa, gắn hồ sơ bệnh nhân).
@@ -26,15 +27,18 @@ function UserRow({ account, actorId, onChange, report }) {
   };
   return (
     <article className="admin-user-row">
-      <div>
-        <strong>{account.full_name}</strong>
-        <small>
-          {account.username} · {roleLabels[account.role] || account.role} ·{' '}
-          {account.is_active ? 'Đang hoạt động' : 'Đã khóa'}
-        </small>
+      <div className="admin-user-main">
+        <strong className="admin-user-name">{account.full_name}</strong>
+        <div className="admin-user-meta">
+          <code className="admin-username">{account.username}</code>
+          <span className="admin-badge role">{roleLabels[account.role] || account.role}</span>
+          <span className={`admin-badge ${account.is_active ? 'active' : 'locked'}`}>
+            {account.is_active ? 'Đang hoạt động' : 'Đã khóa'}
+          </span>
+        </div>
       </div>
       <div className="admin-user-actions">
-        <button disabled={busy || account.id === actorId} onClick={toggle}>
+        <button type="button" disabled={busy || account.id === actorId} onClick={toggle}>
           {account.is_active ? 'Khóa tài khoản' : 'Mở khóa'}
         </button>
       </div>
@@ -82,58 +86,80 @@ export default function AdminPanel({ user, patients }) {
 
   return (
     <main className="admin-panel">
-      <div className="admin-tabs-header">
-        <div>
-          <h2>Quản lý tài khoản</h2>
-          <p>Tạo tài khoản, gắn hồ sơ bệnh nhân và khóa/mở khóa truy cập. Quản trị viên không xem dữ liệu lâm sàng.</p>
+      <section className="admin-header-card">
+        <div className="admin-title-group">
+          <span className="admin-icon-badge" aria-hidden="true">
+            <ShieldCheck size={20} />
+          </span>
+          <div>
+            <h2>Quản lý tài khoản</h2>
+            <p>Tạo tài khoản, gắn hồ sơ bệnh nhân và khóa hoặc mở khóa truy cập. Quản trị viên không xem dữ liệu lâm sàng.</p>
+          </div>
         </div>
-      </div>
-      <section aria-label="Quản lý tài khoản">
+        <span className="admin-count-pill">{users.length} tài khoản</span>
+      </section>
+
+      <section className="admin-card" aria-label="Quản lý tài khoản">
+        <h3 className="admin-card-title flex items-center gap-2">
+          <UserPlus size={16} className="text-[#2568d4]" aria-hidden="true" />
+          <span>Cấp tài khoản mới</span>
+        </h3>
         <form className="admin-create-form" onSubmit={create}>
-          <label>
-            Họ và tên
-            <input {...field('full_name')} required maxLength={200} />
-          </label>
-          <label>
-            Tên đăng nhập
-            <input {...field('username')} required pattern="[a-zA-Z0-9_.\-]{3,100}" autoComplete="off" />
-          </label>
-          <label>
-            Mật khẩu ban đầu
-            <input {...field('password')} required type="password" minLength={8} maxLength={256} autoComplete="new-password" />
-          </label>
-          <label>
-            Vai trò
-            <select {...field('role')}>
-              {['patient', 'nurse', 'doctor', 'admin'].map(id => (
-                <option key={id} value={id}>
-                  {roleLabels[id]}
-                </option>
-              ))}
-            </select>
-          </label>
-          {form.role === 'patient' && (
+          <div className="admin-form-grid">
             <label>
-              Hồ sơ bệnh nhân
-              <select {...field('patient_id')}>
-                <option value="">Chưa gắn hồ sơ</option>
-                {freePatients.map(p => (
-                  <option key={p.patient_id} value={p.patient_id}>
-                    {p.full_name} ({p.code})
+              Họ và tên
+              <input {...field('full_name')} required maxLength={200} />
+            </label>
+            <label>
+              Tên đăng nhập
+              <input {...field('username')} required pattern="[a-zA-Z0-9_.\-]{3,100}" autoComplete="off" />
+            </label>
+            <label>
+              Mật khẩu ban đầu
+              <input {...field('password')} required type="password" minLength={8} maxLength={256} autoComplete="new-password" />
+            </label>
+            <label>
+              Vai trò
+              <select {...field('role')}>
+                {['patient', 'nurse', 'doctor', 'admin'].map(id => (
+                  <option key={id} value={id}>
+                    {roleLabels[id]}
                   </option>
                 ))}
               </select>
             </label>
-          )}
-          <button className="auth-primary" disabled={busy}>
-            {busy ? 'Đang tạo…' : 'Tạo tài khoản'}
-          </button>
+            {form.role === 'patient' && (
+              <label>
+                Hồ sơ bệnh nhân
+                <select {...field('patient_id')}>
+                  <option value="">Chưa gắn hồ sơ</option>
+                  {freePatients.map(p => (
+                    <option key={p.patient_id} value={p.patient_id}>
+                      {p.full_name} ({p.code})
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
+          </div>
+          <div className="admin-form-footer">
+            <button className="auth-primary" disabled={busy}>
+              {busy ? 'Đang tạo…' : 'Tạo tài khoản'}
+            </button>
+          </div>
         </form>
         {notice && (
-          <p className={notice.error ? 'auth-error' : ''} role={notice.error ? 'alert' : 'status'}>
+          <p className={notice.error ? 'auth-error' : 'auth-notice-ok'} role={notice.error ? 'alert' : 'status'}>
             {notice.text}
           </p>
         )}
+      </section>
+
+      <section className="admin-card" aria-label="Danh sách tài khoản">
+        <h3 className="admin-card-title flex items-center gap-2">
+          <Users size={16} className="text-[#2568d4]" aria-hidden="true" />
+          <span>Danh sách tài khoản hệ thống</span>
+        </h3>
         <div className="admin-user-list">
           {users.map(u => (
             <UserRow

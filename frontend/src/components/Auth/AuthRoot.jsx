@@ -53,10 +53,18 @@ export default function AuthRoot() {
   return (
     <main className="auth-shell">
       <section className="auth-intro">
-        <div className="auth-brand"><HeartPulse size={32} /><span>Aftercare-AI</span></div>
-        <h1>Đồng hành sau<br />ngày xuất viện.</h1>
+        <div className="auth-brand">
+          <span className="auth-brand-icon" aria-hidden="true">
+            <HeartPulse size={22} />
+          </span>
+          <span>AfterCare AI</span>
+        </div>
+        <h1>Đồng hành sau{' '}<br />ngày xuất viện.</h1>
         <p>Cập nhật sức khỏe, theo dõi kế hoạch chăm sóc và kết nối với đội ngũ điều dưỡng.</p>
-        <div className="auth-intro-note"><ShieldCheck size={20} /><span>Mỗi vai trò có phạm vi truy cập riêng. Lịch sử trò chuyện được lưu theo từng bệnh nhân và tài khoản.</span></div>
+        <div className="auth-intro-note">
+          <ShieldCheck size={20} aria-hidden="true" />
+          <span>Mỗi vai trò có phạm vi truy cập riêng. Lịch sử trò chuyện được lưu theo từng bệnh nhân và tài khoản.</span>
+        </div>
       </section>
       <section className="auth-card" aria-label="Đăng nhập">
         <h2>Chào mừng trở lại</h2><p>Đăng nhập để tiếp tục chăm sóc.</p>

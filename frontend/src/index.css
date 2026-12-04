@@ -1,478 +1,30 @@
-@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap');
-@layer theme, base, components, utilities;
-
-:root {
-  --font-sans: 'Be Vietnam Pro', 'Inter', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
-
-  /* Clinical Clean Color Palette (Sạch, sáng, chuẩn bệnh viện) */
-  --bg-page: #f8fafc;
-  --bg-surface: #ffffff;
-  --bg-surface-subtle: #f0fdfa; /* Xanh ngọc nhạt thanh dịu */
-
-  --border-subtle: #e2e8f0;
-  --border-focus: #0284c7;
-
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #64748b;
-
-  /* Healthcare Brand */
-  --primary: #0284c7;
-  --primary-hover: #0369a1;
-  --primary-subtle: #f0f9ff;
-
-  /* Action Zones (Medical Standards) */
-  --zone-green-bg: #ecfdf5;
-  --zone-green-border: #10b981;
-  --zone-green-text: #065f46;
-  --zone-green-badge: #d1fae5;
-
-  --zone-yellow-bg: #fffbeb;
-  --zone-yellow-border: #f59e0b;
-  --zone-yellow-text: #92400e;
-  --zone-yellow-badge: #fef3c7;
-
-  --zone-red-bg: #fef2f2;
-  --zone-red-border: #ef4444;
-  --zone-red-text: #991b1b;
-  --zone-red-badge: #fee2e2;
-
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
-}
+@import '@fontsource-variable/plus-jakarta-sans';
+@import '@fontsource-variable/jetbrains-mono';
+@import 'tailwindcss';
+@import './styles/tokens.css';
 
 @layer base {
-  * {
+  *,
+  *::before,
+  *::after {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
   }
-}
 
-body {
-  font-family: var(--font-sans);
-  background-color: var(--bg-page);
-  color: var(--text-primary);
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  min-height: 100vh;
-}
-
-/* Base Container */
-.app-container {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 24px 28px 80px;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-
-/* Header */
-.app-header {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  padding: 16px 24px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-  flex-wrap: wrap;
-  gap: 16px;
-}
-
-.brand-section {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.brand-icon-box {
-  width: 44px;
-  height: 44px;
-  border-radius: var(--radius-md);
-  background-color: var(--primary-subtle);
-  color: var(--primary);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.brand-title {
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: var(--text-primary);
-  line-height: 1.2;
-}
-
-.brand-subtitle {
-  font-size: 0.82rem;
-  color: var(--text-secondary);
-}
-
-.patient-selector-wrap {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.selector-label {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-}
-
-.patient-select {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  color: var(--text-primary);
-  padding: 10px 16px;
-  border-radius: var(--radius-md);
-  font-family: var(--font-sans);
-  font-size: 0.9rem;
-  font-weight: 500;
-  outline: none;
-  cursor: pointer;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
-  transition: border-color 0.2s;
-}
-
-.patient-select:focus {
-  border-color: var(--border-focus);
-}
-
-/* Main Grid */
-.dashboard-grid {
-  display: grid;
-  grid-template-columns: 1fr 1.2fr;
-  gap: 24px;
-  align-items: start;
-}
-
-@media (max-width: 860px) {
-  .dashboard-grid {
-    grid-template-columns: 1fr;
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
   }
-}
 
-/* Common Card */
-.card-panel {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  padding: 24px;
-  box-shadow: var(--shadow-sm);
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.card-header-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid var(--border-subtle);
-  padding-bottom: 14px;
-}
-
-.card-title {
-  font-size: 1.05rem;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--text-primary);
-}
-
-/* Patient Summary Info */
-.patient-profile-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-}
-
-.patient-name {
-  font-size: 1.35rem;
-  font-weight: 700;
-  color: var(--text-primary);
-}
-
-.patient-id-badge {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  background: var(--bg-surface-subtle);
-  padding: 4px 10px;
-  border-radius: var(--radius-sm);
-  color: var(--text-secondary);
-  font-weight: 600;
-}
-
-.vital-stats-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-.stat-box {
-  background: var(--bg-surface-subtle);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  padding: 12px 14px;
-}
-
-.stat-label {
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  font-weight: 600;
-}
-
-.stat-value {
-  font-size: 1.3rem;
-  font-weight: 700;
-  color: var(--primary);
-  margin-top: 2px;
-}
-
-.stat-unit {
-  font-size: 0.75rem;
-  color: var(--text-secondary);
-  font-weight: normal;
-}
-
-.diagnosis-box {
-  font-size: 0.88rem;
-  color: var(--text-secondary);
-  line-height: 1.5;
-  background: #f8fafc;
-  border-left: 3px solid var(--primary);
-  padding: 10px 14px;
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-}
-
-.meds-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.med-item {
-  font-size: 0.86rem;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.med-title {
-  font-weight: 600;
-  color: var(--text-primary);
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.med-desc {
-  color: var(--text-secondary);
-  font-size: 0.82rem;
-  padding-left: 20px;
-}
-
-/* Action Zone Banner */
-.action-zone-banner {
-  border-radius: var(--radius-md);
-  padding: 16px 20px;
-  display: flex;
-  gap: 16px;
-  align-items: flex-start;
-  transition: all 0.25s ease;
-}
-
-.action-zone-banner.green {
-  background-color: var(--zone-green-bg);
-  border: 1.5px solid var(--zone-green-border);
-  color: var(--zone-green-text);
-}
-
-.action-zone-banner.yellow {
-  background-color: var(--zone-yellow-bg);
-  border: 1.5px solid var(--zone-yellow-border);
-  color: var(--zone-yellow-text);
-}
-
-.action-zone-banner.red {
-  background-color: var(--zone-red-bg);
-  border: 1.5px solid var(--zone-red-border);
-  color: var(--zone-red-text);
-}
-
-.zone-header-title {
-  font-size: 1rem;
-  font-weight: 700;
-  margin-bottom: 4px;
-}
-
-.zone-body-text {
-  font-size: 0.88rem;
-  line-height: 1.5;
-}
-
-/* Check-in Inputs */
-.input-section {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.section-label-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-}
-
-.section-label {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--text-primary);
-}
-
-.pef-number-group {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.pef-input {
-  width: 100px;
-  padding: 8px 12px;
-  font-family: var(--font-mono);
-  font-size: 1.15rem;
-  font-weight: 700;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  outline: none;
-  text-align: center;
-}
-
-.pef-input:focus {
-  border-color: var(--primary);
-}
-
-.pef-percent-badge {
-  font-size: 0.85rem;
-  font-weight: 700;
-  padding: 4px 10px;
-  border-radius: var(--radius-sm);
-}
-
-.pef-percent-badge.green {
-  background: var(--zone-green-badge);
-  color: var(--zone-green-text);
-}
-
-.pef-percent-badge.yellow {
-  background: var(--zone-yellow-badge);
-  color: var(--zone-yellow-text);
-}
-
-.pef-percent-badge.red {
-  background: var(--zone-red-badge);
-  color: var(--zone-red-text);
-}
-
-.pef-slider {
-  width: 100%;
-  height: 6px;
-  accent-color: var(--primary);
-  cursor: pointer;
-}
-
-.spo2-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.spo2-input {
-  width: 90px;
-  padding: 8px 12px;
-  font-family: var(--font-mono);
-  font-size: 1.15rem;
-  font-weight: 700;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  text-align: center;
-  outline: none;
-}
-
-/* Symptoms Checklist */
-.symptoms-checklist {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.checkbox-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 12px 14px;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  cursor: pointer;
-  background: var(--bg-surface);
-  transition: all 0.2s;
-  min-height: 48px;
-}
-
-.checkbox-item:hover {
-  background: var(--bg-surface-subtle);
-}
-
-.checkbox-item.checked {
-  border-color: var(--zone-yellow-border);
-  background: #fffbeb;
-}
-
-.checkbox-item.danger.checked {
-  border-color: var(--zone-red-border);
-  background: #fef2f2;
-}
-
-.checkbox-box {
-  margin-top: 3px;
-  width: 18px;
-  height: 18px;
-  accent-color: var(--primary);
-  cursor: pointer;
-}
-
-.checkbox-text {
-  font-size: 0.88rem;
-  color: var(--text-primary);
-  user-select: none;
-}
-
-/* Medication Adherence Toggle */
-.adherence-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 14px 16px;
-  background: #f0f9ff;
-  border: 1px solid #bae6fd;
-  border-radius: var(--radius-md);
-}
-
-.adherence-label {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: #0369a1;
+  :where(button, a, input, select, textarea, [tabindex]):focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-offset);
+  }
 }
 
 /* Floating Chatbot Widget */
@@ -753,6 +305,110 @@ body {
   color: var(--primary);
 }
 
+.chat-history-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+  background: var(--bg-surface);
+}
+
+.chat-history-toolbar select {
+  min-width: 0;
+  flex: 1;
+  min-height: 38px;
+  font: inherit;
+  font-size: 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 6px 8px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+.chat-history-toolbar button,
+.chat-load-older,
+.chat-memory-panel button {
+  min-height: 38px;
+  padding: 6px 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chat-history-toolbar button:hover:not(:disabled),
+.chat-load-older:hover:not(:disabled),
+.chat-memory-panel button:hover:not(:disabled) {
+  background: var(--bg-subtle);
+  border-color: var(--border-strong);
+}
+
+.chat-history-toolbar button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.chat-memory-panel {
+  overflow-y: auto;
+  max-height: 220px;
+  padding: 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-subtle);
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.chat-memory-panel > p {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.chat-memory-panel article {
+  padding: 10px 0;
+  border-top: 1px solid var(--border-subtle);
+  overflow-wrap: anywhere;
+}
+
+.chat-memory-panel small {
+  display: block;
+  color: var(--text-secondary);
+  margin: 4px 0;
+}
+
+.chat-memory-error {
+  padding: 10px 12px;
+  font-size: 13px;
+  color: var(--zone-red-text);
+  background: var(--zone-red-bg);
+  flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+  .chat-popup,
+  .chat-popup.expanded {
+    width: calc(100vw - 24px);
+    max-width: calc(100vw - 24px);
+    height: min(740px, calc(100dvh - 100px));
+    right: 12px;
+    bottom: 76px;
+  }
+
+  .chat-fab {
+    right: 12px;
+    bottom: 16px;
+  }
+}
+
 /* ==========================================================================
    PDF VIEWER MODAL & EVIDENCE HIGHLIGHTING
    ========================================================================== */
@@ -882,41 +538,6 @@ body {
 }
 
 /* ==========================================================================
-   PORTAL TOGGLE (PATIENT VS NURSE)
-   ========================================================================== */
-.portal-toggle-group {
-  display: flex;
-  background: #e2e8f0;
-  padding: 4px;
-  border-radius: 12px;
-  gap: 4px;
-}
-
-.portal-btn {
-  border: none;
-  background: transparent;
-  padding: 8px 16px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: #475569;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.portal-btn.active {
-  background: #ffffff;
-  color: #0284c7;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
-}
-
-.left-column-stack, .right-column-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-/* ==========================================================================
    MEDICATION REMINDER BANNER
    ========================================================================== */
 .medication-reminder-container {
@@ -1041,51 +662,6 @@ body {
   background: #f1f5f9;
 }
 
-/* ==========================================================================
-   CARE CALENDAR 14 DAYS
-   ========================================================================== */
-.care-calendar-card {
-  background: #ffffff;
-  border-radius: 16px;
-  padding: 20px;
-  border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-sm);
-}
-
-.calendar-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 16px;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.calendar-legend {
-  display: flex;
-  gap: 12px;
-  font-size: 0.78rem;
-  color: #64748b;
-}
-
-.legend-item {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  display: inline-block;
-}
-
-.dot-green { background: #10b981; }
-.dot-yellow { background: #f59e0b; }
-.dot-red { background: #ef4444; }
-.dot-empty { background: #cbd5e1; }
-
 .status-circle {
   width: 8px;
   height: 8px;
@@ -1097,253 +673,6 @@ body {
 .status-circle.status-yellow { background: #f59e0b; }
 .status-circle.status-red { background: #ef4444; }
 .status-circle.status-empty, .status-circle.status-unknown { background: #cbd5e1; }
-
-.calendar-grid {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 8px;
-}
-
-.calendar-day-cell {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  padding: 8px 4px;
-  text-align: center;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.calendar-day-cell:hover {
-  transform: translateY(-2px);
-  border-color: #0284c7;
-}
-
-.calendar-day-cell.selected {
-  border-color: #0284c7;
-  background: #e0f2fe;
-}
-
-.calendar-day-cell.zone-green {
-  background: #ecfdf5;
-  border-color: #a7f3d0;
-}
-
-.calendar-day-cell.zone-yellow {
-  background: #fffbeb;
-  border-color: #fde68a;
-}
-
-.calendar-day-cell.zone-red {
-  background: #fef2f2;
-  border-color: #fecaca;
-}
-
-.day-weekday {
-  font-size: 0.7rem;
-  color: #64748b;
-  font-weight: 600;
-}
-
-.day-number {
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: #0f172a;
-}
-
-.day-status-indicator {
-  margin: 4px 0;
-  font-size: 0.8rem;
-}
-
-.day-pef-tag {
-  font-size: 0.68rem;
-  font-weight: 600;
-  color: #0369a1;
-  background: #ffffff;
-  border-radius: 4px;
-  padding: 1px 2px;
-}
-
-.day-detail-panel {
-  margin-top: 16px;
-  background: #f8fafc;
-  border-radius: 10px;
-  padding: 14px;
-  border: 1px solid #e2e8f0;
-}
-
-.detail-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 10px;
-}
-
-.detail-header h4 {
-  font-size: 0.95rem;
-  color: #0f172a;
-}
-
-.btn-close-detail {
-  background: none;
-  border: none;
-  font-size: 1rem;
-  cursor: pointer;
-  color: #64748b;
-}
-
-.detail-stat-row {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  margin-bottom: 8px;
-}
-
-.stat-box {
-  background: #ffffff;
-  padding: 8px 10px;
-  border-radius: 8px;
-  border: 1px solid #e2e8f0;
-}
-
-.stat-box .stat-label {
-  display: block;
-  font-size: 0.72rem;
-  color: #64748b;
-}
-
-.stat-box .stat-val {
-  font-size: 0.9rem;
-  color: #0f172a;
-}
-
-.zone-text-green { color: #10b981; }
-.zone-text-yellow { color: #f59e0b; }
-.zone-text-red { color: #ef4444; }
-
-.detail-note, .detail-reliever {
-  font-size: 0.82rem;
-  color: #334155;
-  margin-top: 4px;
-}
-
-.empty-day-text {
-  font-size: 0.82rem;
-  color: #64748b;
-  font-style: italic;
-}
-
-/* ==========================================================================
-   CARE PLAN CHECKLIST
-   ========================================================================== */
-.care-checklist-card {
-  background: #ffffff;
-  border-radius: 16px;
-  padding: 20px;
-  border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-sm);
-}
-
-.checklist-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 16px;
-}
-
-.badge-best-pef {
-  font-size: 0.82rem;
-  background: #e0f2fe;
-  color: #0369a1;
-  padding: 4px 10px;
-  border-radius: 20px;
-}
-
-.task-group {
-  margin-bottom: 18px;
-}
-
-.group-title {
-  font-size: 0.9rem;
-  color: #334155;
-  margin-bottom: 8px;
-  padding-bottom: 4px;
-  border-bottom: 1px dashed #e2e8f0;
-}
-
-.task-row {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 10px;
-  border-radius: 8px;
-  background: #f8fafc;
-  margin-bottom: 6px;
-  border: 1px solid #f1f5f9;
-  transition: all 0.15s ease;
-}
-
-.task-row.done {
-  background: #f0fdf4;
-  border-color: #bbf7d0;
-}
-
-.task-row.done .task-name {
-  text-decoration: line-through;
-  color: #64748b;
-}
-
-.task-content {
-  flex: 1;
-}
-
-.task-name {
-  font-size: 0.9rem;
-  color: #0f172a;
-}
-
-.task-dose {
-  color: #0284c7;
-  font-weight: 600;
-}
-
-.task-instruction {
-  font-size: 0.78rem;
-  color: #64748b;
-  margin-top: 2px;
-}
-
-.task-times {
-  font-size: 0.72rem;
-  color: #94a3b8;
-  font-weight: 600;
-  margin-top: 2px;
-}
-
-.done-pill {
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: #16a34a;
-  background: #dcfce7;
-  padding: 2px 8px;
-  border-radius: 12px;
-}
-
-.btn-quick-checkin {
-  background: #0284c7;
-  color: white;
-  border: none;
-  font-size: 0.75rem;
-  font-weight: 600;
-  padding: 6px 12px;
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-.btn-quick-checkin:hover {
-  background: #0369a1;
-}
 
 /* ==========================================================================
    NURSE COMMAND CENTER PORTAL
@@ -1653,34 +982,6 @@ body {
 
 .btn-save-plan:hover {
   background: #0369a1;
-}
-
-/* Demo Reset Button */
-.demo-reset-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: #f8fafc;
-  color: #475569;
-  border: 1px solid #cbd5e1;
-  padding: 7px 12px;
-  border-radius: 6px;
-  font-size: 0.82rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.demo-reset-btn:hover:not(:disabled) {
-  background: #f1f5f9;
-  color: #0f172a;
-  border-color: #94a3b8;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
-}
-
-.demo-reset-btn:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
 }
 
 .spin-icon {
@@ -2034,36 +1335,6 @@ body {
 
 .btn-submit-resolve:hover {
   background: #0369a1;
-}
-
-/* Patient Yellow-zone 20m Follow-up Box */
-.yellow-followup-banner {
-  background: #fffbeb;
-  border: 1.5px solid #f59e0b;
-  border-radius: 10px;
-  padding: 12px 16px;
-  margin-bottom: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.btn-confirm-safe {
-  background: #f59e0b;
-  color: #ffffff;
-  border: none;
-  border-radius: 6px;
-  padding: 8px 14px;
-  font-weight: 600;
-  font-size: 0.84rem;
-  cursor: pointer;
-  transition: all 0.2s;
-  white-space: nowrap;
-}
-
-.btn-confirm-safe:hover {
-  background: #d97706;
 }
 
 /* ==========================================================================

@@ -1,0 +1,85 @@
+:root {
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans Variable', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Neutral Clinical Surfaces */
+  --bg-page: #f5f7fa;
+  --bg-subtle: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-surface-subtle: #f8fafc;
+  --bg-muted: #f1f5f9;
+
+  /* Borders */
+  --border-subtle: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --border-accent: #dbeafe;
+  --border-accent-strong: #bfdbfe;
+  --border-focus: #2568d4;
+
+  /* Ink / Text (WCAG AA compliant) */
+  --text-primary: #172b3a;
+  --text-secondary: #475569;
+  --text-muted: #475569;
+  --text-subtle: #64748b;
+
+  /* Primary Interactive Brand (Clinical Blue) */
+  --primary: #2568d4;
+  --primary-hover: #1d56b8;
+  --primary-text: #1d4ed8;
+  --primary-deep: #1a4ea6;
+  --primary-subtle: #eff6ff;
+  --primary-subtle-hover: #dbeafe;
+
+  /* Asthma Action Zones ONLY (GREEN / YELLOW / RED) */
+  --zone-green-bg: #f0fdf4;
+  --zone-green-border: #bbf7d0;
+  --zone-green-strong: #16a34a;
+  --zone-green-fill: #22c55e;
+  --zone-green-text: #166534;
+  --zone-green-badge: #dcfce7;
+
+  --zone-yellow-bg: #fffbeb;
+  --zone-yellow-border: #fde68a;
+  --zone-yellow-border-strong: #fcd34d;
+  --zone-yellow-strong: #d97706;
+  --zone-yellow-fill: #f59e0b;
+  --zone-yellow-text: #92400e;
+  --zone-yellow-badge: #fef3c7;
+
+  --zone-red-bg: #fef2f2;
+  --zone-red-border: #fecaca;
+  --zone-red-border-strong: #fca5a5;
+  --zone-red-strong: #dc2626;
+  --zone-red-deep: #b91c1c;
+  --zone-red-fill: #e11d48;
+  --zone-red-text: #991b1b;
+  --zone-red-badge: #fee2e2;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 16px;
+  --radius-pill: 9999px;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Shadows (flat surfaces; elevation strictly for overlays/modals) */
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: 0 10px 24px -6px rgba(15, 23, 42, 0.14);
+  --shadow-overlay: 0 12px 28px -8px rgba(15, 23, 42, 0.14);
+  --shadow-modal: 0 20px 30px -10px rgba(15, 23, 42, 0.22);
+
+  /* Focus Ring */
+  --focus-ring: 2px solid var(--primary);
+  --focus-offset: 2px;
+}

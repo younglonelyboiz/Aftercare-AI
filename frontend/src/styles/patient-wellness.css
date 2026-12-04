@@ -33,35 +33,35 @@
 /* Scoped Patient Wellness Dashboard Styles */
 
 .portal-patient {
-  --pw-bg-page: #f5f7fa;
-  --pw-bg-subtle: #f8fafc;
-  --pw-bg-accent-soft: #eff6ff;
-  --pw-bg-accent-hover: #dbeafe;
-  --pw-surface: #ffffff;
-  --pw-border: #e2e8f0;
-  --pw-border-strong: #cbd5e1;
-  --pw-border-accent: #dbeafe;
-  --pw-border-accent-strong: #bfdbfe;
-  --pw-ink: #172b3a;
-  --pw-ink-muted: #475569;
-  --pw-blue: #2568d4;
-  --pw-blue-text: #1d4ed8;
-  --pw-blue-deep: #1a4ea6;
-  --pw-action-blue: #2568d4;
-  --pw-action-blue-hover: #1d56b8;
-  --pw-blue-soft: #eff6ff;
-  --pw-green: #22c55e;
+  --pw-bg-page: var(--bg-page);
+  --pw-bg-subtle: var(--bg-subtle);
+  --pw-bg-accent-soft: var(--primary-subtle);
+  --pw-bg-accent-hover: var(--primary-subtle-hover);
+  --pw-surface: var(--bg-surface);
+  --pw-border: var(--border-subtle);
+  --pw-border-strong: var(--border-strong);
+  --pw-border-accent: var(--border-accent);
+  --pw-border-accent-strong: var(--border-accent-strong);
+  --pw-ink: var(--text-primary);
+  --pw-ink-muted: var(--text-secondary);
+  --pw-blue: var(--primary);
+  --pw-blue-text: var(--primary-text);
+  --pw-blue-deep: var(--primary-deep);
+  --pw-action-blue: var(--primary);
+  --pw-action-blue-hover: var(--primary-hover);
+  --pw-blue-soft: var(--primary-subtle);
+  --pw-green: var(--zone-green-fill);
   --pw-green-ink: #14532d;
-  --pw-radius-frame: 16px;
-  --pw-radius-card: 14px;
-  --pw-radius-inner: 10px;
-  --pw-radius-control: 8px;
-  --pw-shadow-overlay: 0 12px 28px -8px rgba(15, 23, 42, 0.14);
+  --pw-radius-frame: var(--radius-xl);
+  --pw-radius-card: var(--radius-lg);
+  --pw-radius-inner: var(--radius-md);
+  --pw-radius-control: var(--radius-sm);
+  --pw-shadow-overlay: var(--shadow-overlay);
 
   min-height: 100vh;
   background: var(--pw-bg-page);
   color: var(--pw-ink);
-  font-family: 'Plus Jakarta Variable', 'Be Vietnam Pro', system-ui, sans-serif;
+  font-family: var(--font-sans);
   line-height: 1.55;
   padding: 16px 24px;
 }
@@ -1043,7 +1043,7 @@
 }
 
 .pw-big-metric {
-  font-family: 'JetBrains Mono Variable', 'Plus Jakarta Variable', monospace;
+  font-family: var(--font-mono);
   font-size: 32px;
   font-weight: 700;
   color: var(--pw-action-blue);
@@ -1052,7 +1052,7 @@
 }
 
 .pw-big-unit {
-  font-family: 'Plus Jakarta Variable', sans-serif;
+  font-family: var(--font-sans);
   font-size: 13px;
   font-weight: 600;
   color: var(--pw-ink-muted);
@@ -1175,7 +1175,7 @@
 }
 
 .pw-bar-val {
-  font-family: 'JetBrains Mono Variable', monospace;
+  font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 600;
   color: var(--pw-ink);
@@ -1229,7 +1229,7 @@
 }
 
 .pw-mini-value {
-  font-family: 'JetBrains Mono Variable', 'Plus Jakarta Variable', monospace;
+  font-family: var(--font-mono);
   font-size: 24px;
   font-weight: 700;
   color: var(--pw-ink);
