@@ -68,6 +68,17 @@ Bộ tài liệu phạm vi, chức năng, ma trận quyền, quy tắc nghiệp 
 | Ngoài phạm vi bản đầu | Toàn bộ bệnh án bệnh viện, hệ thống đặt lịch khám đầy đủ, dữ liệu bệnh nhân thật, hỗ trợ nhiều bệnh lý. |
 | Ngoài quyền của AI | Chẩn đoán, kê đơn, tự thay đổi điều trị, tự kết luận bệnh nhân ổn định hoặc tự đóng đợt theo dõi. |
 
+### Phạm vi demo (chốt 04/12/2026)
+
+Backend giữ đủ 4 vai trò và quy tắc quyền theo đợt; **bản demo** thu gọn để tập trung vào lõi AI:
+
+| Vai trò | Trong demo |
+|---|---|
+| Bệnh nhân | Chat với trợ lý, check-in, xem kế hoạch. |
+| Điều dưỡng | **Một** điều dưỡng (`dd_ha`): nhận, xử lý, đóng hồ sơ cảnh báo; xem tổng quan bệnh nhân. Không có phân công nhiều điều dưỡng. |
+| Bác sĩ | Có trong dữ liệu seed; kế hoạch đã được bác sĩ duyệt sẵn (giữ luận điểm "AI chỉ trả lời theo kế hoạch đã duyệt"). Không có nút demo; khi cần minh họa chuyển bác sĩ thì đăng nhập `bs_huy` bằng mật khẩu. |
+| Quản trị viên | Quản lý tài khoản: tạo, khóa/mở khóa (có hiệu lực ngay vì mỗi request tra DB), gắn tài khoản với hồ sơ bệnh nhân. Không xem dữ liệu lâm sàng; không đổi vai trò. |
+
 ## Thành công và rủi ro
 
 Thành công của bản thiết kế là truy vết được nhu cầu đến chức năng, use case và tiêu chí nghiệm thu; mô tả rõ cả luồng bình thường, thiếu dữ liệu, lỗi gửi và chuyển trách nhiệm. Khi triển khai, cần kiểm chứng toàn bộ quy trình, không coi việc có màn hình hoặc API là đã đạt yêu cầu.

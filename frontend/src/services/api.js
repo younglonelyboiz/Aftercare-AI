@@ -77,7 +77,10 @@ export const getCurrentUser = () => get('/auth/me').then(mapUser);
 
 export const getDemoAccounts = () => get('/auth/demo-accounts').then(d => ({
   enabled: Boolean(d.enabled),
-  accounts: (d.accounts || []).map(a => ({
+  // Phạm vi demo: bệnh nhân + 1 điều dưỡng + quản trị viên (bác sĩ chỉ có trong seed để duyệt kế hoạch).
+  accounts: (d.accounts || []).filter(a => a.vai_tro !== 'bac_si')
+    .filter((a, i, all) => a.vai_tro !== 'dieu_duong' || all.findIndex(x => x.vai_tro === 'dieu_duong') === i)
+    .map(a => ({
     id: a.ma,
     username: a.ten_dang_nhap,
     full_name: a.ten_hien_thi,
@@ -101,14 +104,33 @@ export const logout = () => apiClient.post('/auth/logout').finally(() => {
 // -------------------------------------------------------------
 // QUẢN TRỊ NGƯỜI DÙNG
 // -------------------------------------------------------------
-// TODO(backend): chưa có endpoint
-export const getUsers = () => Promise.resolve([]);
-// TODO(backend): chưa có endpoint
-export const createUser = () => unsupported('Chưa có chức năng tạo tài khoản trên backend mới.');
-// TODO(backend): chưa có endpoint
-export const updateUser = () => unsupported('Chưa có chức năng cập nhật tài khoản trên backend mới.');
-// TODO(backend): chưa có endpoint
-export const updateAssignments = () => unsupported('Chưa có chức năng phân công bệnh nhân trên backend mới.');
+const ROLE_TO_BACKEND = { patient: 'benh_nhan', nurse: 'dieu_duong', admin: 'quan_tri_vien' };
+
+export const getUsers = async () => (await get('/admin/users')).map(u => ({
+  id: u.ma,
+  username: u.ten_dang_nhap,
+  full_name: u.ten_hien_thi,
+  role: ROLE_MAP[u.vai_tro] || 'patient',
+  is_active: u.dang_hoat_dong,
+  patient_id: u.patient_id || null,
+  assigned_patient_ids: [],
+}));
+
+export const createUser = data => post('/admin/users', {
+  ten_dang_nhap: data.username,
+  mat_khau: data.password,
+  ten_hien_thi: data.full_name,
+  vai_tro: ROLE_TO_BACKEND[data.role] || data.role,
+  patient_id: data.patient_id || null,
+});
+
+// Chỉ hỗ trợ khóa/mở khóa; đổi vai trò không có trong phạm vi.
+export const updateUser = (id, data) => ('is_active' in data
+  ? apiClient.patch(`/admin/users/${id}`, { dang_hoat_dong: data.is_active }).then(r => r.data)
+  : unsupported('Không hỗ trợ đổi vai trò; hãy tạo tài khoản mới.'));
+
+// Phạm vi demo chỉ có 1 điều dưỡng nên không có phân công.
+export const updateAssignments = () => unsupported('Phạm vi hiện tại không có phân công điều dưỡng.');
 
 // -------------------------------------------------------------
 // ĐỢT THEO DÕI (episode) <-> BỆNH NHÂN
@@ -154,7 +176,12 @@ export const getPatients = async () => {
   if (session.rawRole === 'benh_nhan') {
     return session.patientId ? [mapPatientBrief(await get(`/patients/${session.patientId}`))] : [];
   }
-  if (session.rawRole === 'quan_tri_vien') return [];
+  if (session.rawRole === 'quan_tri_vien') {
+    // Chỉ tên + mã + đã có tài khoản (để gắn tài khoản), không dữ liệu lâm sàng.
+    return (await get('/admin/patients')).map(p => ({
+      patient_id: p.ma, code: p.ma_benh_nhan, full_name: p.ho_ten, has_account: p.co_tai_khoan,
+    }));
+  }
   return (await get('/patients', { params: { limit: 200 } })).map(mapPatientBrief);
 };
 
