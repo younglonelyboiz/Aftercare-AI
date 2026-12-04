@@ -212,14 +212,19 @@
   background: var(--bg-surface);
 }
 
-.doctor-legend {
-  display: inline-flex;
+.doctor-step-header {
+  display: flex;
   align-items: center;
   gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.doctor-step-header h3 {
+  margin: 0;
   font-size: 15px;
   font-weight: 700;
   color: var(--text-primary);
-  padding: 0 8px;
 }
 
 .doctor-step-num {

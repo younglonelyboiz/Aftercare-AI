@@ -155,11 +155,12 @@ function DischargeForm({ onDone }) {
   return (
     <form className="doctor-form" onSubmit={submit}>
       <fieldset className="doctor-step-card">
-        <legend className="doctor-legend">
+        <legend className="sr-only">1. Bệnh nhân</legend>
+        <div className="doctor-step-header">
           <span className="doctor-step-num" aria-hidden="true">1</span>
           <UserRound size={16} className="doctor-step-svg" aria-hidden="true" />
-          <span>Bệnh nhân</span>
-        </legend>
+          <h3>Bệnh nhân</h3>
+        </div>
         <div className="doctor-mode">
           <label className={`doctor-mode-pill ${f.mode === 'new' ? 'selected' : ''}`}>
             <input type="radio" checked={f.mode === 'new'} onChange={() => setF(p => ({ ...p, mode: 'new' }))} />
@@ -191,11 +192,12 @@ function DischargeForm({ onDone }) {
       </fieldset>
 
       <fieldset className="doctor-step-card">
-        <legend className="doctor-legend">
+        <legend className="sr-only">2. Chỉ số nền lúc xuất viện (giấy ra viện)</legend>
+        <div className="doctor-step-header">
           <span className="doctor-step-num" aria-hidden="true">2</span>
           <HeartPulse size={16} className="doctor-step-svg" aria-hidden="true" />
-          <span>Chỉ số nền lúc xuất viện (giấy ra viện)</span>
-        </legend>
+          <h3>Chỉ số nền lúc xuất viện (giấy ra viện)</h3>
+        </div>
         <div className="doctor-grid">
           <label>PEF tốt nhất (L/phút)<input type="number" min={50} max={900} {...set('pef')} /></label>
           <label>SpO2 nền (%)<input type="number" min={50} max={100} {...set('spo2')} /></label>
@@ -204,11 +206,12 @@ function DischargeForm({ onDone }) {
       </fieldset>
 
       <fieldset className="doctor-step-card">
-        <legend className="doctor-legend">
+        <legend className="sr-only">3. Ngưỡng sàng lọc (trong khoảng cho phép của bộ quy tắc)</legend>
+        <div className="doctor-step-header">
           <span className="doctor-step-num" aria-hidden="true">3</span>
           <Sliders size={16} className="doctor-step-svg" aria-hidden="true" />
-          <span>Ngưỡng sàng lọc (trong khoảng cho phép của bộ quy tắc)</span>
-        </legend>
+          <h3>Ngưỡng sàng lọc (trong khoảng cho phép của bộ quy tắc)</h3>
+        </div>
         <div className="doctor-grid four">
           <label>PEF đỏ dưới (% nền)<input type="number" min={40} max={70} {...set('pefRed')} /></label>
           <label>PEF vàng dưới (% nền)<input type="number" min={70} max={90} {...set('pefYellow')} /></label>
@@ -218,11 +221,12 @@ function DischargeForm({ onDone }) {
       </fieldset>
 
       <fieldset className="doctor-step-card">
-        <legend className="doctor-legend">
+        <legend className="sr-only">4. Thuốc</legend>
+        <div className="doctor-step-header">
           <span className="doctor-step-num" aria-hidden="true">4</span>
           <Pill size={16} className="doctor-step-svg" aria-hidden="true" />
-          <span>Thuốc</span>
-        </legend>
+          <h3>Thuốc</h3>
+        </div>
         <div className="doctor-med-list">
           {f.meds.map((m, i) => (
             <div className="doctor-med" key={i}>
@@ -254,11 +258,12 @@ function DischargeForm({ onDone }) {
       </fieldset>
 
       <fieldset className="doctor-step-card">
-        <legend className="doctor-legend">
+        <legend className="sr-only">5. Hướng dẫn vùng hành động và theo dõi</legend>
+        <div className="doctor-step-header">
           <span className="doctor-step-num" aria-hidden="true">5</span>
           <ClipboardCheck size={16} className="doctor-step-svg" aria-hidden="true" />
-          <span>Hướng dẫn vùng hành động và theo dõi</span>
-        </legend>
+          <h3>Hướng dẫn vùng hành động và theo dõi</h3>
+        </div>
         <div className="doctor-zone-inputs">
           <label className="doctor-zone-field green">
             <span>Vùng xanh</span>
@@ -280,11 +285,12 @@ function DischargeForm({ onDone }) {
       </fieldset>
 
       <fieldset className="doctor-step-card">
-        <legend className="doctor-legend">
+        <legend className="sr-only">6. Tài khoản bệnh nhân</legend>
+        <div className="doctor-step-header">
           <span className="doctor-step-num" aria-hidden="true">6</span>
           <KeyRound size={16} className="doctor-step-svg" aria-hidden="true" />
-          <span>Tài khoản bệnh nhân</span>
-        </legend>
+          <h3>Tài khoản bệnh nhân</h3>
+        </div>
         <div className="doctor-grid">
           <label>
             Tên đăng nhập cấp cho bệnh nhân

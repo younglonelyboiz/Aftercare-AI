@@ -38,7 +38,11 @@ export default function AuthRoot() {
 
   const authenticate = async (action) => {
     setBusy(true); setError('');
-    try { setUser(await action()); setPassword(''); }
+    try {
+      setUser(await action());
+      setPassword('');
+      window.scrollTo(0, 0);
+    }
     catch (err) { setError(errorMessage(err)); }
     finally { setBusy(false); }
   };
