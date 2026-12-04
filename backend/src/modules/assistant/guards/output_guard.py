@@ -366,12 +366,13 @@ def _get_policy_guard() -> OutputPolicyGuard:
     return _default
 
 
-def _to_chunks(evidence: Sequence[Evidence]) -> List[Dict[str, Any]]:
-    """Evidence -> dạng chunk cũ. Nhãn trích dẫn của tài liệu là `ref_id`.
+PLAN_CITATION = "Kế hoạch điều trị đã duyệt của bạn"
 
-    Bằng chứng `ke_hoach` góp vào đối chiếu liều/thuốc/câu nguyên văn nhưng không sinh dòng trích dẫn.
-    """
-    return [{"citation": e.ref_id if e.kind == "tai_lieu" else "", "content": e.text} for e in evidence]
+
+def _to_chunks(evidence: Sequence[Evidence]) -> List[Dict[str, Any]]:
+    """Evidence -> dạng chunk cũ. Nhãn trích dẫn: tài liệu = `ref_id`; kế hoạch = nhãn cố định không mang mã định danh
+    (cùng nhãn với prompt A14, để dòng 'Tài liệu tham khảo' trỏ đúng kế hoạch thay vì bị thay bằng tài liệu)."""
+    return [{"citation": e.ref_id if e.kind == "tai_lieu" else PLAN_CITATION, "content": e.text} for e in evidence]
 
 
 class OutputGuard:

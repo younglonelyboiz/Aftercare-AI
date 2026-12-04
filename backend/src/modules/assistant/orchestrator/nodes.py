@@ -192,8 +192,16 @@ def execute_plan(d: Deps) -> Node:
 # ---------- A14 / A15 ----------
 
 def _default_prompt(text: str, trace: ExecutionTrace) -> str:
-    ctx = "\n\n".join(f"[{e.kind}:{e.ref_id}]\n{e.text}" for e in trace.evidence)
-    return f"Chỉ trả lời dựa trên nguồn dưới đây, ghi trích dẫn [id].\n\nNGUỒN:\n{ctx}\n\nCÂU HỎI: {text}"
+    """Prompt A14 dùng answer.md (trích nguyên văn, một dòng 'Tài liệu tham khảo:' ở cuối) và cô lập dữ liệu
+    bằng thẻ XML (prompts.build_grounded_prompt). Nhãn nguồn tài liệu = ref_id, khớp OutputGuard/OUT-CITE;
+    kế hoạch không mang mã định danh."""
+    from src.modules.assistant.guards.output_guard import PLAN_CITATION
+    from src.modules.assistant.prompts import build_grounded_prompt
+
+    blocks = [f"[Nguồn: {PLAN_CITATION if e.kind == 'ke_hoach' else e.ref_id}]\n{e.text}" for e in trace.evidence]
+    prompt, _ = build_grounded_prompt("\n\n".join(blocks), text)
+    return prompt + ("\nDòng 'Tài liệu tham khảo:' ghi đúng nhãn sau 'Nguồn:' của các đoạn đã dùng, "
+                     "không kèm dấu ngoặc, cách nhau bằng dấu chấm phẩy.")
 
 
 def generate_answer(d: Deps) -> Node:
