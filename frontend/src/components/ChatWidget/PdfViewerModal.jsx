@@ -12,18 +12,18 @@ export default function PdfViewerModal({ isOpen, onClose, documentTag, documentN
         {/* Modal Header */}
         <div className="pdf-modal-header">
           <div className="pdf-modal-title">
-            <FileText size={18} color="#0284c7" />
+            <FileText size={18} className="pdf-modal-icon" aria-hidden="true" />
             <div>
-              <div style={{ fontWeight: 700, fontSize: '0.95rem' }}>
+              <div className="pdf-modal-name">
                 {documentName || 'Tài liệu hướng dẫn lâm sàng'}
               </div>
-              <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+              <div className="pdf-modal-meta">
                 Đang mở tại <strong>Trang {pdfPage || 1}</strong> (Nguồn: Bộ Y Tế / GINA)
               </div>
             </div>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <div className="pdf-modal-actions">
             <a
               href={pdfUrl}
               target="_blank"
@@ -32,10 +32,10 @@ export default function PdfViewerModal({ isOpen, onClose, documentTag, documentN
               title="Mở tài liệu trong tab mới"
             >
               <span>Mở tab mới</span>
-              <ExternalLink size={14} />
+              <ExternalLink size={14} aria-hidden="true" />
             </a>
-            <button className="close-chat-btn" onClick={onClose} aria-label="Đóng">
-              <X size={20} />
+            <button type="button" className="close-chat-btn" onClick={onClose} aria-label="Đóng">
+              <X size={20} aria-hidden="true" />
             </button>
           </div>
         </div>

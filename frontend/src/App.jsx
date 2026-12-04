@@ -1,10 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import Header from './components/Header';
-import PatientSummaryCard from './components/PatientSummaryCard';
-import DailyCheckInForm from './components/DailyCheckInForm';
 import FloatingChatWidget from './components/ChatWidget/FloatingChatWidget';
-import CareCalendar from './components/CareTracker/CareCalendar';
-import CarePlanChecklist from './components/CareTracker/CarePlanChecklist';
 import NurseCommandCenter from './components/Nurse/NurseCommandCenter';
 import AdminPanel from './components/Auth/AdminPanel';
 import AuthenticatedShell from './components/Layout/AuthenticatedShell';
@@ -213,7 +209,7 @@ export default function App({ user, onLogout }) {
 
   if (loading) {
     return (
-      <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh', color: 'var(--text-secondary)' }}>
+      <div className="app-loading-state">
         Đang khởi động hệ thống Aftercare-AI...
       </div>
     );

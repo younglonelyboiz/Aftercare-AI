@@ -15,9 +15,9 @@
     align-items: center;
     justify-content: center;
     border-radius: 9999px;
-    background: #0284c7;
+    background: var(--primary);
     color: #ffffff;
-    box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);
+    box-shadow: 0 4px 14px rgba(37, 104, 212, 0.35);
     border: 2px solid #ffffff;
     cursor: pointer;
     z-index: 40;

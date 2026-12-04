@@ -186,14 +186,15 @@ export default function FloatingChatWidget({
               <div className="chat-header-title">Trợ Lý Hen Phế Quản Aftercare-AI</div>
               <div className="chat-header-sub">Tư vấn cá nhân hóa cho {patientName}</div>
             </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+            <div className="chat-header-actions">
               <button
+                type="button"
                 className="close-chat-btn"
                 onClick={() => setIsExpanded(!isExpanded)}
                 aria-label={isExpanded ? 'Thu nhỏ cửa sổ' : 'Phóng to cửa sổ'}
                 title={isExpanded ? 'Thu nhỏ cửa sổ' : 'Phóng to cửa sổ'}
               >
-                {isExpanded ? <Minimize2 size={18} /> : <Maximize2 size={18} />}
+                {isExpanded ? <Minimize2 size={18} aria-hidden="true" /> : <Maximize2 size={18} aria-hidden="true" />}
               </button>
               <button
                 ref={closeBtnRef}
@@ -203,7 +204,7 @@ export default function FloatingChatWidget({
                 aria-label="Đóng chat"
                 title="Đóng chat"
               >
-                <X size={20} />
+                <X size={20} aria-hidden="true" />
               </button>
             </div>
           </div>
@@ -213,20 +214,20 @@ export default function FloatingChatWidget({
               <option value="">Cuộc trò chuyện mới</option>
               {conversations.map(c => <option key={c.id} value={c.id}>{c.title}</option>)}
             </select>
-            <button onClick={() => selectConversation('')} disabled={isLoading || historyLoading} aria-label="Tạo cuộc trò chuyện mới" title="Cuộc trò chuyện mới"><Plus size={17} /></button>
-            <button onClick={toggleMemory} disabled={isLoading || historyLoading}>Ghi nhớ</button>
-            <button onClick={removeConversation} disabled={!conversationId || isLoading || historyLoading} aria-label="Xóa cuộc trò chuyện"><Trash2 size={16} /></button>
+            <button type="button" onClick={() => selectConversation('')} disabled={isLoading || historyLoading} aria-label="Tạo cuộc trò chuyện mới" title="Cuộc trò chuyện mới"><Plus size={17} aria-hidden="true" /></button>
+            <button type="button" onClick={toggleMemory} disabled={isLoading || historyLoading}>Ghi nhớ</button>
+            <button type="button" onClick={removeConversation} disabled={!conversationId || isLoading || historyLoading} aria-label="Xóa cuộc trò chuyện"><Trash2 size={16} aria-hidden="true" /></button>
           </div>
           {error && <p className="chat-memory-error" role="alert">{error}</p>}
           {showMemory && <section className="chat-memory-panel" aria-label="Ghi nhớ dài hạn">
             <strong>Những điều bạn đã chia sẻ</strong>
             <p>Lời kể chưa xác minh, không thay thế hồ sơ điều trị. Xóa ghi nhớ không xóa tin nhắn gốc; muốn xóa cả lịch sử, hãy xóa cuộc trò chuyện.</p>
             {!memory.length && <p>Chưa có ghi nhớ.</p>}
-            {memory.map(note => <article key={note.id}><p>{note.content}</p><small>{new Date(note.created_at + 'Z').toLocaleString('vi-VN')}</small><button onClick={() => forget(note.id)}>Xóa ghi nhớ</button></article>)}
+            {memory.map(note => <article key={note.id}><p>{note.content}</p><small>{new Date(note.created_at + 'Z').toLocaleString('vi-VN')}</small><button type="button" onClick={() => forget(note.id)}>Xóa ghi nhớ</button></article>)}
           </section>}
           <div className="chat-messages-container">
             {historyLoading && <p role="status">Đang tải lịch sử…</p>}
-            {hasOlder && <button className="chat-load-older" onClick={olderMessages} disabled={historyLoading}>Xem tin nhắn cũ hơn</button>}
+            {hasOlder && <button type="button" className="chat-load-older" onClick={olderMessages} disabled={historyLoading}>Xem tin nhắn cũ hơn</button>}
             {!messages.length && !historyLoading && <div className="chat-bubble">Xin chào {patientName || 'bạn'}. Bạn cần hỗ trợ điều gì hôm nay? Các cuộc trò chuyện được lưu để bạn có thể tiếp tục sau.</div>}
             {initialAlertMessage && <div className={`chat-bubble-wrap bot ${initialAlertMessage.safety_status}`}><div className="chat-bubble">{initialAlertMessage.text}</div></div>}
 
@@ -237,22 +238,22 @@ export default function FloatingChatWidget({
               >
                 {m.sender === 'bot' && m.safety_status && (
                   <span className={`safety-pill ${m.safety_status}`}>
-                    {m.safety_status === 'RED_ZONE' && <ShieldAlert size={12} />}
-                    {m.safety_status === 'YELLOW_ZONE' && <AlertTriangle size={12} />}
-                    {m.safety_status === 'RED_ZONE' ? 'CỜ ĐỎ CẤP CỨU' : (m.safety_status === 'YELLOW_ZONE' ? 'CẢNH BÁO HEN VÀNG' : 'TƯ VẤN Y KHOA')}
+                    {m.safety_status === 'RED_ZONE' && <ShieldAlert size={12} aria-hidden="true" />}
+                    {m.safety_status === 'YELLOW_ZONE' && <AlertTriangle size={12} aria-hidden="true" />}
+                    {m.safety_status === 'RED_ZONE' ? 'Cờ đỏ cấp cứu' : (m.safety_status === 'YELLOW_ZONE' ? 'Cảnh báo hen vàng' : 'Tư vấn y khoa')}
                   </span>
                 )}
-                <div className="chat-bubble" style={{ whiteSpace: 'pre-line' }}>
+                <div className="chat-bubble chat-bubble-pre">
                   {m.text}
                 </div>
 
                 {/* Grounding Citations */}
                 {m.citations && m.citations.length > 0 && (
                   <div className="citations-box">
-                    <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: 4, marginBottom: 4 }}>
-                      <BookOpen size={12} /> Căn cứ đối chiếu y khoa (Bấm xem tài liệu):
+                    <div className="citations-heading">
+                      <BookOpen size={12} aria-hidden="true" /> Căn cứ đối chiếu y khoa (Bấm xem tài liệu):
                     </div>
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
+                    <div className="citations-list">
                       {m.citations.map((c) => (
                         <button
                           key={c.chunk_id}
@@ -261,7 +262,7 @@ export default function FloatingChatWidget({
                           className="citation-tag compact-badge"
                           title={`Xem tài liệu đối chứng: ${c.section_title || c.document_name || 'Phác đồ'}`}
                         >
-                          <FileText size={11} />
+                          <FileText size={11} aria-hidden="true" />
                           <span>{getConciseCitationLabel(c)}</span>
                         </button>
                       ))}
@@ -272,8 +273,8 @@ export default function FloatingChatWidget({
             ))}
             {isLoading && (
               <div className="chat-bubble-wrap bot">
-                <div className="chat-bubble" style={{ color: 'var(--text-muted)' }}>
-                  Đang tra cứu kho dữ liệu Bộ Y Tế & GINA...
+                <div className="chat-bubble chat-bubble-loading">
+                  Đang tra cứu kho dữ liệu Bộ Y Tế &amp; GINA...
                 </div>
               </div>
             )}
@@ -284,6 +285,7 @@ export default function FloatingChatWidget({
           <div className="quick-prompts-bar">
             {quickQuestions.map((q, idx) => (
               <button
+                type="button"
                 key={idx}
                 className="quick-prompt-chip"
                 onClick={() => handleSend(q)}
@@ -296,35 +298,10 @@ export default function FloatingChatWidget({
 
           {/* Emergency Fast-Dial Bar (Kích hoạt khi gặp cờ đỏ RED_ZONE) */}
           {messages.length > 0 && messages[messages.length - 1].safety_status === 'RED_ZONE' && (
-            <div style={{
-              padding: '8px 12px',
-              backgroundColor: '#fee2e2',
-              borderTop: '1px solid #f87171',
-              borderBottom: '1px solid #f87171',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: 8
-            }}>
-              <span style={{ fontSize: '0.8rem', color: '#991b1b', fontWeight: 600 }}>
-                🚨 Triệu chứng nguy cấp! Vui lòng gọi cấp cứu:
-              </span>
-              <a
-                href="tel:115"
-                style={{
-                  padding: '6px 12px',
-                  backgroundColor: '#dc2626',
-                  color: 'white',
-                  borderRadius: 6,
-                  textDecoration: 'none',
-                  fontWeight: 700,
-                  fontSize: '0.82rem',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: 6
-                }}
-              >
-                <PhoneCall size={14} /> Gọi 115
+            <div className="chat-emergency-bar">
+              <span>Triệu chứng nguy cấp. Vui lòng gọi cấp cứu:</span>
+              <a href="tel:115" className="chat-emergency-call">
+                <PhoneCall size={14} aria-hidden="true" /> Gọi 115
               </a>
             </div>
           )}
@@ -344,12 +321,13 @@ export default function FloatingChatWidget({
               disabled={isLoading || historyLoading}
             />
             <button
+              type="button"
               className="chat-submit-btn"
               onClick={() => handleSend()}
               disabled={isLoading || historyLoading || !inputText.trim()}
               aria-label="Gửi tin nhắn"
             >
-              <Send size={16} />
+              <Send size={16} aria-hidden="true" />
             </button>
           </div>
 

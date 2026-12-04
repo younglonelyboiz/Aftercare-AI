@@ -27,6 +27,14 @@
   }
 }
 
+.app-loading-state {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  color: var(--text-secondary);
+}
+
 /* Floating Chatbot Widget */
 .chat-fab {
   position: fixed;
@@ -94,12 +102,91 @@
 }
 
 .chat-popup-header {
-  background: #0f172a;
-  color: white;
+  background: var(--text-primary);
+  color: #ffffff;
   padding: 14px 18px;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
+}
+
+.chat-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chat-bubble-pre {
+  white-space: pre-line;
+}
+
+.chat-bubble-loading {
+  color: var(--text-secondary);
+}
+
+.citations-heading {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+
+.citations-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.chat-emergency-bar {
+  padding: 8px 12px;
+  background-color: var(--zone-red-bg);
+  border-top: 1px solid var(--zone-red-border-strong);
+  border-bottom: 1px solid var(--zone-red-border-strong);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--zone-red-text);
+  font-weight: 600;
+}
+
+.chat-emergency-call {
+  padding: 6px 12px;
+  background-color: var(--zone-red-strong);
+  color: #ffffff;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.82rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.pdf-modal-icon {
+  color: var(--primary-subtle-hover);
+  flex-shrink: 0;
+}
+
+.pdf-modal-name {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.pdf-modal-meta {
+  font-size: 0.78rem;
+  color: #cbd5e1;
+}
+
+.pdf-modal-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .chat-header-title {
@@ -206,8 +293,8 @@
 }
 
 .safety-pill.NORMAL {
-  background: #e0f2fe;
-  color: #0284c7;
+  background: var(--primary-subtle);
+  color: var(--primary-text);
 }
 
 .citations-box {
@@ -751,7 +838,7 @@
 }
 
 .toast-info .toast-progress-bar {
-  background-color: #0284c7;
+  background-color: var(--primary);
 }
 
 .toast-success {
@@ -767,7 +854,7 @@
 }
 
 .toast-info {
-  border-left: 5px solid #0284c7;
+  border-left: 5px solid var(--primary);
 }
 
 .toast-icon-wrap {
@@ -788,7 +875,7 @@
 }
 
 .toast-icon-info {
-  color: #0284c7;
+  color: var(--primary);
 }
 
 .toast-content-wrap {
