@@ -88,7 +88,7 @@ assistant/
 ├── router.py              # POST /chat, GET /conversations, GET /conversations/{ma}/messages
 ├── orchestrator/          # A09, LangGraph (tách thư mục vì > 300 dòng)
 │   ├── state.py           # ChatState + Deps (component tiêm vào)
-│   ├── nodes.py           # 10 node theo C4-CODE mục 3
+│   ├── nodes.py           # 8 node theo C4-CODE mục 3
 │   ├── edges.py           # hàm định tuyến tất định
 │   ├── builder.py         # nối node/cạnh
 │   └── orchestrator.py    # ChatOrchestrator.handle()
@@ -121,23 +121,23 @@ assistant/
 └── prompts/               # prompt có version, file .md hoặc .jinja
 ```
 
-Đồ thị chat (10 node):
+Đồ thị chat v1 (8 node):
 
 ```
 classify_input ─┬─ khẩn / BLOCK / OOS / lỗi → canned_reply ───┐
                 ├─ bao_trieu_chung → symptom_intake ───────────┤
                 ├─ kien_thuc_chung → query_cache_lookup ─HIT───┤
                 │                      └─MISS┐                 │
-                └─ ca_nhan_ke_hoach → plan_cache_match ─HIT┐   │
-                                        └─MISS→ plan ──────┤   │
-                     execute_plan → generate_answer → output_guard ┤
+                └─ ca_nhan_ke_hoach ──────── retrieve           │
+                     retrieve → generate_answer → output_guard ┤
                      (lỗi bất kỳ) → canned_reply ──────────────┤
                                   finalize (ghi cache + lưu) → END
 ```
 
 - `canned_reply`: node duy nhất trả thông điệp đã duyệt, không gọi LLM. `nodes.canned_kind` chọn loại: khẩn cấp (mở hồ sơ KHAN), từ chối chính sách (POL-*), hoặc fallback.
-- `finalize`: nếu Output Guard đạt (`answer_ok`) thì ghi plan cache / query cache trước, rồi dựng `ChatReply` và lưu lượt chat.
-- `plan_cache_match` tách khỏi `plan` có chủ đích: HIT/MISS của plan cache (ADR-002) hiện rõ trên đồ thị và trong log.
+- `retrieve`: chọn tool theo luật cố định (`planning/tool_selection.py`), không gọi LLM: câu về bản thân (intent `ca_nhan_ke_hoach` hoặc có chỉ dấu "của tôi") đọc `get_active_plan` trước; mọi câu gọi `search_knowledge`. Sau đó chạy qua `PlanExecutor` (allowlist + kiểm tra quyền).
+- `finalize`: nếu Output Guard đạt (`answer_ok`) thì ghi query cache (chỉ `kien_thuc_chung` dùng toàn tài liệu), rồi dựng `ChatReply` và lưu lượt chat.
+- **Hướng phát triển:** planner LLM + Agentic Plan Cache (A17, [ADR-002](decisions/ADR-002-AGENTIC-PLAN-CACHING.md)). Code đã có ở `planning/` (`planner.py`, `plan_cache.py`, `validator.py`, `repository.py`, bảng `agent_plan_templates`) nhưng chưa nối vào đồ thị v1; cột `chat_messages.plan_cache` luôn `BO_QUA`. Khi số tool tăng và việc chọn tool không còn suy ra được từ intent thì thay `retrieve` bằng `plan_cache_match → plan → execute_plan`.
 
 Pattern dùng: Strategy (`CacheLayer` L1/L2), Registry (`ToolRegistry` = allowlist), Dependency Injection (`Deps`), Factory (`factory.build_orchestrator`), Repository/Service (module nghiệp vụ).
 

@@ -2,24 +2,20 @@
 
 Node nào chưa hoàn thiện thì gọi component khung (trả MISS / rỗng), không chặn luồng.
 Bất biến:
-- khan_cap và policy BLOCK không chạm cache, plan cache hay LLM.
-- generate_answer chỉ đạt tới sau execute_plan thành công.
+- khan_cap và policy BLOCK không chạm cache hay LLM.
+- generate_answer chỉ đạt tới sau retrieve thành công.
 - Mọi nhánh hội tụ về finalize (ghi cache nếu Output Guard đạt, dựng ChatReply, lưu chat_messages).
 - canned_reply là node duy nhất trả thông điệp đã duyệt (khẩn / chính sách / fallback).
 """
 from __future__ import annotations
 
 import time
-from dataclasses import replace
 from typing import Any, Callable
 
-from src.core.security import AuthContext
-
 from src.modules.assistant.orchestrator.state import ChatState, Deps
-from src.modules.assistant.planning.validator import TemplateRejected
+from src.modules.assistant.planning.tool_selection import select_tools
 from src.modules.assistant.schemas import (
-    CacheLayerUsed, ChatReply, Citation, ExecutionPlan, ExecutionTrace, Intent, IntentResult, PlanCacheStatus,
-    PlanStep, SafetyStatus,
+    CacheLayerUsed, ChatReply, Citation, ExecutionTrace, Intent, IntentResult, PlanCacheStatus, SafetyStatus,
 )
 from src.modules.assistant.tools.base import ToolPermissionError
 from src.modules.assistant.tools.registry import UnknownToolError
@@ -38,7 +34,7 @@ def _events(state: ChatState, **ev: Any) -> list[dict[str, Any]]:
 def classify_input(d: Deps) -> Node:
     def node(s: ChatState) -> dict:
         return {"intent_result": d.input_guard.classify(s["turn"].text, s["ctx"]),
-                "cache_layer": CacheLayerUsed.BO_QUA, "plan_cache": PlanCacheStatus.BO_QUA}
+                "cache_layer": CacheLayerUsed.BO_QUA}
     return node
 
 
@@ -134,58 +130,28 @@ def query_cache_lookup(d: Deps) -> Node:
     return node
 
 
-# ---------- A17 + planner + executor ----------
+# ---------- lấy bằng chứng (v1: chọn tool theo luật) ----------
 
-def plan_cache_match(d: Deps) -> Node:
+def retrieve(d: Deps) -> Node:
+    """Chọn tool theo intent (planning/tool_selection.py) rồi chạy. Không gọi LLM."""
     def node(s: ChatState) -> dict:
-        if not d.plan_cache.enabled:
-            return {"template": None, "plan": None, "plan_cache": PlanCacheStatus.BO_QUA}
-        ir = s["intent_result"]
-        t = d.plan_cache.match(ir.intent, ir.task_keywords)
-        plan = d.plan_cache.bind(t, s["ctx"], s["turn"].text) if t else None
-        return {"template": t, "plan": plan,
-                "plan_cache": PlanCacheStatus.HIT if plan else PlanCacheStatus.MISS}
-    return node
-
-
-def plan(d: Deps) -> Node:
-    def node(s: ChatState) -> dict:
-        return {"plan": d.planner.plan(s["turn"].text, s["intent_result"].intent, s["ctx"], d.registry.specs())}
-    return node
-
-
-def ensure_plan_context(plan_: ExecutionPlan, ir: IntentResult, ctx: AuthContext, d: Deps) -> ExecutionPlan:
-    """Câu cá nhân (theo intent HOẶC personal_ref) luôn đọc kế hoạch đang hiệu lực trước.
-
-    Không tin planner/template nhớ thêm bước này: thiếu nó thì Output Guard không có
-    evidence `ke_hoach` để đối chiếu tên thuốc/liều trong câu trả lời.
-    """
-    personal = ir.personal_ref or ir.intent == Intent.CA_NHAN_KE_HOACH
-    if not personal or ctx.ma_dot is None or not d.registry.has("get_active_plan"):
-        return plan_
-    if any(st.tool == "get_active_plan" for st in plan_.steps):
-        return plan_
-    first = PlanStep("get_active_plan", {"ma_dot": str(ctx.ma_dot)})
-    return replace(plan_, steps=(first, *plan_.steps))
-
-
-def execute_plan(d: Deps) -> Node:
-    def node(s: ChatState) -> dict:
-        plan_ = ensure_plan_context(s["plan"], s["intent_result"], s["ctx"], d)
+        plan_ = select_tools(s["turn"].text, s["intent_result"], s["ctx"], [t.name for t in d.registry.specs()])
+        if not plan_.steps:
+            return {"plan": plan_, "trace": None, "fallback_reason": "không có tool phù hợp"}
         try:
             trace = d.executor.execute(plan_, s["ctx"])
         except UnknownToolError as e:
-            return {"trace": None, "fallback_reason": f"tool ngoài allowlist: {e}"}
+            return {"plan": plan_, "trace": None, "fallback_reason": f"tool ngoài allowlist: {e}"}
         except ToolPermissionError as e:
-            return {"trace": None, "fallback_reason": "TU_CHOI_QUYEN",
+            return {"plan": plan_, "trace": None, "fallback_reason": "TU_CHOI_QUYEN",
                     "events": _events(s, loai="TU_CHOI_QUYEN", detail=str(e))}
-        except (TemplateRejected, ValueError) as e:  # args không hợp lệ
-            return {"trace": None, "fallback_reason": f"tham số không hợp lệ: {e}"}
+        except ValueError as e:  # args không hợp lệ
+            return {"plan": plan_, "trace": None, "fallback_reason": f"tham số không hợp lệ: {e}"}
         if not trace.ok:
-            return {"trace": trace, "fallback_reason": "tool lỗi"}
+            return {"plan": plan_, "trace": trace, "fallback_reason": "tool lỗi"}
         if not trace.evidence:
-            return {"trace": trace, "fallback_reason": "NO_EVIDENCE"}
-        return {"trace": trace}
+            return {"plan": plan_, "trace": trace, "fallback_reason": "NO_EVIDENCE"}
+        return {"plan": plan_, "trace": trace}
     return node
 
 
@@ -232,10 +198,8 @@ def output_guard(d: Deps) -> Node:
 
 
 def _write_back(d: Deps, s: ChatState) -> None:
-    """Chỉ gọi khi Output Guard đạt. Plan cache lưu template từ PLANNER; query cache chỉ cho kien_thuc_chung."""
+    """Chỉ gọi khi Output Guard đạt. Query cache chỉ cho kien_thuc_chung chỉ dùng tài liệu (ADR-001)."""
     ir, trace = s["intent_result"], s["trace"]
-    if trace.plan.source == "PLANNER":
-        d.plan_cache.store_from_trace(trace, ir.intent, ir.task_keywords, s["ctx"], s["turn"].text)
     if (ir.intent == Intent.KIEN_THUC_CHUNG and not ir.personal_ref and s.get("query") is not None
             and _only_documents(trace)):
         d.query_cache.write(CacheEntry(
@@ -272,10 +236,6 @@ def finalize(d: Deps) -> Node:
     def node(s: ChatState) -> dict:
         if s.get("answer_ok") and not s.get("fallback_reason"):
             _write_back(d, s)
-        tpl = s.get("template")
-        plan_ = s.get("plan")
-        if tpl is not None and plan_ is not None and plan_.source == "CACHE":
-            d.plan_cache.record_outcome(tpl.id, success=s.get("fallback_reason") is None)
         ir = s.get("intent_result")
         g = s.get("guard")
         reply = ChatReply(
@@ -283,7 +243,7 @@ def finalize(d: Deps) -> Node:
             intent=ir.intent if ir else None,
             citations=tuple(s.get("citations") or ()),
             cache_layer=s.get("cache_layer", CacheLayerUsed.BO_QUA),
-            plan_cache=s.get("plan_cache", PlanCacheStatus.BO_QUA),
+            plan_cache=PlanCacheStatus.BO_QUA,  # Plan Cache: hướng phát triển, v1 không dùng
             guard_result={
                 "policy_hits": [h.rule_id for h in ir.policy_hits] if ir else [],
                 "personal_ref": bool(ir and ir.personal_ref),

@@ -10,9 +10,7 @@ from src.modules.assistant.orchestrator.state import Deps
 from src.modules.assistant.guards.input_guard import InputGuard
 from src.modules.assistant.orchestrator import ChatOrchestrator
 from src.modules.assistant.planning.executor import PlanExecutor
-from src.modules.assistant.planning.plan_cache import PlanCache
-from src.modules.assistant.planning.planner import Planner
-from src.modules.assistant.planning.repository import InMemoryPlanTemplateStore
+from src.modules.assistant.planning.tool_selection import select_tools
 from src.modules.assistant.planning.validator import PlanTemplateValidator
 from src.modules.assistant.schemas import (
     CacheLayerUsed, ChatTurn, Evidence, Generation, Intent, PlanCacheStatus, PolicyHit, SafetyStatus, ToolResult,
@@ -124,14 +122,13 @@ class FakeActivePlan:
         return ToolResult(self.name, ok=True, evidence=(Evidence("ke_hoach", "kh1", "Symbicort 2 nhát sáng", "h"),))
 
 
-def make(intent, hits=(), *, gateway=None, search=None, qcache=None, plan_cache=None, personal=False, extra_tools=()):
+def make(intent, hits=(), *, gateway=None, search=None, qcache=None, personal=False, extra_tools=()):
     search = search or FakeSearch()
     reg = ToolRegistry([search, *extra_tools])
     d = Deps(
         input_guard=FakeGuard(intent, hits, personal),
         query_cache=qcache or QueryCache(),
-        plan_cache=plan_cache or PlanCache(None, PlanTemplateValidator(["search_knowledge"]), {}),
-        planner=Planner(), executor=PlanExecutor(reg), registry=reg,
+        executor=PlanExecutor(reg), registry=reg,
         gateway=gateway or CountingGateway(), output_guard=PassGuard(), messages=Msgs(),
         case_opener=Cases(), store=Store(),
     )
@@ -211,44 +208,34 @@ def test_khong_co_bang_chung_thi_fallback_khong_goi_llm():
     assert ask(o).text == "FALLBACK" and d.gateway.calls == 0
 
 
-def test_plan_cache_luu_roi_hit_o_luot_sau():
-    store = InMemoryPlanTemplateStore()
-    pc = PlanCache(store, PlanTemplateValidator(["search_knowledge"]), {"tools": "t1"}, enabled=True)
-    o, d, search = make(Intent.KIEN_THUC_CHUNG, plan_cache=pc)
-    r1 = ask(o, "cách vệ sinh buồng đệm?")
-    assert r1.plan_cache == PlanCacheStatus.MISS and len(store._by_key) == 1
-    tpl = next(iter(store._by_key.values()))
-    assert tpl.steps[0].args == {"query": "{slot.cau_hoi}"}, "câu hỏi gốc phải thành slot, không lưu literal"
-    r2 = ask(o, "bảo quản ống hít thế nào?")
-    assert r2.plan_cache == PlanCacheStatus.HIT
-    assert store.stats[tpl.id] == [1, 1]
+# ---------- v1: chọn tool theo luật (planning/tool_selection.py) ----------
+
+@pytest.mark.parametrize("intent,personal,expected", [
+    (Intent.KIEN_THUC_CHUNG, False, ["search_knowledge"]),
+    (Intent.KIEN_THUC_CHUNG, True, ["get_active_plan", "search_knowledge"]),
+    (Intent.CA_NHAN_KE_HOACH, False, ["get_active_plan", "search_knowledge"]),
+])
+def test_select_tools_theo_luat(intent, personal, expected):
+    from src.modules.assistant.schemas import IntentResult
+    plan = select_tools("hỏi", IntentResult(intent=intent, personal_ref=personal), CTX,
+                        ["search_knowledge", "get_active_plan", "get_medication_logs"])
+    assert [st.tool for st in plan.steps] == expected and plan.source == "RULE"
+    if "get_active_plan" in expected:
+        assert plan.steps[0].args == {"ma_dot": str(CTX.ma_dot)}, "mã đợt lấy từ phiên, không từ tin nhắn"
 
 
-def test_plan_cache_khong_luu_literal_du_lieu_benh_nhan():
-    from src.modules.assistant.schemas import ExecutionPlan, PlanStep
-
-    class LeakyPlanner(Planner):
-        def plan(self, text, intent, ctx, tools):
-            return ExecutionPlan((PlanStep("search_knowledge", {"query": "Symbicort 160/4.5 của Nguyễn Văn An"}),),
-                                 "PLANNER")
-    store = InMemoryPlanTemplateStore()
-    pc = PlanCache(store, PlanTemplateValidator(["search_knowledge"]), {}, enabled=True)
-    o, d, _ = make(Intent.KIEN_THUC_CHUNG, plan_cache=pc)
-    d.planner = LeakyPlanner()
-    ask(ChatOrchestrator(d), "thuốc của tôi")
-    assert store._by_key == {}
+def test_select_tools_khong_co_dot_thi_khong_doc_ke_hoach():
+    from src.modules.assistant.schemas import IntentResult
+    ctx = AuthContext(user_id=uuid.uuid4(), role="benh_nhan", patient_id=uuid.uuid4(), ma_dot=None)
+    plan = select_tools("hỏi", IntentResult(intent=Intent.CA_NHAN_KE_HOACH), ctx, ["search_knowledge", "get_active_plan"])
+    assert [st.tool for st in plan.steps] == ["search_knowledge"]
 
 
-def test_tool_ngoai_allowlist_fallback():
-    from src.modules.assistant.schemas import ExecutionPlan, PlanStep
-
-    class EvilPlanner(Planner):
-        def plan(self, *a, **k):
-            return ExecutionPlan((PlanStep("drop_table", {}),), "PLANNER")
-    o, d, _ = make(Intent.CA_NHAN_KE_HOACH)
-    d.planner = EvilPlanner()
-    o = ChatOrchestrator(d)
-    assert ask(o).text == "FALLBACK" and d.gateway.calls == 0
+def test_retrieve_khong_goi_llm_lap_ke_hoach():
+    o, d, search = make(Intent.KIEN_THUC_CHUNG)
+    r = ask(o, "hen là gì?")
+    assert d.gateway.calls == 1, "chỉ 1 lần gọi LLM để viết câu trả lời"
+    assert r.plan_cache == PlanCacheStatus.BO_QUA
 
 
 @pytest.mark.parametrize("val,ok", [
@@ -293,16 +280,10 @@ def test_cau_ca_nhan_bi_gan_nham_kien_thuc_chung_khong_cham_cache_va_doc_ke_hoac
     assert {c.kind for c in r.citations} == {"ke_hoach", "tai_lieu"}
 
 
-def test_ca_nhan_ke_hoach_luon_co_get_active_plan_du_planner_quen():
-    from src.modules.assistant.schemas import ExecutionPlan, PlanStep
-
-    class ForgetfulPlanner(Planner):
-        def plan(self, text, intent, ctx, tools):
-            return ExecutionPlan((PlanStep("search_knowledge", {"query": text}),), "PLANNER")
+def test_ca_nhan_ke_hoach_luon_doc_ke_hoach():
     plan_tool = FakeActivePlan()
     o, d, _ = make(Intent.CA_NHAN_KE_HOACH, extra_tools=(plan_tool,))
-    d.planner = ForgetfulPlanner()
-    ask(ChatOrchestrator(d))
+    ask(o)
     assert plan_tool.calls == 1
 
 

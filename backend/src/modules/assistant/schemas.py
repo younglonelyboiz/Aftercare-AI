@@ -102,7 +102,7 @@ class PlanStep:
 @dataclass(frozen=True)
 class ExecutionPlan:
     steps: tuple[PlanStep, ...]
-    source: Literal["CACHE", "PLANNER"]
+    source: Literal["RULE", "CACHE", "PLANNER"]  # v1 chỉ dùng RULE
     template_id: UUID | None = None
 
 

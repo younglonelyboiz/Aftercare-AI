@@ -9,11 +9,9 @@ from src.modules.assistant.guards.input_guard import InputGuard
 from src.modules.assistant.guards.output_guard import OutputGuard
 from src.modules.assistant.llm.gateway import ModelGateway
 from src.modules.assistant.planning.executor import PlanExecutor
-from src.modules.assistant.planning.plan_cache import PlanCache
-from src.modules.assistant.planning.planner import Planner
 from src.modules.assistant.schemas import (
     CacheLayerUsed, ChatReply, ChatTurn, ExecutionPlan, ExecutionTrace, Generation, GuardResult,
-    IntentResult, PlanCacheStatus, PlanTemplate, SafetyStatus, SymptomExtraction,
+    IntentResult, SafetyStatus, SymptomExtraction,
 )
 from src.modules.assistant.tools.registry import ToolRegistry
 from src.modules.cache.schemas import CacheHit, NormalizedQuery
@@ -31,10 +29,8 @@ class ChatState(TypedDict, total=False):
     query: NormalizedQuery
     cache_hit: CacheHit | None
     cache_layer: CacheLayerUsed
-    # A17 + planner
-    template: PlanTemplate | None
+    # retrieve (v1: chọn tool theo luật)
     plan: ExecutionPlan | None
-    plan_cache: PlanCacheStatus
     trace: ExecutionTrace | None
     # A14 / A15
     generation: Generation | None
@@ -80,8 +76,6 @@ class Messages(Protocol):
 class Deps:
     input_guard: InputGuard
     query_cache: QueryCache
-    plan_cache: PlanCache
-    planner: Planner
     executor: PlanExecutor
     registry: ToolRegistry
     gateway: ModelGateway

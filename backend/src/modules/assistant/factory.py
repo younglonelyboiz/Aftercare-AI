@@ -1,4 +1,4 @@
-"""Lắp ráp ChatOrchestrator với component thật. Cờ cache/plan cache lấy từ Settings (mặc định tắt)."""
+"""Lắp ráp ChatOrchestrator với component thật. Cờ query cache lấy từ Settings (mặc định tắt)."""
 from __future__ import annotations
 
 from src.core.security import AuthContext
@@ -9,9 +9,7 @@ from src.modules.assistant.guards.output_guard import OutputGuard
 from src.modules.assistant.guards.policy_checker import PolicyChecker
 from src.modules.assistant.orchestrator import ChatOrchestrator
 from src.modules.assistant.planning.executor import PlanExecutor
-from src.modules.assistant.planning.plan_cache import PlanCache
-from src.modules.assistant.planning.planner import PROMPT_VERSION, Planner
-from src.modules.assistant.planning.validator import PlanTemplateValidator
+from src.modules.assistant.planning.planner import PROMPT_VERSION
 from src.modules.assistant.tools.registry import ToolRegistry, default_registry
 from src.modules.cache.l1_redis import RedisExactCache
 from src.modules.cache.l2_pgvector import PgSemanticCache
@@ -117,21 +115,16 @@ def build_orchestrator(gateway=None, registry: ToolRegistry | None = None) -> Ch
     s = get_settings()
     registry = registry or default_registry()
     gateway = gateway or LLMGateway()
+    # Giữ nguyên khóa "planner" để không làm vô hiệu các mục query cache đã có (khóa cache gồm versions).
     versions = {"tools": ToolRegistry.VERSION, "planner": PROMPT_VERSION}
     output_guard = OutputGuard()
-    plan_store = None
-    if s.PLAN_CACHE_ENABLED:
-        from src.modules.assistant.planning.repository import DbPlanTemplateStore
-        plan_store = DbPlanTemplateStore()
     deps = Deps(
         input_guard=InputGuard(PolicyChecker(), gateway),
         query_cache=QueryCache(
             [RedisExactCache(), PgSemanticCache(threshold=s.CACHE_L2_THRESHOLD)], enabled=s.CACHE_ENABLED,
             snapshot_validator=knowledge_service.is_snapshot_valid,
             output_check=_cache_output_check(output_guard)),
-        plan_cache=PlanCache(plan_store, PlanTemplateValidator([t.name for t in registry.specs()]),
-                             versions, enabled=s.PLAN_CACHE_ENABLED),
-        planner=Planner(gateway), executor=PlanExecutor(registry), registry=registry,
+        executor=PlanExecutor(registry), registry=registry,
         gateway=gateway, output_guard=output_guard, messages=ApprovedMessages(),
         versions=versions,
         symptom_intake=ServiceSymptomIntake(), case_opener=ServiceCaseOpener(), store=DbChatStore(),

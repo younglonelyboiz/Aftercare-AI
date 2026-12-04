@@ -73,7 +73,7 @@ flowchart LR
         INPUT["A12 — Input Guard and Intent<br/>Intent + kiểm tra chính sách (input_policies.yaml);<br/>phát hiện khẩn, phủ định/giả định; trích xuất triệu chứng"]
         OBS["A04 — Observation"]
         CACHE["A16 — Query Cache<br/>L1 exact, L2 semantic + guard thực thể + NLI"]
-        PCACHE["A17 — Agentic Plan Cache<br/>Mẫu kế hoạch theo intent + từ khóa nhiệm vụ"]
+        PCACHE["A17 — Agentic Plan Cache (hướng phát triển)<br/>Mẫu kế hoạch theo intent + từ khóa nhiệm vụ"]
         TOOLS["Tool Registry<br/>Allowlist tool + schema tham số, kiểm tra quyền A02"]
         RET["A13 — Retrieval<br/>Hybrid search, rerank, lọc tài liệu đã duyệt"]
         REG["A10 — Knowledge Registry"]
@@ -120,7 +120,7 @@ flowchart LR
   Có vi phạm `BLOCK` thì `trang_thai_an_toan = BI_CHAN`, ghi `guard_result.policy_hits`, bỏ qua cache/plan cache/LLM. Riêng dấu hiệu khẩn (`khan_cap`) vẫn được ưu tiên cao nhất: nếu một tin vừa khẩn vừa vi phạm chính sách, hiển thị hướng dẫn khẩn trước.
 - Phần còn lại của **A12**: Intent `khan_cap` trả thông điệp đã duyệt ngay, không gọi LLM sinh. Câu hỏi "khi nào cần cấp cứu" hay câu phủ định không bị coi là đang báo triệu chứng. Với `bao_trieu_chung`, A12 trích xuất các trường hen vào `du_lieu` (đánh dấu `ai_trich_xuat`), hỏi lại nếu thiếu; A06 mới là bên quyết định mức độ.
 - **A16** chỉ nhận `kien_thuc_chung` thuộc whitelist. Hit phải qua kiểm tra `phien_duyet` (A10) và Output Guard (A15); không xác minh được thì coi là MISS. Lỗi cache fallback RAG. Embedding câu hỏi tái sử dụng cho A13 khi MISS.
-- **A17** ([ADR-002](../decisions/ADR-002-AGENTIC-PLAN-CACHING.md)) cache *cách làm*, không cache *câu trả lời*: khóa theo intent + `task_keywords` + versions. HIT thì điền placeholder từ ngữ cảnh phiên và slot (quy tắc, hoặc model nhỏ qua A14), bỏ bước planner LLM. Áp dụng cho `kien_thuc_chung` và `ca_nhan_ke_hoach`; không cho `khan_cap`, `bao_trieu_chung`. Write-back chỉ khi Output Guard đạt và validator xác nhận template không chứa dữ liệu bệnh nhân.
+- **A17 — hướng phát triển, chưa dùng ở v1** (v1 chọn tool theo luật cố định, xem 04-BACKEND-STRUCTURE). ([ADR-002](../decisions/ADR-002-AGENTIC-PLAN-CACHING.md)) cache *cách làm*, không cache *câu trả lời*: khóa theo intent + `task_keywords` + versions. HIT thì điền placeholder từ ngữ cảnh phiên và slot (quy tắc, hoặc model nhỏ qua A14), bỏ bước planner LLM. Áp dụng cho `kien_thuc_chung` và `ca_nhan_ke_hoach`; không cho `khan_cap`, `bao_trieu_chung`. Write-back chỉ khi Output Guard đạt và validator xác nhận template không chứa dữ liệu bệnh nhân.
 - **Tool Registry** là allowlist các tool A09 được gọi (`get_active_plan`, `get_medication_logs`, `search_knowledge`, ...), mỗi tool có schema tham số và tự kiểm tra quyền qua A02. Template chỉ quyết định gọi tool nào, không cấp thêm quyền.
 - **A13** kết hợp đoạn tài liệu đã duyệt và kế hoạch cá nhân (bằng chứng loại `ke_hoach`). Thiếu hoặc mâu thuẫn nguồn thì hỏi thêm hoặc gợi ý liên hệ điều dưỡng.
 - **A14** là điểm duy nhất gọi nhà cung cấp AI; tập trung model, timeout, giới hạn đầu vào.

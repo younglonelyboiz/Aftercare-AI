@@ -15,23 +15,14 @@ def after_classify(s: ChatState) -> str:
         return "symptom_intake"
     if ir.intent == Intent.KIEN_THUC_CHUNG and not ir.personal_ref:
         return "query_cache_lookup"  # câu có chỉ dấu cá nhân không bao giờ chạm query cache
-    return "plan_cache_match"  # ca_nhan_ke_hoach
+    return "retrieve"  # ca_nhan_ke_hoach (hoặc câu chung có chỉ dấu cá nhân)
 
 
 def after_query_cache(s: ChatState) -> str:
-    return "finalize" if s.get("cache_hit") else "plan_cache_match"
+    return "finalize" if s.get("cache_hit") else "retrieve"
 
 
-def after_plan_cache(s: ChatState) -> str:
-    return "execute_plan" if s.get("plan") is not None else "plan"
-
-
-def after_plan(s: ChatState) -> str:
-    p = s.get("plan")
-    return "execute_plan" if p is not None and p.steps else CANNED
-
-
-def after_execute(s: ChatState) -> str:
+def after_retrieve(s: ChatState) -> str:
     return CANNED if s.get("fallback_reason") else "generate_answer"
 
 

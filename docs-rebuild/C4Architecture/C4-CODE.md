@@ -295,10 +295,12 @@ sequenceDiagram
     end
 ```
 
-Ánh xạ sang đồ thị LangGraph (10 node, xem [04-BACKEND-STRUCTURE](../04-BACKEND-STRUCTURE.md)):
+Sơ đồ trên là thiết kế đầy đủ. **Bản v1** chưa dùng planner LLM và plan cache (`PC`, `PL`): bước chọn tool theo luật cố định trong node `retrieve`; plan cache là hướng phát triển.
+
+Ánh xạ sang đồ thị LangGraph v1 (8 node, xem [04-BACKEND-STRUCTURE](../04-BACKEND-STRUCTURE.md)):
 các nhánh khẩn cấp, chính sách và `fallback()` đều là node `canned_reply` (chỉ dùng thông điệp đã duyệt, không gọi LLM).
 Bước `store_from_trace` / `QC.write`, `record_outcome` và `save_turn` nằm trong node `finalize`.
-`PC.match` là node `plan_cache_match`, tách riêng khỏi `plan` để đo HIT/MISS.
+Chọn tool + `execute` là node `retrieve`. Khi bật plan cache ở bản sau, `PC.match` sẽ là node `plan_cache_match`, tách khỏi `plan` để đo HIT/MISS.
 
 ## 4. Quy tắc lỗi
 
