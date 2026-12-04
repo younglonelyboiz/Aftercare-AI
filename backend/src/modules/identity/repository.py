@@ -37,3 +37,7 @@ def add_user(session: Session, **kw) -> User:
     session.add(user)
     session.flush()
     return user
+
+
+def list_users(session: Session) -> list[User]:
+    return list(session.scalars(select(User).order_by(User.vai_tro, User.ten_hien_thi)))

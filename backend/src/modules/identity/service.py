@@ -12,7 +12,7 @@ from src.core.errors import Conflict, DomainError, Forbidden, NotFound, Unauthor
 from src.core.security import AuthContext, encode_jwt, hash_password, verify_password
 from src.modules.identity import repository as repo
 from src.modules.identity.schemas import (
-    DemoAccount, DemoAccountsOut, MeOut, PatientOut, TokenOut, UserOut,
+    AdminPatientOut, AdminUserOut, DemoAccount, DemoAccountsOut, MeOut, PatientOut, TokenOut, UserOut,
 )
 
 
@@ -151,32 +151,80 @@ def get_user_id_of_patient(session: Session, ma_benh_nhan: UUID) -> UUID | None:
     return patient.ma_tai_khoan if patient else None
 
 
-def create_user(ctx: AuthContext, *args, **kwargs):
-    """Quản trị viên tạo tài khoản. Tham số: ten_dang_nhap, mat_khau, ten_hien_thi, vai_tro (theo thứ tự hoặc theo tên),
-    tùy chọn `session=`. Quyền bổ sung mặc định rỗng (cấp riêng bằng grant_extra_permission). Trả UserOut."""
-    session = kwargs.pop("session", None)
-    names = ("ten_dang_nhap", "mat_khau", "ten_hien_thi", "vai_tro")
-    data = {**dict(zip(names, args)), **kwargs}
-    missing = [n for n in names if not data.get(n)]
-    if missing or len(data) != len(names):
-        raise Invalid(f"Cần đủ và chỉ các trường: {', '.join(names)}.")
+def _ensure_admin(ctx: AuthContext) -> None:
     if ctx.role != "quan_tri_vien":
-        raise Forbidden("Chỉ quản trị viên được tạo tài khoản.")
-    if data["vai_tro"] not in VAI_TRO:
-        raise Invalid(f"vai_tro không hợp lệ: {data['vai_tro']}.")
+        raise Forbidden("Chỉ quản trị viên được quản lý tài khoản.")
+
+
+def create_user(ctx: AuthContext, ten_dang_nhap: str = "", mat_khau: str = "", ten_hien_thi: str = "",
+                vai_tro: str = "", *, patient_id: UUID | None = None, session: Session | None = None) -> UserOut:
+    """Quản trị viên tạo tài khoản. Quyền bổ sung mặc định rỗng (cấp riêng bằng grant_extra_permission).
+    Tài khoản bệnh nhân có thể gắn với hồ sơ `patients` chưa có tài khoản (`patient_id`)."""
+    data = dict(ten_dang_nhap=ten_dang_nhap, mat_khau=mat_khau, ten_hien_thi=ten_hien_thi, vai_tro=vai_tro)
+    missing = [n for n, v in data.items() if not v]
+    if missing:
+        raise Invalid(f"Thiếu trường: {', '.join(missing)}.")
+    _ensure_admin(ctx)
+    if vai_tro not in VAI_TRO:
+        raise Invalid(f"vai_tro không hợp lệ: {vai_tro}.")
+    if patient_id is not None and vai_tro != "benh_nhan":
+        raise Invalid("Chỉ tài khoản bệnh nhân được gắn hồ sơ bệnh nhân.")
     with _scope(session) as s:
-        if repo.get_user_by_username(s, data["ten_dang_nhap"]) is not None:
+        if repo.get_user_by_username(s, ten_dang_nhap) is not None:
             raise Conflict("Tên đăng nhập đã tồn tại.")
-        user = repo.add_user(s, ten_dang_nhap=data["ten_dang_nhap"], mat_khau_bam=hash_password(data["mat_khau"]),
-                             ten_hien_thi=data["ten_hien_thi"], vai_tro=data["vai_tro"], quyen_bo_sung=[],
-                             dang_hoat_dong=True)
+        patient = None
+        if patient_id is not None:
+            patient = repo.get_patient(s, patient_id)
+            if patient is None:
+                raise NotFound("Không tìm thấy hồ sơ bệnh nhân.")
+            if patient.ma_tai_khoan is not None:
+                raise Conflict("Hồ sơ bệnh nhân này đã có tài khoản.")
+        user = repo.add_user(s, ten_dang_nhap=ten_dang_nhap, mat_khau_bam=hash_password(mat_khau),
+                             ten_hien_thi=ten_hien_thi, vai_tro=vai_tro, quyen_bo_sung=[], dang_hoat_dong=True)
+        if patient is not None:
+            patient.ma_tai_khoan = user.ma
+            s.flush()
         return UserOut.model_validate(user)
+
+
+def list_users_admin(ctx: AuthContext, session: Session | None = None) -> list[AdminUserOut]:
+    _ensure_admin(ctx)
+    with _scope(session) as s:
+        out = []
+        for u in repo.list_users(s):
+            p = repo.get_patient_by_user(s, u.ma) if u.vai_tro == "benh_nhan" else None
+            out.append(AdminUserOut(ma=u.ma, ten_dang_nhap=u.ten_dang_nhap, ten_hien_thi=u.ten_hien_thi,
+                                    vai_tro=u.vai_tro, quyen_bo_sung=list(u.quyen_bo_sung or []),
+                                    dang_hoat_dong=u.dang_hoat_dong, patient_id=p.ma if p else None))
+        return out
+
+
+def set_user_active(ctx: AuthContext, ma_user: UUID, dang_hoat_dong: bool, session: Session | None = None) -> UserOut:
+    """Khóa / mở khóa tài khoản. Không tự khóa chính mình. get_ctx tra DB nên khóa có hiệu lực ngay."""
+    _ensure_admin(ctx)
+    if ma_user == ctx.user_id and not dang_hoat_dong:
+        raise Invalid("Không thể tự khóa tài khoản của mình.")
+    with _scope(session) as s:
+        user = repo.get_user(s, ma_user)
+        if user is None:
+            raise NotFound("Không tìm thấy người dùng.")
+        user.dang_hoat_dong = dang_hoat_dong
+        s.flush()
+        return UserOut.model_validate(user)
+
+
+def list_patients_for_admin(ctx: AuthContext, session: Session | None = None) -> list[AdminPatientOut]:
+    """Chỉ tên + mã + đã có tài khoản chưa (để gắn tài khoản); không lộ dữ liệu lâm sàng."""
+    _ensure_admin(ctx)
+    with _scope(session) as s:
+        return [AdminPatientOut(ma=p.ma, ma_benh_nhan=p.ma_benh_nhan, ho_ten=p.ho_ten,
+                                co_tai_khoan=p.ma_tai_khoan is not None)
+                for p in repo.list_patients(s, limit=500, offset=0)]
 
 
 def grant_extra_permission(ctx: AuthContext, ma_user: UUID, quyen: str):
     """Quản trị viên cấp `tiep_nhan` / `duyet_nguon` cho nhân viên (không cấp cho bệnh nhân). Idempotent. Trả UserOut."""
-    if ctx.role != "quan_tri_vien":
-        raise Forbidden("Chỉ quản trị viên được cấp quyền bổ sung.")
+    _ensure_admin(ctx)
     if quyen not in QUYEN_BO_SUNG:
         raise Invalid(f"Quyền không hợp lệ: {quyen}.")
     with _scope(None) as s:

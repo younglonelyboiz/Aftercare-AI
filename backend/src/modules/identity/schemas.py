@@ -63,3 +63,36 @@ class PatientOut(BaseModel):
     ngay_sinh: date | None = None
     so_dien_thoai: str | None = None
     ma_dot_dang_mo: UUID | None = None  # đợt đang mở (nếu có), để frontend thao tác theo đợt
+
+
+class AdminUserOut(BaseModel):
+    ma: UUID
+    ten_dang_nhap: str
+    ten_hien_thi: str
+    vai_tro: str
+    quyen_bo_sung: list[str] = []
+    dang_hoat_dong: bool
+    patient_id: UUID | None = None
+
+
+class AdminUserCreate(BaseModel):
+    ten_dang_nhap: str = Field(min_length=3, max_length=100)
+    mat_khau: str = Field(min_length=8, max_length=256)
+    ten_hien_thi: str = Field(min_length=1, max_length=200)
+    vai_tro: str
+    patient_id: UUID | None = None
+
+
+class AdminUserPatch(BaseModel):
+    dang_hoat_dong: bool
+
+
+class AdminPatientOut(BaseModel):
+    ma: UUID
+    ma_benh_nhan: str
+    ho_ten: str
+    co_tai_khoan: bool
+
+
+class GrantIn(BaseModel):
+    quyen: str
