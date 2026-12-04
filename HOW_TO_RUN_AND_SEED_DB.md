@@ -28,7 +28,8 @@ Tạo file `.env` tại thư mục gốc của dự án (`Aftercare-AI/`):
 # 1. MÔ HÌNH NGÔN NGỮ (LLM)
 # ------------------------------------------------------------------------------
 OPENROUTER_API_KEY=sk-or-v1-your-key-here
-OPENROUTER_MODEL=openai/gpt-4o
+OPENROUTER_MODEL=openai/gpt-4o          # model viết câu trả lời (phải trích nguyên văn nguồn)
+LLM_FAST_MODEL=openai/gpt-4o-mini       # model nhỏ cho bước dễ: phân loại intent, trích triệu chứng
 OPENROUTER_BASE_URL=https://openrouter.ai/api/v1
 OPENROUTER_MAX_TOKENS=1500
 

@@ -89,10 +89,12 @@ def clean_extraction(raw: dict[str, Any]) -> tuple[dict[str, Any], tuple[str, ..
 
 
 class InputGuard:
-    def __init__(self, policy_checker: PolicyCheckerProto, gateway=None, *, timeout_s: float = 15.0) -> None:
+    def __init__(self, policy_checker: PolicyCheckerProto, gateway=None, *, timeout_s: float = 15.0,
+                 model: str | None = None) -> None:
         self._policy = policy_checker
         self._gateway = gateway
         self._timeout = timeout_s
+        self._model = model  # model nhỏ (LLM_FAST_MODEL); None = model mặc định của gateway
 
     # ---------- intent ----------
 
@@ -122,7 +124,7 @@ class InputGuard:
         """Gọi LLM. Raise khi không có gateway, lỗi mạng hoặc JSON không hợp lệ."""
         if self._gateway is None:
             raise LLMOutputError("chưa cấu hình gateway")
-        gen = self._gateway.generate(_wrap(text), system=prompts.load("intent"), max_tokens=200,
+        gen = self._gateway.generate(_wrap(text), system=prompts.load("intent"), model=self._model, max_tokens=200,
                                      timeout_s=self._timeout)
         obj = parse_json_object(gen.text)
         intent = Intent(obj.get("intent"))  # ValueError nếu intent lạ
@@ -140,7 +142,7 @@ class InputGuard:
         try:
             gen = self._gateway.generate(
                 _wrap(text), system=prompts.load("extract").replace("{fields}", _fields_doc()),
-                max_tokens=300, timeout_s=self._timeout)
+                model=self._model, max_tokens=300, timeout_s=self._timeout)
             du_lieu, _ = clean_extraction(parse_json_object(gen.text))
         except Exception:
             return SymptomExtraction(du_lieu={})

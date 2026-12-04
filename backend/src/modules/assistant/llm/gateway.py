@@ -1,11 +1,11 @@
 """A14 — Model Gateway: điểm duy nhất gọi nhà cung cấp AI.
 
-OpenRouter (ưu tiên) -> Gemini SDK (dự phòng). Giảm định danh (PII) trước khi gửi ra ngoài.
+Gọi model qua LangChain: OpenRouter (ưu tiên, `ChatOpenAI` vì OpenRouter tương thích API OpenAI)
+-> Gemini (dự phòng, `ChatGoogleGenerativeAI`). Giảm định danh (PII) trước khi gửi ra ngoài.
 Khóa API đọc lười từ biến môi trường. Hết thời gian chờ -> GatewayTimeout.
 """
 from __future__ import annotations
 
-import inspect
 import logging
 import os
 from functools import lru_cache
@@ -71,9 +71,14 @@ class LLMGateway:
 
     def _allowed_models(self) -> set[str]:
         extra = {m.strip() for m in self._env("ALLOWED_LLM_MODELS").split(",") if m.strip()}
-        return {self._env("OPENROUTER_MODEL", "openai/gpt-4o"),
+        return {self._env("OPENROUTER_MODEL", "openai/gpt-4o"), self.fast_model(),
                 self._env("GEMINI_MODEL", self._env("LLM_CLINICAL_MODEL", "gemini-2.5-flash")),
                 *extra}
+
+    def fast_model(self) -> str:
+        """Model nhỏ cho bước dễ (phân loại intent, trích triệu chứng: JSON ngắn). Bước viết câu trả lời
+        dùng OPENROUTER_MODEL vì phải trích nguyên văn nguồn để qua Output Guard."""
+        return self._env("LLM_FAST_MODEL", "openai/gpt-4o-mini")
 
     def _gemini_models(self) -> list[str]:
         primary = self._env("GEMINI_MODEL", self._env("LLM_CLINICAL_MODEL", "gemini-2.5-flash"))
@@ -88,28 +93,27 @@ class LLMGateway:
         logger.warning("Bỏ qua model không nằm trong danh sách trắng: %s", model)
         return None
 
-    def _openrouter(self, timeout_s: float):
-        if self._or_client is None:
-            key = self._env("OPENROUTER_API_KEY")
-            if not key:
-                return None
-            from openai import OpenAI
-            self._or_client = OpenAI(
-                base_url=self._env("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1"),
-                api_key=key, timeout=timeout_s, max_retries=1)
-        return self._or_client
+    def _openrouter(self, model: str, max_tokens: int, timeout_s: float):
+        """LangChain chat model cho OpenRouter; None nếu chưa có khóa. Client tiêm sẵn (test) được dùng trực tiếp."""
+        if self._or_client is not None:
+            return self._or_client
+        key = self._env("OPENROUTER_API_KEY")
+        if not key:
+            return None
+        from langchain_openai import ChatOpenAI
+        return ChatOpenAI(model=model, api_key=key,
+                          base_url=self._env("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1"),
+                          temperature=self._temperature, max_tokens=max_tokens, timeout=timeout_s, max_retries=1)
 
-    def _gemini(self, timeout_s: float):
-        if self._gem_client is None:
-            key = self._env("GEMINI_API_KEY")
-            if not key:
-                return None
-            from google import genai
-            try:
-                self._gem_client = genai.Client(api_key=key, http_options={"timeout": int(timeout_s * 1000)})
-            except Exception:
-                self._gem_client = genai.Client(api_key=key)
-        return self._gem_client
+    def _gemini(self, model: str, max_tokens: int, timeout_s: float):
+        if self._gem_client is not None:
+            return self._gem_client
+        key = self._env("GEMINI_API_KEY")
+        if not key:
+            return None
+        from langchain_google_genai import ChatGoogleGenerativeAI
+        return ChatGoogleGenerativeAI(model=model, google_api_key=key, temperature=self._temperature,
+                                      max_output_tokens=max_tokens, timeout=timeout_s, max_retries=1)
 
     # --- gọi ---
     def generate(self, prompt: str, *, system: str | None = None, model: str | None = None,
@@ -121,8 +125,9 @@ class LLMGateway:
 
         with self._tracer.span("llm.generate") as span:
             # 0. Model Gemini chỉ định trực tiếp
-            if override and "gemini" in override.lower() and not override.startswith("openrouter/"):
-                text, to = self._invoke_gemini(override, prompt, system, timeout_s)
+            # (tên kiểu "gemini-2.5-flash", không có "/"; "google/gemini-..." là model trên OpenRouter)
+            if override and "gemini" in override.lower() and "/" not in override:
+                text, to = self._invoke_gemini(override, prompt, system, max_tokens, timeout_s)
                 timed_out = timed_out or to
                 if text:
                     return Generation(text=text, model=override, trace_id=span.trace_id)
@@ -136,7 +141,7 @@ class LLMGateway:
 
             # 2. Gemini: model chính rồi các model dự phòng (GEMINI_FALLBACK_MODELS, cách nhau dấu phẩy)
             for gem_model in self._gemini_models():
-                text, to = self._invoke_gemini(gem_model, prompt, system, timeout_s)
+                text, to = self._invoke_gemini(gem_model, prompt, system, max_tokens, timeout_s)
                 timed_out = timed_out or to
                 if text:
                     return Generation(text=text, model=gem_model, trace_id=span.trace_id)
@@ -145,51 +150,34 @@ class LLMGateway:
             raise GatewayTimeout(f"LLM không phản hồi trong {timeout_s}s")
         raise GatewayError("Không nhà cung cấp LLM nào trả lời (kiểm tra OPENROUTER_API_KEY/GEMINI_API_KEY).")
 
-    def _invoke_openrouter(self, model: str, prompt: str, system: str | None,
-                           max_tokens: int, timeout_s: float) -> tuple[str | None, bool]:
-        client = self._openrouter(timeout_s)
-        if client is None:
+    @staticmethod
+    def _messages(prompt: str, system: str | None) -> list:
+        from langchain_core.messages import HumanMessage, SystemMessage
+        return ([SystemMessage(content=system)] if system else []) + [HumanMessage(content=prompt)]
+
+    @staticmethod
+    def _invoke(chat, provider: str, model: str, prompt: str, system: str | None) -> tuple[str | None, bool]:
+        """Gọi một chat model LangChain; trả (text | None, có_phải_timeout)."""
+        if chat is None:
             return None, False
-        messages = ([{"role": "system", "content": system}] if system else []) + \
-                   [{"role": "user", "content": prompt}]
         try:
-            res = client.chat.completions.create(model=model, messages=messages,
-                                                 max_tokens=max_tokens, temperature=self._temperature,
-                                                 timeout=timeout_s)
-            text = res.choices[0].message.content or ""
+            res = chat.invoke(LLMGateway._messages(prompt, system))
+            content = res.content
+            if isinstance(content, list):  # một số model trả danh sách khối nội dung
+                content = "".join(c.get("text", "") if isinstance(c, dict) else str(c) for c in content)
+            text = content or ""
             if text.strip():
                 return text, False
-            logger.error("OpenRouter (%s) trả về nội dung rỗng.", model)
+            logger.error("%s (%s) trả về nội dung rỗng.", provider, model)
         except Exception as exc:
-            logger.exception("Lỗi gọi OpenRouter (%s).", model)
+            logger.exception("Lỗi gọi %s (%s).", provider, model)
             return None, _is_timeout(exc)
         return None, False
 
+    def _invoke_openrouter(self, model: str, prompt: str, system: str | None,
+                           max_tokens: int, timeout_s: float) -> tuple[str | None, bool]:
+        return self._invoke(self._openrouter(model, max_tokens, timeout_s), "OpenRouter", model, prompt, system)
+
     def _invoke_gemini(self, model: str, prompt: str, system: str | None,
-                       timeout_s: float) -> tuple[str | None, bool]:
-        client = self._gemini(timeout_s)
-        if client is None:
-            return None, False
-        try:
-            gen_fn = client.models.generate_content
-            try:
-                sig = inspect.signature(gen_fn)
-                accepts_config = "config" in sig.parameters or any(
-                    p.kind == inspect.Parameter.VAR_KEYWORD for p in sig.parameters.values())
-            except (ValueError, TypeError):
-                accepts_config = True
-            contents = [{"role": "user", "parts": [{"text": prompt}]}]
-            if accepts_config and system:
-                res = gen_fn(model=model, contents=contents, config={"system_instruction": system})
-            elif accepts_config:
-                res = gen_fn(model=model, contents=contents)
-            else:
-                res = gen_fn(model=model, contents=prompt)
-            text = getattr(res, "text", None) or ""
-            if text.strip():
-                return text, False
-            logger.error("Gemini (%s) trả về nội dung rỗng.", model)
-        except Exception as exc:
-            logger.exception("Lỗi gọi Gemini (%s).", model)
-            return None, _is_timeout(exc)
-        return None, False
+                       max_tokens: int, timeout_s: float) -> tuple[str | None, bool]:
+        return self._invoke(self._gemini(model, max_tokens, timeout_s), "Gemini", model, prompt, system)

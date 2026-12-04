@@ -33,28 +33,27 @@ def test_search_chi_tra_chunk_da_duyet(monkeypatch):
 def test_pii_redacted_before_provider_call():
     seen = {}
 
-    class Comp:
-        def create(self, **kw):
-            seen.update(kw)
-            msg = type("M", (), {"content": "ok"})
-            return type("R", (), {"choices": [type("C", (), {"message": msg})]})
+    class FakeChat:  # giống chat model LangChain: invoke(messages) -> AIMessage
+        def invoke(self, messages):
+            seen["messages"] = messages
+            from langchain_core.messages import AIMessage
+            return AIMessage(content="ok")
 
-    client = type("Cl", (), {"chat": type("Ch", (), {"completions": Comp()})})()
-    g = LLMGateway(openrouter_client=client)
+    g = LLMGateway(openrouter_client=FakeChat())
     out = g.generate("Liên hệ 0912345678 hoặc a@b.com, BN-TEST-01", system="sys")
     assert out.text == "ok"
-    body = seen["messages"][1]["content"]
+    assert [m.type for m in seen["messages"]] == ["system", "human"]
+    body = seen["messages"][1].content
     assert "0912345678" not in body and "a@b.com" not in body and "BN-TEST-01" not in body
 
 
 def test_timeout_raises():
-    class Comp:
-        def create(self, **kw):
+    class FakeChat:
+        def invoke(self, messages):
             raise TimeoutError("t")
 
-    client = type("Cl", (), {"chat": type("Ch", (), {"completions": Comp()})})()
     with pytest.raises(GatewayTimeout):
-        LLMGateway(openrouter_client=client).generate("x")
+        LLMGateway(openrouter_client=FakeChat()).generate("x")
 
 
 def test_tracer_noop():

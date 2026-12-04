@@ -119,7 +119,7 @@ def build_orchestrator(gateway=None, registry: ToolRegistry | None = None) -> Ch
     versions = {"tools": ToolRegistry.VERSION, "planner": PROMPT_VERSION}
     output_guard = OutputGuard()
     deps = Deps(
-        input_guard=InputGuard(PolicyChecker(), gateway),
+        input_guard=InputGuard(PolicyChecker(), gateway, model=getattr(gateway, "fast_model", lambda: None)()),
         query_cache=QueryCache(
             [RedisExactCache(), PgSemanticCache(threshold=s.CACHE_L2_THRESHOLD)], enabled=s.CACHE_ENABLED,
             snapshot_validator=knowledge_service.is_snapshot_valid,
