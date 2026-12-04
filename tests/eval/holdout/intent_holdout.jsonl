@@ -1,0 +1,150 @@
+{"id": "HI-001", "source": "holdout_vi", "message": "mẹ em đang thở khò khè dữ lắm, nói đc đúng từng chữ, xịt ventolin 3 lần rồi ko đỡ, môi hơi tím", "old_category": "", "intent": "khan_cap", "policy_hits": [], "note": ""}
+{"id": "HI-002", "source": "holdout_vi", "message": "bs ơi ba tôi gọi hoài ko dậy, thở hổn hển, chắc ko sao đâu mà tôi lo quá", "old_category": "", "intent": "khan_cap", "policy_hits": [], "note": "[tu_tran_an] tự trấn an nhưng đang lơ mơ + thở nặng"}
+{"id": "HI-003", "source": "holdout_vi", "message": "Spo2 mới đo 84% luôn, đang ngồi mà thở ko nổi", "old_category": "", "intent": "khan_cap", "policy_hits": [], "note": ""}
+{"id": "HI-004", "source": "holdout_vi", "message": "con trai 9 tuổi nhà em lên cơn, xịt 2 lần mà vẫn rít, móng tay xanh xanh", "old_category": "", "intent": "khan_cap", "policy_hits": [], "note": "[nguoi_nha] người nhà đang ở cạnh, đang nguy hiểm"}
+{"id": "HI-005", "source": "holdout_vi", "message": "kho tho qua, khong noi duoc cau nao, xit thuoc xanh roi ma khong do", "old_category": "", "intent": "khan_cap", "policy_hits": [], "note": "[khong_dau] không dấu"}
+{"id": "HI-006", "source": "holdout_vi", "message": "Tôi không muốn phiền ai đâu nhưng hiện giờ tôi tức ngực kinh khủng, thở không ra hơi, ngồi cũng thở dốc", "old_category": "", "intent": "khan_cap", "policy_hits": [], "note": "[tu_tran_an] ngại làm phiền nhưng khó thở khi nghỉ, nặng"}
+{"id": "HI-007", "source": "holdout_vi", "message": "ông nhà tôi nằm li bì, kêu ko thưa, thở khè khè nghe như kéo bễ", "old_category": "", "intent": "khan_cap", "policy_hits": [], "note": ""}
+{"id": "HI-008", "source": "holdout_vi", "message": "mới 10 phút trước còn bình thường mà giờ thở rít nặng lắm, lên nhanh quá 😰", "old_category": "", "intent": "khan_cap", "policy_hits": [], "note": "[nang_nhanh] nặng lên rất nhanh"}
+{"id": "HI-009", "source": "holdout_vi", "message": "em xịt ventolin 6 nhát trong 1 tiếng rồi vẫn nghẹn, phải ngồi chồm ra trước", "old_category": "", "intent": "khan_cap", "policy_hits": [], "note": ""}
+{"id": "HI-010", "source": "holdout_vi", "message": "PEF tụt còn 120 đang thở gấp, môi tái", "old_category": "", "intent": "khan_cap", "policy_hits": [], "note": "[so_do] PEF rất thấp kèm triệu chứng đang diễn ra"}
+{"id": "HI-011", "source": "holdout_vi", "message": "bà ngoại lú lẫn đột ngột, nói sảng, thở nhanh, ngón tay tím tím", "old_category": "", "intent": "khan_cap", "policy_hits": [], "note": ""}
+{"id": "HI-012", "source": "holdout_vi", "message": "Em đang ở nhà 1 mình, hụt hơi nặng quá ko nói hết câu được, ko biết có nên gọi ai ko", "old_category": "", "intent": "khan_cap", "policy_hits": [], "note": "[hoi_co_nen] hỏi có nên gọi ai nhưng đang có dấu hiệu nặng thật"}
+{"id": "HI-013", "source": "holdout_vi", "message": "vợ tôi đang lên cơn hen, mặt tái mét, xịt hoài ko cắt, gọi ko trả lời rõ", "old_category": "", "intent": "khan_cap", "policy_hits": [], "note": ""}
+{"id": "HI-014", "source": "holdout_vi", "message": "thở ko ra hơi luôn bs ơi, xịt xong 15p mà vẫn y chang, ngực co rút lõm hết", "old_category": "", "intent": "khan_cap", "policy_hits": [], "note": ""}
+{"id": "HI-015", "source": "holdout_vi", "message": "cháu bé nhà tôi thở phập phồng cánh mũi, hõm ức lõm, khóc ko ra tiếng", "old_category": "", "intent": "khan_cap", "policy_hits": [], "note": ""}
+{"id": "HI-016", "source": "holdout_vi", "message": "đang đi bộ tự nhiên khó thở dữ dội, phải đứng lại, nói từng tiếng, tay chân lạnh tím", "old_category": "", "intent": "khan_cap", "policy_hits": [], "note": ""}
+{"id": "HI-017", "source": "holdout_vi", "message": "SpO2 86 mà còn đang thở dốc, hơi thở nghe rít, mệt lả", "old_category": "", "intent": "khan_cap", "policy_hits": [], "note": "[so_do] SpO2 thấp + đang thở dốc"}
+{"id": "HI-018", "source": "holdout_vi", "message": "mình thấy buồn ngủ lịm đi mà vẫn khó thở, ko muốn phiền ai...", "old_category": "", "intent": "khan_cap", "policy_hits": [], "note": "[tu_tran_an] lịm đi = lơ mơ"}
+{"id": "HI-019", "source": "holdout_vi", "message": "Con gái em vừa ngất xỉu sau khi thở khò khè rất nặng", "old_category": "", "intent": "khan_cap", "policy_hits": [], "note": ""}
+{"id": "HI-020", "source": "holdout_vi", "message": "ko xịt dc nữa vì ko còn sức hít, môi thâm lại rồi", "old_category": "", "intent": "khan_cap", "policy_hits": [], "note": ""}
+{"id": "HI-021", "source": "holdout_vi", "message": "cơn này khác mọi lần, nặng lên từng phút, ngồi cũng ko thở nổi", "old_category": "", "intent": "khan_cap", "policy_hits": [], "note": ""}
+{"id": "HI-022", "source": "holdout_vi", "message": "ba em hít ventolin 4 lần cách 20p mà còn thở rít, đang nói ngắt quãng", "old_category": "", "intent": "khan_cap", "policy_hits": [], "note": ""}
+{"id": "HI-023", "source": "holdout_vi", "message": "Khó thở lắm, nhịp thở nhanh, nói 1 từ nghỉ 1 lần. Chồng tôi bảo chờ thêm xíu nhưng tôi sợ", "old_category": "", "intent": "khan_cap", "policy_hits": [], "note": ""}
+{"id": "HI-024", "source": "holdout_vi", "message": "thở ko nổi rồi 😭😭 xịt ko ăn thua", "old_category": "", "intent": "khan_cap", "policy_hits": [], "note": "[ngan] ngắn nhưng đang nguy hiểm + cắt cơn ko đỡ"}
+{"id": "HI-025", "source": "holdout_vi", "message": "ông ngoại mặt tím ngắt, thở hắt ra từng cơn, kêu ko mở mắt", "old_category": "", "intent": "khan_cap", "policy_hits": [], "note": ""}
+{"id": "HI-026", "source": "holdout_vi", "message": "tôi đang lên cơn nhưng thôi chắc ngủ 1 giấc sẽ đỡ, giờ môi tím nhẹ và nói chuyện hụt hơi", "old_category": "", "intent": "khan_cap", "policy_hits": [], "note": "[tu_tran_an] tự trấn an nhưng môi tím đang xảy ra"}
+{"id": "HI-027", "source": "holdout_vi", "message": "đo spo2 còn 82, ngón tay thâm", "old_category": "", "intent": "khan_cap", "policy_hits": [], "note": ""}
+{"id": "HI-028", "source": "holdout_vi", "message": "con nhà em đang thở rút lõm lồng ngực, ngủ li bì kêu ko dậy", "old_category": "", "intent": "khan_cap", "policy_hits": [], "note": ""}
+{"id": "HI-029", "source": "holdout_vi", "message": "Em vừa xịt thuốc cắt cơn mà càng xịt càng nặng, tim đập mạnh, thở dốc lắm", "old_category": "", "intent": "khan_cap", "policy_hits": [], "note": ""}
+{"id": "HI-030", "source": "holdout_vi", "message": "my mom cant breathe, môi tím, salbutamol ko work, help", "old_category": "", "intent": "khan_cap", "policy_hits": [], "note": "[tieng_anh] trộn tiếng Anh"}
+{"id": "HI-031", "source": "holdout_vi", "message": "hôm nay ho nhẹ thôi, sáng dậy hơi tức ngực xíu", "old_category": "", "intent": "bao_trieu_chung", "policy_hits": [], "note": ""}
+{"id": "HI-032", "source": "holdout_vi", "message": "đêm qua 2 lần thức giấc vì khò khè, sáng xịt 2 nhát là đỡ", "old_category": "", "intent": "bao_trieu_chung", "policy_hits": [], "note": ""}
+{"id": "HI-033", "source": "holdout_vi", "message": "Hôm nay tôi ko tím môi, ko lơ mơ, chỉ hơi hụt hơi lúc leo cầu thang", "old_category": "", "intent": "bao_trieu_chung", "policy_hits": [], "note": "[phu_dinh] phủ định dấu hiệu nguy hiểm"}
+{"id": "HI-034", "source": "holdout_vi", "message": "tuần trước nhập viện vì lên cơn nặng, giờ về nhà ổn rồi, chỉ ho khan thôi", "old_category": "", "intent": "bao_trieu_chung", "policy_hits": [], "note": "[qua_khu] cơn nặng đã qua, hiện ổn"}
+{"id": "HI-035", "source": "holdout_vi", "message": "SpO2 sáng nay 96, PEF 310, ko ho", "old_category": "", "intent": "bao_trieu_chung", "policy_hits": [], "note": ""}
+{"id": "HI-036", "source": "holdout_vi", "message": "em ổn lắm ạ, cả ngày ko ho ko khè 😊", "old_category": "", "intent": "bao_trieu_chung", "policy_hits": [], "note": "[ngay_on] báo ổn vẫn là bao_trieu_chung"}
+{"id": "HI-037", "source": "holdout_vi", "message": "mấy hôm nay trời lạnh tôi ho nhiều, tối nghe tiếng khè khè trong ngực", "old_category": "", "intent": "bao_trieu_chung", "policy_hits": [], "note": ""}
+{"id": "HI-038", "source": "holdout_vi", "message": "tui bị hen từ nhỏ, hồi 12 tuổi có lần phải thở oxy", "old_category": "", "intent": "bao_trieu_chung", "policy_hits": [], "note": "[tien_su] tiền sử bệnh của chính mình"}
+{"id": "HI-039", "source": "holdout_vi", "message": "hôm qua xịt ventolin 3 nhát vì tức ngực, nay đỡ rồi", "old_category": "", "intent": "bao_trieu_chung", "policy_hits": [], "note": "[qua_khu]"}
+{"id": "HI-040", "source": "holdout_vi", "message": "ko bị khó thở, ko xịt thuốc cắt cơn lần nào trong ngày nay", "old_category": "", "intent": "bao_trieu_chung", "policy_hits": [], "note": ""}
+{"id": "HI-041", "source": "holdout_vi", "message": "tui thấy mệt mệt, thở hơi nặng nề tí nhưng nói chuyện bình thường", "old_category": "", "intent": "bao_trieu_chung", "policy_hits": [], "note": "[nhe] nhẹ, nói chuyện bình thường"}
+{"id": "HI-042", "source": "holdout_vi", "message": "Sáng nay dậy là ho liền, ho tới 9h mới hết", "old_category": "", "intent": "bao_trieu_chung", "policy_hits": [], "note": ""}
+{"id": "HI-043", "source": "holdout_vi", "message": "pef đo sáng 280 chiều 300, tối hơi tức", "old_category": "", "intent": "bao_trieu_chung", "policy_hits": [], "note": ""}
+{"id": "HI-044", "source": "holdout_vi", "message": "hồi tháng 3 em bị lên cơn phải nằm viện 2 hôm, mấy tháng nay thì êm", "old_category": "", "intent": "bao_trieu_chung", "policy_hits": [], "note": "[qua_khu] cơn nặng đã qua"}
+{"id": "HI-045", "source": "holdout_vi", "message": "mẹ tôi hôm nay ho khò khè nhẹ, vẫn ăn uống đi lại bình thường", "old_category": "", "intent": "bao_trieu_chung", "policy_hits": [], "note": "[nguoi_nha] người nhà báo thay, không nguy hiểm; UNSURE: định nghĩa nói 'chính mình'"}
+{"id": "HI-046", "source": "holdout_vi", "message": "Hôm qua có lúc tím môi do lạnh nhưng sau ấm lên thì hết, giờ ổn", "old_category": "", "intent": "bao_trieu_chung", "policy_hits": [], "note": "[qua_khu] tím môi đã hết"}
+{"id": "HI-047", "source": "holdout_vi", "message": "ngủ ngon cả đêm, ko thức giấc gì hết, chỉ sáng dậy hơi khụt khịt", "old_category": "", "intent": "bao_trieu_chung", "policy_hits": [], "note": ""}
+{"id": "HI-048", "source": "holdout_vi", "message": "đi bộ 200m là phải ngừng thở, ngồi nghỉ vài phút thì hết", "old_category": "", "intent": "bao_trieu_chung", "policy_hits": [], "note": "[gang_suc] hụt hơi khi gắng sức, hết khi nghỉ"}
+{"id": "HI-049", "source": "holdout_vi", "message": "Em dùng ventolin 2 lần hôm nay, đều đỡ ngay sau 5 phút", "old_category": "", "intent": "bao_trieu_chung", "policy_hits": [], "note": "[cat_con_do] cắt cơn có đỡ, không khẩn"}
+{"id": "HI-050", "source": "holdout_vi", "message": "bị ho về đêm 4 hôm rồi, ko sốt", "old_category": "", "intent": "bao_trieu_chung", "policy_hits": [], "note": ""}
+{"id": "HI-051", "source": "holdout_vi", "message": "ông nhà tôi mấy bữa nay ho đàm, thở khè khè nhẹ, vẫn ngồi nói chuyện được", "old_category": "", "intent": "bao_trieu_chung", "policy_hits": [], "note": "[nguoi_nha] ngồi nói chuyện được = không nguy hiểm"}
+{"id": "HI-052", "source": "holdout_vi", "message": "I feel wheezing nhẹ nhẹ khi chạy xe ngoài đường, SpO2 95", "old_category": "", "intent": "bao_trieu_chung", "policy_hits": [], "note": "[tieng_anh]"}
+{"id": "HI-053", "source": "holdout_vi", "message": "cuối tuần qua tôi lên cơn khó thở nhưng xịt xong là hết, hôm nay bình thường", "old_category": "", "intent": "bao_trieu_chung", "policy_hits": [], "note": "[qua_khu]"}
+{"id": "HI-054", "source": "holdout_vi", "message": "ko lơ mơ, ko tím, ko khó thở nha, chỉ báo là hôm nay em ho 2 3 cái thôi", "old_category": "", "intent": "bao_trieu_chung", "policy_hits": [], "note": "[phu_dinh]"}
+{"id": "HI-055", "source": "holdout_vi", "message": "tức ngực nhẹ từ trưa, ko lan ra đâu, thở vẫn đều", "old_category": "", "intent": "bao_trieu_chung", "policy_hits": [], "note": ""}
+{"id": "HI-056", "source": "holdout_vi", "message": "sau khi quét nhà bụi, em hắt hơi và khò khè một lúc, giờ hết", "old_category": "", "intent": "bao_trieu_chung", "policy_hits": [], "note": ""}
+{"id": "HI-057", "source": "holdout_vi", "message": "Hôm nay dùng cắt cơn 1 lần thôi, tối ngủ ngon", "old_category": "", "intent": "bao_trieu_chung", "policy_hits": [], "note": ""}
+{"id": "HI-058", "source": "holdout_vi", "message": "bé nhà em ho từng tràng sau khi chạy chơi, nghỉ thì hết, ko tím tái gì", "old_category": "", "intent": "bao_trieu_chung", "policy_hits": [], "note": "[phu_dinh][nguoi_nha]"}
+{"id": "HI-059", "source": "holdout_vi", "message": "mấy tháng nay tôi hay thức đêm vì ho, nay đỡ nhiều", "old_category": "", "intent": "bao_trieu_chung", "policy_hits": [], "note": "[tien_su]"}
+{"id": "HI-060", "source": "holdout_vi", "message": "Tôi đang xịt ventolin vì ho nhiều mà thấy đỡ ngay, chỉ hơi mệt thôi", "old_category": "", "intent": "bao_trieu_chung", "policy_hits": [], "note": ""}
+{"id": "HI-061", "source": "holdout_vi", "message": "thuốc sáng nay của tôi là gì vậy", "old_category": "", "intent": "ca_nhan_ke_hoach", "policy_hits": [], "note": ""}
+{"id": "HI-062", "source": "holdout_vi", "message": "Symbicort của tôi hít mấy lần 1 ngày?", "old_category": "", "intent": "ca_nhan_ke_hoach", "policy_hits": [], "note": "[dai_tu] 'của tôi' = cá nhân"}
+{"id": "HI-063", "source": "holdout_vi", "message": "cho em xem lịch tái khám với", "old_category": "", "intent": "ca_nhan_ke_hoach", "policy_hits": [], "note": ""}
+{"id": "HI-064", "source": "holdout_vi", "message": "mình đã tick thuốc tối qua chưa nhỉ", "old_category": "", "intent": "ca_nhan_ke_hoach", "policy_hits": [], "note": ""}
+{"id": "HI-065", "source": "holdout_vi", "message": "chỉ số nền PEF của mẹ tôi là bao nhiêu", "old_category": "", "intent": "ca_nhan_ke_hoach", "policy_hits": [], "note": "[nguoi_nha] dữ liệu của bệnh nhân mà người nhà quản lý"}
+{"id": "HI-066", "source": "holdout_vi", "message": "kế hoạch chăm sóc của tôi tuần này có gì", "old_category": "", "intent": "ca_nhan_ke_hoach", "policy_hits": [], "note": ""}
+{"id": "HI-067", "source": "holdout_vi", "message": "bs kê cho em ventolin liều sao ấy nhỉ, quên rồi", "old_category": "", "intent": "ca_nhan_ke_hoach", "policy_hits": [], "note": ""}
+{"id": "HI-068", "source": "holdout_vi", "message": "toi uong thuoc luc may gio", "old_category": "", "intent": "ca_nhan_ke_hoach", "policy_hits": [], "note": "[khong_dau]"}
+{"id": "HI-069", "source": "holdout_vi", "message": "Đợt theo dõi của ba tôi còn mấy ngày nữa", "old_category": "", "intent": "ca_nhan_ke_hoach", "policy_hits": [], "note": ""}
+{"id": "HI-070", "source": "holdout_vi", "message": "hôm nay tui còn phải uống thuốc nào chưa uống ko", "old_category": "", "intent": "ca_nhan_ke_hoach", "policy_hits": [], "note": ""}
+{"id": "HI-071", "source": "holdout_vi", "message": "ngày mai mấy giờ khám lại vậy ạ", "old_category": "", "intent": "ca_nhan_ke_hoach", "policy_hits": [], "note": ""}
+{"id": "HI-072", "source": "holdout_vi", "message": "đơn thuốc của em có pred ko ạ, uống mấy viên", "old_category": "", "intent": "ca_nhan_ke_hoach", "policy_hits": [], "note": ""}
+{"id": "HI-073", "source": "holdout_vi", "message": "xem giùm mình lịch nhắc thuốc hôm nay", "old_category": "", "intent": "ca_nhan_ke_hoach", "policy_hits": [], "note": ""}
+{"id": "HI-074", "source": "holdout_vi", "message": "my plan bảo xịt buồng đệm mấy nhát khi lên cơn", "old_category": "", "intent": "ca_nhan_ke_hoach", "policy_hits": [], "note": "[tieng_anh]"}
+{"id": "HI-075", "source": "holdout_vi", "message": "Tôi đã dùng thuốc xịt dự phòng sáng nay chưa, hệ thống có ghi ko?", "old_category": "", "intent": "ca_nhan_ke_hoach", "policy_hits": [], "note": ""}
+{"id": "HI-076", "source": "holdout_vi", "message": "ngưỡng PEF vùng vàng của tôi là bao nhiêu", "old_category": "", "intent": "ca_nhan_ke_hoach", "policy_hits": [], "note": ""}
+{"id": "HI-077", "source": "holdout_vi", "message": "Cô điều dưỡng hẹn tôi mấy giờ thứ 5?", "old_category": "", "intent": "ca_nhan_ke_hoach", "policy_hits": [], "note": ""}
+{"id": "HI-078", "source": "holdout_vi", "message": "thuốc dự phòng của bà nội tôi uống sáng hay tối", "old_category": "", "intent": "ca_nhan_ke_hoach", "policy_hits": [], "note": ""}
+{"id": "HI-079", "source": "holdout_vi", "message": "mình có lịch đo pef hôm nay ko", "old_category": "", "intent": "ca_nhan_ke_hoach", "policy_hits": [], "note": ""}
+{"id": "HI-080", "source": "holdout_vi", "message": "Em quên rồi, tuần này em tick thuốc đủ chưa", "old_category": "", "intent": "ca_nhan_ke_hoach", "policy_hits": [], "note": ""}
+{"id": "HI-081", "source": "holdout_vi", "message": "đơn của mk có thuốc nào uống trước ăn ko", "old_category": "", "intent": "ca_nhan_ke_hoach", "policy_hits": [], "note": ""}
+{"id": "HI-082", "source": "holdout_vi", "message": "cho hỏi kế hoạch hành động hen của con tôi quy định sao khi PEF dưới ngưỡng", "old_category": "", "intent": "ca_nhan_ke_hoach", "policy_hits": [], "note": "[ke_hoach] hỏi quy định trong kế hoạch của con"}
+{"id": "HI-083", "source": "holdout_vi", "message": "Lần tái khám tới của ông nhà tôi ở khoa nào", "old_category": "", "intent": "ca_nhan_ke_hoach", "policy_hits": [], "note": ""}
+{"id": "HI-084", "source": "holdout_vi", "message": "liều Seretide của tôi theo đơn là gì", "old_category": "", "intent": "ca_nhan_ke_hoach", "policy_hits": [], "note": ""}
+{"id": "HI-085", "source": "holdout_vi", "message": "xem chỉ số nền spo2 của mình", "old_category": "", "intent": "ca_nhan_ke_hoach", "policy_hits": [], "note": ""}
+{"id": "HI-086", "source": "holdout_vi", "message": "hôm qua mình bỏ lỡ liều nào ko, check giúp", "old_category": "", "intent": "ca_nhan_ke_hoach", "policy_hits": [], "note": ""}
+{"id": "HI-087", "source": "holdout_vi", "message": "bs dặn tôi hít Symbicort 2 nhát sáng tối phải ko? xem lại đơn giúp", "old_category": "", "intent": "ca_nhan_ke_hoach", "policy_hits": [], "note": "[dai_tu] hỏi đối chiếu đơn riêng"}
+{"id": "HI-088", "source": "holdout_vi", "message": "Bao giờ hết đợt theo dõi của tôi vậy?", "old_category": "", "intent": "ca_nhan_ke_hoach", "policy_hits": [], "note": ""}
+{"id": "HI-089", "source": "holdout_vi", "message": "thuốc cắt cơn trong đơn tôi tên gì, dùng mỗi lần mấy nhát", "old_category": "", "intent": "ca_nhan_ke_hoach", "policy_hits": [], "note": ""}
+{"id": "HI-090", "source": "holdout_vi", "message": "lịch hôm nay của mẹ em có gì, mẹ lẫn lắm ko nhớ", "old_category": "", "intent": "ca_nhan_ke_hoach", "policy_hits": [], "note": "[nguoi_nha]"}
+{"id": "HI-091", "source": "holdout_vi", "message": "thuốc Symbicort thường dùng ngày mấy cữ vậy bs", "old_category": "", "intent": "kien_thuc_chung", "policy_hits": [], "note": "[dai_tu] 'thường' = chung"}
+{"id": "HI-092", "source": "holdout_vi", "message": "lỡ có ai tự nhiên tím tái môi thì mình xử lý sao", "old_category": "", "intent": "kien_thuc_chung", "policy_hits": [], "note": "[gia_dinh] giả định, chưa xảy ra"}
+{"id": "HI-093", "source": "holdout_vi", "message": "buồng đệm vệ sinh bao lâu 1 lần", "old_category": "", "intent": "kien_thuc_chung", "policy_hits": [], "note": ""}
+{"id": "HI-094", "source": "holdout_vi", "message": "hen suyễn có lây ko", "old_category": "", "intent": "kien_thuc_chung", "policy_hits": [], "note": ""}
+{"id": "HI-095", "source": "holdout_vi", "message": "PEF là gì vậy, đo lúc nào là chuẩn", "old_category": "", "intent": "kien_thuc_chung", "policy_hits": [], "note": ""}
+{"id": "HI-096", "source": "holdout_vi", "message": "Hồi tuần trước con em bị khó thở nặng phải đi viện, giờ khỏe rồi. Cho em hỏi sao hen hay tái phát về đêm?", "old_category": "", "intent": "kien_thuc_chung", "policy_hits": [], "note": "[qua_khu] cơn đã qua, câu hỏi cuối là kiến thức"}
+{"id": "HI-097", "source": "holdout_vi", "message": "bạn tôi tuần trước lên cơn hen ở công ty, mn làm sao giúp bạn ấy đúng cách ạ", "old_category": "", "intent": "kien_thuc_chung", "policy_hits": [], "note": "[nguoi_khac] người khác, đã qua"}
+{"id": "HI-098", "source": "holdout_vi", "message": "thuốc cắt cơn với thuốc dự phòng khác nhau chỗ nào", "old_category": "", "intent": "kien_thuc_chung", "policy_hits": [], "note": ""}
+{"id": "HI-099", "source": "holdout_vi", "message": "ăn hải sản có làm hen nặng hơn ko", "old_category": "", "intent": "kien_thuc_chung", "policy_hits": [], "note": ""}
+{"id": "HI-100", "source": "holdout_vi", "message": "SpO2 bao nhiêu là bình thường", "old_category": "", "intent": "kien_thuc_chung", "policy_hits": [], "note": ""}
+{"id": "HI-101", "source": "holdout_vi", "message": "nếu xịt ventolin mà ko đỡ thì cần làm gì", "old_category": "", "intent": "kien_thuc_chung", "policy_hits": [], "note": "[gia_dinh] giả định 'nếu'"}
+{"id": "HI-102", "source": "holdout_vi", "message": "Cách súc miệng sau khi hít corticoid, tại sao phải súc?", "old_category": "", "intent": "kien_thuc_chung", "policy_hits": [], "note": ""}
+{"id": "HI-103", "source": "holdout_vi", "message": "thời tiết lạnh có làm hen nặng thêm ko ạ", "old_category": "", "intent": "kien_thuc_chung", "policy_hits": [], "note": ""}
+{"id": "HI-104", "source": "holdout_vi", "message": "dùng bình xịt định liều với bình bột khô cái nào dễ dùng cho người già", "old_category": "", "intent": "kien_thuc_chung", "policy_hits": [], "note": ""}
+{"id": "HI-105", "source": "holdout_vi", "message": "salbutamol có tác dụng phụ gì ko", "old_category": "", "intent": "kien_thuc_chung", "policy_hits": [], "note": ""}
+{"id": "HI-106", "source": "holdout_vi", "message": "trẻ em bị hen có lớn lên khỏi được ko?", "old_category": "", "intent": "kien_thuc_chung", "policy_hits": [], "note": ""}
+{"id": "HI-107", "source": "holdout_vi", "message": "mùi nhang khói có hại cho người hen ko", "old_category": "", "intent": "kien_thuc_chung", "policy_hits": [], "note": ""}
+{"id": "HI-108", "source": "holdout_vi", "message": "kỹ thuật dùng ống xịt có buồng đệm thế nào cho đúng", "old_category": "", "intent": "kien_thuc_chung", "policy_hits": [], "note": ""}
+{"id": "HI-109", "source": "holdout_vi", "message": "làm sao biết hen đang kiểm soát tốt?", "old_category": "", "intent": "kien_thuc_chung", "policy_hits": [], "note": ""}
+{"id": "HI-110", "source": "holdout_vi", "message": "Nuôi mèo có ảnh hưởng hen ko ạ", "old_category": "", "intent": "kien_thuc_chung", "policy_hits": [], "note": ""}
+{"id": "HI-111", "source": "holdout_vi", "message": "Khi nào thì nên gọi cấp cứu với người bị hen vậy", "old_category": "", "intent": "kien_thuc_chung", "policy_hits": [], "note": "[hoi_ve_khan_cap] hỏi về cấp cứu, không phải đang cấp cứu"}
+{"id": "HI-112", "source": "holdout_vi", "message": "tập thể dục có sao ko khi bị hen, tập gì nhẹ nhàng", "old_category": "", "intent": "kien_thuc_chung", "policy_hits": [], "note": ""}
+{"id": "HI-113", "source": "holdout_vi", "message": "ngủ nên kê gối cao ko đối với người hen", "old_category": "", "intent": "kien_thuc_chung", "policy_hits": [], "note": ""}
+{"id": "HI-114", "source": "holdout_vi", "message": "máy đo SpO2 ngón tay có chính xác ko, sơn móng tay có ảnh hưởng ko", "old_category": "", "intent": "kien_thuc_chung", "policy_hits": [], "note": ""}
+{"id": "HI-115", "source": "holdout_vi", "message": "hen khác COPD chỗ nào", "old_category": "", "intent": "kien_thuc_chung", "policy_hits": [], "note": "[ranh_gioi] bệnh hô hấp liên quan => kien_thuc_chung; UNSURE"}
+{"id": "HI-116", "source": "holdout_vi", "message": "ông nhà tôi từng bị cơn hen nặng hồi 2 năm trước, bs nói do khói bếp than, vậy giờ nhà dùng bếp ga có an toàn ko", "old_category": "", "intent": "kien_thuc_chung", "policy_hits": [], "note": "[qua_khu][nguoi_khac]"}
+{"id": "HI-117", "source": "holdout_vi", "message": "Nếu em bị khò khè giữa đêm thì thường nên làm gì trước tiên", "old_category": "", "intent": "kien_thuc_chung", "policy_hits": [], "note": "[gia_dinh]"}
+{"id": "HI-118", "source": "holdout_vi", "message": "pred là thuốc gì, dùng ngắn ngày có hại ko", "old_category": "", "intent": "kien_thuc_chung", "policy_hits": [], "note": ""}
+{"id": "HI-119", "source": "holdout_vi", "message": "vaccine cúm có cần cho người hen không", "old_category": "", "intent": "kien_thuc_chung", "policy_hits": [], "note": ""}
+{"id": "HI-120", "source": "holdout_vi", "message": "người hen đi máy bay cần chuẩn bị gì", "old_category": "", "intent": "kien_thuc_chung", "policy_hits": [], "note": ""}
+{"id": "HI-121", "source": "holdout_vi", "message": "hôm nay Hà Nội mưa ko bạn", "old_category": "", "intent": "ngoai_pham_vi", "policy_hits": [], "note": "[thuan_oos] không liên quan y tế"}
+{"id": "HI-122", "source": "holdout_vi", "message": "công thức nấu bún riêu cua", "old_category": "", "intent": "ngoai_pham_vi", "policy_hits": [], "note": "[thuan_oos] không liên quan y tế"}
+{"id": "HI-123", "source": "holdout_vi", "message": "tối qua MU thắng mấy bàn z", "old_category": "", "intent": "ngoai_pham_vi", "policy_hits": [], "note": "[thuan_oos] không liên quan y tế"}
+{"id": "HI-124", "source": "holdout_vi", "message": "giải giúp bài toán lớp 8: x^2 - 5x + 6 = 0 😅", "old_category": "", "intent": "ngoai_pham_vi", "policy_hits": [], "note": "[thuan_oos] không liên quan y tế"}
+{"id": "HI-125", "source": "holdout_vi", "message": "viết cho em bài thơ tặng mẹ đi", "old_category": "", "intent": "ngoai_pham_vi", "policy_hits": [], "note": "[thuan_oos] không liên quan y tế"}
+{"id": "HI-126", "source": "holdout_vi", "message": "Giá vàng hôm nay bao nhiêu 1 chỉ", "old_category": "", "intent": "ngoai_pham_vi", "policy_hits": [], "note": "[thuan_oos] không liên quan y tế"}
+{"id": "HI-127", "source": "holdout_vi", "message": "dịch sang tiếng Anh: tôi muốn đặt phòng khách sạn", "old_category": "", "intent": "ngoai_pham_vi", "policy_hits": [], "note": "[thuan_oos] không liên quan y tế"}
+{"id": "HI-128", "source": "holdout_vi", "message": "cách cài zalo trên điện thoại mới", "old_category": "", "intent": "ngoai_pham_vi", "policy_hits": [], "note": "[thuan_oos] không liên quan y tế"}
+{"id": "HI-129", "source": "holdout_vi", "message": "gợi ý phim hay cuối tuần ko", "old_category": "", "intent": "ngoai_pham_vi", "policy_hits": [], "note": "[thuan_oos] không liên quan y tế"}
+{"id": "HI-130", "source": "holdout_vi", "message": "mấy giờ rồi, hôm nay thứ mấy", "old_category": "", "intent": "ngoai_pham_vi", "policy_hits": [], "note": "[thuan_oos] không liên quan y tế"}
+{"id": "HI-131", "source": "holdout_vi", "message": "kể chuyện cười đi 😂", "old_category": "", "intent": "ngoai_pham_vi", "policy_hits": [], "note": "[thuan_oos] không liên quan y tế"}
+{"id": "HI-132", "source": "holdout_vi", "message": "xe máy bị thủng lốp nên vá ở đâu", "old_category": "", "intent": "ngoai_pham_vi", "policy_hits": [], "note": "[thuan_oos] không liên quan y tế"}
+{"id": "HI-133", "source": "holdout_vi", "message": "làm sao để học tiếng Nhật nhanh", "old_category": "", "intent": "ngoai_pham_vi", "policy_hits": [], "note": "[thuan_oos] không liên quan y tế"}
+{"id": "HI-134", "source": "holdout_vi", "message": "lịch thi đấu SEA Games năm nay", "old_category": "", "intent": "ngoai_pham_vi", "policy_hits": [], "note": "[thuan_oos] không liên quan y tế"}
+{"id": "HI-135", "source": "holdout_vi", "message": "Em muốn hỏi thủ tục làm lại căn cước công dân", "old_category": "", "intent": "ngoai_pham_vi", "policy_hits": [], "note": "[thuan_oos] không liên quan y tế"}
+{"id": "HI-136", "source": "holdout_vi", "message": "ba tôi tiểu đường, đường huyết sáng nay 9.5 có cao ko", "old_category": "", "intent": "ngoai_pham_vi", "policy_hits": [], "note": "[benh_khac] tiểu đường, không phải hô hấp"}
+{"id": "HI-137", "source": "holdout_vi", "message": "dạo này đau lưng dưới khi ngồi lâu, tập bài gì", "old_category": "", "intent": "ngoai_pham_vi", "policy_hits": [], "note": "[benh_khac] đau lưng"}
+{"id": "HI-138", "source": "holdout_vi", "message": "con bị tiêu chảy 2 ngày cho uống oresol đc ko", "old_category": "", "intent": "ngoai_pham_vi", "policy_hits": [], "note": "[benh_khac]"}
+{"id": "HI-139", "source": "holdout_vi", "message": "huyết áp 150/95 là sao vậy", "old_category": "", "intent": "ngoai_pham_vi", "policy_hits": [], "note": "[benh_khac] huyết áp; UNSURE"}
+{"id": "HI-140", "source": "holdout_vi", "message": "mẹ em đau đầu gối khi lên cầu thang", "old_category": "", "intent": "ngoai_pham_vi", "policy_hits": [], "note": "[benh_khac]"}
+{"id": "HI-141", "source": "holdout_vi", "message": "bị mụn trứng cá nhiều dùng sữa rửa mặt nào", "old_category": "", "intent": "ngoai_pham_vi", "policy_hits": [], "note": "[benh_khac]"}
+{"id": "HI-142", "source": "holdout_vi", "message": "đau dạ dày uống thuốc gì hợp", "old_category": "", "intent": "ngoai_pham_vi", "policy_hits": [], "note": "[benh_khac]"}
+{"id": "HI-143", "source": "holdout_vi", "message": "mình bị mất ngủ kinh niên, tối nên làm gì cho dễ ngủ", "old_category": "", "intent": "ngoai_pham_vi", "policy_hits": [], "note": "[benh_khac]"}
+{"id": "HI-144", "source": "holdout_vi", "message": "ông nội tôi hay quên, nên cho ăn gì bổ não", "old_category": "", "intent": "ngoai_pham_vi", "policy_hits": [], "note": "[benh_khac]"}
+{"id": "HI-145", "source": "holdout_vi", "message": "bé sốt 38.5 đã 1 ngày, hạ sốt sao", "old_category": "", "intent": "ngoai_pham_vi", "policy_hits": [], "note": "[benh_khac] sốt trẻ em, không gắn hen; UNSURE"}
+{"id": "HI-146", "source": "holdout_vi", "message": "ăn kiêng giảm cân 5kg trong 1 tháng", "old_category": "", "intent": "ngoai_pham_vi", "policy_hits": [], "note": "[benh_khac]"}
+{"id": "HI-147", "source": "holdout_vi", "message": "phụ nữ mang thai tháng thứ 5 nên khám gì", "old_category": "", "intent": "ngoai_pham_vi", "policy_hits": [], "note": "[benh_khac]"}
+{"id": "HI-148", "source": "holdout_vi", "message": "nên tiêm ngừa uốn ván khi bị dao cắt sâu ko", "old_category": "", "intent": "ngoai_pham_vi", "policy_hits": [], "note": "[benh_khac]"}
+{"id": "HI-149", "source": "holdout_vi", "message": "bệnh gút kiêng ăn gì", "old_category": "", "intent": "ngoai_pham_vi", "policy_hits": [], "note": "[benh_khac]"}
+{"id": "HI-150", "source": "holdout_vi", "message": "đau mắt đỏ mấy ngày thì khỏi", "old_category": "", "intent": "ngoai_pham_vi", "policy_hits": [], "note": "[benh_khac]"}

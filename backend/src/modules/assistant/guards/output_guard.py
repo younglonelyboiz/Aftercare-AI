@@ -375,6 +375,12 @@ def _to_chunks(evidence: Sequence[Evidence]) -> List[Dict[str, Any]]:
     return [{"citation": e.ref_id if e.kind == "tai_lieu" else PLAN_CITATION, "content": e.text} for e in evidence]
 
 
+# LLM hay viết "… câu cuối. Tài liệu tham khảo: X" trên CÙNG một dòng; tách ra dòng riêng để dòng trích dẫn
+# không bị coi là một câu khẳng định (gây OUT-GROUNDING oan). Không nới lỏng kiểm tra nội dung.
+_INLINE_CITATION = re.compile(
+    r"(?<=[.!?])[ \t]+(?=(?:tài\s+liệu\s+tham\s+khảo|nguồn\s+tham\s+khảo|trích\s+dẫn)\s*:)", re.IGNORECASE)
+
+
 class OutputGuard:
     def __init__(self, policy_path: Optional[Path] = None) -> None:
         self._policy = OutputPolicyGuard(policy_path) if policy_path else _get_policy_guard()
@@ -384,6 +390,7 @@ class OutputGuard:
             return GuardResult(passed=False, rule_ids=("EMPTY_ANSWER",))
         if not evidence:
             return GuardResult(passed=False, rule_ids=("NO_EVIDENCE",))
+        answer = _INLINE_CITATION.sub("\n", answer)
         r = self._policy.evaluate(answer, _to_chunks(evidence))
         rules = tuple(r.triggered_rules)
         if r.decision == "FAIL":

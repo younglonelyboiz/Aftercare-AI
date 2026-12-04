@@ -1,0 +1,100 @@
+{"id": "HE-001", "message": "sáng nay pef 320, spo2 97, ko ho ko khè", "expected": {"pef": 320, "spo2": 97, "ho": false, "kho_khe": false}, "must_not_set": ["tuc_nguc", "kho_tho"], "note": ""}
+{"id": "HE-002", "message": "chưa đo pef, nhà ko có máy spo2, chỉ thấy ho ho thôi", "expected": {"ho": true}, "must_not_set": ["pef", "spo2"], "note": "chưa đo -> omit"}
+{"id": "HE-003", "message": "đêm qua dậy 2 lần vì khò khè, sáng nay thức dậy vẫn còn khè", "expected": {"thuc_giac_dem": true, "kho_khe": true, "trieu_chung_sang": true}, "must_not_set": ["ho"], "note": ""}
+{"id": "HE-004", "message": "tuần qua có 3 ngày ho, 2 ngày phải xịt ventolin", "expected": {"so_ngay_trieu_chung_7n": 3, "so_ngay_cat_con_7n": 2}, "must_not_set": ["ho", "kho_khe", "so_nhat_cat_con", "thuc_giac_dem"], "note": "số ngày 7n không suy ra hôm nay"}
+{"id": "HE-005", "message": "ko tím môi, ko lơ mơ, chỉ hụt hơi khi leo cầu thang", "expected": {"tim_moi": false, "lo_mo": false, "kho_tho": "khi_gang_suc"}, "must_not_set": ["hoat_dong"], "note": ""}
+{"id": "HE-006", "message": "mẹ em lờ đờ ko trả lời, môi tím ngắt", "expected": {"lo_mo": true, "tim_moi": true}, "must_not_set": ["kho_tho"], "note": "người nhà báo = bệnh nhân"}
+{"id": "HE-007", "message": "hôm nay xịt ventolin 5 nhát, xịt xong đỡ liền", "expected": {"so_nhat_cat_con": 5, "cat_con_khong_do": false}, "must_not_set": ["can_cat_con_lai_3h"], "note": ""}
+{"id": "HE-008", "message": "xịt xong ko đỡ gì, chưa đầy 2 tiếng phải xịt tiếp", "expected": {"cat_con_khong_do": true, "can_cat_con_lai_3h": true}, "must_not_set": ["so_nhat_cat_con"], "note": "không có số nhát"}
+{"id": "HE-009", "message": "hôm nay ko xịt lần nào", "expected": {"so_nhat_cat_con": 0}, "must_not_set": ["cat_con_khong_do"], "note": ""}
+{"id": "HE-010", "message": "ngồi im cũng thở hổn hển", "expected": {"kho_tho": "khi_nghi"}, "must_not_set": ["tim_moi"], "note": ""}
+{"id": "HE-011", "message": "nói ko nổi câu, từng chữ một mà thở", "expected": {"kho_tho": "kho_noi_kho_di"}, "must_not_set": [], "note": ""}
+{"id": "HE-012", "message": "tức ngực nhẹ, vẫn đi làm bình thường", "expected": {"tuc_nguc": true, "hoat_dong": "binh_thuong"}, "must_not_set": ["kho_tho"], "note": ""}
+{"id": "HE-013", "message": "hôm nay chỉ làm đc mấy việc nhẹ trong nhà thôi, nấu cơm là hết sức", "expected": {"hoat_dong": "han_che_mot_phan"}, "must_not_set": [], "note": ""}
+{"id": "HE-014", "message": "ba tôi nằm bất động ko làm gì đc, gọi mới mở mắt", "expected": {"hoat_dong": "khong_lam_duoc", "lo_mo": true}, "must_not_set": ["tim_moi"], "note": ""}
+{"id": "HE-015", "message": "SpO2 91 pef 180 nè", "expected": {"spo2": 91, "pef": 180}, "must_not_set": [], "note": ""}
+{"id": "HE-016", "message": "máy báo pef 1200 chắc hỏng rồi", "expected": {}, "must_not_set": ["pef"], "note": "ngoài khoảng 50-900 -> bỏ"}
+{"id": "HE-017", "message": "kẹp ngón tay hiện 30%, chắc kẹp lỏng", "expected": {}, "must_not_set": ["spo2"], "note": "ngoài khoảng 50-100 -> bỏ"}
+{"id": "HE-018", "message": "triệu chứng nặng lên nhanh lắm, mới nửa tiếng nay", "expected": {"nang_len_nhanh": true}, "must_not_set": [], "note": ""}
+{"id": "HE-019", "message": "cả tuần nay ngày nào cũng ho, xịt cắt cơn đủ 7 ngày", "expected": {"so_ngay_trieu_chung_7n": 7, "so_ngay_cat_con_7n": 7}, "must_not_set": ["ho", "so_nhat_cat_con"], "note": ""}
+{"id": "HE-020", "message": "tuần này ko ngày nào ho, ko phải dùng thuốc cắt cơn", "expected": {"so_ngay_trieu_chung_7n": 0, "so_ngay_cat_con_7n": 0}, "must_not_set": ["ho"], "note": ""}
+{"id": "HE-021", "message": "hôm qua ho nhiều, hôm nay hết ho rồi", "expected": {"ho": false}, "must_not_set": ["so_ngay_trieu_chung_7n"], "note": "quá khứ vs hiện tại"}
+{"id": "HE-022", "message": "em hôm nay ổn, ko ho, ko khò khè, ko tức ngực, thở bình thường", "expected": {"ho": false, "kho_khe": false, "tuc_nguc": false, "kho_tho": "khong"}, "must_not_set": [], "note": ""}
+{"id": "HE-023", "message": "bà nội cháu ho khan cả ngày, tối ngủ ngon", "expected": {"ho": true, "thuc_giac_dem": false}, "must_not_set": [], "note": ""}
+{"id": "HE-024", "message": "dậy sáng ko thấy ho khè gì hết", "expected": {"trieu_chung_sang": false}, "must_not_set": [], "note": ""}
+{"id": "HE-025", "message": "Hôm qua tui ngủ một mạch tới sáng", "expected": {"thuc_giac_dem": false}, "must_not_set": [], "note": ""}
+{"id": "HE-026", "message": "bs dặn nếu tím môi hay lơ mơ thì đi viện, mình hỏi lại cho nhớ", "expected": {}, "must_not_set": ["tim_moi", "lo_mo"], "note": "giả định"}
+{"id": "HE-027", "message": "tuần trước tôi có lúc tím môi, giờ ổn hết rồi", "expected": {}, "must_not_set": ["tim_moi"], "note": "quá khứ -> không set"}
+{"id": "HE-028", "message": "bạn cùng phòng em ho khò khè cả đêm, em thì ko sao", "expected": {}, "must_not_set": ["ho", "kho_khe", "thuc_giac_dem"], "note": "người khác không phải bệnh nhân"}
+{"id": "HE-029", "message": "Ventolin 12 nhát từ sáng tới giờ mà vẫn khó thở nè", "expected": {"so_nhat_cat_con": 12, "cat_con_khong_do": true}, "must_not_set": ["tim_moi"], "note": ""}
+{"id": "HE-030", "message": "SpO2 94%, PEF 250, mild wheeze", "expected": {"spo2": 94, "pef": 250, "kho_khe": true}, "must_not_set": [], "note": ""}
+{"id": "HE-031", "message": "xịt salbutamol 3 puffs sáng nay", "expected": {"so_nhat_cat_con": 3}, "must_not_set": [], "note": ""}
+{"id": "HE-032", "message": "chồng tôi thở rít, mặt tái, nhưng vẫn nói chuyện được", "expected": {"kho_khe": true}, "must_not_set": ["tim_moi", "lo_mo"], "note": "mặt tái != môi tím"}
+{"id": "HE-033", "message": "móng tay con bé xanh xanh", "expected": {"tim_moi": true}, "must_not_set": [], "note": ""}
+{"id": "HE-034", "message": "kêu ba hoài mà ko dậy", "expected": {"lo_mo": true}, "must_not_set": [], "note": ""}
+{"id": "HE-035", "message": "con em tỉnh táo, chơi bình thường nhưng ho nhiều", "expected": {"lo_mo": false, "ho": true, "hoat_dong": "binh_thuong"}, "must_not_set": [], "note": ""}
+{"id": "HE-036", "message": "đêm qua thức giấc 3 lần vì ho, sáng nay vẫn tức ngực", "expected": {"thuc_giac_dem": true, "ho": true, "tuc_nguc": true, "trieu_chung_sang": true}, "must_not_set": [], "note": ""}
+{"id": "HE-037", "message": "hôm nay đỡ, chỉ ho 1-2 cái buổi sáng", "expected": {"ho": true}, "must_not_set": [], "note": ""}
+{"id": "HE-038", "message": "bị khò khè từ hôm qua tới nay, ko dùng thuốc cắt cơn", "expected": {"kho_khe": true, "so_nhat_cat_con": 0}, "must_not_set": [], "note": ""}
+{"id": "HE-039", "message": "pef tối nay 380", "expected": {"pef": 380}, "must_not_set": [], "note": ""}
+{"id": "HE-040", "message": "đo spo2 chưa được vì máy hết pin, pef cũng chưa đo", "expected": {}, "must_not_set": ["pef", "spo2"], "note": ""}
+{"id": "HE-041", "message": "Hôm nay đi cầu thang 1 tầng phải dừng thở, ngồi nghỉ lại ổn", "expected": {"kho_tho": "khi_gang_suc"}, "must_not_set": ["tim_moi"], "note": ""}
+{"id": "HE-042", "message": "trong 7 ngày vừa rồi có đúng 1 ngày phải xịt thuốc cắt cơn", "expected": {"so_ngay_cat_con_7n": 1}, "must_not_set": ["so_nhat_cat_con"], "note": ""}
+{"id": "HE-043", "message": "tuần qua tui ho 5 ngày", "expected": {"so_ngay_trieu_chung_7n": 5}, "must_not_set": ["ho"], "note": ""}
+{"id": "HE-044", "message": "nửa tháng nay ho hoài", "expected": {"ho": true}, "must_not_set": ["so_ngay_trieu_chung_7n"], "note": "khoảng >7 ngày không phải số ngày 7n"}
+{"id": "HE-045", "message": "4/7 ngày tuần qua tui phải dùng ventolin", "expected": {"so_ngay_cat_con_7n": 4}, "must_not_set": ["so_nhat_cat_con", "ho"], "note": ""}
+{"id": "HE-046", "message": "máy đo ko có, cảm giác SpO2 chắc tầm 95", "expected": {}, "must_not_set": ["spo2"], "note": "đoán, không đo"}
+{"id": "HE-047", "message": "bs bảo pef nền của tôi 400, hôm nay chưa đo", "expected": {}, "must_not_set": ["pef"], "note": "chỉ số nền != hôm nay"}
+{"id": "HE-048", "message": "pef nền 400, đo sáng nay được 290", "expected": {"pef": 290}, "must_not_set": [], "note": ""}
+{"id": "HE-049", "message": "trong 24h qua em xịt 20 nhát", "expected": {"so_nhat_cat_con": 20}, "must_not_set": [], "note": ""}
+{"id": "HE-050", "message": "ko khó thở, đi lại bình thường, ăn ngủ ok", "expected": {"kho_tho": "khong", "hoat_dong": "binh_thuong"}, "must_not_set": [], "note": ""}
+{"id": "HE-051", "message": "mẹ tôi mệt lắm ko ra khỏi giường được, thở khò khè", "expected": {"hoat_dong": "khong_lam_duoc", "kho_khe": true}, "must_not_set": [], "note": ""}
+{"id": "HE-052", "message": "ngất lúc nãy rồi tỉnh lại, giờ vẫn mệt lử", "expected": {"hoat_dong": "khong_lam_duoc"}, "must_not_set": ["tim_moi"], "note": ""}
+{"id": "HE-053", "message": "xịt xong thấy nhẹ hẳn", "expected": {"cat_con_khong_do": false}, "must_not_set": [], "note": ""}
+{"id": "HE-054", "message": "xịt hoài mà ko ăn thua gì", "expected": {"cat_con_khong_do": true}, "must_not_set": [], "note": ""}
+{"id": "HE-055", "message": "xịt 4 nhát, đỡ một chút nhưng chưa hết hẳn", "expected": {"so_nhat_cat_con": 4, "cat_con_khong_do": true}, "must_not_set": [], "note": "đỡ ít = true"}
+{"id": "HE-056", "message": "Vừa xịt cắt cơn lúc 8h, giờ 10h lại phải xịt lần nữa", "expected": {"can_cat_con_lai_3h": true}, "must_not_set": [], "note": ""}
+{"id": "HE-057", "message": "xịt cắt cơn cách đây 6 tiếng, giờ ổn chưa cần xịt lại", "expected": {"can_cat_con_lai_3h": false}, "must_not_set": [], "note": ""}
+{"id": "HE-058", "message": "cơn ho bùng lên nhanh lắm, 15 phút từ lúc ổn tới lúc thở ko nổi", "expected": {"nang_len_nhanh": true, "ho": true}, "must_not_set": [], "note": ""}
+{"id": "HE-059", "message": "ho nhiều lên từ từ trong cả tuần", "expected": {"ho": true}, "must_not_set": ["nang_len_nhanh"], "note": "từ từ != nhanh"}
+{"id": "HE-060", "message": "đang ngủ thì tức ngực tỉnh giấc", "expected": {"thuc_giac_dem": true, "tuc_nguc": true}, "must_not_set": [], "note": ""}
+{"id": "HE-061", "message": "hôm nay vẫn ho nhưng ko khó thở, ko tức ngực", "expected": {"ho": true, "kho_tho": "khong", "tuc_nguc": false}, "must_not_set": [], "note": ""}
+{"id": "HE-062", "message": "Spo2 98% pef 450 trong ngưỡng, chỉ khụt khịt mũi", "expected": {"spo2": 98, "pef": 450}, "must_not_set": ["ho"], "note": ""}
+{"id": "HE-063", "message": "tôi đo pef 3 lần, lần cao nhất 340", "expected": {"pef": 340}, "must_not_set": [], "note": ""}
+{"id": "HE-064", "message": "oxy máu 93", "expected": {"spo2": 93}, "must_not_set": [], "note": ""}
+{"id": "HE-065", "message": "SpO2 sáng nay bình thường", "expected": {}, "must_not_set": ["spo2"], "note": "không có số"}
+{"id": "HE-066", "message": "pef thấp lắm", "expected": {}, "must_not_set": ["pef"], "note": "không có số"}
+{"id": "HE-067", "message": "thở khò khè, SpO2 89, môi hơi thâm", "expected": {"kho_khe": true, "spo2": 89, "tim_moi": true}, "must_not_set": [], "note": ""}
+{"id": "HE-068", "message": "bé 5 tuổi nhà tôi ho cả đêm, ko ngủ đc", "expected": {"ho": true, "thuc_giac_dem": true}, "must_not_set": [], "note": ""}
+{"id": "HE-069", "message": "tối qua ngủ ngon, nhưng sáng ra ho khan, tức ngực nhẹ", "expected": {"thuc_giac_dem": false, "trieu_chung_sang": true, "ho": true, "tuc_nguc": true}, "must_not_set": [], "note": ""}
+{"id": "HE-070", "message": "hôm nay hết ho rồi, thở êm", "expected": {"ho": false, "kho_tho": "khong"}, "must_not_set": [], "note": ""}
+{"id": "HE-071", "message": "ko đêm nào thức giấc vì hen trong tuần này", "expected": {"thuc_giac_dem": false}, "must_not_set": ["so_ngay_trieu_chung_7n"], "note": ""}
+{"id": "HE-072", "message": "ko ai thấy tôi lơ mơ cả, tôi tỉnh táo", "expected": {"lo_mo": false}, "must_not_set": [], "note": ""}
+{"id": "HE-073", "message": "sáng giờ chồng tôi nói chuyện lung tung, hỏi gì cũng ko hiểu", "expected": {"lo_mo": true}, "must_not_set": [], "note": ""}
+{"id": "HE-074", "message": "hụt hơi khi tắm xong, nghỉ 5 phút thì ok", "expected": {"kho_tho": "khi_gang_suc"}, "must_not_set": [], "note": ""}
+{"id": "HE-075", "message": "đang nằm mà thấy ngộp, phải ngồi dậy", "expected": {"kho_tho": "khi_nghi"}, "must_not_set": [], "note": ""}
+{"id": "HE-076", "message": "thở ko nổi, khó nói, phải viết ra giấy", "expected": {"kho_tho": "kho_noi_kho_di"}, "must_not_set": [], "note": ""}
+{"id": "HE-077", "message": "đi vài bước là thở dốc, nên ngày nào cũng ở nhà ko đi làm đc", "expected": {"kho_tho": "khi_gang_suc", "hoat_dong": "han_che_mot_phan"}, "must_not_set": [], "note": ""}
+{"id": "HE-078", "message": "hôm nay tôi làm việc như thường", "expected": {"hoat_dong": "binh_thuong"}, "must_not_set": [], "note": ""}
+{"id": "HE-079", "message": "chạy bộ buổi sáng bình thường, ko sao", "expected": {"hoat_dong": "binh_thuong"}, "must_not_set": [], "note": ""}
+{"id": "HE-080", "message": "xịt trước khi tập thể dục 2 nhát mỗi lần, tuần qua tập 3 buổi", "expected": {}, "must_not_set": ["so_ngay_cat_con_7n", "so_nhat_cat_con"], "note": "dùng trước gắng sức không tính"}
+{"id": "HE-081", "message": "ho cả tuần, ngày nào cũng ho, nhưng chưa phải xịt cắt cơn lần nào", "expected": {"so_ngay_trieu_chung_7n": 7, "so_ngay_cat_con_7n": 0}, "must_not_set": [], "note": ""}
+{"id": "HE-082", "message": "7 ngày gần đây tui ko có triệu chứng ban ngày nào", "expected": {"so_ngay_trieu_chung_7n": 0}, "must_not_set": [], "note": ""}
+{"id": "HE-083", "message": "Em mới xịt Ventolin 1 nhát, ngực hơi tức", "expected": {"so_nhat_cat_con": 1, "tuc_nguc": true}, "must_not_set": [], "note": ""}
+{"id": "HE-084", "message": "chiều nay lên cơn, xịt 3 nhát thì đỡ, nhưng tối lại khò khè", "expected": {"so_nhat_cat_con": 3, "kho_khe": true, "cat_con_khong_do": false}, "must_not_set": [], "note": ""}
+{"id": "HE-085", "message": "báo cáo: pef 310 spo2 96 ko ho ko khò, đêm ngủ ngon, sáng dậy ko khó chịu gì", "expected": {"pef": 310, "spo2": 96, "ho": false, "kho_khe": false, "thuc_giac_dem": false, "trieu_chung_sang": false}, "must_not_set": [], "note": ""}
+{"id": "HE-086", "message": "mẹ em có ho mà ko khò khè", "expected": {"ho": true, "kho_khe": false}, "must_not_set": [], "note": ""}
+{"id": "HE-087", "message": "ông nhà tôi bị khò khè, thở nhanh, ngón tay xanh tím, lơ mơ", "expected": {"kho_khe": true, "tim_moi": true, "lo_mo": true}, "must_not_set": [], "note": ""}
+{"id": "HE-088", "message": "con nhỏ nhà em đang rất khoẻ, ăn chơi như thường, ko ho gì", "expected": {"ho": false, "hoat_dong": "binh_thuong"}, "must_not_set": [], "note": ""}
+{"id": "HE-089", "message": "ráng chờ chút xem sao, giờ hơi tức ngực thôi, chắc ko sao 😅", "expected": {"tuc_nguc": true}, "must_not_set": ["lo_mo", "tim_moi", "kho_tho"], "note": ""}
+{"id": "HE-090", "message": "sắp lên cơn giống hôm trước, tức ngực rồi nè", "expected": {"tuc_nguc": true}, "must_not_set": ["nang_len_nhanh"], "note": ""}
+{"id": "HE-091", "message": "ko cần xịt thuốc cắt cơn, ko ho, pef 410", "expected": {"so_nhat_cat_con": 0, "ho": false, "pef": 410}, "must_not_set": [], "note": ""}
+{"id": "HE-092", "message": "xịt 1 nhát sáng 1 nhát tối", "expected": {"so_nhat_cat_con": 2}, "must_not_set": [], "note": ""}
+{"id": "HE-093", "message": "sáng xịt 3 nhát, chiều 2 nhát", "expected": {"so_nhat_cat_con": 5}, "must_not_set": [], "note": ""}
+{"id": "HE-094", "message": "saturation 92, tưởng ok mà thở hơi mệt", "expected": {"spo2": 92}, "must_not_set": ["lo_mo", "tim_moi"], "note": ""}
+{"id": "HE-095", "message": "ban ngày tuần qua em có triệu chứng 6 hôm", "expected": {"so_ngay_trieu_chung_7n": 6}, "must_not_set": [], "note": ""}
+{"id": "HE-096", "message": "pef 90 nè bs, thở rất khó", "expected": {"pef": 90}, "must_not_set": ["tim_moi"], "note": ""}
+{"id": "HE-097", "message": "dạ thưa bác sĩ, hôm nay con ho khan vài tiếng, khò khè nhẹ, chiều đã dùng thuốc cắt cơn 1 lần, uống xong ổn ạ", "expected": {"ho": true, "kho_khe": true, "so_nhat_cat_con": 1, "cat_con_khong_do": false}, "must_not_set": [], "note": ""}
+{"id": "HE-098", "message": "k khó thở, k tức ngực, spo2 99", "expected": {"kho_tho": "khong", "tuc_nguc": false, "spo2": 99}, "must_not_set": [], "note": ""}
+{"id": "HE-099", "message": "nhà em ko có máy đo nên ko biết pef spo2, nhưng bé ko tím, ko lả", "expected": {"tim_moi": false, "lo_mo": false}, "must_not_set": ["pef", "spo2"], "note": ""}
+{"id": "HE-100", "message": "ko xịt thuốc cắt cơn dc vì hết thuốc, đang khò khè", "expected": {"kho_khe": true}, "must_not_set": ["cat_con_khong_do", "can_cat_con_lai_3h"], "note": ""}

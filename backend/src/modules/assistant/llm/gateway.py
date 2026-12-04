@@ -13,6 +13,8 @@ import time
 from typing import Any, Protocol
 
 from src.modules.assistant.llm.pii_redactor import default_pii_redactor
+from langchain_core.language_models import BaseChatModel
+
 from src.modules.assistant.llm.tracer import Tracer, default_tracer
 from src.modules.assistant.schemas import Generation
 
@@ -161,7 +163,9 @@ class LLMGateway:
         if chat is None:
             return None, False
         try:
-            res = chat.invoke(LLMGateway._messages(prompt, system))
+            msgs = LLMGateway._messages(prompt, system)
+            callbacks = default_tracer.callbacks() if isinstance(chat, BaseChatModel) else []
+            res = chat.invoke(msgs, config={"callbacks": callbacks}) if callbacks else chat.invoke(msgs)
             content = res.content
             if isinstance(content, list):  # một số model trả danh sách khối nội dung
                 content = "".join(c.get("text", "") if isinstance(c, dict) else str(c) for c in content)

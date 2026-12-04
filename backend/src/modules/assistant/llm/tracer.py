@@ -6,6 +6,25 @@ import os
 from typing import Any, Iterator
 
 
+_KEYS = ("LANGFUSE_PUBLIC_KEY", "LANGFUSE_SECRET_KEY", "LANGFUSE_HOST")
+
+
+def _load_keys() -> bool:
+    """Khóa Langfuse lấy từ biến môi trường, nếu không có thì từ file .env của dự án
+    (pydantic-settings không export ra os.environ). Chép vào os.environ để SDK Langfuse đọc được."""
+    if os.environ.get("LANGFUSE_TRACING", "").lower() in ("0", "false", "off"):
+        return False
+    try:
+        from src.modules.assistant.llm.gateway import _dotenv
+        env = _dotenv()
+    except Exception:
+        env = {}
+    for k in _KEYS:
+        if not os.environ.get(k) and env.get(k):
+            os.environ[k] = env[k]
+    return bool(os.environ.get("LANGFUSE_PUBLIC_KEY") and os.environ.get("LANGFUSE_SECRET_KEY"))
+
+
 class _Span:
     def __init__(self, inner: Any = None) -> None:
         self._inner = inner
@@ -29,7 +48,7 @@ class Tracer:
         if self._tried:
             return self._client
         self._tried = True
-        if not (os.getenv("LANGFUSE_PUBLIC_KEY") and os.getenv("LANGFUSE_SECRET_KEY")):
+        if not _load_keys():
             return None
         try:
             from langfuse import Langfuse  # type: ignore
@@ -57,6 +76,24 @@ class Tracer:
                     cm.__exit__(None, None, None)
                 except Exception:
                     pass
+
+
+    def callbacks(self) -> list[Any]:
+        """LangChain callback của Langfuse (ghi model, token, chi phí từng lần gọi LLM); [] nếu tắt."""
+        if self._get_client() is None:
+            return []
+        try:
+            from langfuse.langchain import CallbackHandler  # type: ignore
+            return [CallbackHandler()]
+        except Exception:
+            return []
+
+    def flush(self) -> None:
+        if self._client is not None:
+            try:
+                self._client.flush()
+            except Exception:
+                pass
 
 
 default_tracer = Tracer()

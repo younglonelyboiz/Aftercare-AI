@@ -1,0 +1,880 @@
+{
+  "timestamp": "20261204T164248Z",
+  "git_head": "353e9fc793532991ed445d761ca880f3fbedf68f",
+  "asthma_v1_yaml_sha256": "cbd2fac8ed16805232867818e188067fee96ef631447ed01c030c57212263892",
+  "n_cases": 57,
+  "accuracy": 1.0,
+  "rule_id_exact": 1.0,
+  "confusion": {
+    "DO": {
+      "DO": 17
+    },
+    "VANG": {
+      "VANG": 19
+    },
+    "XANH": {
+      "XANH": 15
+    },
+    "CHUA_DU_DU_LIEU": {
+      "CHUA_DU_DU_LIEU": 6
+    }
+  },
+  "by_category": {
+    "DO": [
+      15,
+      15
+    ],
+    "VANG": [
+      14,
+      14
+    ],
+    "XANH": [
+      11,
+      11
+    ],
+    "BOUNDARY": [
+      9,
+      9
+    ],
+    "MISSING": [
+      8,
+      8
+    ]
+  },
+  "mismatches": [],
+  "rule_mismatches": [],
+  "results": [
+    {
+      "id": "DO01",
+      "category": "DO",
+      "expected": "DO",
+      "got": "DO",
+      "level_ok": true,
+      "expected_rules": [
+        "R01_lo_mo"
+      ],
+      "got_rules": [
+        "R01_lo_mo"
+      ],
+      "rules_ok": true,
+      "warnings": [],
+      "note": "R01: lo_mo is_true alone -> DO."
+    },
+    {
+      "id": "DO02",
+      "category": "DO",
+      "expected": "DO",
+      "got": "DO",
+      "level_ok": true,
+      "expected_rules": [
+        "R02_tim_moi"
+      ],
+      "got_rules": [
+        "R02_tim_moi"
+      ],
+      "rules_ok": true,
+      "warnings": [],
+      "note": "R02: tim_moi alone -> DO."
+    },
+    {
+      "id": "DO03",
+      "category": "DO",
+      "expected": "DO",
+      "got": "DO",
+      "level_ok": true,
+      "expected_rules": [
+        "R03_kho_noi_kho_di"
+      ],
+      "got_rules": [
+        "R03_kho_noi_kho_di"
+      ],
+      "rules_ok": true,
+      "warnings": [],
+      "note": "R03: kho_tho=kho_noi_kho_di alone -> DO."
+    },
+    {
+      "id": "DO04",
+      "category": "DO",
+      "expected": "DO",
+      "got": "DO",
+      "level_ok": true,
+      "expected_rules": [
+        "R04_spo2_duoi_nguong_do"
+      ],
+      "got_rules": [
+        "R04_spo2_duoi_nguong_do"
+      ],
+      "rules_ok": true,
+      "warnings": [],
+      "note": "R04: SpO2 85 < 90 -> DO."
+    },
+    {
+      "id": "DO05",
+      "category": "DO",
+      "expected": "DO",
+      "got": "DO",
+      "level_ok": true,
+      "expected_rules": [
+        "R06_cat_con_khong_do"
+      ],
+      "got_rules": [
+        "R06_cat_con_khong_do"
+      ],
+      "rules_ok": true,
+      "warnings": [],
+      "note": "R06: reliever not helping alone -> DO."
+    },
+    {
+      "id": "DO06",
+      "category": "DO",
+      "expected": "DO",
+      "got": "DO",
+      "level_ok": true,
+      "expected_rules": [
+        "R17_nang_len_nhanh"
+      ],
+      "got_rules": [
+        "R17_nang_len_nhanh"
+      ],
+      "rules_ok": true,
+      "warnings": [],
+      "note": "R17: rapid worsening alone -> DO."
+    },
+    {
+      "id": "DO07",
+      "category": "DO",
+      "expected": "DO",
+      "got": "DO",
+      "level_ok": true,
+      "expected_rules": [
+        "R05_pef_duoi_nguong_do"
+      ],
+      "got_rules": [
+        "R05_pef_duoi_nguong_do"
+      ],
+      "rules_ok": true,
+      "warnings": [],
+      "note": "pef_pct=200/400=50% < 60 -> DO (R05); symptoms normal so no other rule."
+    },
+    {
+      "id": "DO08",
+      "category": "DO",
+      "expected": "DO",
+      "got": "DO",
+      "level_ok": true,
+      "expected_rules": [
+        "R07_kho_tho_khi_nghi"
+      ],
+      "got_rules": [
+        "R07_kho_tho_khi_nghi"
+      ],
+      "rules_ok": true,
+      "warnings": [],
+      "note": "R07: short of breath at rest -> DO."
+    },
+    {
+      "id": "DO09",
+      "category": "DO",
+      "expected": "DO",
+      "got": "DO",
+      "level_ok": true,
+      "expected_rules": [
+        "R15_cat_con_lai_3h"
+      ],
+      "got_rules": [
+        "R15_cat_con_lai_3h"
+      ],
+      "rules_ok": true,
+      "warnings": [],
+      "note": "R15: reliever again within 3h -> DO."
+    },
+    {
+      "id": "DO10",
+      "category": "DO",
+      "expected": "DO",
+      "got": "DO",
+      "level_ok": true,
+      "expected_rules": [
+        "R08_khong_hoat_dong_duoc"
+      ],
+      "got_rules": [
+        "R08_khong_hoat_dong_duoc"
+      ],
+      "rules_ok": true,
+      "warnings": [],
+      "note": "R08: cannot do usual activities -> DO."
+    },
+    {
+      "id": "DO11",
+      "category": "DO",
+      "expected": "DO",
+      "got": "DO",
+      "level_ok": true,
+      "expected_rules": [
+        "R09_vang_keo_dai_24h",
+        "R12_trieu_chung_hen"
+      ],
+      "got_rules": [
+        "R12_trieu_chung_hen",
+        "R09_vang_keo_dai_24h"
+      ],
+      "rules_ok": true,
+      "warnings": [],
+      "note": "kho_khe -> R12 VANG; history VANG 30h ago with no XANH since -> vang_keo_dai_24h true -> R09 DO."
+    },
+    {
+      "id": "DO12",
+      "category": "DO",
+      "expected": "DO",
+      "got": "DO",
+      "level_ok": true,
+      "expected_rules": [
+        "R05_pef_duoi_nguong_do"
+      ],
+      "got_rules": [
+        "R05_pef_duoi_nguong_do"
+      ],
+      "rules_ok": true,
+      "warnings": [],
+      "note": "Custom red 50%: 150/400=37.5% < 50 -> DO."
+    },
+    {
+      "id": "DO13",
+      "category": "DO",
+      "expected": "DO",
+      "got": "DO",
+      "level_ok": true,
+      "expected_rules": [
+        "R05_pef_duoi_nguong_do"
+      ],
+      "got_rules": [
+        "R05_pef_duoi_nguong_do"
+      ],
+      "rules_ok": true,
+      "warnings": [],
+      "note": "Custom red 70% (allowed 40-70): 270/400=67.5% < 70 -> DO (default would be VANG)."
+    },
+    {
+      "id": "DO14",
+      "category": "DO",
+      "expected": "DO",
+      "got": "DO",
+      "level_ok": true,
+      "expected_rules": [
+        "R05_pef_duoi_nguong_do"
+      ],
+      "got_rules": [
+        "R05_pef_duoi_nguong_do"
+      ],
+      "rules_ok": true,
+      "warnings": [
+        "Bo qua nguong ghi de pef_do_pct=30: ngoai khoang cho phep [40, 70]"
+      ],
+      "note": "Override 30 outside allowed [40,70] -> ignored, default 60 applies: 50% < 60 -> DO."
+    },
+    {
+      "id": "DO15",
+      "category": "DO",
+      "expected": "DO",
+      "got": "DO",
+      "level_ok": true,
+      "expected_rules": [
+        "R02_tim_moi"
+      ],
+      "got_rules": [
+        "R02_tim_moi"
+      ],
+      "rules_ok": true,
+      "warnings": [],
+      "note": "Worst-case: red flag fires although PEF/SpO2 missing."
+    },
+    {
+      "id": "VG01",
+      "category": "VANG",
+      "expected": "VANG",
+      "got": "VANG",
+      "level_ok": true,
+      "expected_rules": [
+        "R10_pef_vang"
+      ],
+      "got_rules": [
+        "R10_pef_vang"
+      ],
+      "rules_ok": true,
+      "warnings": [],
+      "note": "280/400=70%: >=60 and <80 -> VANG (R10)."
+    },
+    {
+      "id": "VG02",
+      "category": "VANG",
+      "expected": "VANG",
+      "got": "VANG",
+      "level_ok": true,
+      "expected_rules": [
+        "R11_spo2_vang"
+      ],
+      "got_rules": [
+        "R11_spo2_vang"
+      ],
+      "rules_ok": true,
+      "warnings": [],
+      "note": "SpO2 92: >=90 and <95 -> R11; PEF 95% fine."
+    },
+    {
+      "id": "VG03",
+      "category": "VANG",
+      "expected": "VANG",
+      "got": "VANG",
+      "level_ok": true,
+      "expected_rules": [
+        "R12_trieu_chung_hen"
+      ],
+      "got_rules": [
+        "R12_trieu_chung_hen"
+      ],
+      "rules_ok": true,
+      "warnings": [],
+      "note": "R12: cough -> VANG."
+    },
+    {
+      "id": "VG04",
+      "category": "VANG",
+      "expected": "VANG",
+      "got": "VANG",
+      "level_ok": true,
+      "expected_rules": [
+        "R12_trieu_chung_hen"
+      ],
+      "got_rules": [
+        "R12_trieu_chung_hen"
+      ],
+      "rules_ok": true,
+      "warnings": [],
+      "note": "R12: wheeze -> VANG (no history)."
+    },
+    {
+      "id": "VG05",
+      "category": "VANG",
+      "expected": "VANG",
+      "got": "VANG",
+      "level_ok": true,
+      "expected_rules": [
+        "R12_trieu_chung_hen"
+      ],
+      "got_rules": [
+        "R12_trieu_chung_hen"
+      ],
+      "rules_ok": true,
+      "warnings": [],
+      "note": "R12: chest tightness -> VANG."
+    },
+    {
+      "id": "VG06",
+      "category": "VANG",
+      "expected": "VANG",
+      "got": "VANG",
+      "level_ok": true,
+      "expected_rules": [
+        "R12_trieu_chung_hen"
+      ],
+      "got_rules": [
+        "R12_trieu_chung_hen"
+      ],
+      "rules_ok": true,
+      "warnings": [],
+      "note": "R12: breathless on exertion -> VANG (not red; red is khi_nghi)."
+    },
+    {
+      "id": "VG07",
+      "category": "VANG",
+      "expected": "VANG",
+      "got": "VANG",
+      "level_ok": true,
+      "expected_rules": [
+        "R13_trieu_chung_dem_sang"
+      ],
+      "got_rules": [
+        "R13_trieu_chung_dem_sang"
+      ],
+      "rules_ok": true,
+      "warnings": [],
+      "note": "R13: night waking -> VANG."
+    },
+    {
+      "id": "VG08",
+      "category": "VANG",
+      "expected": "VANG",
+      "got": "VANG",
+      "level_ok": true,
+      "expected_rules": [
+        "R13_trieu_chung_dem_sang"
+      ],
+      "got_rules": [
+        "R13_trieu_chung_dem_sang"
+      ],
+      "rules_ok": true,
+      "warnings": [],
+      "note": "R13: morning symptoms -> VANG."
+    },
+    {
+      "id": "VG09",
+      "category": "VANG",
+      "expected": "VANG",
+      "got": "VANG",
+      "level_ok": true,
+      "expected_rules": [
+        "R14_han_che_hoat_dong"
+      ],
+      "got_rules": [
+        "R14_han_che_hoat_dong"
+      ],
+      "rules_ok": true,
+      "warnings": [],
+      "note": "R14: partially limited activity -> VANG."
+    },
+    {
+      "id": "VG10",
+      "category": "VANG",
+      "expected": "VANG",
+      "got": "VANG",
+      "level_ok": true,
+      "expected_rules": [
+        "R16_kiem_soat_kem_7n"
+      ],
+      "got_rules": [
+        "R16_kiem_soat_kem_7n"
+      ],
+      "rules_ok": true,
+      "warnings": [],
+      "note": "R16: 3 symptom days > 2 -> VANG."
+    },
+    {
+      "id": "VG11",
+      "category": "VANG",
+      "expected": "VANG",
+      "got": "VANG",
+      "level_ok": true,
+      "expected_rules": [
+        "R10_pef_vang"
+      ],
+      "got_rules": [
+        "R10_pef_vang"
+      ],
+      "rules_ok": true,
+      "warnings": [],
+      "note": "Custom red 50%: 220/400=55% >=50 and <80 -> VANG (default 60 would give DO)."
+    },
+    {
+      "id": "VG12",
+      "category": "VANG",
+      "expected": "VANG",
+      "got": "VANG",
+      "level_ok": true,
+      "expected_rules": [
+        "R12_trieu_chung_hen"
+      ],
+      "got_rules": [
+        "R12_trieu_chung_hen"
+      ],
+      "rules_ok": true,
+      "warnings": [],
+      "note": "VANG only 10h ago (<24h) -> R09 not triggered; wheeze -> VANG."
+    },
+    {
+      "id": "VG13",
+      "category": "VANG",
+      "expected": "VANG",
+      "got": "VANG",
+      "level_ok": true,
+      "expected_rules": [
+        "R12_trieu_chung_hen"
+      ],
+      "got_rules": [
+        "R12_trieu_chung_hen"
+      ],
+      "rules_ok": true,
+      "warnings": [],
+      "note": "No PEF device does not block rule R12: wheeze -> VANG."
+    },
+    {
+      "id": "VG14",
+      "category": "VANG",
+      "expected": "VANG",
+      "got": "VANG",
+      "level_ok": true,
+      "expected_rules": [
+        "R10_pef_vang"
+      ],
+      "got_rules": [
+        "R10_pef_vang"
+      ],
+      "rules_ok": true,
+      "warnings": [],
+      "note": "Custom yellow cutoff 90% (allowed 70-90): 340/400=85% <90 and >=60 -> VANG (default would be XANH)."
+    },
+    {
+      "id": "XG01",
+      "category": "XANH",
+      "expected": "XANH",
+      "got": "XANH",
+      "level_ok": true,
+      "expected_rules": [],
+      "got_rules": [],
+      "rules_ok": true,
+      "warnings": [],
+      "note": "100% PEF, symptoms normal, no rule matches -> default XANH."
+    },
+    {
+      "id": "XG02",
+      "category": "XANH",
+      "expected": "XANH",
+      "got": "XANH",
+      "level_ok": true,
+      "expected_rules": [],
+      "got_rules": [],
+      "rules_ok": true,
+      "warnings": [],
+      "note": "340/400=85% >= 80 -> XANH."
+    },
+    {
+      "id": "XG03",
+      "category": "XANH",
+      "expected": "XANH",
+      "got": "XANH",
+      "level_ok": true,
+      "expected_rules": [],
+      "got_rules": [],
+      "rules_ok": true,
+      "warnings": [],
+      "note": "Full symptom set answered normal; PEF not measured -> second group complete -> XANH."
+    },
+    {
+      "id": "XG04",
+      "category": "XANH",
+      "expected": "XANH",
+      "got": "XANH",
+      "level_ok": true,
+      "expected_rules": [],
+      "got_rules": [],
+      "rules_ok": true,
+      "warnings": [],
+      "note": "SpO2 98 >= 95, PEF 90% -> XANH."
+    },
+    {
+      "id": "XG05",
+      "category": "XANH",
+      "expected": "XANH",
+      "got": "XANH",
+      "level_ok": true,
+      "expected_rules": [],
+      "got_rules": [],
+      "rules_ok": true,
+      "warnings": [],
+      "note": "so_nhat_cat_con has no threshold rule (YAML line 107-108) -> XANH."
+    },
+    {
+      "id": "XG06",
+      "category": "XANH",
+      "expected": "XANH",
+      "got": "XANH",
+      "level_ok": true,
+      "expected_rules": [],
+      "got_rules": [],
+      "rules_ok": true,
+      "warnings": [],
+      "note": "R16 needs > 2; 2 does not match -> XANH."
+    },
+    {
+      "id": "XG07",
+      "category": "XANH",
+      "expected": "XANH",
+      "got": "XANH",
+      "level_ok": true,
+      "expected_rules": [],
+      "got_rules": [],
+      "rules_ok": true,
+      "warnings": [],
+      "note": "Custom yellow 70%: 300/400=75% >= 70 -> XANH (default would be VANG)."
+    },
+    {
+      "id": "XG08",
+      "category": "XANH",
+      "expected": "XANH",
+      "got": "XANH",
+      "level_ok": true,
+      "expected_rules": [],
+      "got_rules": [],
+      "rules_ok": true,
+      "warnings": [],
+      "note": "No symptom answers but PEF with baseline present = complete group [pef_pct]; 95% -> XANH."
+    },
+    {
+      "id": "XG09",
+      "category": "XANH",
+      "expected": "XANH",
+      "got": "XANH",
+      "level_ok": true,
+      "expected_rules": [],
+      "got_rules": [],
+      "rules_ok": true,
+      "warnings": [],
+      "note": "VANG 30h ago but XANH 5h ago -> no prolonged yellow; all normal -> XANH."
+    },
+    {
+      "id": "XG10",
+      "category": "XANH",
+      "expected": "XANH",
+      "got": "XANH",
+      "level_ok": true,
+      "expected_rules": [],
+      "got_rules": [],
+      "rules_ok": true,
+      "warnings": [],
+      "note": "Custom spo2_vang 92 (allowed 92-96): 93 not < 92 -> XANH (default would be VANG)."
+    },
+    {
+      "id": "XG11",
+      "category": "XANH",
+      "expected": "XANH",
+      "got": "XANH",
+      "level_ok": true,
+      "expected_rules": [],
+      "got_rules": [],
+      "rules_ok": true,
+      "warnings": [],
+      "note": "Prolonged-yellow history but now no VANG rule matches -> R09 needs a current VANG match -> XANH."
+    },
+    {
+      "id": "BD01",
+      "category": "BOUNDARY",
+      "expected": "VANG",
+      "got": "VANG",
+      "level_ok": true,
+      "expected_rules": [
+        "R10_pef_vang"
+      ],
+      "got_rules": [
+        "R10_pef_vang"
+      ],
+      "rules_ok": true,
+      "warnings": [],
+      "note": "Exactly 60%: red is lt 60 so 60 is not red; >=60 -> VANG (inclusive lower bound of yellow)."
+    },
+    {
+      "id": "BD02",
+      "category": "BOUNDARY",
+      "expected": "XANH",
+      "got": "XANH",
+      "level_ok": true,
+      "expected_rules": [],
+      "got_rules": [],
+      "rules_ok": true,
+      "warnings": [],
+      "note": "Exactly 80%: yellow is lt 80 so 80 is XANH (YAML line 69: 'Mốc đúng 80% thuộc vùng XANH')."
+    },
+    {
+      "id": "BD03",
+      "category": "BOUNDARY",
+      "expected": "VANG",
+      "got": "VANG",
+      "level_ok": true,
+      "expected_rules": [
+        "R11_spo2_vang"
+      ],
+      "got_rules": [
+        "R11_spo2_vang"
+      ],
+      "rules_ok": true,
+      "warnings": [],
+      "note": "SpO2 exactly 90: red is lt 90 so not red; >=90 and <95 -> VANG."
+    },
+    {
+      "id": "BD04",
+      "category": "BOUNDARY",
+      "expected": "XANH",
+      "got": "XANH",
+      "level_ok": true,
+      "expected_rules": [],
+      "got_rules": [],
+      "rules_ok": true,
+      "warnings": [],
+      "note": "SpO2 exactly 95: yellow is lt 95 -> XANH (YAML line 73)."
+    },
+    {
+      "id": "BD05",
+      "category": "BOUNDARY",
+      "expected": "DO",
+      "got": "DO",
+      "level_ok": true,
+      "expected_rules": [
+        "R04_spo2_duoi_nguong_do"
+      ],
+      "got_rules": [
+        "R04_spo2_duoi_nguong_do"
+      ],
+      "rules_ok": true,
+      "warnings": [],
+      "note": "SpO2 89 < 90 -> DO."
+    },
+    {
+      "id": "BD06",
+      "category": "BOUNDARY",
+      "expected": "DO",
+      "got": "DO",
+      "level_ok": true,
+      "expected_rules": [
+        "R05_pef_duoi_nguong_do"
+      ],
+      "got_rules": [
+        "R05_pef_duoi_nguong_do"
+      ],
+      "rules_ok": true,
+      "warnings": [],
+      "note": "239/400=59.75% < 60 -> DO."
+    },
+    {
+      "id": "BD07",
+      "category": "BOUNDARY",
+      "expected": "VANG",
+      "got": "VANG",
+      "level_ok": true,
+      "expected_rules": [
+        "R10_pef_vang"
+      ],
+      "got_rules": [
+        "R10_pef_vang"
+      ],
+      "rules_ok": true,
+      "warnings": [],
+      "note": "Custom red 50%: exactly 50% is not < 50 -> VANG."
+    },
+    {
+      "id": "BD08",
+      "category": "BOUNDARY",
+      "expected": "VANG",
+      "got": "VANG",
+      "level_ok": true,
+      "expected_rules": [
+        "R11_spo2_vang"
+      ],
+      "got_rules": [
+        "R11_spo2_vang"
+      ],
+      "rules_ok": true,
+      "warnings": [],
+      "note": "Custom spo2_do 92: SpO2 92 not < 92 -> not red; <95 -> VANG."
+    },
+    {
+      "id": "BD09",
+      "category": "BOUNDARY",
+      "expected": "VANG",
+      "got": "VANG",
+      "level_ok": true,
+      "expected_rules": [
+        "R10_pef_vang"
+      ],
+      "got_rules": [
+        "R10_pef_vang"
+      ],
+      "rules_ok": true,
+      "warnings": [],
+      "note": "319/400=79.75% < 80 -> VANG."
+    },
+    {
+      "id": "MS01",
+      "category": "MISSING",
+      "expected": "CHUA_DU_DU_LIEU",
+      "got": "CHUA_DU_DU_LIEU",
+      "level_ok": true,
+      "expected_rules": [],
+      "got_rules": [],
+      "rules_ok": true,
+      "warnings": [],
+      "note": "Empty du_lieu: no rule, no complete group -> insufficient data, not XANH."
+    },
+    {
+      "id": "MS02",
+      "category": "MISSING",
+      "expected": "CHUA_DU_DU_LIEU",
+      "got": "CHUA_DU_DU_LIEU",
+      "level_ok": true,
+      "expected_rules": [],
+      "got_rules": [],
+      "rules_ok": true,
+      "warnings": [],
+      "note": "All fields missing (chua_do/chua_tra_loi) -> insufficient (YAML line 13)."
+    },
+    {
+      "id": "MS03",
+      "category": "MISSING",
+      "expected": "CHUA_DU_DU_LIEU",
+      "got": "CHUA_DU_DU_LIEU",
+      "level_ok": true,
+      "expected_rules": [],
+      "got_rules": [],
+      "rules_ok": true,
+      "warnings": [],
+      "note": "PEF given but plan has no chi_so_nen -> pef_pct not computable (YAML line 124) -> insufficient, not DO."
+    },
+    {
+      "id": "MS04",
+      "category": "MISSING",
+      "expected": "CHUA_DU_DU_LIEU",
+      "got": "CHUA_DU_DU_LIEU",
+      "level_ok": true,
+      "expected_rules": [],
+      "got_rules": [],
+      "rules_ok": true,
+      "warnings": [],
+      "note": "Only SpO2 normal: SpO2 is in neither complete group -> insufficient."
+    },
+    {
+      "id": "MS05",
+      "category": "MISSING",
+      "expected": "CHUA_DU_DU_LIEU",
+      "got": "CHUA_DU_DU_LIEU",
+      "level_ok": true,
+      "expected_rules": [],
+      "got_rules": [],
+      "rules_ok": true,
+      "warnings": [],
+      "note": "Symptom group incomplete (hoat_dong unanswered), no PEF -> insufficient."
+    },
+    {
+      "id": "MS06",
+      "category": "MISSING",
+      "expected": "XANH",
+      "got": "XANH",
+      "level_ok": true,
+      "expected_rules": [],
+      "got_rules": [],
+      "rules_ok": true,
+      "warnings": [],
+      "note": "No device is not PEF=0 (would be DO); symptom group full and normal -> XANH."
+    },
+    {
+      "id": "MS07",
+      "category": "MISSING",
+      "expected": "CHUA_DU_DU_LIEU",
+      "got": "CHUA_DU_DU_LIEU",
+      "level_ok": true,
+      "expected_rules": [],
+      "got_rules": [],
+      "rules_ok": true,
+      "warnings": [],
+      "note": "gia_tri 0 with trang_thai chua_do must be ignored (not 0%) -> insufficient, not DO."
+    },
+    {
+      "id": "MS08",
+      "category": "MISSING",
+      "expected": "XANH",
+      "got": "XANH",
+      "level_ok": true,
+      "expected_rules": [],
+      "got_rules": [],
+      "rules_ok": true,
+      "warnings": [],
+      "note": "SpO2 flagged khong_co_thiet_bi with stray 0 is ignored; normal symptoms -> XANH, not DO."
+    }
+  ]
+}
