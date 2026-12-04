@@ -87,3 +87,62 @@ Ghi vào cuối file này:
 - Những chỗ chưa làm hoặc còn phân vân.
 
 Ghi chú: `src/components/Patient/HopiCompanionCard.jsx` hiện không được import ở đâu; có thể xóa.
+
+---
+
+### Kết quả bàn giao (nhánh `ui-refactor`, tới commit code `aa5817b`)
+
+#### 1. Ảnh chụp trước / sau (`docs/design-handoff/screenshots/`) & ảnh smoke live
+- Cổng Đăng nhập (`login`): `ag-ui-login-1440-before.png` -> `ag-ui-login-1440.png`, `ag-ui-login-390-before.png` -> `ag-ui-login-390.png`
+- Cổng Bệnh nhân (`patient`): `ag-ui-patient-1440-before.png` -> `ag-ui-patient-1440.png`, `ag-ui-patient-390-before.png` -> `ag-ui-patient-390.png`
+- Cổng Điều dưỡng (`nurse`): `ag-ui-nurse-1440-before.png` -> `ag-ui-nurse-1440.png`, `ag-ui-nurse-390-before.png` -> `ag-ui-nurse-390.png`, `ag-ui-nurse-banner-1440-before.png` -> `ag-ui-nurse-banner-1440.png`, `ag-ui-nurse-modal-1440-before.png` -> `ag-ui-nurse-modal-1440.png`
+- Cổng Bác sĩ (`doctor`): `ag-ui-doctor-1440-before.png` -> `ag-ui-doctor-1440.png`, `ag-ui-doctor-episodes-1440-before.png` -> `ag-ui-doctor-episodes-1440.png`, `ag-ui-doctor-cases-1440-before.png` -> `ag-ui-doctor-cases-1440.png`, `ag-ui-doctor-390-before.png` -> `ag-ui-doctor-390.png`
+- Cổng Quản trị viên (`admin`): `ag-ui-admin-1440-before.png` -> `ag-ui-admin-1440.png`, `ag-ui-admin-390-before.png` -> `ag-ui-admin-390.png`
+- Ảnh live `smoke-live` tại `frontend/test-results/smoke/` và `frontend/test-results/demo-nurse-after.png`.
+
+#### 2. Danh sách file đã thay đổi & selector test
+- **Thêm mới:**
+  - `frontend/src/styles/tokens.css`
+  - `frontend/src/components/Nurse/nurse.css`
+- **Đã xóa:**
+  - `frontend/src/components/Patient/HopiCompanionCard.jsx`
+- **Đã sửa:**
+  - `frontend/src/index.css`
+  - `frontend/src/App.jsx`
+  - `frontend/src/styles/p052.css`
+  - `frontend/src/styles/patient-wellness.css`
+  - `frontend/src/components/Header.jsx`
+  - `frontend/src/components/Auth/AuthRoot.jsx`
+  - `frontend/src/components/Auth/auth.css`
+  - `frontend/src/components/Auth/AdminPanel.jsx`
+  - `frontend/src/components/Nurse/NurseCommandCenter.jsx`
+  - `frontend/src/components/Nurse/LiveAlertBanner.jsx`
+  - `frontend/src/components/Nurse/TicketResolveModal.jsx`
+  - `frontend/src/components/Doctor/DoctorPortal.jsx`
+  - `frontend/src/components/Doctor/doctor.css`
+  - `frontend/src/components/Patient/PatientDashboard.jsx`
+  - `frontend/src/components/Patient/PatientWellnessSidebar.jsx`
+  - `frontend/src/components/ChatWidget/FloatingChatWidget.jsx`
+  - `frontend/src/components/ChatWidget/PdfViewerModal.jsx`
+- **Commits trên `ui-refactor` (từ `59f14fc`):**
+  - `4a64e05` `style(frontend): add clinical design tokens and unify auth, header, and admin portal`
+  - `3bed7ca` `style(frontend): redesign nurse command center with 3-zone clinical layout`
+  - `6f3b5be` `style(frontend): redesign doctor portal with grouped discharge form and status badges`
+  - `87cf862` `style(frontend): unify chat widget, clean patient shell and unused imports`
+  - `26c340c` `style(frontend): polish doctor step card headers and reset scroll on login`
+  - `aa5817b` `style(frontend): prevent doctor step badge shrink on narrow viewports`
+- **Selector test & snapshots:**
+  - Không sửa bất kỳ selector, `aria-label`, `<label>`, tiêu đề hay chữ nút nào trong `frontend/tests/ui/*.spec.js`.
+  - Cập nhật snapshot đăng nhập trong `frontend/tests/ui/shell.spec.js-snapshots/login-390-linux.png` và `frontend/tests/ui/shell.spec.js-snapshots/login-1440-linux.png` (`npx playwright test shell --update-snapshots`) để khớp giao diện Auth mới sau khi chuẩn hóa token & font nội bộ.
+
+#### 3. Kết quả kiểm tra mục 5 (sau commit cuối `aa5817b`)
+- `npm run build`: thành công trong `434ms` (`dist/assets/index-qUj7V8_Y.css 130.76 kB`, `dist/assets/index-CZE-FpxR.js 455.20 kB`).
+- `npx playwright test`: `26 passed (16.6s), 7 skipped` (`discharge-live` 1 skipped, `smoke-live` 4 skipped, `demo-live` 1 skipped, cùng 1 test mobile đánh dấu `test.skip` sẵn có tại `patient-wellness.spec.js:290`).
+- `VITE_API_URL=http://127.0.0.1:8766/api/v1 E2E_LIVE=1 npx playwright test discharge-live`: `1 passed (5.9s)`.
+- `SMOKE_LIVE=1 BASE=http://127.0.0.1:5174 npx playwright test smoke-live`: `4 passed (3.3s)` (`Quản trị viên: 0 vấn đề`, `Điều dưỡng: 0 vấn đề`, `Bác sĩ: 0 vấn đề`, `Bệnh nhân: 0 vấn đề`).
+- `VITE_API_URL=http://127.0.0.1:8766/api/v1 E2E_LIVE=1 npx playwright test demo-live`: `1 passed (40.8s)` (chạy một lần cuối trên `aftercare_rebuild_test`).
+
+#### 4. Những chỗ chưa làm / ghi chú mở
+- Các component cũ không còn import trong `App.jsx` (`ActionZoneBanner.jsx`, `DailyCheckInForm.jsx`, `PatientSummaryCard.jsx`, `CareCalendar.jsx`, `CarePlanChecklist.jsx`, `App.css`) được giữ nguyên trên đĩa ngoài phạm vi xóa `HopiCompanionCard.jsx` để tránh ảnh hưởng tham chiếu ngoài dự kiến.
+- Thư mục `docs/design-handoff/screenshots/` và `frontend/tests/ui/shell.spec.js-snapshots/` vẫn ở trạng thái chưa stage/untracked như trước khi tách nhánh `ui-refactor` (nếu muốn lưu snapshot vào git thì cần `git add` riêng).
+- Không chạy `git push`.
