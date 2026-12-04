@@ -1885,6 +1885,9 @@ body {
   border-radius: 16px;
   width: 100%;
   max-width: 600px;
+  max-height: calc(100vh - 32px);
+  display: flex;
+  flex-direction: column;
   box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 10px 10px -5px rgba(0, 0, 0, 0.1);
   overflow: hidden;
   animation: fadeInModal 0.2s ease-out;
@@ -1930,6 +1933,8 @@ body {
 
 .modal-body-escalation {
   padding: 20px 24px;
+  overflow-y: auto;
+  min-height: 0;
 }
 
 .clinical-alert-summary {

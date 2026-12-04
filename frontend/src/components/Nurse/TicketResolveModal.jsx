@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { X, CheckCircle, ShieldAlert, Phone, UserCheck, FileText } from 'lucide-react';
 
-export default function TicketResolveModal({ ticket, onClose, onResolve }) {
+export default function TicketResolveModal({ ticket, onClose, onResolve, onEscalate }) {
   const [nurseName, setNurseName] = useState('ĐD. Nguyễn Thu Hà (Kíp trực Hô Hấp)');
   const [actionCategory, setActionCategory] = useState('Đã gọi điện thoại trực tiếp cho bệnh nhân');
   const [notes, setNotes] = useState('');
@@ -31,6 +31,24 @@ export default function TicketResolveModal({ ticket, onClose, onResolve }) {
       onClose();
     } catch (err) {
       setErrorMessage('Lỗi giải quyết vé: ' + err.message);
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  // Cần quyết định chuyên môn (đổi thuốc, đổi kế hoạch...): chuyển bác sĩ phụ trách, hồ sơ chưa đóng.
+  const handleEscalate = async () => {
+    setErrorMessage('');
+    if (!notes.trim()) {
+      setErrorMessage('Ghi rõ tình trạng và điều cần bác sĩ quyết định trước khi chuyển.');
+      return;
+    }
+    setSubmitting(true);
+    try {
+      await onEscalate(ticket.id, `[${actionCategory}] ${notes.trim()}`);
+      onClose();
+    } catch (err) {
+      setErrorMessage('Lỗi chuyển bác sĩ: ' + err.message);
     } finally {
       setSubmitting(false);
     }
@@ -141,6 +159,11 @@ export default function TicketResolveModal({ ticket, onClose, onResolve }) {
             <button type="button" className="btn-cancel-esc" onClick={onClose} disabled={submitting}>
               Đóng
             </button>
+            {onEscalate && !ticket.doctor_decision && (
+              <button type="button" className="btn-cancel-esc" onClick={handleEscalate} disabled={submitting}>
+                Chuyển bác sĩ quyết định
+              </button>
+            )}
             <button type="submit" className="btn-submit-resolve" disabled={submitting}>
               <CheckCircle size={16} style={{ marginRight: 6, verticalAlign: 'middle' }} />
               {submitting ? 'Đang lưu biên bản...' : 'Ký Biên Bản & Hoàn Tất Xử Lý'}

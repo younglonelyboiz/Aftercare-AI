@@ -22,7 +22,7 @@ async function demoLogin(page, role, who) {
   await page.goto('/');
   await page.getByRole('button', { name: role, exact: true }).click();
   await page.getByRole('button', { name: who }).first().click();
-  await expect(page.getByLabel('Mật khẩu')).toBeHidden({ timeout: 15000 });
+  await expect(page.getByLabel('Mật khẩu', { exact: true })).toBeHidden({ timeout: 15000 });
   await page.waitForLoadState('networkidle');
 }
 

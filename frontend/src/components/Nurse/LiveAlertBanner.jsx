@@ -25,8 +25,10 @@ export default function LiveAlertBanner({
   const p1Ticket = !p0Ticket ? tickets.find(t => t.priority === 'P1_HIGH' && t.status === 'OPEN') : null;
   // Chưa có ca mới chờ nhận thì hiện ca mình đang xử lý để còn ký biên bản đóng ca.
   const currentTicket = p0Ticket || p1Ticket || tickets.find(t => t.status === 'OPEN')
-    || tickets.find(t => t.status === 'ACKNOWLEDGED');
+    || tickets.find(t => t.status === 'ACKNOWLEDGED')
+    || tickets.find(t => t.status === 'WAITING_DOCTOR');
   const isOpen = currentTicket?.status === 'OPEN';
+  const isWaiting = currentTicket?.status === 'WAITING_DOCTOR';
 
   useEffect(() => {
     if (!currentTicket) {
@@ -73,7 +75,7 @@ export default function LiveAlertBanner({
         </div>
         <div>
           <div className="banner-headline">
-            <strong>{!isOpen ? 'Đang xử lý:' : isP0 ? '🚨 BÁO ĐỘNG ĐỎ CẤP CỨU P0:' : '⚠️ CẢNH BÁO LEO THANG P1:'}</strong>{' '}
+            <strong>{isWaiting ? 'Chờ bác sĩ quyết định:' : !isOpen ? 'Đang xử lý:' : isP0 ? '🚨 BÁO ĐỘNG ĐỎ CẤP CỨU P0:' : '⚠️ CẢNH BÁO LEO THANG P1:'}</strong>{' '}
             <span>{currentTicket.patient_name || currentTicket.patient_id}</span>
             {isChatbotSource && (
               <span
@@ -121,14 +123,14 @@ export default function LiveAlertBanner({
           Tiếp Nhận Ca
         </button>}
 
-        <button
+        {!isWaiting && <button
           className="btn-banner-resolve"
           onClick={() => onOpenResolve(currentTicket)}
           title="Xử lý & Nhập biên bản can thiệp"
         >
           <FileEdit size={15} style={{ marginRight: 6, verticalAlign: 'middle' }} />
           Xử Lý & Ký Biên Bản
-        </button>
+        </button>}
       </div>
     </div>
   );

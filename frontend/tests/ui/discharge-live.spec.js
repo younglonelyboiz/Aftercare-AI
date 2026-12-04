@@ -1,5 +1,5 @@
 // E2E thật (không mock API): bác sĩ xuất viện -> bệnh nhân đăng nhập bằng mật khẩu tạm -> check-in vùng đỏ
-// -> điều dưỡng thấy bệnh nhân. Cần backend chạy trên DB test; chỉ chạy khi E2E_LIVE=1.
+// -> điều dưỡng nhận ca, chuyển bác sĩ -> bác sĩ quyết định -> điều dưỡng ký đóng -> bác sĩ gia hạn rồi kết thúc đợt. Cần backend chạy trên DB test; chỉ chạy khi E2E_LIVE=1.
 //   cd backend && REBUILD_POSTGRES_DB=aftercare_rebuild_test CORS_ORIGINS=http://127.0.0.1:5174 uvicorn src.main:app --port 8766
 //   cd frontend && VITE_API_URL=http://127.0.0.1:8766/api/v1 E2E_LIVE=1 npx playwright test discharge-live
 import { test, expect } from '@playwright/test';
@@ -61,7 +61,56 @@ test('xuất viện end-to-end', async ({ page, browser }) => {
   await n.getByRole('button', { name: /Hà/ }).first().click();
   await expect(n.getByLabel('Mật khẩu')).toBeHidden({ timeout: 15000 });
   const cases = await (await n.request.get(`${api}/cases`)).json();
-  expect(cases.some(c => c.ma_dot === me.ma_dot && c.uu_tien === 'KHAN')).toBeTruthy();
+  const mine = cases.find(c => c.ma_dot === me.ma_dot && c.uu_tien === 'KHAN');
+  expect(mine).toBeTruthy();
   await expect(n.getByText(name).first()).toBeVisible({ timeout: 15000 });
+
+  // DB test còn hồ sơ của các lần chạy trước: hủy để banner chỉ còn hồ sơ của bệnh nhân này.
+  for (const c of cases.filter(c => c.id !== mine.id && ['CHO_NHAN', 'DANG_XU_LY'].includes(c.trang_thai))) {
+    await n.request.post(`${api}/cases/${c.id}/cancel`, { data: { ly_do: 'dọn dữ liệu E2E' } });
+  }
+  await n.reload();
+  const banner = n.locator('.live-escalation-banner');
+  await expect(banner).toContainText(name, { timeout: 15000 });
+
+  // 5. Điều dưỡng nhận ca rồi chuyển bác sĩ quyết định
+  await n.getByRole('button', { name: /Tiếp Nhận Ca/ }).click();
+  await expect(banner).toContainText('Đang xử lý:');
+  await n.getByRole('button', { name: /Xử Lý & Ký Biên Bản/ }).click();
+  await n.locator('textarea.textarea-esc').fill('PEF 45% dù đã xịt cắt cơn 2 lần, cần bác sĩ quyết định có tăng thuốc dự phòng không.');
+  await n.getByRole('button', { name: 'Chuyển bác sĩ quyết định' }).click();
+  await expect(banner).toContainText('Chờ bác sĩ quyết định:');
+
+  // 6. Bác sĩ thấy hồ sơ (kèm tên bệnh nhân) và gửi quyết định
+  await page.getByRole('tab', { name: 'Hồ sơ chờ quyết định' }).click();
+  const row = page.locator('article', { hasText: name });
+  await expect(row).toContainText('tăng thuốc dự phòng');
+  await row.getByLabel('Quyết định').fill('Tăng Symbicort lên 2 nhát x 3 lần/ngày trong 3 ngày, tái khám nếu không cải thiện.');
+  await row.getByRole('button', { name: 'Gửi quyết định' }).click();
+  await expect(page.getByText('Đã gửi quyết định cho điều dưỡng.')).toBeVisible();
+
+  // 7. Điều dưỡng thấy quyết định và ký đóng hồ sơ
+  await n.reload();
+  await expect(banner).toContainText('Bác sĩ quyết định: Tăng Symbicort', { timeout: 15000 });
+  await n.getByRole('button', { name: /Xử Lý & Ký Biên Bản/ }).click();
+  await expect(n.getByRole('button', { name: 'Chuyển bác sĩ quyết định' })).toHaveCount(0);
+  await n.locator('textarea.textarea-esc').fill('Đã gọi bệnh nhân, hướng dẫn tăng liều theo chỉ định bác sĩ.');
+  await n.getByRole('button', { name: /Ký Biên Bản & Hoàn Tất/ }).click();
+  await expect(banner).toHaveCount(0, { timeout: 15000 });
   await nctx.close();
+
+  // 8. Bác sĩ gia hạn rồi kết thúc đợt theo dõi (UC-EP-01)
+  await page.getByRole('tab', { name: 'Bệnh nhân tôi phụ trách' }).click();
+  const ep = page.getByRole('row', { name: new RegExp(name) });
+  await ep.getByRole('button', { name: 'Gia hạn' }).click();
+  const until = new Date(Date.now() + 60 * 86400000).toISOString().slice(0, 10);
+  await ep.getByLabel('Đến ngày').fill(until);
+  await ep.getByLabel('Lý do').fill('PEF chưa ổn định');
+  await ep.getByRole('button', { name: 'Xác nhận gia hạn' }).click();
+  await expect(page.getByText('Đã gia hạn đợt theo dõi.')).toBeVisible();
+  await expect(ep).toContainText(new Date(until).toLocaleDateString('vi-VN'));
+  await ep.getByRole('button', { name: 'Kết thúc đợt' }).click();
+  await ep.getByLabel('Lý do').fill('Ổn định sau tái khám');
+  await ep.getByRole('button', { name: 'Xác nhận kết thúc' }).click();
+  await expect(ep).toContainText('Đã kết thúc');
 });

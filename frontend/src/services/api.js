@@ -56,10 +56,11 @@ const ageOf = dob => {
 // PHIÊN ĐĂNG NHẬP (cache trong bộ nhớ để các hàm khác biết vai trò / đợt theo dõi)
 // -------------------------------------------------------------
 const ROLE_MAP = { benh_nhan: 'patient', dieu_duong: 'nurse', bac_si: 'doctor', quan_tri_vien: 'admin' };
-const session = { rawRole: null, patientId: null, maDot: null };
+const session = { rawRole: null, userId: null, patientId: null, maDot: null };
 
 const mapUser = u => {
   session.rawRole = u.vai_tro;
+  session.userId = u.ma || null;
   session.patientId = u.patient_id || null;
   session.maDot = u.ma_dot || null;
   if (session.patientId && session.maDot) { episodeByPatient.set(session.patientId, session.maDot); }
@@ -100,7 +101,7 @@ export const login = (username, password) =>
 export const demoLogin = userId => post('/auth/demo-login', { ma: userId }).then(d => mapUser(d.user));
 
 export const logout = () => apiClient.post('/auth/logout').finally(() => {
-  session.rawRole = null; session.patientId = null; session.maDot = null;
+  session.rawRole = null; session.userId = null; session.patientId = null; session.maDot = null;
   episodeByPatient.clear(); ticketFirstSeen.clear();
 });
 
@@ -489,17 +490,23 @@ const mapCase = c => {
   if (!ticketFirstSeen.has(c.id)) ticketFirstSeen.set(c.id, new Date().toISOString());
   const pid = patientOfEpisode(c.ma_dot);
   const open = session.rawRole === 'bac_si' ? c.trang_thai === 'CHO_BAC_SI' : c.trang_thai === 'CHO_NHAN';
+  // Với điều dưỡng: CHO_BAC_SI = đã chuyển, đang chờ bác sĩ (không ký đóng được cho tới khi bác sĩ quyết định).
+  const waiting = session.rawRole !== 'bac_si' && c.trang_thai === 'CHO_BAC_SI';
+  // Hồ sơ do điều dưỡng khác đang giữ: hiện trong danh sách nhưng không phải việc của mình.
+  const taken = session.rawRole === 'dieu_duong' && !open && c.nguoi_xu_ly_id && c.nguoi_xu_ly_id !== session.userId;
+  const reason = c.huong_dan_tiep_theo || LOAI_LABEL[c.loai_viec] || c.loai_viec;
   return {
     id: c.id,
     ma_dot: c.ma_dot,
     patient_id: pid || c.ma_dot,
     patient_name: pid ? patientNames.get(pid) : undefined,
     priority: PRIORITY_MAP[c.uu_tien] || 'P2_MEDIUM',
-    status: open ? 'OPEN' : 'ACKNOWLEDGED',
+    status: open ? 'OPEN' : taken ? 'TAKEN' : waiting ? 'WAITING_DOCTOR' : 'ACKNOWLEDGED',
     case_status: c.trang_thai,
     alert_type: c.loai_viec,
     source_channel: 'CASE',
-    trigger_reason: c.huong_dan_tiep_theo || LOAI_LABEL[c.loai_viec] || c.loai_viec,
+    trigger_reason: c.quyet_dinh_bac_si ? `${reason} — Bác sĩ quyết định: ${c.quyet_dinh_bac_si}` : reason,
+    doctor_decision: c.quyet_dinh_bac_si || null,
     created_at: c.tao_luc || ticketFirstSeen.get(c.id),
   };
 };
@@ -523,6 +530,9 @@ export const resolveAlertTicket = async (ticketId, _resolvedBy, resolutionNotes)
   if (session.rawRole === 'bac_si') return post(`/cases/${ticketId}/decision`, { quyet_dinh: resolutionNotes });
   return post(`/cases/${ticketId}/close`, { ket_qua_dong: resolutionNotes });
 };
+
+// Điều dưỡng chuyển hồ sơ đang xử lý lên bác sĩ phụ trách (CHO_BAC_SI); ghi chú thành hướng dẫn cho bác sĩ.
+export const escalateAlertTicket = (ticketId, notes) => post(`/cases/${ticketId}/escalate`, { huong_dan_tiep_theo: notes });
 
 // TODO(backend): chưa có endpoint
 export const confirmPatientSafety20m = () => unsupported('Backend mới chưa có chức năng xác nhận an toàn sau 20 phút.');
@@ -556,6 +566,11 @@ export const dischargePatient = payload => post('/discharge', payload);
 
 export const getMyEpisodes = () => get('/my-episodes');
 
-export const getDoctorCases = async () => (await get('/cases')).filter(c => c.trang_thai === 'CHO_BAC_SI');
+export const getDoctorCases = async () => (await get('/cases')).filter(c => c.trang_thai === 'CHO_BAC_SI')
+  .map(c => ({ ...c, loai_label: LOAI_LABEL[c.loai_viec] || c.loai_viec }));
+
+// Vòng đời đợt (UC-EP-01): chỉ bác sĩ phụ trách; hết hạn dự kiến không tự đóng.
+export const extendEpisode = (maDot, ketThucDuKien, lyDo) => post(`/episodes/${maDot}/extend`, { ket_thuc_du_kien: ketThucDuKien, ly_do: lyDo });
+export const endEpisode = (maDot, lyDo) => post(`/episodes/${maDot}/end`, { ly_do: lyDo });
 
 export const decideCase = (id, quyetDinh) => post(`/cases/${id}/decision`, { quyet_dinh: quyetDinh });

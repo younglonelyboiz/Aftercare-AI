@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { LogOut } from 'lucide-react';
 import {
-  decideCase, dischargePatient, errorMessage, getDoctorCases, getMyEpisodes, getPatientRecords,
+  decideCase, dischargePatient, endEpisode, errorMessage, extendEpisode, getDoctorCases, getMyEpisodes, getPatientRecords,
 } from '../../services/api';
 import '../Auth/auth.css';
 import './doctor.css';
@@ -203,37 +203,102 @@ function DischargeForm({ onDone }) {
   );
 }
 
+function EpisodeActions({ ep, onChanged }) {
+  const [mode, setMode] = useState(null); // 'extend' | 'end'
+  const [date, setDate] = useState('');
+  const [reason, setReason] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  if (ep.trang_thai !== 'dang_theo_doi') return null;
+  const submit = async e => {
+    e.preventDefault();
+    setBusy(true);
+    setError('');
+    try {
+      if (mode === 'extend') await extendEpisode(ep.ma, date, reason);
+      else await endEpisode(ep.ma, reason);
+      setMode(null);
+      setReason('');
+      onChanged(mode === 'extend' ? 'Đã gia hạn đợt theo dõi.' : 'Đã kết thúc đợt theo dõi. Kết thúc theo dõi không có nghĩa là ngừng thuốc.');
+    } catch (err) {
+      setError(errorMessage(err));
+    } finally {
+      setBusy(false);
+    }
+  };
+  if (!mode) {
+    return (
+      <div className="doctor-row-actions">
+        <button type="button" onClick={() => setMode('extend')}>Gia hạn</button>
+        <button type="button" onClick={() => setMode('end')}>Kết thúc đợt</button>
+      </div>
+    );
+  }
+  return (
+    <form className="doctor-row-form" onSubmit={submit}>
+      {mode === 'extend' && (
+        <label>Đến ngày
+          <input type="date" required value={date} min={ep.ket_thuc_du_kien || undefined} onChange={e => setDate(e.target.value)} />
+        </label>
+      )}
+      <label>Lý do
+        <input required value={reason} onChange={e => setReason(e.target.value)}
+               placeholder={mode === 'extend' ? 'VD: PEF chưa ổn định' : 'VD: ổn định sau tái khám'} />
+      </label>
+      {mode === 'end' && <small>Hồ sơ còn mở sẽ được đóng và các nhắc nhở chưa gửi sẽ bị hủy.</small>}
+      {error && <p className="auth-error" role="alert">{error}</p>}
+      <div className="doctor-row-actions">
+        <button disabled={busy}>{busy ? 'Đang lưu…' : mode === 'extend' ? 'Xác nhận gia hạn' : 'Xác nhận kết thúc'}</button>
+        <button type="button" onClick={() => setMode(null)} disabled={busy}>Hủy</button>
+      </div>
+    </form>
+  );
+}
+
 function MyEpisodes({ reloadKey }) {
   const [rows, setRows] = useState(null);
   const [error, setError] = useState('');
-  useEffect(() => { getMyEpisodes().then(setRows).catch(err => setError(errorMessage(err))); }, [reloadKey]);
+  const [notice, setNotice] = useState('');
+  const load = () => getMyEpisodes().then(setRows).catch(err => setError(errorMessage(err)));
+  useEffect(() => { load(); }, [reloadKey]);
   if (error) return <p className="auth-error">{error}</p>;
   if (!rows) return <p>Đang tải…</p>;
   if (!rows.length) return <p>Chưa có bệnh nhân nào.</p>;
   const label = { nhap: 'Nháp', dang_theo_doi: 'Đang theo dõi', da_ket_thuc: 'Đã kết thúc' };
+  const changed = text => { setNotice(text); load(); };
   return (
-    <table className="doctor-table">
-      <thead><tr><th>Bệnh nhân</th><th>Mã</th><th>Trạng thái</th><th>Bắt đầu</th><th>Đến</th><th>Tài khoản</th></tr></thead>
-      <tbody>
-        {rows.map(r => (
-          <tr key={r.ma}>
-            <td>{r.benh_nhan?.ho_ten}</td><td>{r.benh_nhan?.ma_benh_nhan}</td>
-            <td>{label[r.trang_thai] || r.trang_thai}</td>
-            <td>{r.bat_dau_luc ? new Date(r.bat_dau_luc).toLocaleDateString('vi-VN') : '-'}</td>
-            <td>{r.ket_thuc_du_kien || '-'}</td>
-            <td>{r.benh_nhan?.co_tai_khoan ? 'Có' : 'Chưa'}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
+    <>
+      {notice && <p role="status">{notice}</p>}
+      <table className="doctor-table">
+        <thead><tr><th>Bệnh nhân</th><th>Mã</th><th>Trạng thái</th><th>Bắt đầu</th><th>Đến</th><th>Tài khoản</th><th>Thao tác</th></tr></thead>
+        <tbody>
+          {rows.map(r => (
+            <tr key={r.ma}>
+              <td>{r.benh_nhan?.ho_ten}</td><td>{r.benh_nhan?.ma_benh_nhan}</td>
+              <td>{label[r.trang_thai] || r.trang_thai}</td>
+              <td>{r.bat_dau_luc ? new Date(r.bat_dau_luc).toLocaleDateString('vi-VN') : '-'}</td>
+              <td>{r.ket_thuc_du_kien ? new Date(r.ket_thuc_du_kien).toLocaleDateString('vi-VN') : '-'}</td>
+              <td>{r.benh_nhan?.co_tai_khoan ? 'Có' : 'Chưa'}</td>
+              <td><EpisodeActions ep={r} onChanged={changed} /></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </>
   );
 }
 
 function PendingCases() {
   const [cases, setCases] = useState(null);
+  const [names, setNames] = useState({});
   const [notes, setNotes] = useState({});
   const [msg, setMsg] = useState(null);
-  const load = () => getDoctorCases().then(setCases).catch(err => setMsg({ text: errorMessage(err), error: true }));
+  const load = () => Promise.all([getDoctorCases(), getMyEpisodes()])
+    .then(([cs, eps]) => {
+      setNames(Object.fromEntries(eps.map(e => [e.ma, `${e.benh_nhan?.ho_ten || ''} (${e.benh_nhan?.ma_benh_nhan || ''})`])));
+      setCases(cs);
+    })
+    .catch(err => setMsg({ text: errorMessage(err), error: true }));
   useEffect(() => { load(); }, []);
   const decide = async id => {
     try {
@@ -245,6 +310,7 @@ function PendingCases() {
     }
   };
   if (!cases) return <p>Đang tải…</p>;
+  const priority = { KHAN: 'khẩn', CAO: 'cao', THUONG: 'thường' };
   return (
     <div className="doctor-cases">
       {msg && <p className={msg.error ? 'auth-error' : ''} role="status">{msg.text}</p>}
@@ -252,7 +318,7 @@ function PendingCases() {
       {cases.map(c => (
         <article key={c.id} className="admin-user-row">
           <div>
-            <strong>{c.loai_viec} · ưu tiên {c.uu_tien}</strong>
+            <strong>{names[c.ma_dot] || 'Bệnh nhân'} · {c.loai_label} · ưu tiên {priority[c.uu_tien] || c.uu_tien}</strong>
             <small>{c.huong_dan_tiep_theo || 'Điều dưỡng chuyển lên, chưa ghi hướng dẫn.'}</small>
           </div>
           <div className="admin-user-actions">

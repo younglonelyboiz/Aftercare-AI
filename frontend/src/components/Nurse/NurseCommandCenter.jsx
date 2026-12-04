@@ -14,6 +14,7 @@ import {
   getCheckinHistory,
   getActiveAlertTickets,
   acknowledgeAlertTicket,
+  escalateAlertTicket,
   resolveAlertTicket
 } from '../../services/api';
 import LiveAlertBanner from './LiveAlertBanner';
@@ -195,6 +196,13 @@ export default function NurseCommandCenter({ patients = [], selectedPatientId, o
     } catch (err) {
       showToast({ type: 'error', title: 'Lỗi Xử Lý Ca', message: err.message });
     }
+  };
+
+  const handleEscalateTicket = async (ticketId, notes) => {
+    await escalateAlertTicket(ticketId, notes);
+    medicalAudioAlert.stop();
+    fetchTickets();
+    showToast({ type: 'info', title: 'Đã chuyển bác sĩ', message: 'Hồ sơ chờ bác sĩ phụ trách quyết định; bạn sẽ thấy lại khi có quyết định.' });
   };
 
   const handleToggleMute = () => {
@@ -506,6 +514,7 @@ export default function NurseCommandCenter({ patients = [], selectedPatientId, o
           ticket={resolvingTicket}
           onClose={() => setResolvingTicket(null)}
           onResolve={handleResolveTicket}
+          onEscalate={handleEscalateTicket}
         />
       )}
     </div>

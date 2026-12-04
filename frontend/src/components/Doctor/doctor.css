@@ -28,3 +28,9 @@
 @media (max-width: 720px) {
   .doctor-grid, .doctor-grid.four, .doctor-med { grid-template-columns: 1fr; }
 }
+.doctor-row-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.doctor-row-actions button { border: 1px solid #dce4dd; background: #f6f8f5; border-radius: 8px; padding: 6px 10px; cursor: pointer; font: inherit; font-size: 13px; }
+.doctor-row-form { display: grid; gap: 6px; min-width: 220px; }
+.doctor-row-form label { display: grid; gap: 4px; font-size: 12px; }
+.doctor-row-form input { font: inherit; padding: 6px 8px; border: 1px solid #cfd9d1; border-radius: 8px; }
+.doctor-row-form small { color: #56685f; font-size: 12px; }
