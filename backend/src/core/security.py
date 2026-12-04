@@ -12,7 +12,7 @@ import hmac
 import secrets
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
-from typing import Literal
+from typing import Callable, Literal
 from uuid import UUID
 
 import jwt
@@ -65,15 +65,26 @@ def decode_jwt(token: str) -> dict:
         raise HTTPException(401, "Phiên đăng nhập không hợp lệ.") from exc
 
 
-def get_ctx(request: Request) -> AuthContext:
-    """Dựng AuthContext từ Bearer token. Claims: sub, role, patient_id, ma_dot, quyen_bo_sung.
+SESSION_COOKIE = "aftercare_session"
 
-    TODO: tra DB để xác nhận user còn hoạt động và lấy đợt đang mở.
-    """
+# Hook tra DB, do module identity đăng ký lúc khởi động (core không import module nghiệp vụ).
+# Nhận AuthContext dựng từ token, trả AuthContext đã làm mới (đợt đang mở) hoặc raise 401.
+_resolver: Callable[[AuthContext], AuthContext] | None = None
+
+
+def set_ctx_resolver(fn) -> None:
+    global _resolver
+    _resolver = fn
+
+
+def _token(request: Request) -> str | None:
     header = request.headers.get("authorization", "")
-    if not header.lower().startswith("bearer "):
-        raise HTTPException(401, "Vui lòng đăng nhập.")
-    c = decode_jwt(header[7:])
+    if header.lower().startswith("bearer "):
+        return header[7:]
+    return request.cookies.get(SESSION_COOKIE)
+
+
+def ctx_from_claims(c: dict) -> AuthContext:
     return AuthContext(
         user_id=UUID(c["sub"]),
         role=c["role"],
@@ -81,3 +92,16 @@ def get_ctx(request: Request) -> AuthContext:
         ma_dot=UUID(c["ma_dot"]) if c.get("ma_dot") else None,
         quyen_bo_sung=tuple(c.get("quyen_bo_sung", ())),
     )
+
+
+def get_ctx(request: Request) -> AuthContext:
+    """Dựng AuthContext từ Bearer token hoặc cookie phiên.
+
+    Nếu đã đăng ký resolver (identity), tra DB: tài khoản còn hoạt động, quyền và đợt đang mở
+    lấy theo DB chứ không tin claims cũ trong token.
+    """
+    token = _token(request)
+    if not token:
+        raise HTTPException(401, "Vui lòng đăng nhập.")
+    ctx = ctx_from_claims(decode_jwt(token))
+    return _resolver(ctx) if _resolver is not None else ctx

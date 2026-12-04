@@ -26,3 +26,14 @@ def get_patient_by_user(session: Session, ma_tai_khoan: UUID) -> Patient | None:
 
 def list_patients(session: Session, limit: int = 50, offset: int = 0) -> list[Patient]:
     return list(session.scalars(select(Patient).order_by(Patient.ho_ten).limit(limit).offset(offset)))
+
+
+def list_active_users(session: Session) -> list[User]:
+    return list(session.scalars(select(User).where(User.dang_hoat_dong.is_(True)).order_by(User.vai_tro, User.ten_hien_thi)))
+
+
+def add_user(session: Session, **kw) -> User:
+    user = User(**kw)
+    session.add(user)
+    session.flush()
+    return user

@@ -38,6 +38,7 @@ class Settings(BaseSettings):
     JWT_ALGORITHM: str = "HS256"
     SESSION_HOURS: int = 8
     COOKIE_SECURE: bool = False
+    DEMO_MODE: bool = True  # bật /auth/demo-accounts và /auth/demo-login (tắt khi triển khai thật)
 
     # LLM
     OPENROUTER_API_KEY: str = ""
