@@ -2,10 +2,11 @@ import { useEffect, useState } from 'react';
 import { createUser, errorMessage, getUsers, updateUser } from '../../services/api';
 
 // Quản trị viên chỉ quản lý tài khoản (tạo, khóa/mở khóa, gắn hồ sơ bệnh nhân).
-// Không xem dữ liệu lâm sàng; phạm vi demo: 1 điều dưỡng, kế hoạch do bác sĩ duyệt sẵn trong seed.
+// Không xem dữ liệu lâm sàng. Tài khoản bệnh nhân mới thường do bác sĩ cấp lúc xuất viện.
 const roleLabels = {
   admin: 'Quản trị viên',
   nurse: 'Điều dưỡng',
+  doctor: 'Bác sĩ',
   patient: 'Bệnh nhân',
 };
 
@@ -104,7 +105,7 @@ export default function AdminPanel({ user, patients }) {
           <label>
             Vai trò
             <select {...field('role')}>
-              {['patient', 'nurse', 'admin'].map(id => (
+              {['patient', 'nurse', 'doctor', 'admin'].map(id => (
                 <option key={id} value={id}>
                   {roleLabels[id]}
                 </option>

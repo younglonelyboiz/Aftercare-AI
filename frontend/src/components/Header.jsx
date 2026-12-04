@@ -1,4 +1,4 @@
-import { Activity, User, RotateCcw, LogOut, ShieldCheck } from 'lucide-react';
+import { Activity, User, LogOut, ShieldCheck } from 'lucide-react';
 
 export default function Header({
   patients,
@@ -6,8 +6,6 @@ export default function Header({
   onSelectPatient,
   currentPortal,
   onSwitchPortal,
-  onResetDemo,
-  isResetting,
   user,
   onLogout
 }) {
@@ -18,14 +16,14 @@ export default function Header({
 
       {/* PORTAL SWITCHER: BỆNH NHÂN VS ĐIỀU DƯỠNG */}
       <div className="p052-header-actions"><div className="p052-portal-tabs">
-        <button
+        {user.role !== 'admin' && <button
           className={currentPortal === 'patient' ? 'active' : ''}
           onClick={() => onSwitchPortal('patient')}
         >
           <User size={14} />
           Bệnh nhân
-        </button>
-        {user.role !== 'patient' && <button
+        </button>}
+        {user.role === 'nurse' && <button
           className={currentPortal === 'nurse' ? 'active' : ''}
           onClick={() => onSwitchPortal('nurse')}
         >
@@ -37,7 +35,6 @@ export default function Header({
 
       <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
         <span className="p052-user"><User size={14} />{user.full_name}</span>
-        {user.role === 'admin' && <button className="p052-reset" onClick={onResetDemo} disabled={isResetting}><RotateCcw size={15} />{isResetting ? 'Đang đặt lại…' : 'Reset Demo'}</button>}
         <button onClick={onLogout} className="p052-logout" aria-label="Đăng xuất"><LogOut size={16} /><span>Đăng xuất</span></button>
       </div></div>
       {user.role !== 'patient' && currentPortal === 'patient' && <div className="p052-patient-select"><label htmlFor="patient-select">Hồ sơ bệnh nhân</label>
