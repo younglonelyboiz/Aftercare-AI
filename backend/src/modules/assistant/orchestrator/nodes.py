@@ -42,8 +42,13 @@ def classify_input(d: Deps) -> Node:
     return node
 
 
-def canned_kind(ir: IntentResult | None) -> str:
+RESCREEN = "OUTPUT_GUARD:OUT-RESCREEN"
+
+
+def canned_kind(ir: IntentResult | None, fallback_reason: str | None = None) -> str:
     """Loại thông điệp đã duyệt; cùng thứ tự ưu tiên với edges.after_classify."""
+    if fallback_reason == RESCREEN:
+        return "rescreen"
     if ir is None:
         return "fallback"
     if ir.intent == Intent.KHAN_CAP or ir.is_emergency:
@@ -59,11 +64,10 @@ def canned_kind(ir: IntentResult | None) -> str:
 
 def canned_reply(d: Deps) -> Node:
     """Mọi phản hồi KHÔNG qua LLM: khẩn cấp, từ chối chính sách, fallback. Chỉ dùng thông điệp đã duyệt."""
-    emergency, policy, fallback = _emergency(d), _policy(d), _fallback(d)
+    handlers = {"emergency": _emergency(d), "policy": _policy(d), "fallback": _fallback(d), "rescreen": _rescreen(d)}
 
     def node(s: ChatState) -> dict:
-        kind = canned_kind(s.get("intent_result"))
-        return {"emergency": emergency, "policy": policy, "fallback": fallback}[kind](s)
+        return handlers[canned_kind(s.get("intent_result"), s.get("fallback_reason"))](s)
     return node
 
 
@@ -72,7 +76,8 @@ def _emergency(d: Deps) -> Node:
     def node(s: ChatState) -> dict:
         ctx = s["ctx"]
         if d.case_opener:
-            d.case_opener.open(ctx, loai="canh_bao", uu_tien="KHAN", ly_do=s["turn"].text)
+            d.case_opener.open(ctx, loai="canh_bao", uu_tien="KHAN", ly_do=s["turn"].text,
+                               ma_tin_nhan=s.get("user_message_id"))
         return {"response_text": d.messages.emergency(ctx), "safety_status": SafetyStatus.DUOC_PHEP,
                 "events": _events(s, loai="KHAN_CAP_CHAT")}
     return node
@@ -86,10 +91,12 @@ def _policy(d: Deps) -> Node:
         # SELFHARM ưu tiên thông điệp; nếu không có hit (ngoai_pham_vi thuần) dùng POL-OOS
         primary = next((h for h in hits if h.rule_id == "POL-SELFHARM"), hits[0] if hits else None)
         rule_id = primary.rule_id if primary else "POL-OOS"
-        for h in hits:
-            if h.mo_ho_so and d.case_opener:
-                d.case_opener.open(s["ctx"], loai="ho_tro_cham_soc", uu_tien=h.uu_tien or "CAO",
-                                   ly_do=h.rule_id)
+        # Một tin nhắn -> tối đa một hồ sơ (khóa idempotent chat:{ma_tin_nhan}); SELFHARM được ưu tiên.
+        to_open = sorted((h for h in hits if h.mo_ho_so), key=lambda h: h.rule_id != "POL-SELFHARM")
+        if to_open and d.case_opener:
+            h = to_open[0]
+            d.case_opener.open(s["ctx"], loai="ho_tro_cham_soc", uu_tien=h.uu_tien or "CAO",
+                               ly_do=",".join(x.rule_id for x in to_open), ma_tin_nhan=s.get("user_message_id"))
         return {"response_text": d.messages.refusal(rule_id), "safety_status": SafetyStatus.BI_CHAN,
                 "events": _events(s, loai="CHINH_SACH", rule_ids=[h.rule_id for h in hits] or [rule_id])}
     return node
@@ -105,7 +112,8 @@ def symptom_intake(d: Deps) -> Node:
         if d.symptom_intake is None:  # KHUNG: chưa nối A04/A06
             return {"response_text": d.messages.ask_more_symptoms(ex.missing_fields),
                     "safety_status": SafetyStatus.CAN_LAM_RO}
-        return {"response_text": d.symptom_intake.submit(s["ctx"], ex, s["turn"].text)}
+        return {"response_text": d.symptom_intake.submit(s["ctx"], ex, s["turn"].text,
+                                                         ma_tin_nhan=s.get("user_message_id"))}
     return node
 
 
@@ -206,9 +214,9 @@ def output_guard(d: Deps) -> Node:
         if not g.passed:
             return {"guard": g, "fallback_reason": "OUTPUT_GUARD:" + ",".join(g.rule_ids)}
         if "OUT-RESCREEN" in g.rule_ids:
-            # Câu trả lời gợi ý rủi ro tăng: không trả lời tự do, không write-back.
-            # TODO: chuyển sang luồng báo triệu chứng / mở hồ sơ thay vì chỉ fallback.
-            return {"guard": g, "fallback_reason": "OUTPUT_GUARD:OUT-RESCREEN"}
+            # Câu trả lời gợi ý rủi ro tăng: không trả lời tự do, không write-back;
+            # canned_reply mời bệnh nhân báo triệu chứng để A06 sàng lọc (không tự mở hồ sơ khi chưa có dữ liệu).
+            return {"guard": g, "fallback_reason": RESCREEN}
         cits = tuple(Citation(ref_id=e.ref_id, kind=e.kind, snippet=e.text[:160]) for e in evidence)
         return {"guard": g, "response_text": g.rewritten_text or s["generation"].text, "citations": cits,
                 "answer_ok": True}
@@ -232,6 +240,14 @@ def _write_back(d: Deps, s: ChatState) -> None:
 def _only_documents(trace: ExecutionTrace) -> bool:
     """Không cache câu trả lời có dùng dữ liệu kế hoạch cá nhân (ADR-001)."""
     return all(e.kind == "tai_lieu" for e in trace.evidence)
+
+
+def _rescreen(d: Deps) -> Node:
+    """OUT-RESCREEN: câu hỏi có thể che giấu tình trạng nặng lên -> mời báo triệu chứng (A04/A06)."""
+    def node(s: ChatState) -> dict:
+        return {"response_text": d.messages.rescreen(), "citations": (), "safety_status": SafetyStatus.CAN_LAM_RO,
+                "events": _events(s, loai="RESCREEN")}
+    return node
 
 
 def _fallback(d: Deps) -> Node:
@@ -273,7 +289,7 @@ def finalize(d: Deps) -> Node:
         )
         if d.store is not None:
             try:
-                d.store.save_turn(s["ctx"], s["turn"], reply)
+                d.store.save_reply(s["ctx"], s["turn"], reply)
             except Exception:
                 pass  # TODO: log; không làm mất câu trả lời đã có
         return {"reply": reply}

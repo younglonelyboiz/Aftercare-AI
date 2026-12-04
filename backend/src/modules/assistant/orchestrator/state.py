@@ -45,23 +45,26 @@ class ChatState(TypedDict, total=False):
     safety_status: SafetyStatus
     fallback_reason: str | None
     answer_ok: bool  # output_guard đạt -> finalize được ghi cache
+    user_message_id: Any  # UUID tin nhắn bệnh nhân đã lưu trước khi chạy đồ thị (liên kết care_cases/observations)
     events: list[dict[str, Any]]  # sự kiện nghiệp vụ cần ghi care_events
     reply: ChatReply
 
 
 class SymptomIntake(Protocol):
     """A04 + A06: lưu observation từ chat (nguon=chat, ai_trich_xuat) rồi sàng lọc. Trả câu phản hồi."""
-    def submit(self, ctx: AuthContext, extraction: SymptomExtraction, raw_text: str) -> str: ...
+    def submit(self, ctx: AuthContext, extraction: SymptomExtraction, raw_text: str,
+               ma_tin_nhan: Any = None) -> str: ...
 
 
 class CaseOpener(Protocol):
     """A07: mở care_cases khi policy yêu cầu (POL-SELFHARM, POL-MED-STOP) hoặc khẩn cấp."""
-    def open(self, ctx: AuthContext, loai: str, uu_tien: str, ly_do: str) -> None: ...
+    def open(self, ctx: AuthContext, loai: str, uu_tien: str, ly_do: str, ma_tin_nhan: Any = None) -> None: ...
 
 
 class ChatStore(Protocol):
     """A09 repository: lưu chat_messages kèm intent, cache_layer, plan_cache, guard_result, do_tre_ms."""
-    def save_turn(self, ctx: AuthContext, turn: ChatTurn, reply: ChatReply) -> None: ...
+    def save_user_message(self, ctx: AuthContext, turn: ChatTurn) -> Any: ...  # trả UUID hoặc None
+    def save_reply(self, ctx: AuthContext, turn: ChatTurn, reply: ChatReply) -> None: ...
 
 
 class Messages(Protocol):
@@ -70,6 +73,7 @@ class Messages(Protocol):
     def refusal(self, rule_id: str) -> str: ...
     def fallback(self) -> str: ...
     def ask_more_symptoms(self, missing: tuple[str, ...]) -> str: ...
+    def rescreen(self) -> str: ...  # câu trả lời gợi ý tình trạng nặng lên (OUT-RESCREEN)
 
 
 @dataclass

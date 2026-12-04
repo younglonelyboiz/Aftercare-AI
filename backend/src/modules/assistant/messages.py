@@ -113,3 +113,52 @@ def refusal_for(rule_id: str) -> str:
         _REFUSALS = {r["rule_id"]: (r.get("response_template") or "").strip()
                      for r in raw.get("rules", [])}
     return _REFUSALS.get(rule_id) or DEFAULT_REFUSAL_MESSAGE
+
+
+# ---- Hỏi thêm theo trường còn thiếu (A12 -> A06) ----
+# Nhóm tối thiểu để A06 kết luận khi không có PEF: asthma_v1.yaml arbiter.chua_du_du_lieu_khi.
+SCREEN_MIN_FIELDS = ("kho_tho", "ho", "kho_khe", "tuc_nguc", "thuc_giac_dem", "trieu_chung_sang", "hoat_dong")
+
+FIELD_QUESTIONS = {
+    "kho_tho": "Bạn có khó thở không? (không / khi gắng sức / cả khi nghỉ / khó nói, khó đi)",
+    "ho": "Hôm nay bạn có ho không?",
+    "kho_khe": "Bạn có thở khò khè không?",
+    "tuc_nguc": "Bạn có thấy tức ngực không?",
+    "thuc_giac_dem": "Đêm qua bạn có bị thức giấc vì ho, khò khè hay khó thở không?",
+    "trieu_chung_sang": "Sáng nay khi mới dậy bạn có triệu chứng hen không?",
+    "hoat_dong": "Hôm nay bạn sinh hoạt thế nào? (bình thường / hạn chế một phần / không làm được)",
+    "pef": "Nếu có máy đo, chỉ số PEF (lưu lượng đỉnh) hôm nay là bao nhiêu?",
+}
+
+RESCREEN_MESSAGE = (
+    "Câu hỏi của Bác/Bạn có thể liên quan đến tình trạng hen đang nặng lên, nên trợ lý không trả lời chung chung.\n"
+    "Bác/Bạn vui lòng mô tả triệu chứng hiện tại (khó thở, ho, khò khè, số lần phải dùng thuốc cắt cơn) "
+    "hoặc điền phiếu triệu chứng trong ứng dụng để hệ thống đánh giá theo kế hoạch hành động.\n\n"
+    "Nếu khó thở nhiều, môi tím hoặc dùng thuốc cắt cơn không đỡ: gọi ngay 115."
+)
+
+
+def missing_screen_fields(du_lieu: Dict[str, Any]) -> tuple[str, ...]:
+    """Trường còn thiếu để A06 kết luận (không tính PEF vì cần chỉ số nền)."""
+    return tuple(f for f in SCREEN_MIN_FIELDS if du_lieu.get(f) is None)
+
+
+def ask_more_message(missing: tuple[str, ...], limit: int = 4) -> str:
+    qs = [FIELD_QUESTIONS[f] for f in missing if f in FIELD_QUESTIONS][:limit]
+    if not qs:
+        return "Bác/Bạn vui lòng mô tả rõ hơn triệu chứng hoặc điền phiếu triệu chứng trong ứng dụng."
+    lines = "\n".join(f"- {q}" for q in qs)
+    return f"Để đánh giá chính xác hơn, Bác/Bạn cho trợ lý biết thêm:\n{lines}\nHoặc điền phiếu triệu chứng trong ứng dụng."
+
+
+def plan_profile(plan: Dict[str, Any] | None) -> Dict[str, Any]:
+    """Chuyển care_plans.noi_dung sang dạng hồ sơ mà build_emergency_response đọc."""
+    nd = (plan or {}).get("noi_dung") or {}
+    reliever = next((m.get("ten") for m in nd.get("thuoc") or [] if m.get("cach_dung") == "khi_can" and m.get("ten")), None)
+    red = (nd.get("huong_dan_hanh_dong") or {}).get("do")
+    profile: Dict[str, Any] = {}
+    if reliever:
+        profile["current_medications"] = {"reliever_med": reliever}
+    if red:
+        profile["action_plan_rules"] = {"red_zone": red}
+    return profile

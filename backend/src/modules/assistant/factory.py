@@ -19,10 +19,20 @@ from src.modules.cache.service import QueryCache
 
 
 class ApprovedMessages:
-    """Thông điệp cố định đã duyệt, chép nguyên văn từ hệ thống cũ (messages.py)."""
+    """Thông điệp cố định đã duyệt (messages.py), không qua LLM."""
 
     def emergency(self, ctx: AuthContext) -> str:
-        return msg.build_emergency_response({})  # TODO: truyền kế hoạch của đợt để điền thuốc cắt cơn
+        """Điền thuốc cắt cơn và hướng dẫn vùng đỏ từ kế hoạch đã duyệt của đợt; lỗi -> bản mặc định."""
+        plan = None
+        if ctx.ma_dot is not None:
+            try:
+                from src.core.db import UnitOfWork
+                from src.modules.care import service as care_service
+                with UnitOfWork() as uow:
+                    plan = care_service.get_active_plan_internal(uow.session, ctx.ma_dot)
+            except Exception:
+                plan = None  # không để lỗi DB chặn thông điệp khẩn
+        return msg.build_emergency_response(msg.plan_profile(plan))
 
     def refusal(self, rule_id: str) -> str:
         return msg.refusal_for(rule_id)
@@ -31,40 +41,52 @@ class ApprovedMessages:
         return msg.SAFE_FALLBACK_MESSAGE
 
     def ask_more_symptoms(self, missing: tuple[str, ...]) -> str:
-        # TODO: câu hỏi lại theo trường còn thiếu; tạm gợi ý dùng form triệu chứng
-        return "Bạn vui lòng mô tả rõ hơn triệu chứng hoặc điền phiếu triệu chứng trong ứng dụng."
+        return msg.ask_more_message(missing or msg.SCREEN_MIN_FIELDS)
+
+    def rescreen(self) -> str:
+        return msg.RESCREEN_MESSAGE
 
 
 class ServiceCaseOpener:
     """A07 qua cases.service (module khác chỉ gọi service)."""
 
-    def open(self, ctx: AuthContext, loai: str, uu_tien: str, ly_do: str) -> None:
+    def open(self, ctx: AuthContext, loai: str, uu_tien: str, ly_do: str, ma_tin_nhan=None) -> None:
         from src.modules.cases import service as cases_service
-        cases_service.open_case(ctx, loai, uu_tien, ly_do)
+        cases_service.open_case(ctx, loai, uu_tien, ly_do, ma_tin_nhan=ma_tin_nhan)
 
 
 class ServiceSymptomIntake:
-    """A04 → A06: lưu observation từ chat rồi sàng lọc tất định."""
+    """A04 → A06: lưu observation từ chat (trỏ về tin nhắn gốc) rồi sàng lọc tất định."""
 
-    def submit(self, ctx: AuthContext, extraction, raw_text: str) -> str:
+    def submit(self, ctx: AuthContext, extraction, raw_text: str, ma_tin_nhan=None) -> str:
         from src.modules.observation import service as obs_service
-        out = obs_service.submit_from_chat(ctx, extraction.du_lieu, raw_text)
+        out = obs_service.submit_from_chat(ctx, extraction.du_lieu, raw_text, ma_tin_nhan_goc=ma_tin_nhan)
         sr = (out or {}).get("screening") or {}
         guide = sr.get("huong_dan") or {}
-        steps = guide.get("cac_buoc") or []
-        return "\n".join([guide.get("tieu_de", "Đã ghi nhận triệu chứng."), *steps])
+        text = "\n".join([guide.get("tieu_de", "Đã ghi nhận triệu chứng."), *(guide.get("cac_buoc") or [])])
+        if sr.get("ket_qua") == "CHUA_DU_DU_LIEU":
+            text += "\n\n" + msg.ask_more_message(msg.missing_screen_fields(extraction.du_lieu))
+        return text
 
 
 class DbChatStore:
-    """Lưu cặp tin nhắn bệnh nhân + trợ lý vào chat_messages."""
+    """Lưu tin nhắn bệnh nhân (trước khi chạy đồ thị) và câu trả lời (ở finalize) vào chat_messages."""
 
-    def save_turn(self, ctx: AuthContext, turn, reply) -> None:
+    def save_user_message(self, ctx: AuthContext, turn):
+        from src.core.db import UnitOfWork
+        from src.modules.assistant import repository as repo
+        if turn.conversation_id is None:
+            return None
+        with UnitOfWork() as uow:
+            m = repo.add_user_message(uow.session, turn.conversation_id, turn.text)
+            return m.ma
+
+    def save_reply(self, ctx: AuthContext, turn, reply) -> None:
         from src.core.db import UnitOfWork
         from src.modules.assistant import repository as repo
         if turn.conversation_id is None:
             return
         with UnitOfWork() as uow:
-            repo.add_user_message(uow.session, turn.conversation_id, turn.text)
             repo.add_reply(uow.session, turn.conversation_id, reply)
 
 

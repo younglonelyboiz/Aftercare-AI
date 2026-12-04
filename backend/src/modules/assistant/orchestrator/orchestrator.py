@@ -15,5 +15,11 @@ class ChatOrchestrator:
         self._graph = build_chat_graph(deps)
 
     def handle(self, turn: ChatTurn, ctx: AuthContext) -> ChatReply:
-        out = self._graph.invoke({"ctx": ctx, "turn": turn, "started_at": time.perf_counter(), "events": []})
+        started = time.perf_counter()
+        msg_id = None
+        if self._deps.store is not None:
+            # Lưu tin nhắn bệnh nhân TRƯỚC để care_cases / observations trỏ được về nó (ma_tin_nhan).
+            msg_id = self._deps.store.save_user_message(ctx, turn)
+        out = self._graph.invoke({"ctx": ctx, "turn": turn, "started_at": started, "events": [],
+                                  "user_message_id": msg_id})
         return out["reply"]

@@ -84,16 +84,20 @@ class Msgs:
     def refusal(self, rule_id): return f"TU_CHOI:{rule_id}"
     def fallback(self): return "FALLBACK"
     def ask_more_symptoms(self, missing): return "HOI_THEM"
+    def rescreen(self): return "RESCREEN"
 
 
 class Cases:
     def __init__(self): self.opened = []
-    def open(self, ctx, loai, uu_tien, ly_do): self.opened.append((loai, uu_tien, ly_do))
+    def open(self, ctx, loai, uu_tien, ly_do, ma_tin_nhan=None):
+        self.opened.append((loai, uu_tien, ly_do))
+        self.msg_ids = [*getattr(self, "msg_ids", []), ma_tin_nhan]
 
 
 class Store:
     def __init__(self): self.saved = []
-    def save_turn(self, ctx, turn, reply): self.saved.append(reply)
+    def save_user_message(self, ctx, turn): return "MSG-1"
+    def save_reply(self, ctx, turn, reply): self.saved.append(reply)
 
 
 class FakeLayer:
@@ -307,3 +311,50 @@ def test_cau_chung_khong_bi_chen_get_active_plan():
     o, *_ = make(Intent.KIEN_THUC_CHUNG, extra_tools=(plan_tool,))
     ask(o)
     assert plan_tool.calls == 0
+
+
+# ---------- liên kết tin nhắn, OUT-RESCREEN, thông điệp đã duyệt ----------
+
+def test_ho_so_tro_ve_tin_nhan_benh_nhan():
+    o, d, _ = make(Intent.KHAN_CAP)
+    ask(o)
+    assert d.case_opener.msg_ids == ["MSG-1"]
+
+
+def test_nhieu_policy_mo_ho_so_chi_mo_mot_uu_tien_selfharm():
+    o, d, _ = make(Intent.NGOAI_PHAM_VI, [PolicyHit("POL-MED-STOP", mo_ho_so=True, uu_tien="CAO"),
+                                          PolicyHit("POL-SELFHARM", mo_ho_so=True, uu_tien="KHAN")])
+    ask(o)
+    assert d.case_opener.opened == [("ho_tro_cham_soc", "KHAN", "POL-SELFHARM,POL-MED-STOP")]
+
+
+def test_out_rescreen_moi_bao_trieu_chung_khong_ghi_cache():
+    from src.modules.assistant.schemas import GuardResult
+
+    class RescreenGuard:
+        def check(self, answer, evidence):
+            return GuardResult(passed=True, rule_ids=("OUT-RESCREEN",))
+
+    o, d, _ = make(Intent.KIEN_THUC_CHUNG)
+    d.output_guard = RescreenGuard()
+    o = type(o)(d)
+    r = ask(o)
+    assert r.text == "RESCREEN" and r.safety_status == SafetyStatus.CAN_LAM_RO
+
+
+def test_thong_diep_khan_dien_thuoc_cat_con_tu_ke_hoach():
+    from src.modules.assistant import messages as msg
+    plan = {"noi_dung": {"thuoc": [{"ten": "Symbicort", "cach_dung": "theo_lich"},
+                                   {"ten": "Ventolin 100mcg", "cach_dung": "khi_can"}],
+                         "huong_dan_hanh_dong": {"do": "Xịt 4 nhát, gọi 115."}}}
+    text = msg.build_emergency_response(msg.plan_profile(plan))
+    assert "Ventolin 100mcg" in text and "Xịt 4 nhát, gọi 115." in text and "Symbicort" not in text
+    assert "Salbutamol" in msg.build_emergency_response(msg.plan_profile(None))  # mặc định
+
+
+def test_hoi_them_theo_truong_thieu():
+    from src.modules.assistant import messages as msg
+    missing = msg.missing_screen_fields({"kho_tho": "khong", "ho": True})
+    assert "kho_tho" not in missing and "kho_khe" in missing
+    text = msg.ask_more_message(missing)
+    assert "khò khè" in text and text.count("\n- ") <= 4
