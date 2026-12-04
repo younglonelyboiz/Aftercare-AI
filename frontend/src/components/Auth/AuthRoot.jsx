@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
-import { HeartPulse, ShieldCheck, Stethoscope, UserRound } from 'lucide-react';
+import { ClipboardPlus, HeartPulse, ShieldCheck, Stethoscope, UserRound } from 'lucide-react';
 import App from '../../App';
+import DoctorPortal from '../Doctor/DoctorPortal';
 import { demoLogin, errorMessage, getCurrentUser, getDemoAccounts, login, logout } from '../../services/api';
 import './auth.css';
 
 const ROLES = [
   { id: 'patient', label: 'Bệnh nhân', description: 'Theo dõi sức khỏe và trò chuyện với trợ lý.', Icon: UserRound },
+  { id: 'doctor', label: 'Bác sĩ', description: 'Xuất viện bệnh nhân: chốt chỉ số nền, ngưỡng, thuốc và cấp tài khoản.', Icon: ClipboardPlus },
   { id: 'nurse', label: 'Điều dưỡng', description: 'Chăm sóc bệnh nhân được phân công.', Icon: Stethoscope },
   { id: 'admin', label: 'Quản trị viên', description: 'Quản lý tài khoản và phân quyền.', Icon: ShieldCheck },
 ];
@@ -46,6 +48,7 @@ export default function AuthRoot() {
   };
 
   if (checking) return <main className="auth-shell"><p role="status">Đang kiểm tra phiên đăng nhập…</p></main>;
+  if (user?.role === 'doctor') return <><DoctorPortal key={user.id} user={user} onLogout={signOut} />{error && <p className="auth-session-error" role="alert">{error}</p>}</>;
   if (user) return <><App key={user.id} user={user} onLogout={signOut} />{error && <p className="auth-session-error" role="alert">{error}</p>}</>;
   return (
     <main className="auth-shell">

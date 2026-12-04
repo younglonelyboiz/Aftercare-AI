@@ -55,7 +55,7 @@ const ageOf = dob => {
 // -------------------------------------------------------------
 // PHIÊN ĐĂNG NHẬP (cache trong bộ nhớ để các hàm khác biết vai trò / đợt theo dõi)
 // -------------------------------------------------------------
-const ROLE_MAP = { benh_nhan: 'patient', dieu_duong: 'nurse', bac_si: 'nurse', quan_tri_vien: 'admin' };
+const ROLE_MAP = { benh_nhan: 'patient', dieu_duong: 'nurse', bac_si: 'doctor', quan_tri_vien: 'admin' };
 const session = { rawRole: null, patientId: null, maDot: null };
 
 const mapUser = u => {
@@ -75,11 +75,14 @@ const mapUser = u => {
 
 export const getCurrentUser = () => get('/auth/me').then(mapUser);
 
+// Phạm vi demo: mỗi vai trò nhân viên chỉ hiện một tài khoản mẫu.
+const DEMO_STAFF = { dieu_duong: 'dd_ha', bac_si: 'bs_huy' };
+
 export const getDemoAccounts = () => get('/auth/demo-accounts').then(d => ({
   enabled: Boolean(d.enabled),
-  // Phạm vi demo: bệnh nhân + 1 điều dưỡng + quản trị viên (bác sĩ chỉ có trong seed để duyệt kế hoạch).
-  accounts: (d.accounts || []).filter(a => a.vai_tro !== 'bac_si')
-    .filter((a, i, all) => a.vai_tro !== 'dieu_duong' || all.findIndex(x => x.vai_tro === 'dieu_duong') === i)
+  // Phạm vi demo: bệnh nhân + 1 bác sĩ (xuất viện) + 1 điều dưỡng + quản trị viên.
+  accounts: (d.accounts || [])
+    .filter(a => !(a.vai_tro in DEMO_STAFF) || a.ten_dang_nhap === DEMO_STAFF[a.vai_tro])
     .map(a => ({
     id: a.ma,
     username: a.ten_dang_nhap,
@@ -104,7 +107,7 @@ export const logout = () => apiClient.post('/auth/logout').finally(() => {
 // -------------------------------------------------------------
 // QUẢN TRỊ NGƯỜI DÙNG
 // -------------------------------------------------------------
-const ROLE_TO_BACKEND = { patient: 'benh_nhan', nurse: 'dieu_duong', admin: 'quan_tri_vien' };
+const ROLE_TO_BACKEND = { patient: 'benh_nhan', nurse: 'dieu_duong', doctor: 'bac_si', admin: 'quan_tri_vien' };
 
 export const getUsers = async () => (await get('/admin/users')).map(u => ({
   id: u.ma,
@@ -545,3 +548,21 @@ export const getAuditTrace = () => unsupported('Backend mới chưa có API nh�
 export const verifyAuditChain = () => unsupported('Backend mới chưa có API nhật ký kiểm toán.');
 // TODO(backend): chưa có endpoint
 export const getAuditMetrics = () => unsupported('Backend mới chưa có API nhật ký kiểm toán.');
+
+
+// -------------------------------------------------------------
+// BÁC SĨ: XUẤT VIỆN + HỒ SƠ CHỜ QUYẾT ĐỊNH
+// -------------------------------------------------------------
+// Hồ sơ bệnh nhân (kèm đợt đang mở nếu có) để chọn khi xuất viện.
+export const getPatientRecords = async () => (await get('/patients', { params: { limit: 200 } })).map(p => ({
+  id: p.ma, code: p.ma_benh_nhan, full_name: p.ho_ten, open_episode: p.ma_dot_dang_mo || null,
+}));
+
+// payload theo DischargeIn của backend (care/schemas.py); trả {episode, plan, tai_khoan:{ten_dang_nhap, mat_khau_tam}|null}
+export const dischargePatient = payload => post('/discharge', payload);
+
+export const getMyEpisodes = () => get('/my-episodes');
+
+export const getDoctorCases = async () => (await get('/cases')).filter(c => c.trang_thai === 'CHO_BAC_SI');
+
+export const decideCase = (id, quyetDinh) => post(`/cases/${id}/decision`, { quyet_dinh: quyetDinh });

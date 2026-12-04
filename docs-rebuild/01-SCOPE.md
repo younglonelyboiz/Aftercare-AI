@@ -76,7 +76,8 @@ Backend giữ đủ 4 vai trò và quy tắc quyền theo đợt; **bản demo**
 |---|---|
 | Bệnh nhân | Chat với trợ lý, check-in, xem kế hoạch. |
 | Điều dưỡng | **Một** điều dưỡng (`dd_ha`): nhận, xử lý, đóng hồ sơ cảnh báo; xem tổng quan bệnh nhân. Không có phân công nhiều điều dưỡng. |
-| Bác sĩ | Có trong dữ liệu seed; kế hoạch đã được bác sĩ duyệt sẵn (giữ luận điểm "AI chỉ trả lời theo kế hoạch đã duyệt"). Không có nút demo; khi cần minh họa chuyển bác sĩ thì đăng nhập `bs_huy` bằng mật khẩu. |
+| Bác sĩ | **Một** bác sĩ (`bs_huy`), làm đúng lúc **xuất viện**: chọn/tạo hồ sơ, nhập chỉ số nền (giấy ra viện), ngưỡng sàng lọc (trong khoảng cho phép của `asthma_v1.yaml`), thuốc duy trì + cắt cơn, hướng dẫn vùng xanh/vàng/đỏ, giờ check-in → `POST /discharge` tạo đợt + kế hoạch **đã duyệt** + tài khoản bệnh nhân (mật khẩu tạm hiện một lần) trong **một giao dịch**. Ngoài ra quyết định các hồ sơ điều dưỡng chuyển lên. Ngưỡng do bác sĩ đặt; AI và bệnh nhân không đặt được. |
+| Luồng demo | Bác sĩ xuất viện → bệnh nhân đăng nhập bằng mật khẩu tạm → check-in/chat → sàng lọc theo ngưỡng của bác sĩ → điều dưỡng nhận hồ sơ → (chuyển bác sĩ quyết định) → đóng hồ sơ. Kiểm thử E2E: `backend/tests/integration/test_discharge_e2e.py` (API) và `frontend/tests/ui/discharge-live.spec.js` (trình duyệt thật). |
 | Quản trị viên | Quản lý tài khoản: tạo, khóa/mở khóa (có hiệu lực ngay vì mỗi request tra DB), gắn tài khoản với hồ sơ bệnh nhân. Không xem dữ liệu lâm sàng; không đổi vai trò. |
 
 ## Thành công và rủi ro

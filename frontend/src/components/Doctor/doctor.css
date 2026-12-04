@@ -1,0 +1,30 @@
+.doctor-portal { max-width: 1040px; margin: 0 auto; padding: 24px; font-family: 'Plus Jakarta Sans Variable', system-ui, sans-serif; color: #1f2d26; }
+.doctor-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.doctor-header p { color: #56685f; }
+.doctor-logout { display: inline-flex; align-items: center; gap: 6px; border: 1px solid #dce4dd; background: #fff; border-radius: 8px; padding: 8px 12px; cursor: pointer; font: inherit; }
+.doctor-portal .admin-tab-switcher { display: flex; gap: 8px; margin-bottom: 20px; }
+.doctor-portal .admin-tab-btn { border: 1px solid #dce4dd; background: #fff; border-radius: 8px; padding: 10px 14px; cursor: pointer; font: inherit; }
+.doctor-portal .admin-tab-btn.active { border-color: #416b5a; background: #eaf0e9; color: #315344; font-weight: 600; }
+.doctor-form { display: grid; gap: 16px; }
+.doctor-form fieldset { border: 1px solid #dce4dd; border-radius: 12px; padding: 16px; display: grid; gap: 12px; background: #fff; }
+.doctor-form legend { font-weight: 600; padding: 0 6px; }
+.doctor-form label { display: grid; gap: 6px; font-size: 13px; }
+.doctor-form input, .doctor-form select, .doctor-form textarea, .doctor-cases input { font: inherit; padding: 8px 10px; border: 1px solid #cfd9d1; border-radius: 8px; background: #fff; }
+.doctor-form small { color: #56685f; }
+.doctor-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.doctor-grid.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.doctor-mode { display: flex; gap: 20px; }
+.doctor-mode label { display: flex; align-items: center; gap: 6px; }
+.doctor-med { display: grid; grid-template-columns: 2fr 1fr 1.3fr 2fr auto; gap: 8px; }
+.doctor-med button { border: 1px solid #dce4dd; background: #f6f8f5; border-radius: 8px; padding: 0 12px; cursor: pointer; }
+.doctor-link { justify-self: start; border: 0; background: none; color: #416b5a; font: inherit; font-weight: 600; cursor: pointer; padding: 0; }
+.doctor-result { background: #fff; border: 1px solid #dce4dd; border-radius: 12px; padding: 24px; display: grid; gap: 12px; }
+.doctor-credentials { background: #f6f8f5; border-radius: 8px; padding: 16px; }
+.doctor-credentials dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin-top: 8px; }
+.doctor-credentials code { font-family: 'JetBrains Mono Variable', monospace; font-size: 15px; }
+.doctor-table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #dce4dd; border-radius: 12px; }
+.doctor-table th, .doctor-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #eef2ee; font-size: 14px; }
+.doctor-cases { display: grid; gap: 12px; }
+@media (max-width: 720px) {
+  .doctor-grid, .doctor-grid.four, .doctor-med { grid-template-columns: 1fr; }
+}

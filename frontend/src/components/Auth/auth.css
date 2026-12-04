@@ -15,7 +15,7 @@
 .auth-card button:disabled, .admin-panel button:disabled { opacity: .6; cursor: wait; }
 .auth-demo { border-top: 1px solid #dce4dd; margin-top: 28px; padding-top: 24px; }
 .auth-demo h3 { font-size: 16px; margin-bottom: 4px; }
-.auth-role-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px 0 10px; }
+.auth-role-options { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 16px 0 10px; }
 .auth-role-options button { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 4px; border: 1px solid #dce4dd; border-radius: 8px; background: #fff; color: #56685f; font: inherit; font-size: 12px; cursor: pointer; }
 .auth-role-options .selected { border-color: #416b5a; color: #315344; background: #eaf0e9; }
 .auth-role-description { min-height: 42px; }
