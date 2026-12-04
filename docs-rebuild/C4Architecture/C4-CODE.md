@@ -295,6 +295,11 @@ sequenceDiagram
     end
 ```
 
+Ánh xạ sang đồ thị LangGraph (10 node, xem [04-BACKEND-STRUCTURE](../04-BACKEND-STRUCTURE.md)):
+các nhánh khẩn cấp, chính sách và `fallback()` đều là node `canned_reply` (chỉ dùng thông điệp đã duyệt, không gọi LLM).
+Bước `store_from_trace` / `QC.write`, `record_outcome` và `save_turn` nằm trong node `finalize`.
+`PC.match` là node `plan_cache_match`, tách riêng khỏi `plan` để đo HIT/MISS.
+
 ## 4. Quy tắc lỗi
 
 | Lỗi | Xử lý |
