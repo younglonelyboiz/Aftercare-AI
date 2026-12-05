@@ -339,3 +339,13 @@ def test_hoi_them_theo_truong_thieu():
     assert "kho_tho" not in missing and "kho_khe" in missing
     text = msg.ask_more_message(missing)
     assert "khò khè" in text and text.count("\n- ") <= 4
+
+
+def test_handle_stream_phat_tien_trinh_roi_moi_phat_cau_tra_loi():
+    o, *_ = make(Intent.KIEN_THUC_CHUNG)
+    events = list(o.handle_stream(ChatTurn(None, "hỏi"), CTX))
+    nodes = [v for k, v in events if k == "node"]
+    assert nodes[0] == "classify_input" and nodes[-1] == "finalize"
+    assert "output_guard" in nodes and nodes.index("output_guard") < nodes.index("finalize")
+    assert [k for k, _ in events][-1] == "reply" and sum(k == "reply" for k, _ in events) == 1
+    assert events[-1][1].text == ask(make(Intent.KIEN_THUC_CHUNG)[0]).text

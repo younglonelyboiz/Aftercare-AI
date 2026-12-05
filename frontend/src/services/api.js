@@ -134,6 +134,24 @@ export const updateUser = (id, data) => ('is_active' in data
   : unsupported('Không hỗ trợ đổi vai trò; hãy tạo tài khoản mới.'));
 
 // Phạm vi demo chỉ có 1 điều dưỡng nên không có phân công.
+// Tài liệu tri thức (quản trị viên): tải PDF -> tự ra vector, phiên bản, ẩn/hiện, sửa nhãn kho.
+export const getKnowledgeDocuments = () => get('/admin/knowledge/documents');
+export const uploadKnowledgeDocument = ({ file, khoa_tai_lieu, nhan_phien_ban, ten_tai_lieu, trang_cap_cuu, trang_canh_bao }) => {
+  const form = new FormData();
+  form.append('file', file);
+  form.append('khoa_tai_lieu', khoa_tai_lieu);
+  form.append('nhan_phien_ban', nhan_phien_ban);
+  form.append('ten_tai_lieu', ten_tai_lieu || '');
+  form.append('trang_cap_cuu', trang_cap_cuu || '');
+  form.append('trang_canh_bao', trang_canh_bao || '');
+  return apiClient.post('/admin/knowledge/documents', form, { headers: { 'Content-Type': 'multipart/form-data' } }).then(data);
+};
+export const setKnowledgeDocumentVisible = (id, hien) => apiClient.patch(`/admin/knowledge/documents/${id}`, { hien }).then(data);
+export const deleteKnowledgeDocument = id => apiClient.delete(`/admin/knowledge/documents/${id}`);
+export const getKnowledgeChunks = id => get(`/admin/knowledge/documents/${id}/chunks`);
+export const relabelKnowledgeChunk = (chunkId, knowledge_store, safety_tier) =>
+  apiClient.patch(`/admin/knowledge/chunks/${encodeURIComponent(chunkId)}`, { knowledge_store, safety_tier }).then(data);
+
 export const updateAssignments = () => unsupported('Phạm vi hiện tại không có phân công điều dưỡng.');
 
 // -------------------------------------------------------------
@@ -248,8 +266,29 @@ const safetyOf = (intent, status) => {
   return null;
 };
 
-export const sendChatMessage = async (_patientId, message, conversationId) => {
-  const r = await post('/chat', { text: message, conversation_id: conversationId || null });
+// Người gửi hiển thị cho bệnh nhân: "Trợ lý AI" hoặc "Điều dưỡng · Tên".
+const senderOf = m => {
+  if (m.vai_tro === 'tro_ly') return { kind: 'bot', label: 'Trợ lý AI' };
+  if (m.vai_tro === 'nhan_vien') return { kind: 'staff', label: `${m.nguoi_gui?.nhan || 'Nhân viên y tế'} · ${m.nguoi_gui?.ten || ''}`.replace(/ · $/, '') };
+  return { kind: 'patient', label: 'Bạn' };
+};
+
+// Trao đổi theo hồ sơ ca (điều dưỡng / bác sĩ <-> bệnh nhân), cùng hội thoại với trợ lý.
+export const getCaseMessages = async caseId => {
+  const r = await get(`/cases/${caseId}/messages`);
+  return {
+    canSend: r.co_the_nhan,
+    messages: r.messages.map(m => ({ id: m.ma, role: m.vai_tro, sender: senderOf(m), content: m.noi_dung,
+                                     created_at: m.tao_luc, case_id: m.ma_ho_so })),
+  };
+};
+export const sendCaseMessage = (caseId, text) => post(`/cases/${caseId}/messages`, { text });
+
+const mapChatReply = r => {
+  if (r.chuyen_nhan_vien) {
+    // Đang trao đổi với điều dưỡng/bác sĩ: tin đã gửi cho nhân viên, trợ lý không trả lời.
+    return { conversation_id: r.conversation_id, forwarded_to_staff: true, response: '', citations: [] };
+  }
   return {
     conversation_id: r.conversation_id,
     message_id: r.ai_trace_id || crypto.randomUUID(),
@@ -261,9 +300,59 @@ export const sendChatMessage = async (_patientId, message, conversationId) => {
   };
 };
 
+export const sendChatMessage = async (_patientId, message, conversationId) =>
+  mapChatReply(await post('/chat', { text: message, conversation_id: conversationId || null }));
+
+// Bước của đồ thị chat -> dòng trạng thái cho người bệnh (POST /chat/stream phát `step` sau mỗi node).
+const CHAT_STEP_LABELS = {
+  classify_input: 'Đang tra cứu thông tin…',
+  query_cache_lookup: 'Đang tìm trong tài liệu hướng dẫn…',
+  retrieve: 'Đang soạn câu trả lời từ tài liệu…',
+  generate_answer: 'Đang kiểm tra nguồn trích dẫn…',
+};
+
+// Như sendChatMessage nhưng nhận tiến trình qua SSE: onStatus(dòng trạng thái) mỗi khi một bước xong.
+// Câu trả lời chỉ về một lần ở sự kiện `final`, sau khi đã qua Output Guard.
+export const sendChatMessageStream = async (_patientId, message, conversationId, onStatus) => {
+  const res = await fetch(`${API_BASE_URL}/chat/stream`, {
+    method: 'POST', credentials: 'include',
+    headers: { 'Content-Type': 'application/json', Accept: 'text/event-stream' },
+    body: JSON.stringify({ text: message, conversation_id: conversationId || null }),
+  });
+  if (!res.ok) {
+    if (res.status === 401) window.dispatchEvent(new Event('aftercare-session-expired'));
+    const detail = (await res.json().catch(() => ({}))).detail;
+    const err = new Error(typeof detail === 'string' ? detail : 'Không thể thực hiện. Vui lòng thử lại.');
+    err.response = { status: res.status, data: { detail: err.message } };
+    throw err;
+  }
+  const reader = res.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = '';
+  for (;;) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, { stream: true });
+    let cut;
+    while ((cut = buffer.indexOf('\n\n')) >= 0) {
+      const block = buffer.slice(0, cut); buffer = buffer.slice(cut + 2);
+      const event = /^event: (.*)$/m.exec(block)?.[1];
+      const payload = JSON.parse(/^data: (.*)$/m.exec(block)?.[1] || '{}');
+      if (event === 'step') { const label = CHAT_STEP_LABELS[payload.node]; if (label) onStatus?.(label); }
+      else if (event === 'final') { reader.cancel().catch(() => {}); return mapChatReply(payload); }
+      else if (event === 'error') {
+        const err = new Error(payload.detail); err.response = { data: { detail: payload.detail } }; throw err;
+      }
+    }
+  }
+  throw Object.assign(new Error('Mất kết nối với trợ lý.'), { response: { data: { detail: 'Mất kết nối với trợ lý. Vui lòng thử lại.' } } });
+};
+
 export const getConversations = async () => {
   if (session.rawRole !== 'benh_nhan') return [];
-  return (await get('/conversations')).map(c => ({ id: c.ma, title: c.tieu_de || 'Cuộc trò chuyện', created_at: c.tao_luc }));
+  return (await get('/conversations')).map(c => ({
+    id: c.ma, title: c.tieu_de || 'Cuộc trò chuyện', created_at: c.tao_luc, with_staff: !!c.dang_trao_doi_nhan_vien,
+  }));
 };
 
 // TODO(backend): chưa có endpoint (hội thoại được tạo ngầm khi gửi tin nhắn đầu tiên qua POST /chat)
@@ -278,9 +367,10 @@ export const getConversation = async (id, before) => {
     messages: rows.map(m => ({
       id: `${id}:${m.thu_tu}`,
       sequence: m.thu_tu,
-      role: m.vai_tro === 'benh_nhan' ? 'user' : 'assistant',
+      role: m.vai_tro === 'benh_nhan' ? 'user' : m.vai_tro === 'nhan_vien' ? 'staff' : 'assistant',
+      sender: senderOf(m),
       content: m.noi_dung,
-      safety_status: m.vai_tro === 'benh_nhan' ? null : safetyOf(m.intent, null),
+      safety_status: m.vai_tro === 'tro_ly' ? safetyOf(m.intent, null) : null,
       citations: (m.citations || []).map(mapCitation),
       created_at: m.tao_luc,
     })),
@@ -305,7 +395,7 @@ const mapPlan = (patientId, plan) => {
   const nd = plan.noi_dung || {};
   const items = medsOf(plan).map(m => ({
     id: m.med_key,
-    item_type: m.cach_dung === 'theo_lich' ? 'CONTROLLER_MED' : 'COMORBIDITY_MED',
+    item_type: m.cach_dung === 'theo_lich' ? 'CONTROLLER_MED' : 'RELIEVER_MED',
     title: m.ten,
     dosage: m.lieu,
     instructions: m.dieu_kien || '',
@@ -415,14 +505,26 @@ export const getCheckinHistory = async (patientId, days = 30) => {
 // -------------------------------------------------------------
 // NHẮC NHỞ (map từ notifications: nhac_thuoc / nhac_theo_doi)
 // -------------------------------------------------------------
+// Đồng hồ demo (DEMO_MODE): quản trị viên đặt giờ giả cho toàn hệ thống; backend tạo nhắc theo giờ đó.
+// Trả { now, offset_giay, dang_gia, label?, created? }.
+export const getDemoClock = () => get('/demo/clock');
+export const setDemoClock = body => apiClient.put('/demo/clock', body).then(data);
+// Giờ hiện tại theo đồng hồ demo; không có API (tắt DEMO_MODE / lỗi mạng) thì dùng giờ thật.
+const clockNow = async () => {
+  try { return Date.now() + ((await getDemoClock())?.offset_giay || 0) * 1000; } catch { return Date.now(); }
+};
+
+// Nhắc thuốc -> liều cần ghi vào nhật ký dùng thuốc khi bệnh nhân bấm "Đã thực hiện".
+const reminderSlots = new Map();
+
 export const getActiveReminders = async patientId => {
   if (session.rawRole !== 'benh_nhan') return [];
-  const rows = await get('/notifications', { params: { chi_chua_doc: true, limit: 50 } });
-  const now = Date.now();
+  const [rows, now] = await Promise.all([get('/notifications', { params: { chi_chua_doc: true, limit: 50 } }), clockNow()]);
   return rows
     .filter(n => (n.loai === 'nhac_thuoc' || n.loai === 'nhac_theo_doi') && new Date(n.du_kien_gui).getTime() <= now)
     .map(n => {
       const overdue = now - new Date(n.du_kien_gui).getTime() > 30 * 60 * 1000;
+      if (n.thuoc && n.ma_dot) reminderSlots.set(n.ma, { ma_dot: n.ma_dot, ...n.thuoc });
       return {
         id: n.ma,
         patient_id: patientId,
@@ -437,7 +539,17 @@ export const getActiveReminders = async patientId => {
 };
 
 export const actOnReminder = async (reminderId, action) => {
-  if (action === 'ACKNOWLEDGE') return post(`/notifications/${reminderId}/read`);
+  if (action === 'ACKNOWLEDGE') {
+    // Ghi lần dùng thuốc trước (idempotent theo liều), rồi mới tắt nhắc: điều dưỡng thấy được tuân thủ.
+    const slot = reminderSlots.get(reminderId);
+    if (slot) {
+      const { ma_dot, ...tick } = slot;
+      await post(`/episodes/${ma_dot}/medications`, tick);
+    }
+    const r = await post(`/notifications/${reminderId}/read`);
+    reminderSlots.delete(reminderId);
+    return r;
+  }
   // TODO(backend): chưa có endpoint hoãn nhắc nhở (SNOOZE)
   return {};
 };
@@ -494,7 +606,10 @@ const mapCase = c => {
   const waiting = session.rawRole !== 'bac_si' && c.trang_thai === 'CHO_BAC_SI';
   // Hồ sơ do điều dưỡng khác đang giữ: hiện trong danh sách nhưng không phải việc của mình.
   const taken = session.rawRole === 'dieu_duong' && !open && c.nguoi_xu_ly_id && c.nguoi_xu_ly_id !== session.userId;
-  const reason = c.huong_dan_tiep_theo || LOAI_LABEL[c.loai_viec] || c.loai_viec;
+  // Lý do lâm sàng (quy tắc sàng lọc đã khớp / tin nhắn bệnh nhân) do backend ghép sẵn.
+  // Không dùng huong_dan_tiep_theo ở đây: đó là hướng dẫn gửi bệnh nhân hoặc ghi chú chuyển bác sĩ.
+  const clinical = c.ly_do_lam_sang || [];
+  const reason = clinical.length ? clinical.join('; ') : (LOAI_LABEL[c.loai_viec] || c.loai_viec);
   return {
     id: c.id,
     ma_dot: c.ma_dot,
@@ -506,6 +621,7 @@ const mapCase = c => {
     alert_type: c.loai_viec,
     source_channel: 'CASE',
     trigger_reason: c.quyet_dinh_bac_si ? `${reason} — Bác sĩ quyết định: ${c.quyet_dinh_bac_si}` : reason,
+    clinical_reasons: clinical,
     doctor_decision: c.quyet_dinh_bac_si || null,
     created_at: c.tao_luc || ticketFirstSeen.get(c.id),
   };

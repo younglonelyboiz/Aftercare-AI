@@ -102,14 +102,14 @@ test.describe('Patient Portal 4-Tab Architecture (AG-008)', () => {
     await expect(page.locator('#patient-plan-section')).toBeVisible();
     await expect(page.locator('#patient-plan-section').getByText('Symbicort 160/4.5mcg').first()).toBeVisible();
     await expect(page.locator('#patient-plan-section .reminder-alert-card')).toHaveCount(1);
-    await expect(page.locator('#patient-plan-section').getByText('Hồ Sơ Xuất Viện & Kế Hoạch Cá Nhân')).toBeVisible();
+    await expect(page.locator('#patient-plan-section').getByText('Hồ sơ xuất viện & kế hoạch cá nhân')).toBeVisible();
 
     // History tab owns time filter, PEF chart, 14-day grid, and detailed log
     await sidebar.getByRole('button', { name: 'Lịch sử', exact: true }).click();
     await expect(page.locator('#patient-history-section')).toBeVisible();
     await expect(page.locator('#patient-history-section .pw-period-pills')).toBeVisible();
     await expect(page.locator('#patient-history-section .pw-chart-bars')).toBeVisible();
-    await expect(page.locator('#patient-history-section').getByText('Lưới Theo Dõi 14 Ngày')).toBeVisible();
+    await expect(page.locator('#patient-history-section').getByText('Lưới theo dõi 14 ngày')).toBeVisible();
 
     // HOPI chat remains accessible from sidebar
     await sidebar.getByRole('button', { name: 'Hỏi trợ lý HOPI' }).click();

@@ -12,7 +12,7 @@ from src.core.errors import Forbidden, NotFound
 from src.core.security import AuthContext
 from src.modules.notifications import repository as repo
 
-LOAI = ("nhac_thuoc", "nhac_theo_doi", "ho_so_moi", "ket_thuc_dot")
+LOAI = ("nhac_thuoc", "nhac_theo_doi", "ho_so_moi", "ket_thuc_dot", "tin_nhan_moi")
 
 
 @contextmanager
@@ -24,9 +24,22 @@ def _scope(session: Session | None):
             yield uow.session
 
 
+def _med_slot(n) -> dict | None:
+    """Nhắc thuốc: liều nào cần ghi khi bệnh nhân xác nhận (khóa `nhac:{ma_dot}:{med_key}:{ngay}:{gio}`)."""
+    khoa = getattr(n, "khoa_chong_trung", None) or ""
+    if n.loai != "nhac_thuoc" or not khoa.startswith("nhac:"):
+        return None
+    parts = khoa.split(":", 3)          # gio "08:00" có dấu ':' nên chỉ tách 3 lần
+    if len(parts) != 4:
+        return None
+    med_key, rest = parts[2], parts[3]
+    ngay, _, gio = rest.partition(":")
+    return {"med_key": med_key, "ngay_du_kien": ngay, "gio_du_kien": gio} if gio else None
+
+
 def _dict(n) -> dict:
     return {"ma": n.ma, "loai": n.loai, "noi_dung": n.noi_dung, "du_kien_gui": n.du_kien_gui,
-            "trang_thai": n.trang_thai, "da_doc_luc": n.da_doc_luc, "ma_dot": n.ma_dot}
+            "trang_thai": n.trang_thai, "da_doc_luc": n.da_doc_luc, "ma_dot": n.ma_dot, "thuoc": _med_slot(n)}
 
 
 def create(session: Session, *, nguoi_nhan: UUID, loai: str, noi_dung: str, du_kien_gui: datetime, khoa: str,

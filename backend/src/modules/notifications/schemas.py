@@ -6,7 +6,7 @@ from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict
 
-Loai = Literal["nhac_thuoc", "nhac_theo_doi", "ho_so_moi", "ket_thuc_dot"]
+Loai = Literal["nhac_thuoc", "nhac_theo_doi", "ho_so_moi", "ket_thuc_dot", "tin_nhan_moi"]
 
 
 class NotificationOut(BaseModel):

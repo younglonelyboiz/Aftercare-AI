@@ -13,6 +13,8 @@ import time
 from typing import Any, Protocol
 
 from src.modules.assistant.llm.pii_redactor import default_pii_redactor
+from langchain_core.language_models import BaseChatModel
+
 from src.modules.assistant.llm.tracer import Tracer, default_tracer
 from src.modules.assistant.schemas import Generation
 
@@ -55,13 +57,18 @@ def _dotenv() -> dict[str, str]:
     return {k: v for k, v in dotenv_values(path).items() if v} if path else {}
 
 
+# Model có chế độ suy nghĩ bắt buộc: cần chừa thêm token và đặt mức suy nghĩ thấp (LLM_REASONING_EFFORT).
+THINKING_MODEL_MARKERS = ("gemini-3", "gpt-5", "/o3", "/o4")
+THINKING_TOKEN_HEADROOM = 3072
+
+
 class LLMGateway:
     def __init__(self, openrouter_client: Any = None, gemini_client: Any = None,
-                 tracer: Tracer | None = None, temperature: float = 0.2) -> None:
+                 tracer: Tracer | None = None, temperature: float = 0.0) -> None:
         self._or_client = openrouter_client
         self._gem_client = gemini_client
         self._tracer = tracer or default_tracer
-        self._temperature = temperature
+        self._temperature = temperature  # 0: ứng dụng y tế, cần câu trả lời ổn định, bám nguồn, không sáng tạo
 
     # --- cấu hình (đọc lười) ---
     @staticmethod
@@ -101,9 +108,22 @@ class LLMGateway:
         if not key:
             return None
         from langchain_openai import ChatOpenAI
+        extra = {}
+        if self.is_thinking_model(model):
+            # Token suy nghĩ tính chung vào max_tokens: không chừa chỗ thì câu trả lời bị cắt cụt
+            # (đo được: gemini-3.7-flash mức "low" dùng ~966 token suy nghĩ, câu trả lời bị cắt ở 1024).
+            max_tokens += THINKING_TOKEN_HEADROOM
+            extra["extra_body"] = {"reasoning": {"effort": self._env("LLM_REASONING_EFFORT", "minimal")}}
         return ChatOpenAI(model=model, api_key=key,
                           base_url=self._env("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1"),
-                          temperature=self._temperature, max_tokens=max_tokens, timeout=timeout_s, max_retries=1)
+                          temperature=self._temperature, max_tokens=max_tokens, timeout=timeout_s, max_retries=1,
+                          **extra)
+
+    @staticmethod
+    def is_thinking_model(model: str) -> bool:
+        """Model luôn suy nghĩ trước khi trả lời (không tắt hẳn được), trên OpenRouter."""
+        m = (model or "").lower()
+        return any(p in m for p in THINKING_MODEL_MARKERS)
 
     def _gemini(self, model: str, max_tokens: int, timeout_s: float):
         if self._gem_client is not None:
@@ -161,7 +181,9 @@ class LLMGateway:
         if chat is None:
             return None, False
         try:
-            res = chat.invoke(LLMGateway._messages(prompt, system))
+            msgs = LLMGateway._messages(prompt, system)
+            callbacks = default_tracer.callbacks() if isinstance(chat, BaseChatModel) else []
+            res = chat.invoke(msgs, config={"callbacks": callbacks}) if callbacks else chat.invoke(msgs)
             content = res.content
             if isinstance(content, list):  # một số model trả danh sách khối nội dung
                 content = "".join(c.get("text", "") if isinstance(c, dict) else str(c) for c in content)

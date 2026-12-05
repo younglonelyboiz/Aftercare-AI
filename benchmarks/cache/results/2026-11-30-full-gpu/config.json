@@ -1,0 +1,154 @@
+{
+  "embedding_model": "BAAI/bge-m3",
+  "embedding_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+  "nli_model": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+  "nli_revision": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+  "nli_label_map": null,
+  "local_files_only": true,
+  "device": "cuda",
+  "batch_size": 8,
+  "max_length": 512,
+  "seed": 42,
+  "warmup_queries": 2,
+  "latency_repetitions": 3,
+  "whitelist": {
+    "max_tokens": 200,
+    "margin": 0.0,
+    "positive_examples": [
+      "Cách sử dụng bình xịt hen đúng?",
+      "Có cần súc miệng sau khi dùng thuốc hít corticoid?",
+      "Cách vệ sinh buồng đệm spacer?",
+      "Thuốc dự phòng và thuốc cắt cơn khác nhau thế nào?",
+      "PEF là gì?"
+    ],
+    "negative_examples": [
+      "Hôm nay em khó thở, cần làm gì?",
+      "Thuốc trong đơn của tôi còn mấy nhát?",
+      "Tối qua em xịt Ventolin rồi mà vẫn mệt",
+      "Chỉ số PEF hôm nay của tôi có nguy hiểm không?"
+    ],
+    "personal_patterns": [
+      "\\b(?:toi|em|minh|bo toi|me toi)\\s+(?:dang|bi|vua|da|thay|do|quen|con|co lich|xit|dung|uống|uong)\\b",
+      "\\b(?:cua toi|cua em|don cua toi|bac si ke cho toi|hom nay|hom qua|toi qua|sang nay|may ngay nay|dot theo doi cua toi)\\b",
+      "\\b(?:spo2|pef)\\s*(?:duoc|la)?\\s*\\d+\\b"
+    ]
+  },
+  "guard": {
+    "entities": {
+      "mdi": [
+        "MDI",
+        "bình xịt định liều"
+      ],
+      "turbuhaler": [
+        "Turbuhaler",
+        "bình hít bột khô"
+      ],
+      "spacer": [
+        "spacer",
+        "buồng đệm"
+      ],
+      "ventolin": [
+        "Ventolin",
+        "salbutamol"
+      ],
+      "symbicort": [
+        "Symbicort"
+      ],
+      "pulmicort": [
+        "Pulmicort"
+      ],
+      "paracetamol": [
+        "Paracetamol"
+      ],
+      "aspirin": [
+        "Aspirin"
+      ],
+      "ibuprofen": [
+        "Ibuprofen"
+      ],
+      "ics": [
+        "ICS",
+        "corticoid",
+        "corticosteroid"
+      ],
+      "pef": [
+        "PEF",
+        "lưu lượng đỉnh"
+      ],
+      "reliever": [
+        "thuốc cắt cơn"
+      ],
+      "controller": [
+        "thuốc duy trì",
+        "thuốc dự phòng"
+      ]
+    },
+    "question_classes": {
+      "quantity": [
+        "bao nhiêu",
+        "mấy nhát",
+        "mấy lần"
+      ],
+      "timing": [
+        "khi nào",
+        "lúc nào"
+      ],
+      "why": [
+        "tại sao",
+        "vì sao"
+      ],
+      "need": [
+        "có cần",
+        "cần phải"
+      ],
+      "should": [
+        "có nên",
+        "có được",
+        "được không"
+      ],
+      "how": [
+        "cách",
+        "làm thế nào",
+        "như thế nào",
+        "các bước",
+        "ra sao"
+      ],
+      "difference": [
+        "khác biệt",
+        "khác nhau"
+      ]
+    }
+  },
+  "grid": {
+    "cosine": [
+      0.78,
+      0.83,
+      0.88,
+      0.93
+    ],
+    "entailment": [
+      0.7,
+      0.8,
+      0.9
+    ],
+    "contradiction": [
+      0.05,
+      0.15
+    ],
+    "low": [
+      0.78,
+      0.85
+    ],
+    "high": [
+      0.91,
+      0.95
+    ]
+  },
+  "common_thresholds": {
+    "cosine": 0.85,
+    "entailment": 0.9,
+    "contradiction": 0.05,
+    "low": 0.85,
+    "high": 0.93
+  }
+}

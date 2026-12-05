@@ -152,7 +152,7 @@
           {
             "med_key": "budesonide_formoterol_cat_con",
             "ten": "Budesonide/Formoterol 80/4.5mcg (hoặc SABA)",
-            "lieu": "TODO(review)",
+            "lieu": "1 nhát",
             "cach_dung": "khi_can",
             "dieu_kien": "Hít/xịt khi có triệu chứng hoặc trước khi tiếp xúc dị nguyên"
           }
@@ -252,7 +252,7 @@
           {
             "med_key": "fluticasone_salmeterol",
             "ten": "Fluticasone/Salmeterol 250mcg",
-            "lieu": "TODO(review)",
+            "lieu": "1 hít",
             "cach_dung": "theo_lich",
             "gio": ["08:00", "20:00"],
             "tu_ngay": "2026-10-05",
@@ -268,7 +268,7 @@
           {
             "med_key": "esomeprazole",
             "ten": "Esomeprazole 40mg",
-            "lieu": "TODO(review)",
+            "lieu": "1 viên, uống trước ăn sáng 30 phút",
             "cach_dung": "theo_lich",
             "gio": ["07:00"],
             "tu_ngay": "2026-10-05",

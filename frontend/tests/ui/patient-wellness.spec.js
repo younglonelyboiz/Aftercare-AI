@@ -58,45 +58,41 @@ test.describe('Patient Wellness Dashboard (AG-008 4-Tab Flow)', () => {
     const hasOverflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
     expect(hasOverflow).toBe(false);
 
-    // AG-006 flat palette checks preserved on AG-008 shell
+    // Design-system checks: flat white canvas, comfortable density, no tinted boxes or shadows
     const agStyles = await page.evaluate(() => {
       const portal = getComputedStyle(document.querySelector('.portal-patient'));
-      const shell = getComputedStyle(document.querySelector('.pw-shell'));
-      const card = getComputedStyle(document.querySelector('.pw-card'));
+      const shellEl = document.querySelector('.pw-shell');
+      const shell = getComputedStyle(shellEl);
       const welcome = getComputedStyle(document.querySelector('.pw-welcome-card'));
       const pefCard = getComputedStyle(document.querySelector('.pw-blue-metric-card'));
       const primaryBtn = getComputedStyle(document.querySelector('.pw-welcome-actions .pw-btn-primary'));
       return {
         portalBg: portal.backgroundColor,
         portalBgImg: portal.backgroundImage,
+        density: shellEl.getAttribute('data-density'),
         shellShadow: shell.boxShadow,
-        shellRadius: shell.borderTopLeftRadius,
-        cardBg: card.backgroundColor,
-        cardShadow: card.boxShadow,
-        cardRadius: card.borderTopLeftRadius,
-        welcomeBg: welcome.backgroundColor,
+        shellFontSize: shell.fontSize,
         welcomeBgImg: welcome.backgroundImage,
-        pefCardBg: pefCard.backgroundColor,
+        welcomeShadow: welcome.boxShadow,
         pefCardShadow: pefCard.boxShadow,
         primaryBtnBg: primaryBtn.backgroundColor,
         primaryBtnRadius: primaryBtn.borderTopLeftRadius,
         primaryBtnShadow: primaryBtn.boxShadow,
+        primaryBtnHeight: Math.round(primaryBtn.height.replace('px', '')),
       };
     });
-    expect(agStyles.portalBg).toBe('rgb(245, 247, 250)');
+    expect(agStyles.portalBg).toBe('rgb(255, 255, 255)');
     expect(agStyles.portalBgImg).toBe('none');
+    expect(agStyles.density).toBe('comfortable');
     expect(agStyles.shellShadow).toBe('none');
-    expect(agStyles.shellRadius).toBe('16px');
-    expect(agStyles.cardBg).toBe('rgb(255, 255, 255)');
-    expect(agStyles.cardShadow).toBe('none');
-    expect(agStyles.cardRadius).toBe('14px');
-    expect(agStyles.welcomeBg).toBe('rgb(239, 246, 255)');
+    expect(agStyles.shellFontSize).toBe('16px');
     expect(agStyles.welcomeBgImg).toBe('none');
-    expect(agStyles.pefCardBg).toBe('rgb(255, 255, 255)');
+    expect(agStyles.welcomeShadow).toBe('none');
     expect(agStyles.pefCardShadow).toBe('none');
-    expect(agStyles.primaryBtnBg).toBe('rgb(37, 104, 212)');
-    expect(agStyles.primaryBtnRadius).toBe('8px');
+    expect(agStyles.primaryBtnBg).toBe('rgb(33, 96, 196)');
+    expect(agStyles.primaryBtnRadius).toBe('6px');
     expect(agStyles.primaryBtnShadow).toBe('none');
+    expect(agStyles.primaryBtnHeight).toBeGreaterThanOrEqual(44);
 
     // Screenshot 1: Overview
     fs.mkdirSync(SCREENSHOT_DIR, { recursive: true });
@@ -109,7 +105,7 @@ test.describe('Patient Wellness Dashboard (AG-008 4-Tab Flow)', () => {
     await sidebar.getByRole('button', { name: 'Check-in', exact: true }).click();
     await expect(page.locator('#patient-checkin-section')).toBeVisible();
     const saveBg = await page.getByRole('button', { name: 'Lưu đánh giá hôm nay' }).evaluate((el) => getComputedStyle(el).backgroundColor);
-    expect(saveBg).toBe('rgb(37, 104, 212)');
+    expect(saveBg).toBe('rgb(33, 96, 196)');
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'ag008-checkin-1440.png'), fullPage: false });
 
@@ -155,8 +151,7 @@ test.describe('Patient Wellness Dashboard (AG-008 4-Tab Flow)', () => {
 
     const overview = page.locator('#patient-overview-section');
     await expect(overview.getByText('Chưa check-in hôm nay')).toBeVisible();
-    await expect(overview.getByText('Chưa có kết quả PEF đã lưu')).toBeVisible();
-    await expect(overview.locator('.pw-blue-metric-card')).toContainText('-- L/phút');
+    await expect(overview.locator('.pw-blue-metric-card')).toContainText('Chưa có số đo');
     await expect(overview).toContainText('Chưa có phác đồ chăm sóc hoặc nhắc nhở đang kích hoạt');
 
     // Check-in tab clarifies no saved log today even though form defaults exist
@@ -276,8 +271,8 @@ test.describe('Patient Wellness Dashboard (AG-008 4-Tab Flow)', () => {
     for (const tabName of ['Check-in', 'Tổng quan', 'Kế hoạch', 'Lịch sử']) {
       await page.locator('.pw-sidebar').getByRole('button', { name: tabName, exact: true }).click();
       await expect(redAlert).toBeVisible();
-      await expect(redAlert).toContainText('Cảnh Báo Cờ Đỏ Cấp Cứu');
-      await expect(redAlert).toContainText('Cần Hỗ Trợ Y Tế Khẩn Cấp! PEF dưới 60%');
+      await expect(redAlert).toContainText('Cảnh báo cờ đỏ cấp cứu');
+      await expect(redAlert).toContainText('cần hỗ trợ y tế khẩn cấp! PEF dưới 60%');
       await expect(redAlert.locator('a[href="tel:115"]')).toContainText('Gọi cấp cứu 115 ngay');
     }
 

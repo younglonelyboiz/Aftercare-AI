@@ -1,5 +1,4 @@
 import React from 'react';
-import { Pill, Wind, Clock, Check } from 'lucide-react';
 
 export default function MedicationReminderBanner({ reminders = [], onAcknowledge, onSnooze, onMeasure }) {
   if (!reminders || reminders.length === 0) return null;
@@ -11,27 +10,18 @@ export default function MedicationReminderBanner({ reminders = [], onAcknowledge
         const isMed = rem.reminder_type === 'MEDICATION';
 
         return (
-          <div 
-            key={rem.id} 
-            className={`reminder-alert-card ${isOverdue ? 'overdue' : 'pending'}`}
+          <div
+            key={rem.id}
+            className={`ui-callout ${isOverdue ? 'ui-callout-warn' : 'ui-callout-info'} reminder-alert-card ${isOverdue ? 'overdue' : 'pending'}`}
           >
-            <div className="reminder-icon-box">
-              {isMed ? (
-                <Pill size={24} color={isOverdue ? '#9a3412' : '#1d4ed8'} />
-              ) : (
-                <Wind size={24} color={isOverdue ? '#9a3412' : '#1d4ed8'} />
-              )}
-            </div>
-            
             <div className="reminder-body">
               <div className="reminder-header-row">
-                <span className={`reminder-badge ${isOverdue ? 'overdue' : 'pending'}`}>
+                <span className={`ui-status ${isOverdue ? 'ui-status-warn' : 'ui-status-info'} reminder-badge ${isOverdue ? 'overdue' : 'pending'}`}>
                   {isOverdue ? 'Đã quá hạn' : 'Đến giờ nhắc'}
                 </span>
                 {rem.scheduled_time && (
                   <span className="reminder-time">
-                    <Clock size={13} aria-hidden="true" />
-                    <span>Giờ hẹn: {String(rem.scheduled_time).slice(0, 5)}</span>
+                    Giờ hẹn: {String(rem.scheduled_time).slice(0, 5)}
                   </span>
                 )}
               </div>
@@ -40,22 +30,20 @@ export default function MedicationReminderBanner({ reminders = [], onAcknowledge
             </div>
 
             <div className="reminder-actions">
-              <button 
+              <button
                 type="button"
-                className="btn-ack" 
+                className="ui-btn ui-btn-primary ui-btn-sm btn-ack"
                 onClick={() => !isMed && onMeasure ? onMeasure() : onAcknowledge?.(rem.id)}
                 title="Xác nhận đã dùng thuốc hoặc đã đo"
               >
-                <Check size={14} aria-hidden="true" />
                 <span>{!isMed && onMeasure ? 'Nhập chỉ số' : 'Đã thực hiện'}</span>
               </button>
-              <button 
+              <button
                 type="button"
-                className="btn-snooze" 
+                className="ui-btn ui-btn-sm btn-snooze"
                 onClick={() => onSnooze?.(rem.id)}
                 title="Nhắc lại sau 15 phút nữa"
               >
-                <Clock size={14} aria-hidden="true" />
                 <span>Nhắc sau 15p</span>
               </button>
             </div>

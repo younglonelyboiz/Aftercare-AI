@@ -42,7 +42,6 @@ test('bệnh nhân hỏi đáp + khẩn cấp -> điều dưỡng tiếp nhận 
   const convs = await (await p.request.get(`${API}/conversations`)).json();
   const msgs = await (await p.request.get(`${API}/conversations/${convs[0].ma}/messages`)).json();
   expect(msgs.length).toBeGreaterThanOrEqual(2);
-  await pctx.close();
 
   // --- Điều dưỡng: hồ sơ KHẨN xuất hiện, tiếp nhận, ký biên bản ---
   const nctx = await browser.newContext();
@@ -50,10 +49,25 @@ test('bệnh nhân hỏi đáp + khẩn cấp -> điều dưỡng tiếp nhận 
   await demoLogin(n, 'Điều dưỡng', /Hà/);
   const urgent = (await (await n.request.get(`${API}/cases`)).json()).find(c => c.uu_tien === 'KHAN' && c.trang_thai === 'CHO_NHAN');
   expect(urgent, 'phải có hồ sơ KHẨN chờ nhận').toBeTruthy();
-  await n.getByRole('button', { name: /Tiếp Nhận Ca/ }).click();
+  await n.locator('.nc-urgent').getByRole('button', { name: 'Xem ca' }).click();
+  await n.getByRole('button', { name: 'Nhận ca', exact: true }).click();
   await expect.poll(async () => (await (await n.request.get(`${API}/cases`)).json()).find(c => c.id === urgent.id)?.trang_thai)
     .toBe('DANG_XU_LY');
-  await n.getByRole('button', { name: /Xử Lý & Ký Biên Bản/ }).click();
+
+  // --- Điều dưỡng nhắn cho bệnh nhân, bệnh nhân trả lời trong cùng khung chat với trợ lý ---
+  const caseChat = n.getByRole('region', { name: 'Trao đổi với bệnh nhân' });
+  await caseChat.getByLabel('Tin nhắn cho bệnh nhân').fill('Chị Mai ơi, chị đã xịt Ventolin chưa? Điều dưỡng Hà sẽ gọi cho chị ngay.');
+  await caseChat.getByRole('button', { name: 'Gửi' }).click();
+  await expect(caseChat.getByText(/đã xịt Ventolin chưa/)).toBeVisible();
+  const conv = (await (await p.request.get(`${API}/conversations`)).json()).find(c => c.dang_trao_doi_nhan_vien);
+  expect(conv, 'hội thoại phải chuyển sang trao đổi với nhân viên').toBeTruthy();
+  const seen = await (await p.request.get(`${API}/conversations/${conv.ma}/messages`)).json();
+  expect(seen.at(-1).nguoi_gui.nhan).toBe('Điều dưỡng');             // bệnh nhân thấy người gửi
+  const reply = await (await p.request.post(`${API}/chat`, { data: { text: 'Dạ em xịt 2 nhát rồi, đỡ hơn chút', conversation_id: conv.ma } })).json();
+  expect(reply.chuyen_nhan_vien).toBe(true);                          // trợ lý không chen vào
+  await expect(caseChat.getByText(/em xịt 2 nhát rồi/)).toBeVisible({ timeout: 20000 });
+  await pctx.close();
+  await n.getByRole('button', { name: /Xử lý & ký biên bản|Ký biên bản đóng hồ sơ/ }).click();
   await n.locator('textarea.textarea-esc').fill('Đã gọi điện, bệnh nhân đã xịt Ventolin và được đưa đến cấp cứu. SpO2 95%.');
   await n.locator('button.btn-submit-resolve').click();
   await expect.poll(async () => {

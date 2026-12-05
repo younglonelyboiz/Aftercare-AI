@@ -1,18 +1,5 @@
 import React, { useMemo } from 'react';
 import {
-  AlertTriangle,
-  ArrowRight,
-  Bot,
-  CalendarClock,
-  CheckCircle2,
-  ClipboardList,
-  Clock,
-  HeartPulse,
-  ShieldAlert,
-  ShieldCheck,
-  Wind,
-} from 'lucide-react';
-import {
   formatCheckinDateTimeVN,
   formatCheckinShortDateVN,
   getLatestCheckin,
@@ -26,19 +13,19 @@ const ZONE_META = {
     label: 'Ổn định',
     tag: 'Vùng Xanh',
     chipClass: 'green',
-    icon: ShieldCheck,
+    statusClass: 'ui-status-ok',
   },
   YELLOW: {
     label: 'Cảnh báo',
     tag: 'Vùng Vàng',
     chipClass: 'yellow',
-    icon: AlertTriangle,
+    statusClass: 'ui-status-warn',
   },
   RED: {
     label: 'Cấp cứu',
     tag: 'Vùng Đỏ',
     chipClass: 'red',
-    icon: ShieldAlert,
+    statusClass: 'ui-status-danger',
   },
 };
 
@@ -54,7 +41,7 @@ function getZoneMeta(zone, pefPct) {
     label: 'Chưa có',
     tag: 'Chưa đánh giá',
     chipClass: 'unknown',
-    icon: Clock,
+    statusClass: '',
   };
 }
 
@@ -90,7 +77,6 @@ export default function PatientOverviewBento({
   }, [latestSaved, personalBest]);
 
   const latestZoneMeta = getZoneMeta(latestSaved?.action_zone, savedPefPct);
-  const LatestZoneIcon = latestZoneMeta.icon;
   const activeReminders = useMemo(
     () => (Array.isArray(reminders) ? reminders.filter(Boolean) : []),
     [reminders]
@@ -137,89 +123,51 @@ export default function PatientOverviewBento({
 
   return (
     <div className="pw-overview-grid">
-      {/* 1. Welcome, Single Today Status & Single Primary Check-in CTA */}
-      <section className="pw-welcome-card" aria-label="Chào mừng và trạng thái hôm nay">
-        <div className="pw-welcome-top">
-          <div className="min-w-0">
-            <h1 className="pw-welcome-heading">Chào {fullName}</h1>
-            <p className="pw-welcome-desc">
-              {profile?.clinical_status?.asthma_severity
-                ? `Phân loại: ${profile.clinical_status.asthma_severity}.`
-                : 'Theo dõi hô hấp & kế hoạch hành động GINA mỗi ngày.'}
-            </p>
-          </div>
-        </div>
+      <div className="pw-overview-main">
+        {/* Chào, trạng thái hôm nay và một hành động chính */}
+        <section className="pw-welcome-card" aria-label="Chào mừng và trạng thái hôm nay">
+          <h1 className="pw-welcome-heading ui-page-title">Chào {fullName}</h1>
+          <p className="pw-welcome-desc ui-page-lead">
+            {profile?.clinical_status?.asthma_severity && profile.clinical_status.asthma_severity !== '--'
+              ? `Phân loại: ${profile.clinical_status.asthma_severity}.`
+              : 'Theo dõi hô hấp và kế hoạch hành động GINA mỗi ngày.'}
+          </p>
 
-        <div className="pw-welcome-meta">
-          {checkedInToday ? (
-            <span className="pw-status-chip checked">
-              <CheckCircle2 size={14} aria-hidden="true" />
-              <span>Đã check-in hôm nay</span>
-            </span>
-          ) : (
-            <span className="pw-status-chip unknown">
-              <Clock size={14} aria-hidden="true" />
-              <span>Chưa check-in hôm nay</span>
-            </span>
-          )}
+          <div className="pw-welcome-meta">
+            {checkedInToday ? (
+              <span className="pw-status-chip checked ui-status ui-status-ok">Đã check-in hôm nay</span>
+            ) : (
+              <span className="pw-status-chip unknown ui-status">Chưa check-in hôm nay</span>
+            )}
 
-          <span className={`pw-status-chip ${latestZoneMeta.chipClass}`}>
-            <LatestZoneIcon size={14} aria-hidden="true" />
-            <span>
+            <span className={`pw-status-chip ${latestZoneMeta.chipClass} ui-status ${latestZoneMeta.statusClass}`}>
               {latestSaved
                 ? checkedInToday
                   ? `${latestZoneMeta.tag} • ${latestZoneMeta.label}`
                   : `Lần cuối (${formatCheckinShortDateVN(latestSaved)}): ${latestZoneMeta.tag}`
                 : 'Chưa có đánh giá đã lưu'}
             </span>
-          </span>
-        </div>
+          </div>
 
-        <div className="pw-welcome-actions">
-          <button
-            type="button"
-            onClick={onGoTodayCheckin}
-            className="pw-btn-primary"
-          >
-            <span>{checkedInToday ? 'Cập nhật check-in hôm nay' : 'Check-in hôm nay'}</span>
-            <ArrowRight size={16} aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            onClick={onOpenChat}
-            className="pw-btn-outline-blue"
-          >
-            <Bot size={16} aria-hidden="true" />
-            <span>Trò chuyện với HOPI</span>
-          </button>
-          <button
-            type="button"
-            onClick={onOpenRecord}
-            className="pw-link-btn"
-          >
-            <span>Kế hoạch & Hồ sơ</span>
-            <ArrowRight size={14} aria-hidden="true" />
-          </button>
-        </div>
-      </section>
+          <div className="pw-welcome-actions">
+            <button type="button" onClick={onGoTodayCheckin} className="pw-btn-primary ui-btn ui-btn-primary">
+              {checkedInToday ? 'Cập nhật check-in hôm nay' : 'Check-in hôm nay'}
+            </button>
+            <button type="button" onClick={onOpenChat} className="pw-btn-outline-blue ui-btn">
+              Trò chuyện với HOPI
+            </button>
+            <button type="button" onClick={onOpenRecord} className="pw-link-btn ui-link">
+              Kế hoạch &amp; Hồ sơ
+            </button>
+          </div>
+        </section>
 
-      {/* 3. Next Task / Reminder Summary & Follow-up Appointment */}
-      <section className="pw-card pw-overview-next-card" aria-label="Việc cần làm tiếp theo và tái khám">
-        <div className="pw-card-header mb-0 flex-wrap">
-          <h2 className="pw-card-title">
-            <ClipboardList size={18} className="text-[#2568d4]" aria-hidden="true" />
-            <span>Hôm nay cần làm gì?</span>
-          </h2>
-          <button
-            type="button"
-            onClick={onOpenRecord}
-            className="pw-link-btn !min-h-[32px] !py-1 !px-1.5 text-xs"
-          >
-            Hồ sơ & Kế hoạch
-          </button>
-        </div>
+        {/* Việc hôm nay: nhắc nhở đang chờ hoặc lịch theo kế hoạch */}
+        <section className="pw-overview-next-card ui-section" aria-label="Việc cần làm tiếp theo và tái khám">
+          <div className="ui-section-head">
+            <h2 className="ui-section-title ui-section-title-lg">Hôm nay cần làm gì</h2>
+          </div>
 
-        <div className="pw-next-task-body">
           {nextTaskSummary.kind === 'reminder' && (
             <MedicationReminderBanner
               reminders={[...activeReminders].sort(
@@ -234,131 +182,120 @@ export default function PatientOverviewBento({
           )}
 
           {nextTaskSummary.kind !== 'reminder' && carePlan?.items?.length > 0 && (
-            <div className="pw-today-schedule">
-              <p className="pw-card-sub">Lịch theo kế hoạch cá nhân. Hiện không có nhắc nhở đang chờ.</p>
-              {carePlan.items.map(item => (
-                <article className="pw-plan-reference" key={item.id}>
-                  <h3>{item.title}</h3>
-                  {item.dosage && <p>{item.dosage}</p>}
-                  <p>{item.schedule_times?.length ? item.schedule_times.join(' · ') : 'Chưa có giờ cụ thể'}</p>
-                  {item.item_type === 'PEF_MEASURE' && (
-                    <button type="button" className="pw-btn-soft" onClick={onGoTodayCheckin}>Nhập chỉ số</button>
-                  )}
-                </article>
-              ))}
-            </div>
+            <>
+              <p className="ui-muted pw-today-note">Lịch theo kế hoạch cá nhân. Hiện không có nhắc nhở đang chờ.</p>
+              <ul className="ui-list ui-card-list pw-today-schedule">
+                {carePlan.items.map((item) => (
+                  <li key={item.id}>
+                    <div className="ui-list-row pw-plan-reference">
+                      <span className="pw-time ui-num">
+                        {item.schedule_times?.length ? item.schedule_times.join(' · ') : ''}
+                      </span>
+                      <div className="pw-row-main">
+                        <strong>{item.title}</strong>
+                        {item.dosage && <span className="ui-muted">{item.dosage}</span>}
+                        {!item.schedule_times?.length && <span className="ui-muted ui-small">Chưa có giờ cụ thể</span>}
+                      </div>
+                      {item.item_type === 'PEF_MEASURE' && (
+                        <button type="button" className="pw-btn-soft ui-btn" onClick={onGoTodayCheckin}>
+                          Nhập chỉ số
+                        </button>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </>
           )}
 
           {nextTaskSummary.kind === 'none' && (
-              <p className="pw-overview-empty">
+            <p className="pw-overview-empty ui-muted">
               Chưa có phác đồ chăm sóc hoặc nhắc nhở đang kích hoạt. Bạn vẫn có thể kiểm tra hoặc cập nhật check-in hôm nay.
             </p>
           )}
-        </div>
+        </section>
+      </div>
+
+      <div className="pw-overview-side">
+        {/* Chỉ số đã lưu gần nhất (PEF + SpO2 cùng thời điểm) */}
+        <section className="pw-blue-metric-card ui-section" aria-label="Chỉ số đã lưu gần nhất">
+          <div className="ui-section-head">
+            <h2 className="ui-section-title">Chỉ số đã lưu gần nhất</h2>
+            <button type="button" onClick={onOpenHistory} className="pw-link-btn ui-link">
+              Xem lịch sử
+            </button>
+          </div>
+
+          {latestSaved ? (
+            <>
+              <dl className="ui-kv pw-readings">
+                <dt>PEF gần nhất</dt>
+                <dd>
+                  <span className="pw-big-metric">
+                    {latestSaved.pef_value != null ? latestSaved.pef_value : 'Chưa có số đo'}{' '}
+                    {latestSaved.pef_value != null && <span className="pw-big-unit">L/phút</span>}
+                  </span>
+                </dd>
+                <dt>So với mức tốt nhất</dt>
+                <dd>
+                  {savedPefPct != null ? `${savedPefPct}% (mức tốt nhất ${personalBest} L/phút)` : `Mức chuẩn ${personalBest} L/phút`}
+                </dd>
+                <dt>SpO₂ cùng lúc</dt>
+                <dd>
+                  <span className="pw-mini-value">
+                    {latestSaved.spo2_value != null ? `${latestSaved.spo2_value}%` : 'Không có máy đo'}
+                  </span>
+                </dd>
+                <dt>Thuốc cắt cơn</dt>
+                <dd>{latestSaved.reliever_puffs ?? 0} nhát</dd>
+              </dl>
+              <p className="pw-blue-pill ui-muted ui-small">Đo lúc: {formatCheckinDateTimeVN(latestSaved)}</p>
+            </>
+          ) : (
+            <>
+              <dl className="ui-kv pw-readings">
+                <dt>PEF gần nhất</dt>
+                <dd>
+                  <span className="pw-big-metric">Chưa có số đo</span>
+                </dd>
+                <dt>SpO₂ cùng lúc</dt>
+                <dd>
+                  <span className="pw-mini-value">Chưa có số đo</span>
+                </dd>
+              </dl>
+              <p className="pw-blue-pill ui-muted ui-small">Mức chuẩn cá nhân: {personalBest} L/phút</p>
+            </>
+          )}
+        </section>
 
         {(nextAppointment || followUpHospital || doctorInCharge) && (
-          <div className="pw-followup-row">
-            <CalendarClock size={16} className="text-[#2568d4] shrink-0" aria-hidden="true" />
-            <div className="min-w-0 text-xs text-[#172b3a]">
-              <span className="font-semibold">
-                {nextAppointment
-                  ? `Lịch tái khám dự kiến: ${nextAppointment}`
-                  : 'Thông tin tái khám:'}
-              </span>
-              {(followUpHospital || doctorInCharge) && (
-                <span className="text-[#475569]">
-                  {' '}• {[doctorInCharge, followUpHospital].filter(Boolean).join(' — ')}
-                </span>
+          <section className="pw-followup-row ui-section" aria-label="Tái khám">
+            <div className="ui-section-head">
+              <h2 className="ui-section-title">Tái khám</h2>
+            </div>
+            <dl className="ui-kv">
+              {nextAppointment && (
+                <>
+                  <dt>Lịch dự kiến</dt>
+                  <dd>{nextAppointment}</dd>
+                </>
               )}
-            </div>
-          </div>
+              {doctorInCharge && (
+                <>
+                  <dt>Bác sĩ</dt>
+                  <dd>{doctorInCharge}</dd>
+                </>
+              )}
+              {followUpHospital && (
+                <>
+                  <dt>Nơi khám</dt>
+                  <dd>{followUpHospital}</dd>
+                </>
+              )}
+            </dl>
+          </section>
         )}
-      </section>
-      {/* 2. Latest Saved Metrics (PEF + SpO2 at the same measurement timestamp) */}
-      <section className="pw-blue-metric-card" aria-label="Chỉ số đã lưu gần nhất">
-        <div className="pw-card-header mb-0 flex-wrap">
-          <h2 className="pw-card-title">
-            <Wind size={18} className="text-[#2568d4]" aria-hidden="true" />
-            <span>Chỉ số đã lưu gần nhất</span>
-          </h2>
-          <button
-            type="button"
-            onClick={onOpenHistory}
-            className="pw-link-btn !min-h-[32px] !py-1 !px-1.5 text-xs"
-          >
-            Xem lịch sử
-          </button>
-        </div>
-
-        {latestSaved ? (
-          <>
-            <div className="pw-saved-metrics-pair">
-              <div className="pw-saved-metric-box">
-                <div className="pw-mini-label">
-                  <Wind size={14} className="text-[#2568d4]" aria-hidden="true" />
-                  <span>PEF gần nhất</span>
-                </div>
-                <div className="pw-big-metric">
-                  {latestSaved.pef_value != null ? latestSaved.pef_value : '--'}{' '}
-                  <span className="pw-big-unit">L/phút</span>
-                </div>
-                <p className="pw-blue-sub m-0">
-                  {savedPefPct != null
-                    ? `${savedPefPct}% mức tốt nhất (${personalBest} L/p)`
-                    : `Mức chuẩn: ${personalBest} L/p`}
-                </p>
-              </div>
-
-              <div className="pw-saved-metric-box">
-                <div className="pw-mini-label">
-                  <HeartPulse size={14} className="text-[#2568d4]" aria-hidden="true" />
-                  <span>SpO₂ cùng lúc</span>
-                </div>
-                <div className="pw-mini-value">
-                  {latestSaved.spo2_value != null ? `${latestSaved.spo2_value}%` : 'Không máy'}
-                </div>
-                <p className="pw-blue-sub m-0">
-                  Thuốc cắt cơn: {latestSaved.reliever_puffs ?? 0} nhát
-                </p>
-              </div>
-            </div>
-
-            <div className="pw-blue-pill">
-              <Clock size={12} aria-hidden="true" />
-              <span>Đo lúc: {formatCheckinDateTimeVN(latestSaved)}</span>
-            </div>
-          </>
-        ) : (
-          <>
-            <div className="pw-saved-metrics-pair">
-              <div className="pw-saved-metric-box">
-                <div className="pw-mini-label">
-                  <Wind size={14} className="text-[#2568d4]" aria-hidden="true" />
-                  <span>PEF gần nhất</span>
-                </div>
-                <div className="pw-big-metric">
-                  -- <span className="pw-big-unit">L/phút</span>
-                </div>
-                <p className="pw-blue-sub m-0">Chưa có kết quả PEF đã lưu</p>
-              </div>
-
-              <div className="pw-saved-metric-box">
-                <div className="pw-mini-label">
-                  <HeartPulse size={14} className="text-[#2568d4]" aria-hidden="true" />
-                  <span>SpO₂ cùng lúc</span>
-                </div>
-                <div className="pw-mini-value">--</div>
-                <p className="pw-blue-sub m-0">Chưa có bản ghi đã lưu</p>
-              </div>
-            </div>
-
-            <div className="pw-blue-pill">
-              <span>Mức chuẩn cá nhân: {personalBest} L/phút</span>
-            </div>
-          </>
-        )}
-      </section>
-
+      </div>
     </div>
   );
 }

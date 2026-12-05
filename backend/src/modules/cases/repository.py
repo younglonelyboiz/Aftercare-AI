@@ -3,7 +3,7 @@ from __future__ import annotations
 from datetime import datetime
 from uuid import UUID
 
-from sqlalchemy import case, select, update
+from sqlalchemy import bindparam, case, select, text, update
 from sqlalchemy.orm import Session
 
 from src.modules.cases.models import CareCase
@@ -44,3 +44,21 @@ def list_open_for_episode(session: Session, ma_dot: UUID) -> list[CareCase]:
     return list(session.scalars(
         select(CareCase).where(CareCase.ma_dot == ma_dot,
                                CareCase.trang_thai.in_(("CHO_NHAN", "DANG_XU_LY", "CHO_BAC_SI")))))
+
+
+def screening_reasons(session: Session, ids: list[UUID]) -> dict[UUID, dict]:
+    """ly_do (JSONB) của các kết quả sàng lọc mà hồ sơ trỏ tới; đọc thẳng bảng để module cases không phụ thuộc screening."""
+    if not ids:
+        return {}
+    q = text("SELECT ma, ket_qua, ly_do FROM screening_results WHERE ma IN :ids").bindparams(
+        bindparam("ids", expanding=True))
+    return {r.ma: {"ket_qua": r.ket_qua, "ly_do": r.ly_do} for r in session.execute(q, {"ids": ids})}
+
+
+def chat_sources(session: Session, ids: list[UUID]) -> dict[UUID, dict]:
+    """Nội dung + intent của tin nhắn chat đã mở hồ sơ."""
+    if not ids:
+        return {}
+    q = text("SELECT ma, noi_dung, intent FROM chat_messages WHERE ma IN :ids").bindparams(
+        bindparam("ids", expanding=True))
+    return {r.ma: {"noi_dung": r.noi_dung, "intent": r.intent} for r in session.execute(q, {"ids": ids})}

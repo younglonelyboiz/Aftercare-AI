@@ -1,0 +1,98 @@
+{
+  "provenance": {
+    "pool_sha256": "fcd7d4068216844cfe6209bce862a335399f713f43ad15a178d6da896b56f8ac",
+    "query_sha256": "a08d00d53c71ade43e5d6afe0965207f7b9ec9e4aba3aaf65433215a9e64c3a6",
+    "config_sha256": "bcf7b475e5bb543fe10dd896ead692bfae46f12ca0417fb5fccfadeb7276f6f6",
+    "rule_version": "benchmark-rules-v1",
+    "model": {
+      "backend": "pytorch-ram-exhaustive",
+      "device": "cuda",
+      "torch": "2.14.1+cu130",
+      "transformers": "5.20.0",
+      "sentence_transformers": "6.1.0",
+      "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "nli_resolved_revision": null,
+      "embedding_resolved_revision": null,
+      "nli_label_map": {
+        "entailment": 0,
+        "neutral": 1,
+        "contradiction": 2
+      },
+      "dtype": "float32",
+      "batch_size": 8,
+      "concurrency": 1
+    },
+    "python": "3.10.12",
+    "dataset_version": [
+      "2.2.0-query-match"
+    ],
+    "pool_version": "2.0.0",
+    "label_basis": "query_to_seed_equivalence_only"
+  },
+  "selected": {
+    "B-1": {
+      "cosine": 0.85,
+      "entailment": 0.9,
+      "contradiction": 0.05,
+      "low": 0.85,
+      "high": 0.93
+    },
+    "B0": {
+      "cosine": 0.93,
+      "entailment": 0.9,
+      "contradiction": 0.05,
+      "low": 0.85,
+      "high": 0.93
+    },
+    "B1": {
+      "cosine": 0.78,
+      "entailment": 0.9,
+      "contradiction": 0.05,
+      "low": 0.85,
+      "high": 0.93
+    },
+    "B2": {
+      "cosine": 0.88,
+      "entailment": 0.7,
+      "contradiction": 0.05,
+      "low": 0.85,
+      "high": 0.93
+    },
+    "B3": {
+      "cosine": 0.78,
+      "entailment": 0.7,
+      "contradiction": 0.05,
+      "low": 0.85,
+      "high": 0.93
+    },
+    "B4a": {
+      "cosine": 0.78,
+      "entailment": 0.7,
+      "contradiction": 0.05,
+      "low": 0.85,
+      "high": 0.93
+    },
+    "B4b": {
+      "cosine": 0.78,
+      "entailment": 0.7,
+      "contradiction": 0.15,
+      "low": 0.85,
+      "high": 0.93
+    },
+    "B5": {
+      "cosine": 0.85,
+      "entailment": 0.7,
+      "contradiction": 0.05,
+      "low": 0.78,
+      "high": 0.91
+    }
+  },
+  "common_thresholds": {
+    "cosine": 0.85,
+    "entailment": 0.9,
+    "contradiction": 0.05,
+    "low": 0.85,
+    "high": 0.93
+  },
+  "policy": "zero observed dev false-hit, wrong-seed and personal-served"
+}

@@ -185,6 +185,17 @@ export default function App({ user, onLogout }) {
     }
   };
 
+  // Nhắc nhở: tải lại mỗi phút (nhắc mới đến giờ) và sau khi đổi đồng hồ demo
+  const reloadReminders = async () => {
+    if (!selectedPatientId) return;
+    try { setReminders(await getActiveReminders(selectedPatientId)); } catch { /* giữ danh sách cũ */ }
+  };
+  useEffect(() => {
+    if (!selectedPatientId || user?.role !== 'patient') return undefined;
+    const t = setInterval(reloadReminders, 60000);
+    return () => clearInterval(t);
+  }, [selectedPatientId, user?.role]);
+
   // Reminder Actions
   const handleAcknowledgeReminder = async (remId) => {
     try {
@@ -207,7 +218,9 @@ export default function App({ user, onLogout }) {
   };
 
 
-  if (loading) {
+  // Cổng điều dưỡng tự tải dữ liệu riêng: không thay cả trang bằng màn hình chờ khi đổi bệnh nhân
+  // (nếu không, cổng bị dựng lại từ đầu: mất tab đang mở, trang nháy).
+  if (loading && (currentPortal !== 'nurse' || patients.length === 0)) {
     return (
       <div className="app-loading-state">
         Đang khởi động hệ thống Aftercare-AI...

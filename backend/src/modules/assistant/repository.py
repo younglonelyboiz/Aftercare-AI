@@ -60,3 +60,42 @@ def list_conversations(s: Session, ma_benh_nhan: UUID) -> list[ChatConversation]
 def list_messages(s: Session, ma_hoi_thoai: UUID) -> list[ChatMessage]:
     return list(s.scalars(select(ChatMessage).where(ChatMessage.ma_hoi_thoai == ma_hoi_thoai)
                           .order_by(ChatMessage.thu_tu)))
+
+
+def add_staff_message(s: Session, ma_hoi_thoai: UUID, text: str, nguoi_gui: UUID, ma_ho_so: UUID) -> ChatMessage:
+    m = ChatMessage(ma_hoi_thoai=ma_hoi_thoai, thu_tu=_next_order(s, ma_hoi_thoai), vai_tro_nguoi_gui="nhan_vien",
+                    noi_dung=text, trang_thai_an_toan="DUOC_PHEP", nguoi_gui_id=nguoi_gui, ma_ho_so=ma_ho_so)
+    s.add(m)
+    s.flush()
+    return m
+
+
+def add_patient_case_message(s: Session, ma_hoi_thoai: UUID, text: str, ma_ho_so: UUID) -> ChatMessage:
+    """Bệnh nhân trả lời nhân viên (không qua trợ lý)."""
+    m = add_user_message(s, ma_hoi_thoai, text)
+    m.ma_ho_so = ma_ho_so
+    s.flush()
+    return m
+
+
+def get_message(s: Session, ma: UUID) -> ChatMessage | None:
+    return s.get(ChatMessage, ma)
+
+
+def latest_case_message(s: Session, ma_hoi_thoai: UUID) -> ChatMessage | None:
+    """Tin nhân viên mới nhất trong hội thoại (để biết bệnh nhân đang trao đổi với ai)."""
+    return s.scalar(select(ChatMessage).where(ChatMessage.ma_hoi_thoai == ma_hoi_thoai,
+                                              ChatMessage.vai_tro_nguoi_gui == "nhan_vien")
+                    .order_by(ChatMessage.thu_tu.desc()).limit(1))
+
+
+def conversation_of_case(s: Session, ma_ho_so: UUID) -> ChatConversation | None:
+    ma = s.scalar(select(ChatMessage.ma_hoi_thoai).where(ChatMessage.ma_ho_so == ma_ho_so).limit(1))
+    return s.get(ChatConversation, ma) if ma else None
+
+
+def latest_conversation(s: Session, ma_benh_nhan: UUID, ma_dot: UUID | None) -> ChatConversation | None:
+    q = select(ChatConversation).where(ChatConversation.ma_benh_nhan == ma_benh_nhan)
+    if ma_dot is not None:
+        q = q.where(ChatConversation.ma_dot == ma_dot)
+    return s.scalar(q.order_by(ChatConversation.tao_luc.desc()).limit(1))

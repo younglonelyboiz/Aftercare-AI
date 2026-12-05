@@ -1,4 +1,4 @@
-"""Cross-Encoder BAAI/bge-reranker-base + RRF. Mô hình nạp lười ở lần rerank đầu."""
+"""Cross-Encoder BAAI/bge-reranker-v2-m3 + RRF. Mô hình nạp lười ở lần rerank đầu."""
 from __future__ import annotations
 
 import os
@@ -7,7 +7,7 @@ from typing import Any, Dict, List, Tuple
 
 class RerankEngine:
     def __init__(self, model_name: str | None = None, device: str | None = None):
-        self._model_name = model_name or os.getenv("RERANKER_MODEL", "BAAI/bge-reranker-base")
+        self._model_name = model_name or os.getenv("RERANKER_MODEL", "BAAI/bge-reranker-v2-m3")
         self._device_pref = device or os.getenv("RERANKER_DEVICE", "cuda")
         self._reranker = None
 
@@ -17,7 +17,9 @@ class RerankEngine:
             import torch
             from sentence_transformers import CrossEncoder
             device = "cuda" if (self._device_pref == "cuda" and torch.cuda.is_available()) else "cpu"
-            self._reranker = CrossEncoder(self._model_name, device=device)
+            # fp16 trên GPU: v2-m3 (~568M tham số) nạp fp32 cùng bge-m3 gây OOM trên GPU 4 GB.
+            kwargs = {"torch_dtype": torch.float16} if device == "cuda" else {}
+            self._reranker = CrossEncoder(self._model_name, device=device, model_kwargs=kwargs)
         return self._reranker
 
     @staticmethod

@@ -1,54 +1,48 @@
-import React from 'react';
-import { X, ExternalLink, FileText } from 'lucide-react';
+import React, { useEffect } from 'react';
 
 export default function PdfViewerModal({ isOpen, onClose, documentTag, documentName, pdfPage }) {
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const onKey = (e) => { if (e.key === 'Escape') onClose(); };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   const pdfUrl = `http://localhost:8000/api/v1/documents/view/${documentTag}#page=${pdfPage || 1}`;
 
   return (
-    <div className="pdf-modal-overlay" onClick={onClose}>
-      <div className="pdf-modal-container" onClick={(e) => e.stopPropagation()}>
-        {/* Modal Header */}
-        <div className="pdf-modal-header">
-          <div className="pdf-modal-title">
-            <FileText size={18} className="pdf-modal-icon" aria-hidden="true" />
-            <div>
-              <div className="pdf-modal-name">
-                {documentName || 'Tài liệu hướng dẫn lâm sàng'}
-              </div>
-              <div className="pdf-modal-meta">
-                Đang mở tại <strong>Trang {pdfPage || 1}</strong> (Nguồn: Bộ Y Tế / GINA)
-              </div>
-            </div>
+    <div className="ui-scrim pdf-modal-overlay">
+      <button type="button" className="pdf-modal-backdrop" onClick={onClose} aria-label="Đóng" tabIndex={-1} />
+      <div className="ui-dialog pdf-modal-container" role="dialog" aria-modal="true" aria-label={documentName || 'Tài liệu hướng dẫn lâm sàng'}>
+        <div className="ui-dialog-head">
+          <div>
+            <h2 className="ui-dialog-title">{documentName || 'Tài liệu hướng dẫn lâm sàng'}</h2>
+            <p className="ui-muted ui-small">
+              Đang mở tại trang {pdfPage || 1} (nguồn: Bộ Y tế / GINA)
+            </p>
           </div>
-
           <div className="pdf-modal-actions">
             <a
               href={pdfUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="open-external-btn"
-              title="Mở tài liệu trong tab mới"
+              className="ui-btn ui-btn-sm"
             >
-              <span>Mở tab mới</span>
-              <ExternalLink size={14} aria-hidden="true" />
+              Mở tab mới
             </a>
-            <button type="button" className="close-chat-btn" onClick={onClose} aria-label="Đóng">
-              <X size={20} aria-hidden="true" />
+            <button type="button" className="ui-btn ui-btn-sm" onClick={onClose}>
+              Đóng
             </button>
           </div>
         </div>
-
-        {/* Modal Body: Full Native PDF Viewer */}
         <div className="pdf-modal-body">
-          <div className="pdf-iframe-wrap">
-            <iframe
-              src={pdfUrl}
-              title="PDF Document Viewer"
-              className="pdf-iframe"
-            />
-          </div>
+          <iframe
+            src={pdfUrl}
+            title="Tài liệu PDF"
+            className="pdf-iframe"
+          />
         </div>
       </div>
     </div>

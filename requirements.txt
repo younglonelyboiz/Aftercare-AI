@@ -25,9 +25,14 @@ openai>=1.0.0
 # Gọi model qua LangChain (llm/gateway.py): OpenRouter qua ChatOpenAI, Gemini dự phòng
 langchain-openai>=1.0
 langchain-google-genai>=3.0
+langchain>=1.0
+langfuse>=4.0
 
 # 5. Document Processing, Orchestration & Guardrails
 pymupdf4llm>=0.0.17
+# Admin tải PDF lên -> chunk -> vector (backend/src/modules/knowledge/ingest)
+docling>=2.150
+python-multipart>=0.0.9
 langchain-text-splitters>=0.2.0
 langgraph>=0.2.0
 pyyaml>=6.0.0

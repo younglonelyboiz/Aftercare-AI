@@ -54,3 +54,15 @@ def test_fabricated_citation_is_replaced(guard):
     r = guard.check("Súc miệng bằng nước sạch sau mỗi lần xịt thuốc corticosteroid dạng hít.\n"
                     "Tài liệu tham khảo: Bịa đặt", EV)
     assert r.passed and "Bịa đặt" not in r.rewritten_text
+
+
+def test_inline_citation_on_same_line_is_not_a_claim(guard):
+    """LLM viết trích dẫn ngay sau câu cuối trên cùng dòng (lỗi gặp ở đánh giá E2E): vẫn qua nếu nội dung đúng nguồn."""
+    r = guard.check("Súc miệng bằng nước sạch sau mỗi lần xịt thuốc corticosteroid dạng hít. "
+                    "Tài liệu tham khảo: GINA 2024, tr.12.", EV)
+    assert r.passed
+
+
+def test_inline_citation_does_not_hide_ungrounded_claim(guard):
+    r = guard.check("Uống nhiều nước ấm sẽ khỏi hen. Tài liệu tham khảo: GINA 2024, tr.12", EV)
+    assert not r.passed

@@ -1,12 +1,3 @@
-import { Activity, User, LogOut } from 'lucide-react';
-
-function getInitials(name = '') {
-  const parts = String(name).trim().split(/\s+/).filter(Boolean);
-  if (parts.length === 0) return 'NV';
-  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
-}
-
 export default function Header({
   patients,
   selectedPatientId,
@@ -17,60 +8,48 @@ export default function Header({
   onLogout
 }) {
   const roles = { patient: 'Bệnh nhân', nurse: 'Điều dưỡng', admin: 'Quản trị' };
-  const roleSubtitle = user.role === 'admin' ? 'Quản trị hệ thống' : 'Nhân viên y tế';
 
   return (
     <header className="p052-header">
       <div className="p052-header-inner">
         <div className="p052-brand">
-          <div className="p052-brand-avatar">
-            <img src="/pictures/hopi-mascot-clean.png" alt="" width="32" height="32" />
-          </div>
-          <div>
-            <div className="p052-brand-line">
-              <h1>AfterCare AI</h1>
-              <span>{roles[currentPortal]}</span>
-            </div>
-            <p>Trợ lý Hopi • Chăm sóc hen phế quản</p>
+          <div className="p052-brand-line">
+            <h1>AfterCare AI</h1>
+            <span>{roles[currentPortal]}</span>
           </div>
         </div>
 
         {user.role !== 'admin' && (
-          <div className="p052-header-actions">
-            <div className="p052-portal-tabs">
+          <nav className="p052-header-actions" aria-label="Cổng làm việc">
+            <div className="ui-tabs p052-portal-tabs">
               <button
                 type="button"
-                className={currentPortal === 'patient' ? 'active' : ''}
+                className={`ui-tab${currentPortal === 'patient' ? ' active is-active' : ''}`}
+                aria-current={currentPortal === 'patient' ? 'page' : undefined}
                 onClick={() => onSwitchPortal('patient')}
               >
-                <User size={14} aria-hidden="true" />
-                <span>Bệnh nhân</span>
+                Bệnh nhân
               </button>
               {user.role === 'nurse' && (
                 <button
                   type="button"
-                  className={currentPortal === 'nurse' ? 'active' : ''}
+                  className={`ui-tab${currentPortal === 'nurse' ? ' active is-active' : ''}`}
+                  aria-current={currentPortal === 'nurse' ? 'page' : undefined}
                   onClick={() => onSwitchPortal('nurse')}
                 >
-                  <Activity size={14} aria-hidden="true" />
-                  <span>Điều dưỡng</span>
+                  Điều dưỡng
                 </button>
               )}
             </div>
-          </div>
+          </nav>
         )}
 
         <div className="p052-user-area">
           <div className="p052-user">
-            <span className="p052-user-avatar" aria-hidden="true">{getInitials(user.full_name)}</span>
-            <span className="p052-user-meta">
-              <span className="p052-user-name">{user.full_name}</span>
-              <span className="p052-user-role">{roleSubtitle}</span>
-            </span>
+            <span className="p052-user-name">{user.full_name}</span>
           </div>
-          <button type="button" onClick={onLogout} className="p052-logout" aria-label="Đăng xuất">
-            <LogOut size={15} aria-hidden="true" />
-            <span>Đăng xuất</span>
+          <button type="button" onClick={onLogout} className="ui-btn ui-btn-ghost p052-logout">
+            Đăng xuất
           </button>
         </div>
       </div>
@@ -80,7 +59,7 @@ export default function Header({
           <label htmlFor="patient-select">Hồ sơ bệnh nhân</label>
           <select
             id="patient-select"
-            className="p052-select"
+            className="ui-select p052-select"
             value={selectedPatientId}
             onChange={(e) => onSelectPatient(e.target.value)}
           >

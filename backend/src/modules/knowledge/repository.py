@@ -63,3 +63,65 @@ def set_status(s: Session, ma: UUID, trang_thai: str) -> KnowledgeDocument | Non
     d.trang_thai = trang_thai
     d.phien_duyet = d.phien_duyet + 1  # đổi phiên → cache có snapshot cũ tự hết hợp lệ
     return d
+
+
+# ---- Tài liệu admin tải lên (PDF -> chunk -> vector) ----
+
+def list_documents(s: Session) -> list[KnowledgeDocument]:
+    return list(s.scalars(select(KnowledgeDocument).order_by(KnowledgeDocument.khoa_tai_lieu,
+                                                             KnowledgeDocument.tao_luc.desc())))
+
+
+def get_document(s: Session, ma: UUID) -> KnowledgeDocument | None:
+    return s.get(KnowledgeDocument, ma)
+
+
+def versions_of(s: Session, khoa: str) -> list[KnowledgeDocument]:
+    return list(s.scalars(select(KnowledgeDocument).where(KnowledgeDocument.khoa_tai_lieu == khoa)))
+
+
+def chunk_counts(s: Session) -> dict[UUID, int]:
+    from sqlalchemy import func
+    rows = s.execute(select(KnowledgeChunkLink.ma_tai_lieu, func.count()).group_by(KnowledgeChunkLink.ma_tai_lieu))
+    return {ma: n for ma, n in rows}
+
+
+def insert_chunks(s: Session, ma_tai_lieu: UUID, rows: list[dict]) -> None:
+    """Ghi chunk mới (đã có embedding) và liên kết với tài liệu, trong cùng transaction của session."""
+    for r in rows:
+        s.add(MedicalKnowledgeChunk(**r))
+    s.flush()
+    for r in rows:
+        s.add(KnowledgeChunkLink(ma_tai_lieu=ma_tai_lieu, chunk_id=r["chunk_id"], ma_bam_luc_lien_ket=_sha(r["content"])))
+    s.flush()
+
+
+def document_chunks(s: Session, ma_tai_lieu: UUID) -> list[MedicalKnowledgeChunk]:
+    return list(s.scalars(
+        select(MedicalKnowledgeChunk)
+        .join(KnowledgeChunkLink, KnowledgeChunkLink.chunk_id == MedicalKnowledgeChunk.chunk_id)
+        .where(KnowledgeChunkLink.ma_tai_lieu == ma_tai_lieu)
+        .order_by(MedicalKnowledgeChunk.pdf_page, MedicalKnowledgeChunk.chunk_id)))
+
+
+def get_chunk(s: Session, chunk_id: str) -> MedicalKnowledgeChunk | None:
+    return s.scalar(select(MedicalKnowledgeChunk).where(MedicalKnowledgeChunk.chunk_id == chunk_id))
+
+
+def document_of_chunk(s: Session, chunk_id: str) -> KnowledgeDocument | None:
+    return s.scalar(select(KnowledgeDocument)
+                    .join(KnowledgeChunkLink, KnowledgeChunkLink.ma_tai_lieu == KnowledgeDocument.ma)
+                    .where(KnowledgeChunkLink.chunk_id == chunk_id))
+
+
+def delete_document(s: Session, ma: UUID) -> None:
+    """Xoá tài liệu + liên kết + chunk chỉ thuộc riêng tài liệu này (chunk dùng chung với tài liệu khác giữ lại)."""
+    from sqlalchemy import delete
+    ids = list(s.scalars(select(KnowledgeChunkLink.chunk_id).where(KnowledgeChunkLink.ma_tai_lieu == ma)))
+    s.execute(delete(KnowledgeChunkLink).where(KnowledgeChunkLink.ma_tai_lieu == ma))
+    if ids:
+        shared = set(s.scalars(select(KnowledgeChunkLink.chunk_id).where(KnowledgeChunkLink.chunk_id.in_(ids))))
+        own = [i for i in ids if i not in shared]
+        if own:
+            s.execute(delete(MedicalKnowledgeChunk).where(MedicalKnowledgeChunk.chunk_id.in_(own)))
+    s.execute(delete(KnowledgeDocument).where(KnowledgeDocument.ma == ma))

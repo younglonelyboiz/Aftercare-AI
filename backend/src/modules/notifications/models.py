@@ -28,7 +28,7 @@ class Notification(Base):
     __tablename__ = "notifications"
     __table_args__ = (
         CheckConstraint(
-            "loai IN ('nhac_thuoc','nhac_theo_doi','ho_so_moi','ket_thuc_dot')", name="ck_notifications_loai"
+            "loai IN ('nhac_thuoc','nhac_theo_doi','ho_so_moi','ket_thuc_dot','tin_nhan_moi')", name="ck_notifications_loai"
         ),
         CheckConstraint("trang_thai IN ('CHO_GUI','DA_GUI','DA_HUY')", name="ck_notifications_trang_thai"),
         Index("ix_notifications_nguoi_nhan_da_doc", "nguoi_nhan", "da_doc_luc"),

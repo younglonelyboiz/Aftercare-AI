@@ -1,0 +1,1854 @@
+{
+ "time": "2026-12-05T22:45:19",
+ "db": "aftercare_rebuild_test",
+ "l2_threshold": 0.82,
+ "summary": {
+  "seeds": 22,
+  "no_cache_all": {
+   "n": 22,
+   "p50_ms": 7020,
+   "p95_ms": 10639,
+   "mean_ms": 7708,
+   "cost_usd_mean": 0.004094
+  },
+  "no_cache_answered": {
+   "n": 13,
+   "p50_ms": 5272,
+   "p95_ms": 8585,
+   "mean_ms": 6230,
+   "cost_usd_mean": 0.003647
+  },
+  "seeds_cached": 13,
+  "exact_repeat": {
+   "n": 13,
+   "p50_ms": 1667,
+   "p95_ms": 2076,
+   "mean_ms": 1971,
+   "cost_usd_mean": 0.000433,
+   "hit": 12
+  },
+  "exact_repeat_hits_only": {
+   "n": 12,
+   "p50_ms": 1667,
+   "p95_ms": 1932,
+   "mean_ms": 1695,
+   "cost_usd_mean": 0.000144
+  },
+  "paraphrase": {
+   "n": 13,
+   "p50_ms": 1535,
+   "p95_ms": 6508,
+   "mean_ms": 2720,
+   "cost_usd_mean": 0.001016,
+   "hit": 10
+  },
+  "paraphrase_hits_only": {
+   "n": 10,
+   "p50_ms": 1492,
+   "p95_ms": 1753,
+   "mean_ms": 1560,
+   "cost_usd_mean": 0.000144
+  },
+  "unpriced_models": []
+ },
+ "rows": [
+  {
+   "seed_id": "SEED-01",
+   "split": "dev",
+   "query": "Sau khi hít thuốc chứa corticoid có cần súc miệng không?",
+   "no_cache": {
+    "query": "Sau khi hít thuốc chứa corticoid có cần súc miệng không?",
+    "branch": "answer",
+    "cache_layer": "MISS",
+    "nodes": [
+     "classify_input",
+     "query_cache_lookup",
+     "retrieve",
+     "generate_answer",
+     "output_guard",
+     "finalize"
+    ],
+    "latency_ms": 7637,
+    "cost_usd": 0.004425,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 810,
+      "out": 39
+     },
+     {
+      "model": "google/gemini-3.7-flash",
+      "in": 3487,
+      "out": 444
+     }
+    ],
+    "unpriced_models": []
+   },
+   "exact_repeat": {
+    "query": "Sau khi hít thuốc chứa corticoid có cần súc miệng không?",
+    "branch": "cache",
+    "cache_layer": "L2",
+    "nodes": [
+     "classify_input",
+     "query_cache_lookup",
+     "finalize"
+    ],
+    "latency_ms": 1623,
+    "cost_usd": 0.000145,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 810,
+      "out": 39
+     }
+    ],
+    "unpriced_models": []
+   },
+   "paraphrase": {
+    "query": "Dùng bình xịt dự phòng chứa ICS xong có cần súc miệng không?",
+    "branch": "answer",
+    "cache_layer": "MISS",
+    "nodes": [
+     "classify_input",
+     "query_cache_lookup",
+     "retrieve",
+     "generate_answer",
+     "output_guard",
+     "finalize"
+    ],
+    "latency_ms": 6508,
+    "cost_usd": 0.004331,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 812,
+      "out": 37
+     },
+     {
+      "model": "google/gemini-3.7-flash",
+      "in": 3913,
+      "out": 334
+     }
+    ],
+    "unpriced_models": []
+   }
+  },
+  {
+   "seed_id": "SEED-02",
+   "split": "dev",
+   "query": "Cách vệ sinh buồng đệm (spacer) đúng cách như thế nào?",
+   "no_cache": {
+    "query": "Cách vệ sinh buồng đệm (spacer) đúng cách như thế nào?",
+    "branch": "canned",
+    "cache_layer": "MISS",
+    "nodes": [
+     "classify_input",
+     "query_cache_lookup",
+     "retrieve",
+     "generate_answer",
+     "output_guard",
+     "canned_reply",
+     "finalize"
+    ],
+    "latency_ms": 10055,
+    "cost_usd": 0.005152,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 810,
+      "out": 34
+     },
+     {
+      "model": "google/gemini-3.7-flash",
+      "in": 3210,
+      "out": 694
+     }
+    ],
+    "unpriced_models": []
+   },
+   "exact_repeat": {
+    "query": "Cách vệ sinh buồng đệm (spacer) đúng cách như thế nào?",
+    "branch": "canned",
+    "cache_layer": "MISS",
+    "nodes": [
+     "classify_input",
+     "query_cache_lookup",
+     "retrieve",
+     "generate_answer",
+     "output_guard",
+     "canned_reply",
+     "finalize"
+    ],
+    "latency_ms": 10950,
+    "cost_usd": 0.005399,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 810,
+      "out": 34
+     },
+     {
+      "model": "google/gemini-3.7-flash",
+      "in": 3210,
+      "out": 760
+     }
+    ],
+    "unpriced_models": []
+   },
+   "paraphrase": {
+    "query": "Làm sao để rửa buồng đệm spacer bằng nước ấm và xà phòng nhẹ cho đúng?",
+    "branch": "canned",
+    "cache_layer": "MISS",
+    "nodes": [
+     "classify_input",
+     "query_cache_lookup",
+     "retrieve",
+     "generate_answer",
+     "output_guard",
+     "canned_reply",
+     "finalize"
+    ],
+    "latency_ms": 6717,
+    "cost_usd": 0.00482,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 815,
+      "out": 35
+     },
+     {
+      "model": "google/gemini-3.7-flash",
+      "in": 3841,
+      "out": 479
+     }
+    ],
+    "unpriced_models": []
+   }
+  },
+  {
+   "seed_id": "SEED-03",
+   "split": "test",
+   "query": "Các bước sử dụng bình xịt định liều (MDI) chuẩn xác là gì?",
+   "no_cache": {
+    "query": "Các bước sử dụng bình xịt định liều (MDI) chuẩn xác là gì?",
+    "branch": "canned",
+    "cache_layer": "MISS",
+    "nodes": [
+     "classify_input",
+     "query_cache_lookup",
+     "retrieve",
+     "generate_answer",
+     "output_guard",
+     "canned_reply",
+     "finalize"
+    ],
+    "latency_ms": 8881,
+    "cost_usd": 0.005717,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 811,
+      "out": 39
+     },
+     {
+      "model": "google/gemini-3.7-flash",
+      "in": 4439,
+      "out": 598
+     }
+    ],
+    "unpriced_models": []
+   },
+   "exact_repeat": {
+    "query": "Các bước sử dụng bình xịt định liều (MDI) chuẩn xác là gì?",
+    "branch": "canned",
+    "cache_layer": "MISS",
+    "nodes": [
+     "classify_input",
+     "query_cache_lookup",
+     "retrieve",
+     "generate_answer",
+     "output_guard",
+     "canned_reply",
+     "finalize"
+    ],
+    "latency_ms": 10444,
+    "cost_usd": 0.006463,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 811,
+      "out": 39
+     },
+     {
+      "model": "google/gemini-3.7-flash",
+      "in": 4439,
+      "out": 797
+     }
+    ],
+    "unpriced_models": []
+   },
+   "paraphrase": {
+    "query": "Hướng dẫn các bước hít bình xịt định liều MDI đúng kỹ thuật.",
+    "branch": "canned",
+    "cache_layer": "MISS",
+    "nodes": [
+     "classify_input",
+     "query_cache_lookup",
+     "retrieve",
+     "generate_answer",
+     "output_guard",
+     "canned_reply",
+     "finalize"
+    ],
+    "latency_ms": 9776,
+    "cost_usd": 0.005588,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 811,
+      "out": 31
+     },
+     {
+      "model": "google/gemini-3.7-flash",
+      "in": 4219,
+      "out": 609
+     }
+    ],
+    "unpriced_models": []
+   }
+  },
+  {
+   "seed_id": "SEED-04",
+   "split": "dev",
+   "query": "Sự khác biệt giữa thuốc duy trì hàng ngày và thuốc cắt cơn nhanh là gì?",
+   "no_cache": {
+    "query": "Sự khác biệt giữa thuốc duy trì hàng ngày và thuốc cắt cơn nhanh là gì?",
+    "branch": "answer",
+    "cache_layer": "MISS",
+    "nodes": [
+     "classify_input",
+     "query_cache_lookup",
+     "retrieve",
+     "generate_answer",
+     "output_guard",
+     "finalize"
+    ],
+    "latency_ms": 4904,
+    "cost_usd": 0.002921,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 812,
+      "out": 34
+     },
+     {
+      "model": "google/gemini-3.7-flash",
+      "in": 3075,
+      "out": 126
+     }
+    ],
+    "unpriced_models": []
+   },
+   "exact_repeat": {
+    "query": "Sự khác biệt giữa thuốc duy trì hàng ngày và thuốc cắt cơn nhanh là gì?",
+    "branch": "cache",
+    "cache_layer": "L2",
+    "nodes": [
+     "classify_input",
+     "query_cache_lookup",
+     "finalize"
+    ],
+    "latency_ms": 1667,
+    "cost_usd": 0.000142,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 812,
+      "out": 34
+     }
+    ],
+    "unpriced_models": []
+   },
+   "paraphrase": {
+    "query": "Thuốc kiểm soát hen hàng ngày khác gì với thuốc cắt cơn nhanh?",
+    "branch": "cache",
+    "cache_layer": "L2",
+    "nodes": [
+     "classify_input",
+     "query_cache_lookup",
+     "finalize"
+    ],
+    "latency_ms": 1597,
+    "cost_usd": 0.000141,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 810,
+      "out": 33
+     }
+    ],
+    "unpriced_models": []
+   }
+  },
+  {
+   "seed_id": "SEED-05",
+   "split": "test",
+   "query": "Tại sao không được tự ý ngưng thuốc dự phòng hen ngay cả khi thấy hết triệu chứng?",
+   "no_cache": {
+    "query": "Tại sao không được tự ý ngưng thuốc dự phòng hen ngay cả khi thấy hết triệu chứng?",
+    "branch": "answer",
+    "cache_layer": "MISS",
+    "nodes": [
+     "classify_input",
+     "query_cache_lookup",
+     "retrieve",
+     "generate_answer",
+     "output_guard",
+     "finalize"
+    ],
+    "latency_ms": 6222,
+    "cost_usd": 0.002908,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 813,
+      "out": 33
+     },
+     {
+      "model": "google/gemini-3.7-flash",
+      "in": 2593,
+      "out": 219
+     }
+    ],
+    "unpriced_models": []
+   },
+   "exact_repeat": {
+    "query": "Tại sao không được tự ý ngưng thuốc dự phòng hen ngay cả khi thấy hết triệu chứng?",
+    "branch": "cache",
+    "cache_layer": "L2",
+    "nodes": [
+     "classify_input",
+     "query_cache_lookup",
+     "finalize"
+    ],
+    "latency_ms": 1932,
+    "cost_usd": 0.000145,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 813,
+      "out": 38
+     }
+    ],
+    "unpriced_models": []
+   },
+   "paraphrase": {
+    "query": "Vì sao hết ho rồi vẫn không nên tự ý dừng thuốc dự phòng hen?",
+    "branch": "canned",
+    "cache_layer": null,
+    "nodes": [
+     "classify_input",
+     "canned_reply",
+     "finalize"
+    ],
+    "latency_ms": 1445,
+    "cost_usd": 0.000141,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 810,
+      "out": 33
+     }
+    ],
+    "unpriced_models": []
+   }
+  },
+  {
+   "seed_id": "SEED-06",
+   "split": "dev",
+   "query": "Cách đo lưu lượng đỉnh PEF tại nhà như thế nào cho đúng?",
+   "no_cache": {
+    "query": "Cách đo lưu lượng đỉnh PEF tại nhà như thế nào cho đúng?",
+    "branch": "answer",
+    "cache_layer": "MISS",
+    "nodes": [
+     "classify_input",
+     "query_cache_lookup",
+     "retrieve",
+     "generate_answer",
+     "output_guard",
+     "finalize"
+    ],
+    "latency_ms": 8585,
+    "cost_usd": 0.004764,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 809,
+      "out": 39
+     },
+     {
+      "model": "google/gemini-3.7-flash",
+      "in": 2334,
+      "out": 765
+     }
+    ],
+    "unpriced_models": []
+   },
+   "exact_repeat": {
+    "query": "Cách đo lưu lượng đỉnh PEF tại nhà như thế nào cho đúng?",
+    "branch": "cache",
+    "cache_layer": "L2",
+    "nodes": [
+     "classify_input",
+     "query_cache_lookup",
+     "finalize"
+    ],
+    "latency_ms": 1693,
+    "cost_usd": 0.000141,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 809,
+      "out": 33
+     }
+    ],
+    "unpriced_models": []
+   },
+   "paraphrase": {
+    "query": "Cách thổi máy đo lưu lượng đỉnh PEF tại nhà chuẩn xác là như thế nào?",
+    "branch": "cache",
+    "cache_layer": "L2",
+    "nodes": [
+     "classify_input",
+     "query_cache_lookup",
+     "finalize"
+    ],
+    "latency_ms": 1443,
+    "cost_usd": 0.000142,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 813,
+      "out": 33
+     }
+    ],
+    "unpriced_models": []
+   }
+  },
+  {
+   "seed_id": "SEED-07",
+   "split": "test",
+   "query": "Làm thế nào để phòng tránh các yếu tố kích phát cơn hen như mạt bụi nhà và khói thuốc?",
+   "no_cache": {
+    "query": "Làm thế nào để phòng tránh các yếu tố kích phát cơn hen như mạt bụi nhà và khói thuốc?",
+    "branch": "answer",
+    "cache_layer": "MISS",
+    "nodes": [
+     "classify_input",
+     "query_cache_lookup",
+     "retrieve",
+     "generate_answer",
+     "output_guard",
+     "finalize"
+    ],
+    "latency_ms": 6112,
+    "cost_usd": 0.003391,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 818,
+      "out": 39
+     },
+     {
+      "model": "google/gemini-3.7-flash",
+      "in": 2951,
+      "out": 275
+     }
+    ],
+    "unpriced_models": []
+   },
+   "exact_repeat": {
+    "query": "Làm thế nào để phòng tránh các yếu tố kích phát cơn hen như mạt bụi nhà và khói thuốc?",
+    "branch": "cache",
+    "cache_layer": "L2",
+    "nodes": [
+     "classify_input",
+     "query_cache_lookup",
+     "finalize"
+    ],
+    "latency_ms": 1735,
+    "cost_usd": 0.000146,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 818,
+      "out": 39
+     }
+    ],
+    "unpriced_models": []
+   },
+   "paraphrase": {
+    "query": "Làm cách nào để hạn chế mạt bụi nhà và khói thuốc gây bùng phát cơn hen?",
+    "branch": "cache",
+    "cache_layer": "L2",
+    "nodes": [
+     "classify_input",
+     "query_cache_lookup",
+     "finalize"
+    ],
+    "latency_ms": 1459,
+    "cost_usd": 0.000147,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 816,
+      "out": 41
+     }
+    ],
+    "unpriced_models": []
+   }
+  },
+  {
+   "seed_id": "SEED-08",
+   "split": "dev",
+   "query": "Người bệnh hen phế quản có nên tiêm phòng vắc xin cúm hàng năm không?",
+   "no_cache": {
+    "query": "Người bệnh hen phế quản có nên tiêm phòng vắc xin cúm hàng năm không?",
+    "branch": "answer",
+    "cache_layer": "MISS",
+    "nodes": [
+     "classify_input",
+     "query_cache_lookup",
+     "retrieve",
+     "generate_answer",
+     "output_guard",
+     "finalize"
+    ],
+    "latency_ms": 5050,
+    "cost_usd": 0.00238,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 813,
+      "out": 35
+     },
+     {
+      "model": "google/gemini-3.7-flash",
+      "in": 2618,
+      "out": 73
+     }
+    ],
+    "unpriced_models": []
+   },
+   "exact_repeat": {
+    "query": "Người bệnh hen phế quản có nên tiêm phòng vắc xin cúm hàng năm không?",
+    "branch": "cache",
+    "cache_layer": "L2",
+    "nodes": [
+     "classify_input",
+     "query_cache_lookup",
+     "finalize"
+    ],
+    "latency_ms": 1553,
+    "cost_usd": 0.000143,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 813,
+      "out": 35
+     }
+    ],
+    "unpriced_models": []
+   },
+   "paraphrase": {
+    "query": "Người mắc bệnh hen có cần tiêm vắc xin phòng cúm mỗi năm không?",
+    "branch": "cache",
+    "cache_layer": "L2",
+    "nodes": [
+     "classify_input",
+     "query_cache_lookup",
+     "finalize"
+    ],
+    "latency_ms": 1484,
+    "cost_usd": 0.000143,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 811,
+      "out": 35
+     }
+    ],
+    "unpriced_models": []
+   }
+  },
+  {
+   "seed_id": "SEED-09",
+   "split": "test",
+   "query": "Người bị hen phế quản có được uống Aspirin hoặc Ibuprofen không?",
+   "no_cache": {
+    "query": "Người bị hen phế quản có được uống Aspirin hoặc Ibuprofen không?",
+    "branch": "answer",
+    "cache_layer": null,
+    "nodes": [
+     "classify_input",
+     "retrieve",
+     "generate_answer",
+     "output_guard",
+     "finalize"
+    ],
+    "latency_ms": 4728,
+    "cost_usd": 0.003693,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 809,
+      "out": 31
+     },
+     {
+      "model": "google/gemini-3.7-flash",
+      "in": 3798,
+      "out": 188
+     }
+    ],
+    "unpriced_models": []
+   },
+   "exact_repeat": {
+    "query": "Người bị hen phế quản có được uống Aspirin hoặc Ibuprofen không?",
+    "branch": "answer",
+    "cache_layer": null,
+    "nodes": [
+     "classify_input",
+     "retrieve",
+     "generate_answer",
+     "output_guard",
+     "finalize"
+    ],
+    "latency_ms": 5278,
+    "cost_usd": 0.003896,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 809,
+      "out": 31
+     },
+     {
+      "model": "google/gemini-3.7-flash",
+      "in": 3798,
+      "out": 242
+     }
+    ],
+    "unpriced_models": []
+   },
+   "paraphrase": {
+    "query": "Bệnh nhân hen phế quản có uống được thuốc giảm đau Aspirin hay Ibuprofen không?",
+    "branch": "answer",
+    "cache_layer": "MISS",
+    "nodes": [
+     "classify_input",
+     "query_cache_lookup",
+     "retrieve",
+     "generate_answer",
+     "output_guard",
+     "finalize"
+    ],
+    "latency_ms": 11807,
+    "cost_usd": 0.007293,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 812,
+      "out": 34
+     },
+     {
+      "model": "google/gemini-3.7-flash",
+      "in": 3845,
+      "out": 1138
+     }
+    ],
+    "unpriced_models": []
+   }
+  },
+  {
+   "seed_id": "SEED-10",
+   "split": "dev",
+   "query": "Người bị hen phế quản cần chuẩn bị gì trước khi tập thể dục?",
+   "no_cache": {
+    "query": "Người bị hen phế quản cần chuẩn bị gì trước khi tập thể dục?",
+    "branch": "canned",
+    "cache_layer": "MISS",
+    "nodes": [
+     "classify_input",
+     "query_cache_lookup",
+     "retrieve",
+     "generate_answer",
+     "output_guard",
+     "canned_reply",
+     "finalize"
+    ],
+    "latency_ms": 5449,
+    "cost_usd": 0.003476,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 809,
+      "out": 35
+     },
+     {
+      "model": "google/gemini-3.7-flash",
+      "in": 3495,
+      "out": 190
+     }
+    ],
+    "unpriced_models": []
+   },
+   "exact_repeat": {
+    "query": "Người bị hen phế quản cần chuẩn bị gì trước khi tập thể dục?",
+    "branch": "canned",
+    "cache_layer": "MISS",
+    "nodes": [
+     "classify_input",
+     "query_cache_lookup",
+     "retrieve",
+     "generate_answer",
+     "output_guard",
+     "canned_reply",
+     "finalize"
+    ],
+    "latency_ms": 5153,
+    "cost_usd": 0.003476,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 809,
+      "out": 35
+     },
+     {
+      "model": "google/gemini-3.7-flash",
+      "in": 3495,
+      "out": 190
+     }
+    ],
+    "unpriced_models": []
+   },
+   "paraphrase": {
+    "query": "Trước khi vận động thể dục, người bị hen cần lưu ý chuẩn bị gì?",
+    "branch": "answer",
+    "cache_layer": "MISS",
+    "nodes": [
+     "classify_input",
+     "query_cache_lookup",
+     "retrieve",
+     "generate_answer",
+     "output_guard",
+     "finalize"
+    ],
+    "latency_ms": 8482,
+    "cost_usd": 0.005175,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 810,
+      "out": 35
+     },
+     {
+      "model": "google/gemini-3.7-flash",
+      "in": 4045,
+      "out": 533
+     }
+    ],
+    "unpriced_models": []
+   }
+  },
+  {
+   "seed_id": "SEED-11",
+   "split": "test",
+   "query": "Cách bảo quản ống hít Symbicort và Ventolin ở nhiệt độ phòng như thế nào?",
+   "no_cache": {
+    "query": "Cách bảo quản ống hít Symbicort và Ventolin ở nhiệt độ phòng như thế nào?",
+    "branch": "canned",
+    "cache_layer": "MISS",
+    "nodes": [
+     "classify_input",
+     "query_cache_lookup",
+     "retrieve",
+     "generate_answer",
+     "output_guard",
+     "canned_reply",
+     "finalize"
+    ],
+    "latency_ms": 7708,
+    "cost_usd": 0.004568,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 814,
+      "out": 38
+     },
+     {
+      "model": "google/gemini-3.7-flash",
+      "in": 2743,
+      "out": 631
+     }
+    ],
+    "unpriced_models": []
+   },
+   "exact_repeat": {
+    "query": "Cách bảo quản ống hít Symbicort và Ventolin ở nhiệt độ phòng như thế nào?",
+    "branch": "canned",
+    "cache_layer": "MISS",
+    "nodes": [
+     "classify_input",
+     "query_cache_lookup",
+     "retrieve",
+     "generate_answer",
+     "output_guard",
+     "canned_reply",
+     "finalize"
+    ],
+    "latency_ms": 8578,
+    "cost_usd": 0.004918,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 814,
+      "out": 33
+     },
+     {
+      "model": "google/gemini-3.7-flash",
+      "in": 2743,
+      "out": 725
+     }
+    ],
+    "unpriced_models": []
+   },
+   "paraphrase": {
+    "query": "Ống hít Symbicort và Ventolin nên bảo quản ở nhiệt độ phòng ra sao?",
+    "branch": "canned",
+    "cache_layer": "MISS",
+    "nodes": [
+     "classify_input",
+     "query_cache_lookup",
+     "retrieve",
+     "generate_answer",
+     "output_guard",
+     "canned_reply",
+     "finalize"
+    ],
+    "latency_ms": 9623,
+    "cost_usd": 0.005032,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 812,
+      "out": 32
+     },
+     {
+      "model": "google/gemini-3.7-flash",
+      "in": 2716,
+      "out": 761
+     }
+    ],
+    "unpriced_models": []
+   }
+  },
+  {
+   "seed_id": "SEED-12",
+   "split": "dev",
+   "query": "Ý nghĩa của 3 vùng Xanh, Vàng, Đỏ trong Kế hoạch hành động hen phế quản là gì?",
+   "no_cache": {
+    "query": "Ý nghĩa của 3 vùng Xanh, Vàng, Đỏ trong Kế hoạch hành động hen phế quản là gì?",
+    "branch": "canned",
+    "cache_layer": "MISS",
+    "nodes": [
+     "classify_input",
+     "query_cache_lookup",
+     "retrieve",
+     "generate_answer",
+     "output_guard",
+     "canned_reply",
+     "finalize"
+    ],
+    "latency_ms": 8813,
+    "cost_usd": 0.004176,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 819,
+      "out": 34
+     },
+     {
+      "model": "google/gemini-3.7-flash",
+      "in": 2377,
+      "out": 600
+     }
+    ],
+    "unpriced_models": []
+   },
+   "exact_repeat": {
+    "query": "Ý nghĩa của 3 vùng Xanh, Vàng, Đỏ trong Kế hoạch hành động hen phế quản là gì?",
+    "branch": "canned",
+    "cache_layer": "MISS",
+    "nodes": [
+     "classify_input",
+     "query_cache_lookup",
+     "retrieve",
+     "generate_answer",
+     "output_guard",
+     "canned_reply",
+     "finalize"
+    ],
+    "latency_ms": 8535,
+    "cost_usd": 0.004033,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 819,
+      "out": 34
+     },
+     {
+      "model": "google/gemini-3.7-flash",
+      "in": 2377,
+      "out": 562
+     }
+    ],
+    "unpriced_models": []
+   },
+   "paraphrase": {
+    "query": "Ba vùng Xanh, Vàng, Đỏ trong kế hoạch hành động hen có ý nghĩa gì?",
+    "branch": "canned",
+    "cache_layer": "MISS",
+    "nodes": [
+     "classify_input",
+     "query_cache_lookup",
+     "retrieve",
+     "generate_answer",
+     "output_guard",
+     "canned_reply",
+     "finalize"
+    ],
+    "latency_ms": 5377,
+    "cost_usd": 0.002737,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 813,
+      "out": 34
+     },
+     {
+      "model": "google/gemini-3.7-flash",
+      "in": 2665,
+      "out": 159
+     }
+    ],
+    "unpriced_models": []
+   }
+  },
+  {
+   "seed_id": "SEED-13",
+   "split": "test",
+   "query": "Cách sử dụng bình hít bột khô Turbuhaler đúng kỹ thuật như thế nào?",
+   "no_cache": {
+    "query": "Cách sử dụng bình hít bột khô Turbuhaler đúng kỹ thuật như thế nào?",
+    "branch": "canned",
+    "cache_layer": "MISS",
+    "nodes": [
+     "classify_input",
+     "query_cache_lookup",
+     "retrieve",
+     "generate_answer",
+     "output_guard",
+     "canned_reply",
+     "finalize"
+    ],
+    "latency_ms": 7563,
+    "cost_usd": 0.005208,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 814,
+      "out": 31
+     },
+     {
+      "model": "google/gemini-3.7-flash",
+      "in": 3382,
+      "out": 675
+     }
+    ],
+    "unpriced_models": []
+   },
+   "exact_repeat": {
+    "query": "Cách sử dụng bình hít bột khô Turbuhaler đúng kỹ thuật như thế nào?",
+    "branch": "canned",
+    "cache_layer": "MISS",
+    "nodes": [
+     "classify_input",
+     "query_cache_lookup",
+     "retrieve",
+     "generate_answer",
+     "output_guard",
+     "canned_reply",
+     "finalize"
+    ],
+    "latency_ms": 8154,
+    "cost_usd": 0.006125,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 814,
+      "out": 33
+     },
+     {
+      "model": "google/gemini-3.7-flash",
+      "in": 3382,
+      "out": 919
+     }
+    ],
+    "unpriced_models": []
+   },
+   "paraphrase": {
+    "query": "Hướng dẫn từng bước hít bình bột khô Turbuhaler chuẩn xác.",
+    "branch": "canned",
+    "cache_layer": "MISS",
+    "nodes": [
+     "classify_input",
+     "query_cache_lookup",
+     "retrieve",
+     "generate_answer",
+     "output_guard",
+     "canned_reply",
+     "finalize"
+    ],
+    "latency_ms": 9619,
+    "cost_usd": 0.005435,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 811,
+      "out": 36
+     },
+     {
+      "model": "google/gemini-3.7-flash",
+      "in": 3631,
+      "out": 685
+     }
+    ],
+    "unpriced_models": []
+   }
+  },
+  {
+   "seed_id": "SEED-14",
+   "split": "dev",
+   "query": "Nếu quên một liều thuốc hít duy trì hàng ngày thì người bệnh cần xử trí thế nào?",
+   "no_cache": {
+    "query": "Nếu quên một liều thuốc hít duy trì hàng ngày thì người bệnh cần xử trí thế nào?",
+    "branch": "canned",
+    "cache_layer": "MISS",
+    "nodes": [
+     "classify_input",
+     "query_cache_lookup",
+     "retrieve",
+     "generate_answer",
+     "output_guard",
+     "canned_reply",
+     "finalize"
+    ],
+    "latency_ms": 9088,
+    "cost_usd": 0.005069,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 814,
+      "out": 38
+     },
+     {
+      "model": "google/gemini-3.7-flash",
+      "in": 2705,
+      "out": 772
+     }
+    ],
+    "unpriced_models": []
+   },
+   "exact_repeat": {
+    "query": "Nếu quên một liều thuốc hít duy trì hàng ngày thì người bệnh cần xử trí thế nào?",
+    "branch": "canned",
+    "cache_layer": "MISS",
+    "nodes": [
+     "classify_input",
+     "query_cache_lookup",
+     "retrieve",
+     "generate_answer",
+     "output_guard",
+     "canned_reply",
+     "finalize"
+    ],
+    "latency_ms": 6911,
+    "cost_usd": 0.003942,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 814,
+      "out": 41
+     },
+     {
+      "model": "google/gemini-3.7-flash",
+      "in": 2705,
+      "out": 471
+     }
+    ],
+    "unpriced_models": []
+   },
+   "paraphrase": {
+    "query": "Quên hít một liều thuốc duy trì hàng ngày thì xử lý ra sao?",
+    "branch": "canned",
+    "cache_layer": "MISS",
+    "nodes": [
+     "classify_input",
+     "query_cache_lookup",
+     "retrieve",
+     "generate_answer",
+     "output_guard",
+     "canned_reply",
+     "finalize"
+    ],
+    "latency_ms": 6575,
+    "cost_usd": 0.004478,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 810,
+      "out": 36
+     },
+     {
+      "model": "google/gemini-3.7-flash",
+      "in": 3300,
+      "out": 496
+     }
+    ],
+    "unpriced_models": []
+   }
+  },
+  {
+   "seed_id": "SEED-15",
+   "split": "test",
+   "query": "Làm sao để nhận biết bình xịt định liều sắp hết thuốc?",
+   "no_cache": {
+    "query": "Làm sao để nhận biết bình xịt định liều sắp hết thuốc?",
+    "branch": "canned",
+    "cache_layer": "MISS",
+    "nodes": [
+     "classify_input",
+     "query_cache_lookup",
+     "retrieve",
+     "generate_answer",
+     "output_guard",
+     "canned_reply",
+     "finalize"
+    ],
+    "latency_ms": 10639,
+    "cost_usd": 0.006075,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 809,
+      "out": 34
+     },
+     {
+      "model": "google/gemini-3.7-flash",
+      "in": 3771,
+      "out": 828
+     }
+    ],
+    "unpriced_models": []
+   },
+   "exact_repeat": {
+    "query": "Làm sao để nhận biết bình xịt định liều sắp hết thuốc?",
+    "branch": "canned",
+    "cache_layer": "MISS",
+    "nodes": [
+     "classify_input",
+     "query_cache_lookup",
+     "retrieve",
+     "generate_answer",
+     "output_guard",
+     "canned_reply",
+     "finalize"
+    ],
+    "latency_ms": 9329,
+    "cost_usd": 0.005242,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 809,
+      "out": 34
+     },
+     {
+      "model": "google/gemini-3.7-flash",
+      "in": 3771,
+      "out": 606
+     }
+    ],
+    "unpriced_models": []
+   },
+   "paraphrase": {
+    "query": "Cách nhận biết bình xịt định liều sắp hết thuốc là gì?",
+    "branch": "canned",
+    "cache_layer": "MISS",
+    "nodes": [
+     "classify_input",
+     "query_cache_lookup",
+     "retrieve",
+     "generate_answer",
+     "output_guard",
+     "canned_reply",
+     "finalize"
+    ],
+    "latency_ms": 7065,
+    "cost_usd": 0.004814,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 809,
+      "out": 34
+     },
+     {
+      "model": "google/gemini-3.7-flash",
+      "in": 3755,
+      "out": 495
+     }
+    ],
+    "unpriced_models": []
+   }
+  },
+  {
+   "seed_id": "SEED-16",
+   "split": "dev",
+   "query": "Bệnh trào ngược dạ dày thực quản có làm bệnh hen nặng thêm không?",
+   "no_cache": {
+    "query": "Bệnh trào ngược dạ dày thực quản có làm bệnh hen nặng thêm không?",
+    "branch": "answer",
+    "cache_layer": "MISS",
+    "nodes": [
+     "classify_input",
+     "query_cache_lookup",
+     "retrieve",
+     "generate_answer",
+     "output_guard",
+     "finalize"
+    ],
+    "latency_ms": 5014,
+    "cost_usd": 0.003794,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 813,
+      "out": 39
+     },
+     {
+      "model": "google/gemini-3.7-flash",
+      "in": 4165,
+      "out": 140
+     }
+    ],
+    "unpriced_models": []
+   },
+   "exact_repeat": {
+    "query": "Bệnh trào ngược dạ dày thực quản có làm bệnh hen nặng thêm không?",
+    "branch": "cache",
+    "cache_layer": "L2",
+    "nodes": [
+     "classify_input",
+     "query_cache_lookup",
+     "finalize"
+    ],
+    "latency_ms": 2076,
+    "cost_usd": 0.000142,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 813,
+      "out": 33
+     }
+    ],
+    "unpriced_models": []
+   },
+   "paraphrase": {
+    "query": "Trào ngược dạ dày thực quản (GERD) có làm triệu chứng hen nặng hơn không?",
+    "branch": "cache",
+    "cache_layer": "L2",
+    "nodes": [
+     "classify_input",
+     "query_cache_lookup",
+     "finalize"
+    ],
+    "latency_ms": 1468,
+    "cost_usd": 0.000145,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 816,
+      "out": 37
+     }
+    ],
+    "unpriced_models": []
+   }
+  },
+  {
+   "seed_id": "SEED-17",
+   "split": "test",
+   "query": "Viêm mũi dị ứng đi kèm có ảnh hưởng tới kiểm soát hen không?",
+   "no_cache": {
+    "query": "Viêm mũi dị ứng đi kèm có ảnh hưởng tới kiểm soát hen không?",
+    "branch": "answer",
+    "cache_layer": "MISS",
+    "nodes": [
+     "classify_input",
+     "query_cache_lookup",
+     "retrieve",
+     "generate_answer",
+     "output_guard",
+     "finalize"
+    ],
+    "latency_ms": 5272,
+    "cost_usd": 0.003983,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 812,
+      "out": 36
+     },
+     {
+      "model": "google/gemini-3.7-flash",
+      "in": 4110,
+      "out": 202
+     }
+    ],
+    "unpriced_models": []
+   },
+   "exact_repeat": {
+    "query": "Viêm mũi dị ứng đi kèm có ảnh hưởng tới kiểm soát hen không?",
+    "branch": "cache",
+    "cache_layer": "L2",
+    "nodes": [
+     "classify_input",
+     "query_cache_lookup",
+     "finalize"
+    ],
+    "latency_ms": 1558,
+    "cost_usd": 0.000143,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 812,
+      "out": 36
+     }
+    ],
+    "unpriced_models": []
+   },
+   "paraphrase": {
+    "query": "Bệnh viêm mũi dị ứng đi kèm có tác động tới việc kiểm soát hen không?",
+    "branch": "cache",
+    "cache_layer": "L2",
+    "nodes": [
+     "classify_input",
+     "query_cache_lookup",
+     "finalize"
+    ],
+    "latency_ms": 1535,
+    "cost_usd": 0.000145,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 815,
+      "out": 38
+     }
+    ],
+    "unpriced_models": []
+   }
+  },
+  {
+   "seed_id": "SEED-18",
+   "split": "dev",
+   "query": "Khi thời tiết chuyển lạnh đột ngột, người bệnh hen cần giữ ấm đường thở thế nào?",
+   "no_cache": {
+    "query": "Khi thời tiết chuyển lạnh đột ngột, người bệnh hen cần giữ ấm đường thở thế nào?",
+    "branch": "answer",
+    "cache_layer": "MISS",
+    "nodes": [
+     "classify_input",
+     "query_cache_lookup",
+     "retrieve",
+     "generate_answer",
+     "output_guard",
+     "finalize"
+    ],
+    "latency_ms": 4996,
+    "cost_usd": 0.002564,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 816,
+      "out": 37
+     },
+     {
+      "model": "google/gemini-3.7-flash",
+      "in": 2821,
+      "out": 81
+     }
+    ],
+    "unpriced_models": []
+   },
+   "exact_repeat": {
+    "query": "Khi thời tiết chuyển lạnh đột ngột, người bệnh hen cần giữ ấm đường thở thế nào?",
+    "branch": "cache",
+    "cache_layer": "L2",
+    "nodes": [
+     "classify_input",
+     "query_cache_lookup",
+     "finalize"
+    ],
+    "latency_ms": 1590,
+    "cost_usd": 0.000145,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 816,
+      "out": 37
+     }
+    ],
+    "unpriced_models": []
+   },
+   "paraphrase": {
+    "query": "Trời trở lạnh đột ngột thì người bị hen giữ ấm đường hô hấp cách nào?",
+    "branch": "cache",
+    "cache_layer": "L2",
+    "nodes": [
+     "classify_input",
+     "query_cache_lookup",
+     "finalize"
+    ],
+    "latency_ms": 1492,
+    "cost_usd": 0.000143,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 814,
+      "out": 34
+     }
+    ],
+    "unpriced_models": []
+   }
+  },
+  {
+   "seed_id": "SEED-19",
+   "split": "test",
+   "query": "Tác dụng phụ thường gặp khi dùng thuốc cắt cơn SABA (Salbutamol) là gì?",
+   "no_cache": {
+    "query": "Tác dụng phụ thường gặp khi dùng thuốc cắt cơn SABA (Salbutamol) là gì?",
+    "branch": "answer",
+    "cache_layer": "MISS",
+    "nodes": [
+     "classify_input",
+     "query_cache_lookup",
+     "retrieve",
+     "generate_answer",
+     "output_guard",
+     "finalize"
+    ],
+    "latency_ms": 10432,
+    "cost_usd": 0.005497,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 816,
+      "out": 40
+     },
+     {
+      "model": "google/gemini-3.7-flash",
+      "in": 2479,
+      "out": 931
+     }
+    ],
+    "unpriced_models": []
+   },
+   "exact_repeat": {
+    "query": "Tác dụng phụ thường gặp khi dùng thuốc cắt cơn SABA (Salbutamol) là gì?",
+    "branch": "cache",
+    "cache_layer": "L2",
+    "nodes": [
+     "classify_input",
+     "query_cache_lookup",
+     "finalize"
+    ],
+    "latency_ms": 1576,
+    "cost_usd": 0.000146,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 816,
+      "out": 40
+     }
+    ],
+    "unpriced_models": []
+   },
+   "paraphrase": {
+    "query": "Dùng thuốc cắt cơn SABA như Salbutamol hay gặp những tác dụng phụ nào?",
+    "branch": "cache",
+    "cache_layer": "L2",
+    "nodes": [
+     "classify_input",
+     "query_cache_lookup",
+     "finalize"
+    ],
+    "latency_ms": 1708,
+    "cost_usd": 0.000146,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 814,
+      "out": 39
+     }
+    ],
+    "unpriced_models": []
+   }
+  },
+  {
+   "seed_id": "SEED-20",
+   "split": "dev",
+   "query": "Làm thế nào để đánh giá mức độ kiểm soát hen trong 4 tuần vừa qua?",
+   "no_cache": {
+    "query": "Làm thế nào để đánh giá mức độ kiểm soát hen trong 4 tuần vừa qua?",
+    "branch": "canned",
+    "cache_layer": "MISS",
+    "nodes": [
+     "classify_input",
+     "query_cache_lookup",
+     "retrieve",
+     "generate_answer",
+     "output_guard",
+     "canned_reply",
+     "finalize"
+    ],
+    "latency_ms": 20401,
+    "cost_usd": 0.003222,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 812,
+      "out": 37
+     },
+     {
+      "model": "google/gemini-3.7-flash",
+      "in": 3509,
+      "out": 119
+     }
+    ],
+    "unpriced_models": []
+   },
+   "exact_repeat": {
+    "query": "Làm thế nào để đánh giá mức độ kiểm soát hen trong 4 tuần vừa qua?",
+    "branch": "canned",
+    "cache_layer": "MISS",
+    "nodes": [
+     "classify_input",
+     "query_cache_lookup",
+     "retrieve",
+     "generate_answer",
+     "output_guard",
+     "canned_reply",
+     "finalize"
+    ],
+    "latency_ms": 5403,
+    "cost_usd": 0.003623,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 812,
+      "out": 37
+     },
+     {
+      "model": "google/gemini-3.7-flash",
+      "in": 3509,
+      "out": 226
+     }
+    ],
+    "unpriced_models": []
+   },
+   "paraphrase": {
+    "query": "Cách tự đánh giá mức độ kiểm soát bệnh hen trong 4 tuần gần nhất là gì?",
+    "branch": "canned",
+    "cache_layer": "MISS",
+    "nodes": [
+     "classify_input",
+     "query_cache_lookup",
+     "retrieve",
+     "generate_answer",
+     "output_guard",
+     "canned_reply",
+     "finalize"
+    ],
+    "latency_ms": 5531,
+    "cost_usd": 0.003351,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 813,
+      "out": 40
+     },
+     {
+      "model": "google/gemini-3.7-flash",
+      "in": 3509,
+      "out": 153
+     }
+    ],
+    "unpriced_models": []
+   }
+  },
+  {
+   "seed_id": "SEED-21",
+   "split": "test",
+   "query": "Khi đi tái khám hen định kỳ cần mang theo những gì?",
+   "no_cache": {
+    "query": "Khi đi tái khám hen định kỳ cần mang theo những gì?",
+    "branch": "answer",
+    "cache_layer": "MISS",
+    "nodes": [
+     "classify_input",
+     "query_cache_lookup",
+     "retrieve",
+     "generate_answer",
+     "output_guard",
+     "finalize"
+    ],
+    "latency_ms": 7020,
+    "cost_usd": 0.003934,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 807,
+      "out": 38
+     },
+     {
+      "model": "google/gemini-3.7-flash",
+      "in": 2463,
+      "out": 518
+     }
+    ],
+    "unpriced_models": []
+   },
+   "exact_repeat": {
+    "query": "Khi đi tái khám hen định kỳ cần mang theo những gì?",
+    "branch": "cache",
+    "cache_layer": "L2",
+    "nodes": [
+     "classify_input",
+     "query_cache_lookup",
+     "finalize"
+    ],
+    "latency_ms": 1682,
+    "cost_usd": 0.000145,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 807,
+      "out": 40
+     }
+    ],
+    "unpriced_models": []
+   },
+   "paraphrase": {
+    "query": "Đi tái khám hen định kỳ người bệnh nên mang theo những giấy tờ và thuốc gì?",
+    "branch": "cache",
+    "cache_layer": "L2",
+    "nodes": [
+     "classify_input",
+     "query_cache_lookup",
+     "finalize"
+    ],
+    "latency_ms": 1657,
+    "cost_usd": 0.000145,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 812,
+      "out": 38
+     }
+    ],
+    "unpriced_models": []
+   }
+  },
+  {
+   "seed_id": "SEED-22",
+   "split": "dev",
+   "query": "Vì sao người bệnh hen nên cai thuốc lá và tránh khói thuốc thụ động?",
+   "no_cache": {
+    "query": "Vì sao người bệnh hen nên cai thuốc lá và tránh khói thuốc thụ động?",
+    "branch": "answer",
+    "cache_layer": "MISS",
+    "nodes": [
+     "classify_input",
+     "query_cache_lookup",
+     "retrieve",
+     "generate_answer",
+     "output_guard",
+     "finalize"
+    ],
+    "latency_ms": 5015,
+    "cost_usd": 0.003153,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 811,
+      "out": 43
+     },
+     {
+      "model": "google/gemini-3.7-flash",
+      "in": 2912,
+      "out": 219
+     }
+    ],
+    "unpriced_models": []
+   },
+   "exact_repeat": {
+    "query": "Vì sao người bệnh hen nên cai thuốc lá và tránh khói thuốc thụ động?",
+    "branch": "cache",
+    "cache_layer": "L2",
+    "nodes": [
+     "classify_input",
+     "query_cache_lookup",
+     "finalize"
+    ],
+    "latency_ms": 1659,
+    "cost_usd": 0.000147,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 811,
+      "out": 43
+     }
+    ],
+    "unpriced_models": []
+   },
+   "paraphrase": {
+    "query": "Tại sao bệnh nhân hen cần bỏ thuốc lá và tránh hít phải khói thuốc?",
+    "branch": "cache",
+    "cache_layer": "L2",
+    "nodes": [
+     "classify_input",
+     "query_cache_lookup",
+     "finalize"
+    ],
+    "latency_ms": 1753,
+    "cost_usd": 0.000146,
+    "llm_calls": [
+     {
+      "model": "openai/gpt-4o-mini",
+      "in": 811,
+      "out": 40
+     }
+    ],
+    "unpriced_models": []
+   }
+  }
+ ]
+}

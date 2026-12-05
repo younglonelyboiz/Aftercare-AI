@@ -38,7 +38,34 @@ def _dict(c) -> dict:
     return {"id": c.ma, "ma_dot": c.ma_dot, "loai_viec": c.loai_viec, "uu_tien": c.uu_tien, "trang_thai": c.trang_thai,
             "nguoi_xu_ly_id": c.nguoi_xu_ly_id, "huong_dan_tiep_theo": c.huong_dan_tiep_theo,
             "quyet_dinh_bac_si": c.quyet_dinh_bac_si, "ket_qua_dong": c.ket_qua_dong,
-            "tao_luc": getattr(c, "tao_luc", None)}
+            "tao_luc": getattr(c, "tao_luc", None),
+            "ma_sang_loc": c.ma_sang_loc, "ma_tin_nhan": c.ma_tin_nhan}
+
+
+_CHAT_INTENT = {"khan_cap": "Bệnh nhân báo dấu hiệu khẩn cấp qua trợ lý",
+                "bao_trieu_chung": "Bệnh nhân báo triệu chứng qua trợ lý"}
+
+
+def _with_reasons(s: Session, cases: list) -> list[dict]:
+    """Gắn `ly_do_lam_sang` (danh sách câu ngắn) để điều dưỡng biết vì sao hồ sơ được mở."""
+    screens = repo.screening_reasons(s, [c.ma_sang_loc for c in cases if c.ma_sang_loc])
+    chats = repo.chat_sources(s, [c.ma_tin_nhan for c in cases if c.ma_tin_nhan])
+    out = []
+    for c in cases:
+        d = _dict(c)
+        reasons: list[str] = []
+        if c.ma_sang_loc and c.ma_sang_loc in screens:
+            quy_tac = (screens[c.ma_sang_loc]["ly_do"] or {}).get("quy_tac") or []
+            reasons = [q["ly_do"] for q in quy_tac if q.get("ly_do")]
+        elif c.ma_tin_nhan and c.ma_tin_nhan in chats:
+            m = chats[c.ma_tin_nhan]
+            text_ = (m["noi_dung"] or "").strip()
+            if len(text_) > 160:
+                text_ = text_[:157] + "…"
+            reasons = [_CHAT_INTENT.get(m["intent"], "Bệnh nhân nhắn qua trợ lý") + (f": “{text_}”" if text_ else "")]
+        d["ly_do_lam_sang"] = reasons
+        out.append(d)
+    return out
 
 
 def _get(s: Session, ma: UUID):
@@ -95,17 +122,28 @@ def open_from_non_response(session: Session, *, ma_dot: UUID, ngay: date, ly_do:
     return {**_dict(c), "created": created}
 
 
+OPEN_STATES = ("CHO_NHAN", "DANG_XU_LY", "CHO_BAC_SI")
+
+
+def get_case_internal(session: Session, ma_ho_so: UUID) -> dict | None:
+    """Nội bộ (trao đổi tin nhắn): hồ sơ + bệnh nhân/bác sĩ của đợt; None nếu không có."""
+    c = repo.get(session, ma_ho_so)
+    if c is None:
+        return None
+    ep = care_service.get_episode_info(session, c.ma_dot)
+    return {**_dict(c), "dang_mo": c.trang_thai in OPEN_STATES, "ma_benh_nhan": ep["ma_benh_nhan"],
+            "ma_bac_si_phu_trach": ep["ma_bac_si_phu_trach"]}
+
+
 def list_open_cases(ctx: AuthContext, session: Session | None = None) -> list[dict]:
     """Danh sách chung cho điều dưỡng; bác sĩ chỉ thấy hồ sơ CHO_BAC_SI của đợt mình phụ trách."""
     policy.ensure_role(ctx, "dieu_duong", "bac_si")
     with _scope(session) as s:
         if ctx.role == "dieu_duong":
-            return [_dict(c) for c in repo.list_open(s)]
-        out = []
-        for c in repo.list_open(s, ("CHO_BAC_SI",)):
-            if care_service.get_episode_info(s, c.ma_dot)["ma_bac_si_phu_trach"] == ctx.user_id:
-                out.append(_dict(c))
-        return out
+            return _with_reasons(s, repo.list_open(s))
+        mine = [c for c in repo.list_open(s, ("CHO_BAC_SI",))
+                if care_service.get_episode_info(s, c.ma_dot)["ma_bac_si_phu_trach"] == ctx.user_id]
+        return _with_reasons(s, mine)
 
 
 def claim_case(ctx: AuthContext, ma_ho_so: UUID, session: Session | None = None) -> dict:

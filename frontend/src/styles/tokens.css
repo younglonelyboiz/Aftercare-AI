@@ -1,85 +1,138 @@
+/* ==========================================================================
+   AfterCare design system — TOKENS (nguồn sự thật duy nhất cho giá trị thị giác)
+   Quy tắc dùng: docs-rebuild/DESIGN_SYSTEM.md. Kiểm tra: npm run lint:design.
+   - Chỉ file này được chứa mã màu, cỡ chữ, bo góc, bóng đổ dạng giá trị thô.
+   - Màu đỏ/vàng/xanh lá CHỈ cho vùng hen và trạng thái, luôn đi kèm chữ.
+   ========================================================================== */
+
 :root {
-  /* Typography */
-  --font-sans: 'Plus Jakarta Sans Variable', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
 
-  /* Neutral Clinical Surfaces */
-  --bg-page: #f5f7fa;
-  --bg-subtle: #f8fafc;
-  --bg-surface: #ffffff;
-  --bg-surface-subtle: #f8fafc;
-  --bg-muted: #f1f5f9;
+  /* ---- Chữ: font hệ thống (không tải font web) ---- */
+  --ds-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, "Noto Sans", "Helvetica Neue", "Liberation Sans", Arial, system-ui, sans-serif;
+  --ds-font-mono: ui-monospace, SFMono-Regular, "Cascadia Mono", Menlo, Consolas, "Ubuntu Mono", "Liberation Mono", monospace;
 
-  /* Borders */
-  --border-subtle: #e2e8f0;
-  --border-strong: #cbd5e1;
-  --border-accent: #dbeafe;
-  --border-accent-strong: #bfdbfe;
-  --border-focus: #2568d4;
+  /* Thang cỡ chữ (6 bậc + 1 bậc tiêu đề lớn cho cổng bệnh nhân). Không dùng cỡ lẻ. */
+  --ds-text-xs: 12px;    /* chú thích, nhãn cột */
+  --ds-text-sm: 13px;    /* chữ phụ */
+  --ds-text-base: 14px;  /* chữ thân (nhân viên) */
+  --ds-text-md: 16px;    /* chữ thân (bệnh nhân), ô nhập trên cảm ứng */
+  --ds-text-lg: 20px;    /* tiêu đề mục */
+  --ds-text-xl: 24px;    /* tiêu đề trang */
+  --ds-text-2xl: 32px;   /* số liệu lớn / tiêu đề trang bệnh nhân */
+  --ds-leading: 1.5;
+  --ds-leading-tight: 1.25;
+  /* Hai độ đậm duy nhất */
+  --ds-weight-regular: 400;
+  --ds-weight-strong: 600;
 
-  /* Ink / Text (WCAG AA compliant) */
-  --text-primary: #172b3a;
-  --text-secondary: #475569;
-  --text-muted: #475569;
-  --text-subtle: #64748b;
+  /* ---- Màu trung tính ---- */
+  --ds-bg: #ffffff;             /* nền trang và bề mặt */
+  --ds-bg-sunken: #f5f6f8;      /* vùng lùi: đầu bảng, khối mã, nền thanh tab */
+  --ds-bg-hover: #f0f2f5;
+  --ds-text: #16202b;           /* 16:1 trên trắng */
+  --ds-text-2: #4a5565;         /* chữ phụ, 7.6:1 */
+  --ds-text-3: #667085;         /* placeholder, vô hiệu, 4.9:1 */
+  --ds-line: #e4e7ec;           /* đường kẻ mảnh phân nhóm */
+  --ds-line-strong: #c9ced6;    /* viền ô nhập, nút phụ */
 
-  /* Primary Interactive Brand (Clinical Blue) */
-  --primary: #2568d4;
-  --primary-hover: #1d56b8;
-  --primary-text: #1d4ed8;
-  --primary-deep: #1a4ea6;
-  --primary-subtle: #eff6ff;
-  --primary-subtle-hover: #dbeafe;
+  /* ---- Màu nhấn thương hiệu (dùng ít: hành động chính, liên kết, mục đang chọn) ---- */
+  --ds-accent: #2160c4;         /* 5.6:1 trên trắng */
+  --ds-accent-hover: #1a4d9e;
+  --ds-accent-soft: #edf2fb;    /* nền mục đang chọn */
+  --ds-on-accent: #ffffff;
 
-  /* Asthma Action Zones ONLY (GREEN / YELLOW / RED) */
-  --zone-green-bg: #f0fdf4;
-  --zone-green-border: #bbf7d0;
-  --zone-green-strong: #16a34a;
-  --zone-green-fill: #22c55e;
-  --zone-green-text: #166534;
-  --zone-green-badge: #dcfce7;
+  /* ---- Trạng thái / vùng hen: chữ (đủ tương phản) + nền + viền + màu đặc ---- */
+  --ds-danger-text: #a8200d;
+  --ds-danger-fill: #d0311b;
+  --ds-danger-bg: #fdf1ef;
+  --ds-danger-line: #f5c2b9;
 
-  --zone-yellow-bg: #fffbeb;
-  --zone-yellow-border: #fde68a;
-  --zone-yellow-border-strong: #fcd34d;
-  --zone-yellow-strong: #d97706;
-  --zone-yellow-fill: #f59e0b;
-  --zone-yellow-text: #92400e;
-  --zone-yellow-badge: #fef3c7;
+  --ds-warn-text: #8a4a06;
+  --ds-warn-fill: #d98a0b;
+  --ds-warn-bg: #fdf6e7;
+  --ds-warn-line: #f1d38f;
 
-  --zone-red-bg: #fef2f2;
-  --zone-red-border: #fecaca;
-  --zone-red-border-strong: #fca5a5;
-  --zone-red-strong: #dc2626;
-  --zone-red-deep: #b91c1c;
-  --zone-red-fill: #e11d48;
-  --zone-red-text: #991b1b;
-  --zone-red-badge: #fee2e2;
+  --ds-ok-text: #11693c;
+  --ds-ok-fill: #1f9d5a;
+  --ds-ok-bg: #edf8f1;
+  --ds-ok-line: #b5e2c6;
 
-  /* Radii */
-  --radius-sm: 8px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --radius-xl: 16px;
-  --radius-pill: 9999px;
+  /* ---- Hình khối ---- */
+  --ds-radius: 6px;             /* một bo góc cho mọi thứ */
+  --ds-radius-lg: 8px;          /* chỉ hộp thoại / ngăn nổi */
+  --ds-radius-pill: 999px;      /* chỉ nhãn trạng thái */
+  --ds-border: 1px solid var(--ds-line);
 
-  /* Spacing */
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 20px;
-  --space-6: 24px;
-  --space-8: 32px;
+  /* Bóng đổ: chỉ cho vật nổi (menu, hộp thoại, thông báo) */
+  --ds-shadow-overlay: 0 8px 24px -6px rgba(16, 24, 40, 0.18), 0 2px 6px -2px rgba(16, 24, 40, 0.08);
+  --ds-scrim: rgba(16, 24, 40, 0.45);
 
-  /* Shadows (flat surfaces; elevation strictly for overlays/modals) */
+  /* ---- Khoảng cách: nhóm bằng chênh lệch khoảng cách, không bằng hộp ---- */
+  --ds-space-1: 4px;
+  --ds-space-2: 8px;
+  --ds-space-3: 12px;
+  --ds-space-4: 16px;
+  --ds-space-5: 24px;
+  --ds-space-6: 32px;
+  --ds-space-7: 48px;
+  --ds-space-8: 64px;
+
+  /* ---- Mật độ (nhân viên mặc định; bệnh nhân dùng data-density="comfortable") ---- */
+  --ds-body: var(--ds-text-base);
+  --ds-control-h: 36px;
+  --ds-row-h: 40px;
+  --ds-page-max: 1320px;
+  --ds-gutter: var(--ds-space-5);
+
+  --ds-focus: 2px solid var(--ds-accent);
+  --ds-duration: 120ms;
+}
+
+[data-density="comfortable"] {
+  --ds-body: var(--ds-text-md);
+  --ds-control-h: 44px;
+  --ds-row-h: 48px;
+  --ds-page-max: 1120px;
+}
+
+@media (max-width: 640px) {
+  :root { --ds-gutter: var(--ds-space-4); --ds-control-h: 44px; }
+}
+
+/* ==========================================================================
+   Tailwind v4: ánh xạ theme sang token (các class rounded-*, text-*, font-* tự theo hệ thống)
+   ========================================================================== */
+@theme inline {
+  --font-sans: var(--ds-font-sans);
+  --font-mono: var(--ds-font-mono);
+  --radius-xs: var(--ds-radius);
+  --radius-sm: var(--ds-radius);
+  --radius-md: var(--ds-radius);
+  --radius-lg: var(--ds-radius);
+  --radius-xl: var(--ds-radius-lg);
+  --radius-2xl: var(--ds-radius-lg);
+  --radius-3xl: var(--ds-radius-lg);
+  --text-xs: var(--ds-text-xs);
+  --text-sm: var(--ds-text-sm);
+  --text-base: var(--ds-body);
+  --text-lg: var(--ds-text-md);
+  --text-xl: var(--ds-text-lg);
+  --text-2xl: var(--ds-text-xl);
+  --text-3xl: var(--ds-text-2xl);
+  --text-4xl: var(--ds-text-2xl);
+  --font-weight-medium: var(--ds-weight-regular);
+  --font-weight-semibold: var(--ds-weight-strong);
+  --font-weight-bold: var(--ds-weight-strong);
+  --font-weight-extrabold: var(--ds-weight-strong);
+  --font-weight-black: var(--ds-weight-strong);
+  --shadow-xs: none;
   --shadow-sm: none;
   --shadow-md: none;
-  --shadow-lg: 0 10px 24px -6px rgba(15, 23, 42, 0.14);
-  --shadow-overlay: 0 12px 28px -8px rgba(15, 23, 42, 0.14);
-  --shadow-modal: 0 20px 30px -10px rgba(15, 23, 42, 0.22);
-
-  /* Focus Ring */
-  --focus-ring: 2px solid var(--primary);
-  --focus-offset: 2px;
+  --shadow-lg: var(--ds-shadow-overlay);
+  --shadow-xl: var(--ds-shadow-overlay);
+  --tracking-tight: 0;
+  --tracking-wide: 0;
+  --tracking-wider: 0;
+  --tracking-widest: 0;
 }

@@ -149,6 +149,14 @@ export async function mockBackend(page, opts = {}) {
   });
   await api('/conversations', r => json(r, conversations));
   await api('/conversations/*/messages', r => json(r, []));
+  await api('/chat/stream', r => r.fulfill({
+    status: 200, contentType: 'text/event-stream',
+    body: ['classify_input', 'retrieve', 'generate_answer'].map(n => `event: step\ndata: {"node": "${n}"}\n\n`).join('')
+      + `event: final\ndata: ${JSON.stringify({
+        conversation_id: 'conv-1', ai_trace_id: 'trace-1', text: 'Hãy ngồi thẳng và xịt thuốc cắt cơn theo phác đồ.',
+        intent: 'hoi_dap', safety_status: 'OK', citations: [],
+      })}\n\n`,
+  }));
   await api('/chat', r => json(r, {
     conversation_id: 'conv-1', ai_trace_id: 'trace-1', text: 'Hãy ngồi thẳng và xịt thuốc cắt cơn theo phác đồ.',
     intent: 'hoi_dap', safety_status: 'OK', citations: [],
