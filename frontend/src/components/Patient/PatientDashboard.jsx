@@ -1,15 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import {
-  Activity,
-  AlertTriangle,
-  Bell,
-  Bot,
-  ClipboardCheck,
-  Clock,
-  FileText,
-  Phone,
-  RefreshCw,
-} from 'lucide-react';
+import { Activity, ClipboardCheck, Clock, FileText } from 'lucide-react';
 import '../../styles/patient-wellness.css';
 import PatientWellnessSidebar from './PatientWellnessSidebar';
 import PatientWellnessTopbar from './PatientWellnessTopbar';
@@ -182,7 +172,7 @@ export default function PatientDashboard({
   }, [tab, navigateToTab]);
 
   return (
-    <div className="pw-shell">
+    <div className="pw-shell" data-density="comfortable">
       <PatientWellnessSidebar
         tab={tab}
         onSelectTab={navigateToTab}
@@ -211,39 +201,28 @@ export default function PatientDashboard({
         />
 
         {loadError && (
-          <div className="pw-notice-strip error" role="alert">
-            <span className="inline-flex items-center gap-2">
-              <AlertTriangle size={16} aria-hidden="true" />
-              <span>{loadError}</span>
-            </span>
+          <div className="pw-notice-strip error ui-callout ui-callout-danger" role="alert">
+            <p>{loadError}</p>
             {onRetryLoad && (
-              <button
-                type="button"
-                className="pw-notice-btn inline-flex items-center gap-1.5"
-                onClick={onRetryLoad}
-              >
-                <RefreshCw size={13} aria-hidden="true" />
-                <span>Thử lại</span>
+              <button type="button" className="pw-notice-btn ui-btn" onClick={onRetryLoad}>
+                Thử lại
               </button>
             )}
           </div>
         )}
 
         {showNotifications && (
-          <div className="pw-notice-strip info" role="status">
-            <span className="inline-flex items-center gap-2">
-              <Bell size={16} className="text-[#2568d4]" aria-hidden="true" />
-              <span>
-                {reminders.length > 0
-                  ? `Bạn có ${reminders.length} nhắc nhở uống thuốc / đo PEF đang chờ xác nhận trong tab Kế hoạch.`
-                  : 'Hiện không có nhắc nhở uống thuốc hoặc đo PEF nào đang chờ.'}
-              </span>
-            </span>
-            <div className="flex items-center gap-2">
+          <div className="pw-notice-strip info ui-callout ui-callout-info" role="status">
+            <p>
+              {reminders.length > 0
+                ? `Bạn có ${reminders.length} nhắc nhở uống thuốc / đo PEF đang chờ xác nhận trong tab Kế hoạch.`
+                : 'Hiện không có nhắc nhở uống thuốc hoặc đo PEF nào đang chờ.'}
+            </p>
+            <div className="pw-notice-actions">
               {tab !== 'plan' && reminders.length > 0 && (
                 <button
                   type="button"
-                  className="pw-notice-btn"
+                  className="pw-notice-btn ui-btn"
                   onClick={() => {
                     navigateToTab('plan');
                     setShowNotifications(false);
@@ -254,7 +233,7 @@ export default function PatientDashboard({
               )}
               <button
                 type="button"
-                className="pw-notice-btn"
+                className="pw-notice-btn ui-btn"
                 onClick={() => setShowNotifications(false)}
               >
                 Đóng
@@ -265,24 +244,17 @@ export default function PatientDashboard({
 
         {/* Shell-level overdue reminder notice across all 4 tabs (non-emergency status) */}
         {overdueReminders.length > 0 && (
-          <div className="pw-overdue-strip" role="status">
-            <span className="inline-flex items-center gap-2 min-w-0">
-              <Clock size={16} className="text-amber-800 shrink-0" aria-hidden="true" />
-              <span>
-                <strong>Nhắc nhở quá hạn ({overdueReminders.length}):</strong>{' '}
-                {overdueReminders[0].title}
-                {overdueReminders[0].scheduled_time
-                  ? ` (giờ hẹn ${String(overdueReminders[0].scheduled_time).slice(0, 5)})`
-                  : ''}
-                {overdueReminders.length > 1 ? ` và ${overdueReminders.length - 1} mục khác` : ''}
-              </span>
-            </span>
+          <div className="pw-overdue-strip ui-callout ui-callout-warn" role="status">
+            <p>
+              <strong>Nhắc nhở quá hạn ({overdueReminders.length}):</strong>{' '}
+              {overdueReminders[0].title}
+              {overdueReminders[0].scheduled_time
+                ? ` (giờ hẹn ${String(overdueReminders[0].scheduled_time).slice(0, 5)})`
+                : ''}
+              {overdueReminders.length > 1 ? ` và ${overdueReminders.length - 1} mục khác` : ''}
+            </p>
             {tab !== 'plan' && (
-              <button
-                type="button"
-                className="pw-notice-btn shrink-0"
-                onClick={() => navigateToTab('plan')}
-              >
+              <button type="button" className="pw-notice-btn ui-btn" onClick={() => navigateToTab('plan')}>
                 Mở Kế hoạch
               </button>
             )}
@@ -291,24 +263,27 @@ export default function PatientDashboard({
 
         {/* Persistent live-form Yellow / Red Zone Alert across all 4 tabs */}
         {activeAlertCopy && (
-          <div className={`pw-priority-zone ${activeAlertZone}`} role="alert">
+          <div
+            className={`pw-priority-zone ${activeAlertZone} ui-callout ${
+              activeAlertZone === 'red' ? 'ui-callout-danger' : 'ui-callout-warn'
+            }`}
+            role="alert"
+          >
             <div className="pw-priority-zone-text">
               <strong>{activeAlertCopy.heading}</strong>{' '}
               <span>{activeAlertCopy.subtitle}</span>
             </div>
             <div className="pw-priority-zone-actions">
               {activeAlertZone === 'red' && (
-                <a className="pw-priority-btn danger" href="tel:115">
-                  <Phone size={14} aria-hidden="true" />
-                  <span>{activeAlertCopy.emergencyCta}</span>
+                <a className="pw-priority-btn danger ui-btn ui-btn-danger" href="tel:115">
+                  {activeAlertCopy.emergencyCta}
                 </a>
               )}
-              <button type="button" className="pw-priority-btn" onClick={onOpenChat}>
-                <Bot size={14} aria-hidden="true" />
-                <span>{activeAlertCopy.hopiCta}</span>
+              <button type="button" className="pw-priority-btn ui-btn" onClick={onOpenChat}>
+                {activeAlertCopy.hopiCta}
               </button>
-              <button type="button" className="pw-priority-btn" onClick={handleViewActionZone}>
-                <span>Xem xử trí</span>
+              <button type="button" className="pw-priority-btn ui-btn" onClick={handleViewActionZone}>
+                Xem xử trí
               </button>
             </div>
           </div>
@@ -344,14 +319,12 @@ export default function PatientDashboard({
             inert={tab !== 'checkin'}
             aria-label="Khảo sát kiểm soát hen hằng ngày"
           >
-            <div className="pw-checkin-section-header">
-              <div>
-                <h1 className="pw-welcome-heading">Biểu mẫu Check-in Hô hấp Hằng ngày</h1>
-                <p className="pw-card-sub m-0 mt-1">
-                  Nhập chỉ số buổi sáng và triệu chứng 24 giờ qua để đánh giá và lưu hồ sơ theo dõi
-                </p>
-              </div>
-            </div>
+            <header className="pw-page-head">
+              <h1 className="pw-welcome-heading ui-page-title">Khảo sát kiểm soát hen hằng ngày</h1>
+              <p className="ui-page-lead">
+                Nhập chỉ số buổi sáng và triệu chứng 24 giờ qua. Điều dưỡng phụ trách theo dõi kết quả bạn lưu.
+              </p>
+            </header>
 
             <PatientCheckinForm
               {...checkinProps}
@@ -363,36 +336,27 @@ export default function PatientDashboard({
           {/* Tab 3: Plan (mounted so temporary checklist state persists across tab switches/resize) */}
           <section
             id="patient-plan-section"
-            className="pw-plan-wrap space-y-5"
+            className="pw-plan-wrap"
             hidden={tab !== 'plan'}
             inert={tab !== 'plan'}
             aria-label="Kế hoạch điều trị và hồ sơ"
           >
-            <div className="pw-card">
-              <div className="pw-card-header mb-0 flex-wrap gap-3">
-                <div>
-                  <h1 className="pw-welcome-heading">Kế hoạch điều trị &amp; Nhắc nhở</h1>
-                  <p className="pw-card-sub mt-1 m-0">
-                    Nhắc nhở uống thuốc/đo PEF, checklist nhiệm vụ hằng ngày và hồ sơ xuất viện cá nhân
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={showCheckin}
-                  className="pw-btn-soft"
-                >
-                  Đi tới Check-in
-                </button>
+            <header className="pw-page-head pw-page-head-row">
+              <div>
+                <h1 className="pw-welcome-heading ui-page-title">Kế hoạch điều trị &amp; nhắc nhở</h1>
+                <p className="ui-page-lead">
+                  Nhắc nhở uống thuốc, đo PEF, nhiệm vụ hằng ngày và hồ sơ xuất viện của bạn.
+                </p>
               </div>
-            </div>
+              <button type="button" onClick={showCheckin} className="pw-btn-soft ui-btn">
+                Đi tới Check-in
+              </button>
+            </header>
 
-            <section className="pw-card space-y-3" aria-label="Nhắc nhở uống thuốc và đo PEF">
-              <div className="pw-card-header mb-0">
-                <h2 className="pw-card-title">
-                  <Bell size={18} className="text-[#2568d4]" aria-hidden="true" />
-                  <span>Nhắc nhở đang hoạt động</span>
-                </h2>
-                <span className="pw-card-sub">
+            <section className="ui-section" aria-label="Nhắc nhở uống thuốc và đo PEF">
+              <div className="ui-section-head">
+                <h2 className="ui-section-title ui-section-title-lg">Nhắc nhở đang hoạt động</h2>
+                <span className="ui-muted">
                   {sortedReminders.length > 0 ? `${sortedReminders.length} nhắc nhở` : 'Không có nhắc nhở chờ'}
                 </span>
               </div>
@@ -404,9 +368,9 @@ export default function PatientDashboard({
                   onSnooze={onSnoozeReminder}
                 />
               ) : (
-                <div className="pw-empty-inline">
+                <p className="pw-empty-inline ui-muted">
                   Hiện không có nhắc nhở uống thuốc hoặc đo PEF nào đang chờ xác nhận.
-                </div>
+                </p>
               )}
             </section>
 

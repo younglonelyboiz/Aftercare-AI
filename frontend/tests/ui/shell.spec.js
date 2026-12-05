@@ -8,7 +8,7 @@ for (const width of [1440, 390]) {
     // External fonts are blocked for a deterministic offline baseline, both before and after port.
     await page.route('https://fonts.googleapis.com/**', route => route.abort());
     await page.goto('/');
-    await expect(page.getByRole('heading', { name: 'Chào mừng trở lại' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'AfterCare AI'})).toBeVisible();
     await expect(page).toHaveScreenshot(`login-${width}.png`, { animations: 'disabled', maxDiffPixels: 1500 });
   });
 }

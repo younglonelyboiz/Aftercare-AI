@@ -50,11 +50,11 @@ async function setupResponsivePortal(
     },
     {
       id: 'cp-4',
-      item_type: 'COMORBIDITY_MED',
-      title: 'Omeprazole 20mg hỗ trợ kiểm soát trào ngược dạ dày thực quản',
-      dosage: '1 viên trước ăn sáng 30 phút',
-      instructions: 'Tránh nằm ngay sau bữa tối ít nhất 2 giờ để hạn chế khởi phát cơn hen về đêm.',
-      schedule_times: ['06:30'],
+      item_type: 'RELIEVER_MED',
+      title: 'Ventolin (Salbutamol) 100 mcg dạng xịt',
+      dosage: '2 nhát khi khó thở',
+      instructions: 'Dùng khi khò khè hoặc khó thở; báo điều dưỡng nếu phải dùng nhiều hơn 3 lần/ngày.',
+      schedule_times: [],
     },
     {
       id: 'cp-5',
@@ -492,7 +492,7 @@ test.describe('Patient Portal Responsive & Keyboard Focus Audit (AG-009)', () =>
 
     await openTab(page, 'Check-in');
     await page.locator('#pef-number-input').fill('335');
-    await expect(page.getByText('VÙNG VÀNG', { exact: true })).toBeVisible();
+    await expect(page.getByText('Vùng vàng', { exact: true })).toBeVisible();
     await expect(page.getByText(/Bộ đếm giờ an toàn 20 phút/i)).toBeVisible();
 
     await openTab(page, 'Kế hoạch');

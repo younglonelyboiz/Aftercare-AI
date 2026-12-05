@@ -70,16 +70,19 @@ test('xuất viện end-to-end', async ({ page, browser }) => {
     await n.request.post(`${api}/cases/${c.id}/cancel`, { data: { ly_do: 'dọn dữ liệu E2E' } });
   }
   await n.reload();
-  const banner = n.locator('.live-escalation-banner');
-  await expect(banner).toContainText(name, { timeout: 15000 });
+  // Dải khẩn: "Xem ca" chọn bệnh nhân; thẻ hồ sơ ở ngăn chi tiết có lý do + thao tác.
+  await expect(n.locator('.nc-urgent')).toContainText(name, { timeout: 15000 });
+  await n.locator('.nc-urgent').getByRole('button', { name: 'Xem ca' }).click();
+  const card = n.locator('.nurse-case-card');
+  await expect(card).toContainText('Ca mới');
 
   // 5. Điều dưỡng nhận ca rồi chuyển bác sĩ quyết định
-  await n.getByRole('button', { name: /Tiếp Nhận Ca/ }).click();
-  await expect(banner).toContainText('Đang xử lý:');
-  await n.getByRole('button', { name: /Xử Lý & Ký Biên Bản/ }).click();
+  await card.getByRole('button', { name: 'Nhận ca', exact: true }).click();
+  await expect(card).toContainText('Bạn đang xử lý');
+  await card.getByRole('button', { name: /Xử lý & ký biên bản|Ký biên bản đóng hồ sơ/ }).click();
   await n.locator('textarea.textarea-esc').fill('PEF 45% dù đã xịt cắt cơn 2 lần, cần bác sĩ quyết định có tăng thuốc dự phòng không.');
   await n.getByRole('button', { name: 'Chuyển bác sĩ quyết định' }).click();
-  await expect(banner).toContainText('Chờ bác sĩ quyết định:');
+  await expect(card).toContainText('Chờ bác sĩ');
 
   // 6. Bác sĩ thấy hồ sơ (kèm tên bệnh nhân) và gửi quyết định
   await page.getByRole('tab', { name: 'Hồ sơ chờ quyết định' }).click();
@@ -89,14 +92,16 @@ test('xuất viện end-to-end', async ({ page, browser }) => {
   await row.getByRole('button', { name: 'Gửi quyết định' }).click();
   await expect(page.getByText('Đã gửi quyết định cho điều dưỡng.')).toBeVisible();
 
-  // 7. Điều dưỡng thấy quyết định và ký đóng hồ sơ
+  // 7. Điều dưỡng mở tab "Cần ký đóng", thấy quyết định và ký đóng hồ sơ
   await n.reload();
-  await expect(banner).toContainText('Bác sĩ quyết định: Tăng Symbicort', { timeout: 15000 });
-  await n.getByRole('button', { name: /Xử Lý & Ký Biên Bản/ }).click();
+  await n.getByRole('tab', { name: /Cần ký đóng/ }).click();
+  await n.locator('.nc-queue-item', { hasText: name }).click({ timeout: 15000 });
+  await expect(card).toContainText('Bác sĩ quyết định: Tăng Symbicort');
+  await card.getByRole('button', { name: /Xử lý & ký biên bản|Ký biên bản đóng hồ sơ/ }).click();
   await expect(n.getByRole('button', { name: 'Chuyển bác sĩ quyết định' })).toHaveCount(0);
   await n.locator('textarea.textarea-esc').fill('Đã gọi bệnh nhân, hướng dẫn tăng liều theo chỉ định bác sĩ.');
-  await n.getByRole('button', { name: /Ký Biên Bản & Hoàn Tất/ }).click();
-  await expect(banner).toHaveCount(0, { timeout: 15000 });
+  await n.getByRole('button', { name: /Ký biên bản & đóng hồ sơ/ }).click();
+  await expect(n.locator('.nc-queue-item', { hasText: name })).toHaveCount(0, { timeout: 15000 });
   await nctx.close();
 
   // 8. Bác sĩ gia hạn rồi kết thúc đợt theo dõi (UC-EP-01)

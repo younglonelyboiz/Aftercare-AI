@@ -33,12 +33,12 @@ test.describe('Patient Portal P052 Style', () => {
 
     // Navigate to Check-in tab where the 3 clinical cards live
     await page.locator('.pw-sidebar').getByRole('button', { name: 'Check-in', exact: true }).click();
-    await expect(page.getByText('Khảo Sát Kiểm Soát Hen Hằng Ngày')).toBeVisible();
+    await expect(page.getByText('Khảo sát kiểm soát hen hằng ngày')).toBeVisible();
 
     // Verify 3 distinct cards are present in Check-in tab
-    await expect(page.getByText('1. Sinh Hiệu Hô Hấp Buổi Sáng')).toBeVisible();
-    await expect(page.getByText('2. Triệu Chứng Trong 24 Giờ Qua')).toBeVisible();
-    await expect(page.getByText('3. Đánh Giá Phân Tầng An Toàn')).toBeVisible();
+    await expect(page.getByText('Sinh hiệu hô hấp buổi sáng')).toBeVisible();
+    await expect(page.getByText('Triệu chứng trong 24 giờ qua')).toBeVisible();
+    await expect(page.getByText('Đánh giá phân tầng an toàn')).toBeVisible();
 
     // Fill PEF input to 410
     const pefInput = page.locator('#pef-number-input');
@@ -47,7 +47,7 @@ test.describe('Patient Portal P052 Style', () => {
 
     // Switch to History tab
     await page.locator('.pw-sidebar').getByRole('button', { name: 'Lịch sử', exact: true }).click();
-    await expect(page.getByText('Nhật Ký & Xu Hướng Kiểm Soát Hen (14 Ngày)')).toBeVisible();
+    await expect(page.getByText('Nhật ký & xu hướng kiểm soát hen')).toBeVisible();
 
     // Switch back to Check-in tab
     await page.locator('.pw-sidebar').getByRole('button', { name: 'Check-in', exact: true }).click();
@@ -74,7 +74,7 @@ test.describe('Patient Portal P052 Style', () => {
     await pefInput.fill('450');
 
     // Toggle symptom "Tỉnh giấc ban đêm"
-    await page.getByRole('button', { name: /Tỉnh giấc ban đêm/i }).click();
+    await page.getByRole('checkbox', { name: /Tỉnh giấc ban đêm/i }).check();
 
     // Click "Lưu đánh giá hôm nay"
     await page.getByRole('button', { name: 'Lưu đánh giá hôm nay' }).click();

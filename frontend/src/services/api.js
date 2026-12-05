@@ -134,6 +134,7 @@ export const updateUser = (id, data) => ('is_active' in data
   : unsupported('Không hỗ trợ đổi vai trò; hãy tạo tài khoản mới.'));
 
 // Phạm vi demo chỉ có 1 điều dưỡng nên không có phân công.
+
 export const updateAssignments = () => unsupported('Phạm vi hiện tại không có phân công điều dưỡng.');
 
 // -------------------------------------------------------------
@@ -248,8 +249,30 @@ const safetyOf = (intent, status) => {
   return null;
 };
 
+// Người gửi hiển thị cho bệnh nhân: "Trợ lý AI" hoặc "Điều dưỡng · Tên".
+const senderOf = m => {
+  if (m.vai_tro === 'tro_ly') return { kind: 'bot', label: 'Trợ lý AI' };
+  if (m.vai_tro === 'nhan_vien') return { kind: 'staff', label: `${m.nguoi_gui?.nhan || 'Nhân viên y tế'} · ${m.nguoi_gui?.ten || ''}`.replace(/ · $/, '') };
+  return { kind: 'patient', label: 'Bạn' };
+};
+
+// Trao đổi theo hồ sơ ca (điều dưỡng / bác sĩ <-> bệnh nhân), cùng hội thoại với trợ lý.
+export const getCaseMessages = async caseId => {
+  const r = await get(`/cases/${caseId}/messages`);
+  return {
+    canSend: r.co_the_nhan,
+    messages: r.messages.map(m => ({ id: m.ma, role: m.vai_tro, sender: senderOf(m), content: m.noi_dung,
+                                     created_at: m.tao_luc, case_id: m.ma_ho_so })),
+  };
+};
+export const sendCaseMessage = (caseId, text) => post(`/cases/${caseId}/messages`, { text });
+
 export const sendChatMessage = async (_patientId, message, conversationId) => {
   const r = await post('/chat', { text: message, conversation_id: conversationId || null });
+  if (r.chuyen_nhan_vien) {
+    // Đang trao đổi với điều dưỡng/bác sĩ: tin đã gửi cho nhân viên, trợ lý không trả lời.
+    return { conversation_id: r.conversation_id, forwarded_to_staff: true, response: '', citations: [] };
+  }
   return {
     conversation_id: r.conversation_id,
     message_id: r.ai_trace_id || crypto.randomUUID(),
@@ -263,7 +286,9 @@ export const sendChatMessage = async (_patientId, message, conversationId) => {
 
 export const getConversations = async () => {
   if (session.rawRole !== 'benh_nhan') return [];
-  return (await get('/conversations')).map(c => ({ id: c.ma, title: c.tieu_de || 'Cuộc trò chuyện', created_at: c.tao_luc }));
+  return (await get('/conversations')).map(c => ({
+    id: c.ma, title: c.tieu_de || 'Cuộc trò chuyện', created_at: c.tao_luc, with_staff: !!c.dang_trao_doi_nhan_vien,
+  }));
 };
 
 // TODO(backend): chưa có endpoint (hội thoại được tạo ngầm khi gửi tin nhắn đầu tiên qua POST /chat)
@@ -278,9 +303,10 @@ export const getConversation = async (id, before) => {
     messages: rows.map(m => ({
       id: `${id}:${m.thu_tu}`,
       sequence: m.thu_tu,
-      role: m.vai_tro === 'benh_nhan' ? 'user' : 'assistant',
+      role: m.vai_tro === 'benh_nhan' ? 'user' : m.vai_tro === 'nhan_vien' ? 'staff' : 'assistant',
+      sender: senderOf(m),
       content: m.noi_dung,
-      safety_status: m.vai_tro === 'benh_nhan' ? null : safetyOf(m.intent, null),
+      safety_status: m.vai_tro === 'tro_ly' ? safetyOf(m.intent, null) : null,
       citations: (m.citations || []).map(mapCitation),
       created_at: m.tao_luc,
     })),
@@ -305,7 +331,7 @@ const mapPlan = (patientId, plan) => {
   const nd = plan.noi_dung || {};
   const items = medsOf(plan).map(m => ({
     id: m.med_key,
-    item_type: m.cach_dung === 'theo_lich' ? 'CONTROLLER_MED' : 'COMORBIDITY_MED',
+    item_type: m.cach_dung === 'theo_lich' ? 'CONTROLLER_MED' : 'RELIEVER_MED',
     title: m.ten,
     dosage: m.lieu,
     instructions: m.dieu_kien || '',
@@ -494,7 +520,10 @@ const mapCase = c => {
   const waiting = session.rawRole !== 'bac_si' && c.trang_thai === 'CHO_BAC_SI';
   // Hồ sơ do điều dưỡng khác đang giữ: hiện trong danh sách nhưng không phải việc của mình.
   const taken = session.rawRole === 'dieu_duong' && !open && c.nguoi_xu_ly_id && c.nguoi_xu_ly_id !== session.userId;
-  const reason = c.huong_dan_tiep_theo || LOAI_LABEL[c.loai_viec] || c.loai_viec;
+  // Lý do lâm sàng (quy tắc sàng lọc đã khớp / tin nhắn bệnh nhân) do backend ghép sẵn.
+  // Không dùng huong_dan_tiep_theo ở đây: đó là hướng dẫn gửi bệnh nhân hoặc ghi chú chuyển bác sĩ.
+  const clinical = c.ly_do_lam_sang || [];
+  const reason = clinical.length ? clinical.join('; ') : (LOAI_LABEL[c.loai_viec] || c.loai_viec);
   return {
     id: c.id,
     ma_dot: c.ma_dot,
@@ -506,6 +535,7 @@ const mapCase = c => {
     alert_type: c.loai_viec,
     source_channel: 'CASE',
     trigger_reason: c.quyet_dinh_bac_si ? `${reason} — Bác sĩ quyết định: ${c.quyet_dinh_bac_si}` : reason,
+    clinical_reasons: clinical,
     doctor_decision: c.quyet_dinh_bac_si || null,
     created_at: c.tao_luc || ticketFirstSeen.get(c.id),
   };

@@ -1,12 +1,4 @@
 import React, { useMemo, useState } from 'react';
-import {
-  AlertTriangle,
-  Calendar,
-  Clock,
-  ShieldAlert,
-  ShieldCheck,
-  TrendingUp,
-} from 'lucide-react';
 import PatientHistoryCalendar from './PatientHistoryCalendar';
 import {
   formatCheckinDateVN,
@@ -23,19 +15,19 @@ const ZONE_META = {
     label: 'Ổn định',
     chipClass: 'green',
     barClass: 'green',
-    icon: ShieldCheck,
+    statusClass: 'ui-status-ok',
   },
   YELLOW: {
     label: 'Cảnh báo',
     chipClass: 'yellow',
     barClass: 'yellow',
-    icon: AlertTriangle,
+    statusClass: 'ui-status-warn',
   },
   RED: {
     label: 'Cấp cứu',
     chipClass: 'red',
     barClass: 'red',
-    icon: ShieldAlert,
+    statusClass: 'ui-status-danger',
   },
 };
 
@@ -51,7 +43,7 @@ function getZoneMeta(zone, pefPct) {
     label: 'Chưa có',
     chipClass: 'unknown',
     barClass: 'green',
-    icon: Clock,
+    statusClass: '',
   };
 }
 
@@ -126,94 +118,77 @@ export default function PatientHistoryView({
       : formatMonthPillVN(trendRange);
 
   return (
-    <div className="space-y-5">
-      {/* Header & Time Filter owned exclusively by History tab */}
-      <div className="pw-card space-y-4">
-        <div className="pw-card-header mb-0 flex-wrap gap-3">
-          <div>
-            <h1 className="pw-welcome-heading">Nhật Ký &amp; Xu Hướng Kiểm Soát Hen (14 Ngày)</h1>
-            <p className="pw-card-sub mt-1 m-0">
-              Biểu đồ lưu lượng đỉnh (PEF), lưới 14 ngày và nhật ký đã lưu theo phác đồ GINA 2023
-            </p>
-          </div>
-          {onOpenCheckin && (
+    <div className="pw-history">
+      <header className="pw-page-head pw-page-head-row">
+        <div>
+          <h1 className="pw-welcome-heading ui-page-title">Nhật ký &amp; xu hướng kiểm soát hen</h1>
+          <p className="ui-page-lead">
+            Biểu đồ lưu lượng đỉnh (PEF), lưới 14 ngày và nhật ký đã lưu theo phác đồ GINA 2023.
+          </p>
+        </div>
+        {onOpenCheckin && (
+          <button type="button" onClick={onOpenCheckin} className="pw-btn-soft ui-btn">
+            Điền check-in hôm nay
+          </button>
+        )}
+      </header>
+
+      <div className="pw-history-toolbar">
+        <div className="pw-period-pills" role="group" aria-label="Bộ lọc khoảng thời gian xu hướng PEF">
+          <button
+            type="button"
+            className={`pw-pill ${trendRange === '7d' ? 'active' : ''}`}
+            aria-pressed={trendRange === '7d'}
+            onClick={() => onSelectTrendRange?.('7d')}
+          >
+            7 ngày
+          </button>
+          <button
+            type="button"
+            className={`pw-pill ${trendRange === '14d' ? 'active' : ''}`}
+            aria-pressed={trendRange === '14d'}
+            onClick={() => onSelectTrendRange?.('14d')}
+          >
+            14 ngày
+          </button>
+
+          {monthOptions.length > 0 ? (
+            monthOptions.map((opt) => (
+              <button
+                key={opt.key}
+                type="button"
+                className={`pw-pill ${trendRange === opt.key ? 'active' : ''}`}
+                aria-pressed={trendRange === opt.key}
+                onClick={() => onSelectTrendRange?.(opt.key)}
+              >
+                <span className="pw-pill-month-short">{opt.key.replace(/^\d{2}(\d{2})-(\d{2})$/, 'T$2/$1')}</span>
+                <span className="pw-pill-month-full">{opt.label}</span>
+              </button>
+            ))
+          ) : (
             <button
               type="button"
-              onClick={onOpenCheckin}
-              className="pw-btn-soft"
+              className="pw-pill"
+              disabled
+              aria-disabled="true"
+              title="Chưa có dữ liệu tháng này"
             >
-              Điền check-in hôm nay
+              <span className="pw-pill-month-short">{currentMonthKey.replace(/^\d{2}(\d{2})-(\d{2})$/, 'T$2/$1')}</span>
+              <span className="pw-pill-month-full">{formatMonthPillVN(currentMonthKey)} (Chưa có dữ liệu)</span>
             </button>
           )}
         </div>
 
-        <div className="flex items-center justify-between gap-3 flex-wrap pt-3 border-t border-[#e2e8f0]">
-          <div className="pw-period-pills" role="group" aria-label="Bộ lọc khoảng thời gian xu hướng PEF">
-            <button
-              type="button"
-              className={`pw-pill ${trendRange === '7d' ? 'active' : ''}`}
-              aria-pressed={trendRange === '7d'}
-              onClick={() => onSelectTrendRange?.('7d')}
-            >
-              7 ngày
-            </button>
-            <button
-              type="button"
-              className={`pw-pill ${trendRange === '14d' ? 'active' : ''}`}
-              aria-pressed={trendRange === '14d'}
-              onClick={() => onSelectTrendRange?.('14d')}
-            >
-              14 ngày
-            </button>
-
-            {monthOptions.length > 0 ? (
-              monthOptions.map((opt) => (
-                <button
-                  key={opt.key}
-                  type="button"
-                  className={`pw-pill ${trendRange === opt.key ? 'active' : ''}`}
-                  aria-pressed={trendRange === opt.key}
-                  onClick={() => onSelectTrendRange?.(opt.key)}
-                >
-                  <Calendar size={13} className="pw-pill-cal-icon" aria-hidden="true" />
-                  <span>
-                    <span className="pw-pill-month-short">{opt.key.replace(/^\d{2}(\d{2})-(\d{2})$/, 'T$2/$1')}</span>
-                    <span className="pw-pill-month-full">{opt.label}</span>
-                  </span>
-                </button>
-              ))
-            ) : (
-              <button
-                type="button"
-                className="pw-pill"
-                disabled
-                aria-disabled="true"
-                title="Chưa có dữ liệu tháng này"
-              >
-                <Calendar size={13} className="pw-pill-cal-icon" aria-hidden="true" />
-                <span>
-                  <span className="pw-pill-month-short">{currentMonthKey.replace(/^\d{2}(\d{2})-(\d{2})$/, 'T$2/$1')}</span>
-                  <span className="pw-pill-month-full">{formatMonthPillVN(currentMonthKey)} (Chưa có dữ liệu)</span>
-                </span>
-              </button>
-            )}
-          </div>
-
-          <span className="pw-chart-ref-tag">Mốc xanh ≥ 80% ({greenCutoff} L/p)</span>
-        </div>
+        <span className="pw-chart-ref-tag ui-muted ui-small">Mốc xanh ≥ 80% ({greenCutoff} L/p)</span>
       </div>
 
-      {/* Real-data PEF Trend Chart */}
-      <section className="pw-card pw-chart-card" aria-label="Xu hướng PEF">
-        <div className="pw-card-header mb-0 flex-wrap">
+      <section className="pw-chart-card ui-section" aria-label="Xu hướng PEF">
+        <div className="ui-section-head">
           <div>
-            <h2 className="pw-card-title">
-              <TrendingUp size={18} className="text-[#2568d4]" aria-hidden="true" />
-              <span>Xu hướng PEF</span>
-            </h2>
-            <div className="pw-card-sub mt-0.5">
+            <h2 className="ui-section-title ui-section-title-lg">Xu hướng PEF</h2>
+            <p className="ui-muted">
               {rangeTitleLabel} • {chartItems.length} lần đo thật
-            </div>
+            </p>
           </div>
         </div>
 
@@ -259,35 +234,27 @@ export default function PatientHistoryView({
             {activePoint && (() => {
               const pct = Math.round((Number(activePoint.pef_value) / personalBest) * 100);
               const meta = getZoneMeta(activePoint.action_zone, pct);
-              const PointIcon = meta.icon;
               return (
                 <div className="pw-chart-inspector">
-                  <div>
-                    <strong className="text-[#172b3a] font-semibold">{formatCheckinDateVN(activePoint)}</strong>
-                    <span className="text-[#475569] font-medium">
+                  <p>
+                    <strong>{formatCheckinDateVN(activePoint)}</strong>
+                    <span className="ui-muted">
                       {' '}• PEF {activePoint.pef_value} L/phút ({pct}%)
                       {activePoint.spo2_value != null ? ` • SpO₂ ${activePoint.spo2_value}%` : ''}
                     </span>
-                  </div>
-                  <span className={`pw-status-chip ${meta.chipClass}`}>
-                    <PointIcon size={12} aria-hidden="true" />
-                    <span>{meta.label}</span>
-                  </span>
+                  </p>
+                  <span className={`pw-status-chip ui-status ${meta.statusClass}`}>{meta.label}</span>
                 </div>
               );
             })()}
           </div>
         ) : (
-          <div className="pw-empty-inline flex flex-col items-center justify-center gap-2">
-            <p className="m-0">
+          <div className="pw-empty-inline ui-empty">
+            <p>
               Chưa có điểm đo PEF nào trong khoảng <strong>{rangeTitleLabel}</strong>.
             </p>
             {history.length > 0 && trendRange === '7d' && onSelectTrendRange && (
-              <button
-                type="button"
-                className="pw-btn-soft"
-                onClick={() => onSelectTrendRange('14d')}
-              >
+              <button type="button" className="pw-btn-soft ui-btn" onClick={() => onSelectTrendRange('14d')}>
                 Xem 14 ngày gần nhất
               </button>
             )}
@@ -295,8 +262,7 @@ export default function PatientHistoryView({
         )}
       </section>
 
-      {/* 14-day Grid & Detailed Log List (without duplicate Sparkline summary header) */}
-      <PatientHistoryCalendar history={history} hideTrendSummary />
+      <PatientHistoryCalendar history={history} />
     </div>
   );
 }

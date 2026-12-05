@@ -57,7 +57,7 @@ test('today owns actions, record owns reference, HOPI and checkin persist on mob
  await page.locator('.pw-nav-btn').filter({hasText:'Kế hoạch'}).click();
  await expect(page.locator('#patient-plan-section')).toBeVisible();
  await expect(page.locator('#patient-plan-section .reminder-alert-card')).toHaveCount(0);
- await expect(page.getByText('Hồ Sơ Xuất Viện & Kế Hoạch Cá Nhân')).toBeVisible();
+ await expect(page.getByText('Hồ sơ xuất viện & kế hoạch cá nhân')).toBeVisible();
  await page.locator('.pw-nav-btn').filter({hasText:'Check-in'}).click();
  await page.locator('#pef-number-input').fill('430');
  await page.setViewportSize({width:390,height:844});

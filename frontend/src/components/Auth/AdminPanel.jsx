@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { ShieldCheck, UserPlus, Users } from 'lucide-react';
 import { createUser, errorMessage, getUsers, updateUser } from '../../services/api';
 
 // Quản trị viên chỉ quản lý tài khoản (tạo, khóa/mở khóa, gắn hồ sơ bệnh nhân).
@@ -26,23 +25,21 @@ function UserRow({ account, actorId, onChange, report }) {
     }
   };
   return (
-    <article className="admin-user-row">
-      <div className="admin-user-main">
-        <strong className="admin-user-name">{account.full_name}</strong>
-        <div className="admin-user-meta">
-          <code className="admin-username">{account.username}</code>
-          <span className="admin-badge role">{roleLabels[account.role] || account.role}</span>
-          <span className={`admin-badge ${account.is_active ? 'active' : 'locked'}`}>
-            {account.is_active ? 'Đang hoạt động' : 'Đã khóa'}
-          </span>
-        </div>
-      </div>
-      <div className="admin-user-actions">
-        <button type="button" disabled={busy || account.id === actorId} onClick={toggle}>
+    <tr>
+      <td><strong>{account.full_name}</strong></td>
+      <td><code>{account.username}</code></td>
+      <td>{roleLabels[account.role] || account.role}</td>
+      <td>
+        <span className={`ui-status ${account.is_active ? 'ui-status-ok' : 'ui-status-danger'}`}>
+          {account.is_active ? 'Đang hoạt động' : 'Đã khóa'}
+        </span>
+      </td>
+      <td className="admin-actions">
+        <button type="button" className="ui-btn ui-btn-sm" disabled={busy || account.id === actorId} onClick={toggle}>
           {account.is_active ? 'Khóa tài khoản' : 'Mở khóa'}
         </button>
-      </div>
-    </article>
+      </td>
+    </tr>
   );
 }
 
@@ -84,92 +81,88 @@ export default function AdminPanel({ user, patients }) {
     onChange: e => setForm(prev => ({ ...prev, [key]: e.target.value })),
   });
 
-  return (
-    <main className="admin-panel">
-      <section className="admin-header-card">
-        <div className="admin-title-group">
-          <span className="admin-icon-badge" aria-hidden="true">
-            <ShieldCheck size={20} />
-          </span>
-          <div>
-            <h2>Quản lý tài khoản</h2>
-            <p>Tạo tài khoản, gắn hồ sơ bệnh nhân và khóa hoặc mở khóa truy cập. Quản trị viên không xem dữ liệu lâm sàng.</p>
-          </div>
-        </div>
-        <span className="admin-count-pill">{users.length} tài khoản</span>
-      </section>
+  const fieldRow = (label, control) => (
+    <div className="ui-field">
+      <label className="ui-label">{label}{control}</label>
+    </div>
+  );
 
-      <section className="admin-card" aria-label="Quản lý tài khoản">
-        <h3 className="admin-card-title flex items-center gap-2">
-          <UserPlus size={16} className="text-[#2568d4]" aria-hidden="true" />
-          <span>Cấp tài khoản mới</span>
-        </h3>
+  return (
+    <main className="ui-page admin-panel">
+      <h2 className="ui-page-title">Quản lý tài khoản</h2>
+      <p className="ui-page-lead">
+        Quản trị viên tạo tài khoản, gắn hồ sơ bệnh nhân và khóa hoặc mở khóa truy cập. Không xem dữ liệu lâm sàng.
+      </p>
+      <section className="ui-section" aria-label="Quản lý tài khoản">
+        <div className="ui-section-head">
+          <h3 className="ui-section-title">Cấp tài khoản mới</h3>
+        </div>
         <form className="admin-create-form" onSubmit={create}>
-          <div className="admin-form-grid">
-            <label>
-              Họ và tên
-              <input {...field('full_name')} required maxLength={200} />
-            </label>
-            <label>
-              Tên đăng nhập
-              <input {...field('username')} required pattern="[a-zA-Z0-9_.\-]{3,100}" autoComplete="off" />
-            </label>
-            <label>
-              Mật khẩu ban đầu
-              <input {...field('password')} required type="password" minLength={8} maxLength={256} autoComplete="new-password" />
-            </label>
-            <label>
-              Vai trò
-              <select {...field('role')}>
+          <div className="ui-form-grid">
+            {fieldRow('Họ và tên', <input className="ui-input" {...field('full_name')} required maxLength={200} />)}
+            {fieldRow('Tên đăng nhập', <input className="ui-input" {...field('username')} required pattern="[a-zA-Z0-9_.\-]{3,100}" autoComplete="off" />)}
+            {fieldRow('Mật khẩu ban đầu', <input className="ui-input" {...field('password')} required type="password" minLength={8} maxLength={256} autoComplete="new-password" />)}
+            {fieldRow('Vai trò', (
+              <select className="ui-select" {...field('role')}>
                 {['patient', 'nurse', 'doctor', 'admin'].map(id => (
                   <option key={id} value={id}>
                     {roleLabels[id]}
                   </option>
                 ))}
               </select>
-            </label>
-            {form.role === 'patient' && (
-              <label>
-                Hồ sơ bệnh nhân
-                <select {...field('patient_id')}>
-                  <option value="">Chưa gắn hồ sơ</option>
-                  {freePatients.map(p => (
-                    <option key={p.patient_id} value={p.patient_id}>
-                      {p.full_name} ({p.code})
-                    </option>
-                  ))}
-                </select>
-              </label>
-            )}
+            ))}
+            {form.role === 'patient' && fieldRow('Hồ sơ bệnh nhân', (
+              <select className="ui-select" {...field('patient_id')}>
+                <option value="">Chưa gắn hồ sơ</option>
+                {freePatients.map(p => (
+                  <option key={p.patient_id} value={p.patient_id}>
+                    {p.full_name} ({p.code})
+                  </option>
+                ))}
+              </select>
+            ))}
           </div>
           <div className="admin-form-footer">
-            <button className="auth-primary" disabled={busy}>
+            <button className="ui-btn ui-btn-primary" disabled={busy}>
               {busy ? 'Đang tạo…' : 'Tạo tài khoản'}
             </button>
           </div>
         </form>
         {notice && (
-          <p className={notice.error ? 'auth-error' : 'auth-notice-ok'} role={notice.error ? 'alert' : 'status'}>
+          <p className={`ui-callout ${notice.error ? 'ui-callout-danger auth-error' : 'ui-callout-ok auth-notice-ok'}`} role={notice.error ? 'alert' : 'status'}>
             {notice.text}
           </p>
         )}
       </section>
 
-      <section className="admin-card" aria-label="Danh sách tài khoản">
-        <h3 className="admin-card-title flex items-center gap-2">
-          <Users size={16} className="text-[#2568d4]" aria-hidden="true" />
-          <span>Danh sách tài khoản hệ thống</span>
-        </h3>
-        <div className="admin-user-list">
-          {users.map(u => (
-            <UserRow
-              key={`${u.id}:${u.is_active}`}
-              account={u}
-              actorId={user.id}
-              onChange={refresh}
-              report={(text, error = false) => setNotice({ text, error })}
-            />
-          ))}
+      <section className="ui-section" aria-label="Danh sách tài khoản">
+        <div className="ui-section-head">
+          <h3 className="ui-section-title">Danh sách tài khoản hệ thống</h3>
+          <span className="ui-muted ui-small">{users.length} tài khoản</span>
+        </div>
+        <div className="ui-table-wrap">
+          <table className="ui-table">
+            <thead>
+              <tr>
+                <th scope="col">Họ và tên</th>
+                <th scope="col">Tên đăng nhập</th>
+                <th scope="col">Vai trò</th>
+                <th scope="col">Trạng thái</th>
+                <th scope="col"><span className="ui-visually-hidden">Thao tác</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              {users.map(u => (
+                <UserRow
+                  key={`${u.id}:${u.is_active}`}
+                  account={u}
+                  actorId={user.id}
+                  onChange={refresh}
+                  report={(text, error = false) => setNotice({ text, error })}
+                />
+              ))}
+            </tbody>
+          </table>
         </div>
       </section>
     </main>

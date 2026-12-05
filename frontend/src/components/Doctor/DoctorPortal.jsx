@@ -1,31 +1,18 @@
 import { useEffect, useState } from 'react';
-import {
-  CheckCircle2,
-  ClipboardCheck,
-  ClipboardPlus,
-  HeartPulse,
-  KeyRound,
-  LogOut,
-  Pill,
-  Plus,
-  ShieldAlert,
-  Sliders,
-  Trash2,
-  UserRound,
-  Users,
-} from 'lucide-react';
+import { Plus, Trash2 } from 'lucide-react';
 import {
   decideCase, dischargePatient, endEpisode, errorMessage, extendEpisode, getDoctorCases, getMyEpisodes, getPatientRecords,
 } from '../../services/api';
 import './doctor.css';
+import CaseChat from '../Common/CaseChat';
 
 // Bác sĩ chỉ làm 2 việc trong phạm vi demo:
 // 1) Xuất viện: chốt chỉ số nền, ngưỡng, thuốc, hướng dẫn vùng -> kế hoạch có hiệu lực ngay, cấp tài khoản bệnh nhân.
 // 2) Quyết định hồ sơ điều dưỡng chuyển lên (CHO_BAC_SI).
 const TABS = [
-  { id: 'discharge', label: 'Xuất viện', Icon: ClipboardPlus },
-  { id: 'episodes', label: 'Bệnh nhân tôi phụ trách', Icon: Users },
-  { id: 'cases', label: 'Hồ sơ chờ quyết định', Icon: ShieldAlert },
+  { id: 'discharge', label: 'Xuất viện' },
+  { id: 'episodes', label: 'Bệnh nhân tôi phụ trách' },
+  { id: 'cases', label: 'Hồ sơ chờ quyết định' },
 ];
 
 const plusDays = n => new Date(Date.now() + n * 86400000).toISOString().slice(0, 10);
@@ -34,13 +21,6 @@ const slug = text => text.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g
   .toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') || 'thuoc';
 
 const EMPTY_MED = { ten: '', lieu: '', cach_dung: 'theo_lich', gio: '08:00, 20:00', dieu_kien: '' };
-
-function getInitials(name = '') {
-  const parts = String(name).trim().split(/\s+/).filter(Boolean);
-  if (parts.length === 0) return 'BS';
-  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
-}
 
 const initialForm = () => ({
   mode: 'new',
@@ -122,29 +102,22 @@ function DischargeForm({ onDone }) {
   if (result) {
     return (
       <section className="doctor-result" aria-live="polite">
-        <div className="doctor-result-head">
-          <span className="doctor-step-icon" aria-hidden="true">
-            <CheckCircle2 size={20} />
-          </span>
-          <div>
-            <h3>Đã xuất viện và kích hoạt kế hoạch</h3>
-            <p>
-              Đợt theo dõi đang hoạt động đến {result.episode.ket_thuc_du_kien || 'khi bác sĩ kết thúc'}.
-              Kế hoạch phiên bản {result.plan.phien_ban} đã duyệt.
-            </p>
-          </div>
-        </div>
+        <h3 className="ui-section-title-lg">Đã xuất viện và kích hoạt kế hoạch</h3>
+        <p className="ui-muted">
+          Đợt theo dõi đang hoạt động đến {result.episode.ket_thuc_du_kien || 'khi bác sĩ kết thúc'}.
+          Kế hoạch phiên bản {result.plan.phien_ban} đã duyệt.
+        </p>
         {result.tai_khoan ? (
           <div className="doctor-credentials">
             <p>Đưa thông tin đăng nhập cho bệnh nhân (mật khẩu tạm chỉ hiện <strong>một lần</strong>):</p>
-            <dl>
-              <dt>Tên đăng nhập</dt><dd><code>{result.tai_khoan.ten_dang_nhap}</code></dd>
-              <dt>Mật khẩu tạm</dt><dd><code>{result.tai_khoan.mat_khau_tam}</code></dd>
+            <dl className="ui-kv">
+              <dt>Tên đăng nhập</dt><dd><code className="ui-mono">{result.tai_khoan.ten_dang_nhap}</code></dd>
+              <dt>Mật khẩu tạm</dt><dd><code className="ui-mono">{result.tai_khoan.mat_khau_tam}</code></dd>
             </dl>
           </div>
-        ) : <p className="doctor-hint">Bệnh nhân dùng tài khoản đã có.</p>}
-        <div className="doctor-result-actions">
-          <button type="button" className="doctor-primary-btn" onClick={() => setResult(null)}>
+        ) : <p className="ui-muted">Bệnh nhân dùng tài khoản đã có.</p>}
+        <div>
+          <button type="button" className="ui-btn ui-btn-primary" onClick={() => setResult(null)}>
             Xuất viện bệnh nhân khác
           </button>
         </div>
@@ -152,158 +125,135 @@ function DischargeForm({ onDone }) {
     );
   }
 
+  const zones = [
+    { key: 'green', label: 'Vùng xanh', cls: 'ui-status-ok', tag: 'Ổn định' },
+    { key: 'yellow', label: 'Vùng vàng', cls: 'ui-status-warn', tag: 'Cần chú ý' },
+    { key: 'red', label: 'Vùng đỏ', cls: 'ui-status-danger', tag: 'Khẩn cấp' },
+  ];
+
   return (
     <form className="doctor-form" onSubmit={submit}>
-      <fieldset className="doctor-step-card">
-        <legend className="sr-only">1. Bệnh nhân</legend>
-        <div className="doctor-step-header">
-          <span className="doctor-step-num" aria-hidden="true">1</span>
-          <UserRound size={16} className="doctor-step-svg" aria-hidden="true" />
-          <h3>Bệnh nhân</h3>
-        </div>
+      <fieldset className="ui-section">
+        <legend className="ui-section-title">1. Bệnh nhân</legend>
         <div className="doctor-mode">
-          <label className={`doctor-mode-pill ${f.mode === 'new' ? 'selected' : ''}`}>
+          <label className="ui-choice">
             <input type="radio" checked={f.mode === 'new'} onChange={() => setF(p => ({ ...p, mode: 'new' }))} />
             <span>Hồ sơ mới</span>
           </label>
-          <label className={`doctor-mode-pill ${f.mode === 'existing' ? 'selected' : ''}`}>
+          <label className="ui-choice">
             <input type="radio" checked={f.mode === 'existing'} onChange={() => setF(p => ({ ...p, mode: 'existing' }))} />
             <span>Hồ sơ đã có (không có đợt đang mở)</span>
           </label>
         </div>
         {f.mode === 'new' ? (
-          <div className="doctor-grid">
-            <label>Mã bệnh nhân<input {...set('code')} required maxLength={50} /></label>
-            <label>Họ và tên<input {...set('fullName')} required maxLength={200} /></label>
-            <label>Ngày sinh<input type="date" {...set('dob')} /></label>
-            <label>Số điện thoại<input {...set('phone')} maxLength={20} /></label>
+          <div className="ui-form-grid">
+            <label className="ui-field"><span className="ui-label">Mã bệnh nhân</span><input className="ui-input" {...set('code')} required maxLength={50} /></label>
+            <label className="ui-field"><span className="ui-label">Họ và tên</span><input className="ui-input" {...set('fullName')} required maxLength={200} /></label>
+            <label className="ui-field"><span className="ui-label">Ngày sinh</span><input className="ui-input" type="date" {...set('dob')} /></label>
+            <label className="ui-field"><span className="ui-label">Số điện thoại</span><input className="ui-input" {...set('phone')} maxLength={20} /></label>
           </div>
         ) : (
-          <label>Hồ sơ
-            <select {...set('patientId')} required>
+          <label className="ui-field"><span className="ui-label">Hồ sơ</span>
+            <select className="ui-select" {...set('patientId')} required>
               <option value="">Chọn hồ sơ</option>
               {free.map(r => <option key={r.id} value={r.id}>{r.full_name} ({r.code})</option>)}
             </select>
           </label>
         )}
-        <div className="doctor-grid">
-          <label>Theo dõi đến ngày<input type="date" {...set('endDate')} /></label>
+        <div className="ui-form-grid">
+          <label className="ui-field"><span className="ui-label">Theo dõi đến ngày</span><input className="ui-input" type="date" {...set('endDate')} /></label>
         </div>
       </fieldset>
 
-      <fieldset className="doctor-step-card">
-        <legend className="sr-only">2. Chỉ số nền lúc xuất viện (giấy ra viện)</legend>
-        <div className="doctor-step-header">
-          <span className="doctor-step-num" aria-hidden="true">2</span>
-          <HeartPulse size={16} className="doctor-step-svg" aria-hidden="true" />
-          <h3>Chỉ số nền lúc xuất viện (giấy ra viện)</h3>
+      <fieldset className="ui-section">
+        <legend className="ui-section-title">2. Chỉ số nền lúc xuất viện (giấy ra viện)</legend>
+        <div className="ui-form-grid">
+          <label className="ui-field"><span className="ui-label">PEF tốt nhất (L/phút)</span><input className="ui-input" type="number" min={50} max={900} {...set('pef')} /></label>
+          <label className="ui-field"><span className="ui-label">SpO2 nền (%)</span><input className="ui-input" type="number" min={50} max={100} {...set('spo2')} /></label>
         </div>
-        <div className="doctor-grid">
-          <label>PEF tốt nhất (L/phút)<input type="number" min={50} max={900} {...set('pef')} /></label>
-          <label>SpO2 nền (%)<input type="number" min={50} max={100} {...set('spo2')} /></label>
-        </div>
-        <small>Cần ít nhất một chỉ số. Thiếu PEF nền thì sàng lọc dựa trên triệu chứng và SpO2.</small>
+        <p className="ui-help">Cần ít nhất một chỉ số. Thiếu PEF nền thì sàng lọc dựa trên triệu chứng và SpO2.</p>
       </fieldset>
 
-      <fieldset className="doctor-step-card">
-        <legend className="sr-only">3. Ngưỡng sàng lọc (trong khoảng cho phép của bộ quy tắc)</legend>
-        <div className="doctor-step-header">
-          <span className="doctor-step-num" aria-hidden="true">3</span>
-          <Sliders size={16} className="doctor-step-svg" aria-hidden="true" />
-          <h3>Ngưỡng sàng lọc (trong khoảng cho phép của bộ quy tắc)</h3>
-        </div>
-        <div className="doctor-grid four">
-          <label>PEF đỏ dưới (% nền)<input type="number" min={40} max={70} {...set('pefRed')} /></label>
-          <label>PEF vàng dưới (% nền)<input type="number" min={70} max={90} {...set('pefYellow')} /></label>
-          <label>SpO2 đỏ dưới (%)<input type="number" min={88} max={94} {...set('spo2Red')} /></label>
-          <label>SpO2 vàng dưới (%)<input type="number" min={92} max={96} {...set('spo2Yellow')} /></label>
+      <fieldset className="ui-section">
+        <legend className="ui-section-title">3. Ngưỡng sàng lọc (trong khoảng cho phép của bộ quy tắc)</legend>
+        <div className="ui-form-grid">
+          <label className="ui-field"><span className="ui-label">PEF đỏ dưới (% nền)</span><input className="ui-input" type="number" min={40} max={70} {...set('pefRed')} /></label>
+          <label className="ui-field"><span className="ui-label">PEF vàng dưới (% nền)</span><input className="ui-input" type="number" min={70} max={90} {...set('pefYellow')} /></label>
+          <label className="ui-field"><span className="ui-label">SpO2 đỏ dưới (%)</span><input className="ui-input" type="number" min={88} max={94} {...set('spo2Red')} /></label>
+          <label className="ui-field"><span className="ui-label">SpO2 vàng dưới (%)</span><input className="ui-input" type="number" min={92} max={96} {...set('spo2Yellow')} /></label>
         </div>
       </fieldset>
 
-      <fieldset className="doctor-step-card">
-        <legend className="sr-only">4. Thuốc</legend>
-        <div className="doctor-step-header">
-          <span className="doctor-step-num" aria-hidden="true">4</span>
-          <Pill size={16} className="doctor-step-svg" aria-hidden="true" />
-          <h3>Thuốc</h3>
-        </div>
+      <fieldset className="ui-section">
+        <legend className="ui-section-title">4. Thuốc</legend>
         <div className="doctor-med-list">
+          <div className="doctor-med doctor-med-head" aria-hidden="true">
+            <span className="ui-label">Tên thuốc</span>
+            <span className="ui-label">Liều</span>
+            <span className="ui-label">Cách dùng</span>
+            <span className="ui-label">Giờ/ghi chú</span>
+            <span />
+          </div>
           {f.meds.map((m, i) => (
             <div className="doctor-med" key={i}>
-              <input aria-label="Tên thuốc" placeholder="Tên thuốc" value={m.ten} onChange={e => setMed(i, 'ten', e.target.value)} />
-              <input aria-label="Liều" placeholder="Liều" value={m.lieu} onChange={e => setMed(i, 'lieu', e.target.value)} />
-              <select aria-label="Cách dùng" value={m.cach_dung} onChange={e => setMed(i, 'cach_dung', e.target.value)}>
+              <input className="ui-input" aria-label="Tên thuốc" placeholder="Tên thuốc" value={m.ten} onChange={e => setMed(i, 'ten', e.target.value)} />
+              <input className="ui-input" aria-label="Liều" placeholder="Liều" value={m.lieu} onChange={e => setMed(i, 'lieu', e.target.value)} />
+              <select className="ui-select" aria-label="Cách dùng" value={m.cach_dung} onChange={e => setMed(i, 'cach_dung', e.target.value)}>
                 <option value="theo_lich">Duy trì theo giờ</option>
                 <option value="khi_can">Cắt cơn khi cần</option>
               </select>
               {m.cach_dung === 'theo_lich'
-                ? <input aria-label="Giờ dùng" placeholder="08:00, 20:00" value={m.gio} onChange={e => setMed(i, 'gio', e.target.value)} />
-                : <input aria-label="Điều kiện dùng" placeholder="Khi khó thở" value={m.dieu_kien} onChange={e => setMed(i, 'dieu_kien', e.target.value)} />}
+                ? <input className="ui-input" aria-label="Giờ dùng" placeholder="08:00, 20:00" value={m.gio} onChange={e => setMed(i, 'gio', e.target.value)} />
+                : <input className="ui-input" aria-label="Điều kiện dùng" placeholder="Khi khó thở" value={m.dieu_kien} onChange={e => setMed(i, 'dieu_kien', e.target.value)} />}
               <button
                 type="button"
-                className="doctor-med-remove"
+                className="ui-btn ui-btn-ghost ui-btn-icon"
                 onClick={() => setF(p => ({ ...p, meds: p.meds.filter((_, j) => j !== i) }))}
                 aria-label="Xóa thuốc"
               >
-                <Trash2 size={15} aria-hidden="true" />
+                <Trash2 size={16} aria-hidden="true" />
               </button>
             </div>
           ))}
         </div>
-        <button type="button" className="doctor-link" onClick={() => setF(p => ({ ...p, meds: [...p.meds, { ...EMPTY_MED }] }))}>
-          <Plus size={15} aria-hidden="true" />
-          <span>Thêm thuốc</span>
-        </button>
-        <small>Cần ít nhất một thuốc cắt cơn: tên thuốc này được điền vào thông điệp khẩn cấp.</small>
+        <div>
+          <button type="button" className="ui-btn ui-btn-sm" onClick={() => setF(p => ({ ...p, meds: [...p.meds, { ...EMPTY_MED }] }))}>
+            <Plus size={14} aria-hidden="true" />
+            <span>Thêm thuốc</span>
+          </button>
+        </div>
+        <p className="ui-help">Cần ít nhất một thuốc cắt cơn: tên thuốc này được điền vào thông điệp khẩn cấp.</p>
       </fieldset>
 
-      <fieldset className="doctor-step-card">
-        <legend className="sr-only">5. Hướng dẫn vùng hành động và theo dõi</legend>
-        <div className="doctor-step-header">
-          <span className="doctor-step-num" aria-hidden="true">5</span>
-          <ClipboardCheck size={16} className="doctor-step-svg" aria-hidden="true" />
-          <h3>Hướng dẫn vùng hành động và theo dõi</h3>
-        </div>
-        <div className="doctor-zone-inputs">
-          <label className="doctor-zone-field green">
-            <span>Vùng xanh</span>
-            <textarea rows={2} {...set('green')} />
+      <fieldset className="ui-section">
+        <legend className="ui-section-title">5. Hướng dẫn vùng hành động và theo dõi</legend>
+        {zones.map(z => (
+          <label className="ui-field" key={z.key}>
+            <span className="ui-label doctor-zone-label">{z.label} <span className={`ui-status ${z.cls}`}>{z.tag}</span></span>
+            <textarea className="ui-textarea" rows={2} required={z.key === 'red'} {...set(z.key)} />
           </label>
-          <label className="doctor-zone-field yellow">
-            <span>Vùng vàng</span>
-            <textarea rows={2} {...set('yellow')} />
-          </label>
-          <label className="doctor-zone-field red">
-            <span>Vùng đỏ</span>
-            <textarea rows={2} required {...set('red')} />
-          </label>
+        ))}
+        <div className="ui-form-grid">
+          <label className="ui-field"><span className="ui-label">Giờ nhắc check-in hằng ngày</span><input className="ui-input" type="time" {...set('followTime')} required /></label>
         </div>
-        <div className="doctor-grid">
-          <label>Giờ nhắc check-in hằng ngày<input type="time" {...set('followTime')} required /></label>
-        </div>
-        <label>Dặn dò khác (mỗi dòng một ý)<textarea rows={2} {...set('other')} /></label>
+        <label className="ui-field"><span className="ui-label">Dặn dò khác (mỗi dòng một ý)</span><textarea className="ui-textarea" rows={2} {...set('other')} /></label>
       </fieldset>
 
-      <fieldset className="doctor-step-card">
-        <legend className="sr-only">6. Tài khoản bệnh nhân</legend>
-        <div className="doctor-step-header">
-          <span className="doctor-step-num" aria-hidden="true">6</span>
-          <KeyRound size={16} className="doctor-step-svg" aria-hidden="true" />
-          <h3>Tài khoản bệnh nhân</h3>
-        </div>
-        <div className="doctor-grid">
-          <label>
-            Tên đăng nhập cấp cho bệnh nhân
-            <input {...set('username')} pattern="[a-zA-Z0-9_.\-]{3,100}" placeholder="bỏ trống nếu đã có tài khoản" />
+      <fieldset className="ui-section">
+        <legend className="ui-section-title">6. Tài khoản bệnh nhân</legend>
+        <div className="ui-form-grid">
+          <label className="ui-field">
+            <span className="ui-label">Tên đăng nhập cấp cho bệnh nhân</span>
+            <input className="ui-input" {...set('username')} pattern="[a-zA-Z0-9_.\-]{3,100}" placeholder="bỏ trống nếu đã có tài khoản" />
           </label>
         </div>
-        <small>Nếu nhập tên đăng nhập mới, hệ thống tự sinh mật khẩu tạm hiển thị một lần sau khi kích hoạt kế hoạch.</small>
+        <p className="ui-help">Nếu nhập tên đăng nhập mới, hệ thống tự sinh mật khẩu tạm hiển thị một lần sau khi kích hoạt kế hoạch.</p>
       </fieldset>
 
-      {error && <p className="doctor-error" role="alert">{error}</p>}
+      {error && <p className="ui-error" role="alert">{error}</p>}
       <div className="doctor-submit-bar">
-        <span className="doctor-submit-hint">Kế hoạch có hiệu lực ngay sau khi bấm kích hoạt.</span>
-        <button className="doctor-primary-btn" disabled={busy}>
+        <span className="ui-help">Kế hoạch có hiệu lực ngay sau khi bấm kích hoạt.</span>
+        <button className="ui-btn ui-btn-primary" disabled={busy}>
           {busy ? 'Đang xử lý…' : 'Xuất viện & kích hoạt kế hoạch'}
         </button>
       </div>
@@ -337,29 +287,29 @@ function EpisodeActions({ ep, onChanged }) {
   if (!mode) {
     return (
       <div className="doctor-row-actions">
-        <button type="button" onClick={() => setMode('extend')}>Gia hạn</button>
-        <button type="button" onClick={() => setMode('end')}>Kết thúc đợt</button>
+        <button type="button" className="ui-btn ui-btn-sm" onClick={() => setMode('extend')}>Gia hạn</button>
+        <button type="button" className="ui-btn ui-btn-sm" onClick={() => setMode('end')}>Kết thúc đợt</button>
       </div>
     );
   }
   return (
     <form className="doctor-row-form" onSubmit={submit}>
       {mode === 'extend' && (
-        <label>Đến ngày
-          <input type="date" required value={date} min={ep.ket_thuc_du_kien || undefined} onChange={e => setDate(e.target.value)} />
+        <label className="ui-field"><span className="ui-label">Đến ngày</span>
+          <input className="ui-input" type="date" required value={date} min={ep.ket_thuc_du_kien || undefined} onChange={e => setDate(e.target.value)} />
         </label>
       )}
-      <label>Lý do
-        <input required value={reason} onChange={e => setReason(e.target.value)}
+      <label className="ui-field"><span className="ui-label">Lý do</span>
+        <input className="ui-input" required value={reason} onChange={e => setReason(e.target.value)}
                placeholder={mode === 'extend' ? 'VD: PEF chưa ổn định' : 'VD: ổn định sau tái khám'} />
       </label>
-      {mode === 'end' && <small>Hồ sơ còn mở sẽ được đóng và các nhắc nhở chưa gửi sẽ bị hủy.</small>}
-      {error && <p className="doctor-error" role="alert">{error}</p>}
+      {mode === 'end' && <p className="ui-help">Hồ sơ còn mở sẽ được đóng và các nhắc nhở chưa gửi sẽ bị hủy.</p>}
+      {error && <p className="ui-error" role="alert">{error}</p>}
       <div className="doctor-row-actions">
-        <button className="doctor-row-confirm" disabled={busy}>
+        <button className="ui-btn ui-btn-sm ui-btn-primary" disabled={busy}>
           {busy ? 'Đang lưu…' : mode === 'extend' ? 'Xác nhận gia hạn' : 'Xác nhận kết thúc'}
         </button>
-        <button type="button" onClick={() => setMode(null)} disabled={busy}>Hủy</button>
+        <button type="button" className="ui-btn ui-btn-sm" onClick={() => setMode(null)} disabled={busy}>Hủy</button>
       </div>
     </form>
   );
@@ -371,27 +321,24 @@ function MyEpisodes({ reloadKey }) {
   const [notice, setNotice] = useState('');
   const load = () => getMyEpisodes().then(setRows).catch(err => setError(errorMessage(err)));
   useEffect(() => { load(); }, [reloadKey]);
-  if (error) return <p className="doctor-error" role="alert">{error}</p>;
-  if (!rows) return <p className="doctor-empty-state">Đang tải…</p>;
-  if (!rows.length) return <p className="doctor-empty-state">Chưa có bệnh nhân nào.</p>;
+  if (error) return <p className="ui-error" role="alert">{error}</p>;
+  if (!rows) return <p className="ui-empty">Đang tải…</p>;
+  if (!rows.length) return <p className="ui-empty">Chưa có bệnh nhân nào.</p>;
   const statusMeta = {
-    nhap: { label: 'Nháp', cls: 'draft' },
-    dang_theo_doi: { label: 'Đang theo dõi', cls: 'active' },
-    da_ket_thuc: { label: 'Đã kết thúc', cls: 'ended' },
+    nhap: { label: 'Nháp', cls: '' },
+    dang_theo_doi: { label: 'Đang theo dõi', cls: 'ui-status-ok' },
+    da_ket_thuc: { label: 'Đã kết thúc', cls: '' },
   };
   const changed = text => { setNotice(text); load(); };
   return (
-    <section className="doctor-panel-card" aria-label="Bệnh nhân tôi phụ trách">
-      <div className="doctor-panel-header">
-        <div>
-          <h3>Bệnh nhân tôi phụ trách</h3>
-          <p>Danh sách các đợt theo dõi sau xuất viện và thao tác gia hạn hoặc kết thúc.</p>
-        </div>
-        <span className="doctor-count-pill">{rows.length} đợt theo dõi</span>
+    <section aria-label="Bệnh nhân tôi phụ trách">
+      <div className="doctor-panel-head">
+        <h3 className="ui-section-title-lg">Bệnh nhân tôi phụ trách</h3>
+        <span className="ui-small ui-muted">{rows.length} đợt theo dõi</span>
       </div>
-      {notice && <p className="doctor-notice-ok" role="status">{notice}</p>}
-      <div className="doctor-table-wrap">
-        <table className="doctor-table">
+      {notice && <p className="ui-callout ui-callout-ok" role="status">{notice}</p>}
+      <div className="ui-table-wrap">
+        <table className="ui-table doctor-table">
           <thead>
             <tr>
               <th>Bệnh nhân</th>
@@ -405,19 +352,15 @@ function MyEpisodes({ reloadKey }) {
           </thead>
           <tbody>
             {rows.map(r => {
-              const st = statusMeta[r.trang_thai] || { label: r.trang_thai, cls: 'draft' };
+              const st = statusMeta[r.trang_thai] || { label: r.trang_thai, cls: '' };
               return (
                 <tr key={r.ma}>
-                  <td className="doctor-td-name">{r.benh_nhan?.ho_ten}</td>
-                  <td><code className="doctor-code">{r.benh_nhan?.ma_benh_nhan}</code></td>
-                  <td><span className={`doctor-status-badge ${st.cls}`}>{st.label}</span></td>
-                  <td className="doctor-td-mono">{r.bat_dau_luc ? new Date(r.bat_dau_luc).toLocaleDateString('vi-VN') : '-'}</td>
-                  <td className="doctor-td-mono">{r.ket_thuc_du_kien ? new Date(r.ket_thuc_du_kien).toLocaleDateString('vi-VN') : '-'}</td>
-                  <td>
-                    <span className={`doctor-account-badge ${r.benh_nhan?.co_tai_khoan ? 'has' : 'none'}`}>
-                      {r.benh_nhan?.co_tai_khoan ? 'Có' : 'Chưa'}
-                    </span>
-                  </td>
+                  <td><strong>{r.benh_nhan?.ho_ten}</strong></td>
+                  <td><code className="ui-mono">{r.benh_nhan?.ma_benh_nhan}</code></td>
+                  <td><span className={`ui-status ${st.cls}`}>{st.label}</span></td>
+                  <td className="ui-num">{r.bat_dau_luc ? new Date(r.bat_dau_luc).toLocaleDateString('vi-VN') : '-'}</td>
+                  <td className="ui-num">{r.ket_thuc_du_kien ? new Date(r.ket_thuc_du_kien).toLocaleDateString('vi-VN') : '-'}</td>
+                  <td>{r.benh_nhan?.co_tai_khoan ? 'Có' : 'Chưa'}</td>
                   <td><EpisodeActions ep={r} onChanged={changed} /></td>
                 </tr>
               );
@@ -450,57 +393,53 @@ function PendingCases() {
       setMsg({ text: errorMessage(err), error: true });
     }
   };
-  if (!cases) return <p className="doctor-empty-state">Đang tải…</p>;
+  if (!cases) return <p className="ui-empty">Đang tải…</p>;
   const priorityMeta = {
-    KHAN: { label: 'Ưu tiên khẩn', cls: 'urgent' },
-    CAO: { label: 'Ưu tiên cao', cls: 'high' },
-    THUONG: { label: 'Ưu tiên thường', cls: 'normal' },
+    KHAN: { label: 'Ưu tiên khẩn', cls: 'ui-status-danger' },
+    CAO: { label: 'Ưu tiên cao', cls: 'ui-status-warn' },
+    THUONG: { label: 'Ưu tiên thường', cls: '' },
   };
   return (
-    <section className="doctor-panel-card" aria-label="Hồ sơ chờ quyết định">
-      <div className="doctor-panel-header">
-        <div>
-          <h3>Hồ sơ chờ quyết định</h3>
-          <p>Các ca điều dưỡng chuyển lên để bác sĩ cho chỉ định xử trí.</p>
-        </div>
-        <span className="doctor-count-pill">{cases.length} hồ sơ</span>
+    <section aria-label="Hồ sơ chờ quyết định">
+      <div className="doctor-panel-head">
+        <h3 className="ui-section-title-lg">Hồ sơ chờ quyết định</h3>
+        <span className="ui-small ui-muted">{cases.length} hồ sơ</span>
       </div>
-      {msg && <p className={msg.error ? 'doctor-error' : 'doctor-notice-ok'} role="status">{msg.text}</p>}
-      {!cases.length && <p className="doctor-empty-inline">Không có hồ sơ nào chờ bác sĩ.</p>}
-      <div className="doctor-cases">
+      {msg && <p className={msg.error ? 'ui-error' : 'ui-callout ui-callout-ok'} role="status">{msg.text}</p>}
+      {!cases.length && <p className="ui-empty">Không có hồ sơ nào chờ bác sĩ.</p>}
+      <div className="ui-list">
         {cases.map(c => {
-          const pri = priorityMeta[c.uu_tien] || { label: c.uu_tien, cls: 'normal' };
+          const pri = priorityMeta[c.uu_tien] || { label: c.uu_tien, cls: '' };
           const inputId = `decision-input-${c.id}`;
           return (
-            <article key={c.id} className="doctor-case-card">
+            <article key={c.id} className="doctor-case">
               <div className="doctor-case-top">
-                <div className="doctor-case-title">
-                  <strong>{names[c.ma_dot] || 'Bệnh nhân'}</strong>
-                  <span className="doctor-case-type">{c.loai_label}</span>
-                </div>
-                <span className={`doctor-priority-badge ${pri.cls}`}>{pri.label}</span>
+                <strong>{names[c.ma_dot] || 'Bệnh nhân'}</strong>
+                <span className="ui-muted">{c.loai_label}</span>
+                <span className={`ui-status ${pri.cls}`}>{pri.label}</span>
               </div>
-              <p className="doctor-case-note">
-                {c.huong_dan_tiep_theo || 'Điều dưỡng chuyển lên, chưa ghi hướng dẫn.'}
-              </p>
-              <div className="doctor-case-decision">
-                <label htmlFor={inputId} className="doctor-case-label">Quyết định</label>
-                <div className="doctor-case-input-row">
-                  <input
-                    id={inputId}
-                    placeholder="Nhập quyết định hoặc chỉ định điều trị cho điều dưỡng"
-                    value={notes[c.id] || ''}
-                    onChange={e => setNotes(p => ({ ...p, [c.id]: e.target.value }))}
-                  />
-                  <button
-                    type="button"
-                    className="doctor-primary-btn"
-                    disabled={!notes[c.id]?.trim()}
-                    onClick={() => decide(c.id)}
-                  >
-                    Gửi quyết định
-                  </button>
-                </div>
+              <p>{c.huong_dan_tiep_theo || 'Điều dưỡng chuyển lên, chưa ghi hướng dẫn.'}</p>
+              <CaseChat caseId={c.id} caseStatus={c.trang_thai} />
+              <div className="ui-field">
+                <label htmlFor={inputId} className="ui-label">Quyết định</label>
+                <textarea
+                  id={inputId}
+                  className="ui-textarea"
+                  rows={2}
+                  placeholder="Nhập quyết định hoặc chỉ định điều trị cho điều dưỡng"
+                  value={notes[c.id] || ''}
+                  onChange={e => setNotes(p => ({ ...p, [c.id]: e.target.value }))}
+                />
+              </div>
+              <div className="doctor-case-actions">
+                <button
+                  type="button"
+                  className="ui-btn ui-btn-primary"
+                  disabled={!notes[c.id]?.trim()}
+                  onClick={() => decide(c.id)}
+                >
+                  Gửi quyết định
+                </button>
               </div>
             </article>
           );
@@ -517,48 +456,26 @@ export default function DoctorPortal({ user, onLogout }) {
     <div className="doctor-shell">
       <header className="doctor-topbar">
         <div className="doctor-topbar-inner">
-          <div className="doctor-brand">
-            <span className="doctor-brand-avatar" aria-hidden="true">
-              <img src="/pictures/hopi-mascot-clean.png" alt="" width="30" height="30" />
-            </span>
-            <div>
-              <div className="doctor-brand-line">
-                <h2>Cổng bác sĩ</h2>
-                <span className="doctor-role-pill">Bác sĩ điều trị</span>
-              </div>
-              <p>AfterCare AI • Quản lý xuất viện &amp; chỉ định lâm sàng</p>
-            </div>
-          </div>
-
+          <h2 className="ui-section-title-lg">Cổng bác sĩ</h2>
           <div className="doctor-user-area">
-            <div className="doctor-user-pill">
-              <span className="doctor-user-avatar" aria-hidden="true">{getInitials(user.full_name)}</span>
-              <div className="doctor-user-meta">
-                <span className="doctor-user-name">{user.full_name}</span>
-                <span className="doctor-user-sub">Bác sĩ phụ trách</span>
-              </div>
-            </div>
-            <button type="button" className="doctor-logout" onClick={onLogout}>
-              <LogOut size={15} aria-hidden="true" />
-              <span>Đăng xuất</span>
-            </button>
+            <span className="ui-muted">{user.full_name}</span>
+            <button type="button" className="ui-btn ui-btn-sm" onClick={onLogout}>Đăng xuất</button>
           </div>
         </div>
       </header>
 
-      <main className="doctor-portal">
-        <nav className="doctor-tab-switcher" role="tablist" aria-label="Chức năng bác sĩ">
-          {TABS.map(({ id, label, Icon }) => (
+      <main className="doctor-portal ui-page">
+        <nav className="ui-tabs" role="tablist" aria-label="Chức năng bác sĩ">
+          {TABS.map(({ id, label }) => (
             <button
               key={id}
               type="button"
               role="tab"
               aria-selected={tab === id}
-              className={`doctor-tab-btn ${tab === id ? 'active' : ''}`}
+              className="ui-tab"
               onClick={() => setTab(id)}
             >
-              <Icon size={15} aria-hidden="true" />
-              <span>{label}</span>
+              {label}
             </button>
           ))}
         </nav>
