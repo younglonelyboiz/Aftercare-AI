@@ -8,6 +8,8 @@ Thông báo dùng đúng khóa chống trùng của job thật, nên không bị
 """
 from __future__ import annotations
 
+import math
+
 from datetime import datetime, time, timedelta
 from zoneinfo import ZoneInfo
 
@@ -85,7 +87,7 @@ def _run_between(db: Session, start: datetime, end: datetime) -> int:
     n, cur = 0, start
     while cur <= end:
         stop = min(end, datetime.combine(cur.date(), time(23, 59), tzinfo=TZ))
-        n += reminder.run(db, now=cur, horizon_minutes=int((stop - cur).total_seconds() // 60))
+        n += reminder.run(db, now=cur, horizon_minutes=math.ceil((stop - cur).total_seconds() / 60))  # làm tròn lên: chia nguyên làm cửa sổ hụt mốc đích
         cur = datetime.combine(cur.date() + timedelta(days=1), time(0, 0), tzinfo=TZ)
     return n
 
