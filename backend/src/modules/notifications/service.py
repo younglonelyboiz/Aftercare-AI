@@ -12,7 +12,7 @@ from src.core.errors import Forbidden, NotFound
 from src.core.security import AuthContext
 from src.modules.notifications import repository as repo
 
-LOAI = ("nhac_thuoc", "nhac_theo_doi", "ho_so_moi", "ket_thuc_dot")
+LOAI = ("nhac_thuoc", "nhac_theo_doi", "ho_so_moi", "ket_thuc_dot", "tin_nhan_moi")
 
 
 @contextmanager

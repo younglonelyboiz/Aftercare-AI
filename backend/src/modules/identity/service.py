@@ -145,6 +145,16 @@ def list_patients(ctx: AuthContext, limit: int = 50, offset: int = 0, session: S
         return [_with_episode(s, p) for p in repo.list_patients(s, limit, offset)]
 
 
+def get_display_names(session: Session, ids: set[UUID]) -> dict[UUID, tuple[str, str]]:
+    """Nội bộ (chat): ma -> (ten_hien_thi, vai_tro) của nhân viên gửi tin."""
+    out = {}
+    for ma in ids:
+        u = repo.get_user(session, ma)
+        if u is not None:
+            out[ma] = (u.ten_hien_thi, u.vai_tro)
+    return out
+
+
 def get_user_id_of_patient(session: Session, ma_benh_nhan: UUID) -> UUID | None:
     """Nội bộ (worker/thông báo): tài khoản gắn với bệnh nhân, nếu có."""
     patient = repo.get_patient(session, ma_benh_nhan)

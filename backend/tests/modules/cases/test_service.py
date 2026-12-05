@@ -18,7 +18,8 @@ def ctx(role="benh_nhan", **kw):
 
 def mk_case(**kw):
     d = dict(ma=uuid4(), ma_dot=DOT, loai_viec="yeu_cau_lien_he", uu_tien="THUONG", trang_thai="CHO_NHAN",
-             nguoi_xu_ly_id=None, huong_dan_tiep_theo=None, quyet_dinh_bac_si=None, ket_qua_dong=None)
+             nguoi_xu_ly_id=None, huong_dan_tiep_theo=None, quyet_dinh_bac_si=None, ket_qua_dong=None,
+             ma_sang_loc=None, ma_tin_nhan=None)
     d.update(kw)
     return SimpleNamespace(**d)
 
@@ -130,3 +131,19 @@ def test_close_open_for_episode(fake, monkeypatch):
     monkeypatch.setattr(repo, "list_open_for_episode", lambda s, dot: [a, b])
     assert service.close_open_for_episode(fake.s, DOT, "het benh", uuid4()) == 2
     assert a.trang_thai == b.trang_thai == "HOAN_TAT" and "het benh" in a.ket_qua_dong and fake.events == ["DONG_HO_SO"] * 2
+
+
+def test_list_open_cases_attaches_clinical_reason(fake, monkeypatch):
+    sl, tn = uuid4(), uuid4()
+    screen = mk_case(ma_sang_loc=sl, uu_tien="KHAN", huong_dan_tiep_theo="Dùng thuốc cắt cơn ngay")
+    chat = mk_case(ma_tin_nhan=tn)
+    manual = mk_case()
+    monkeypatch.setattr(repo, "list_open", lambda s, *a, **k: [screen, chat, manual])
+    monkeypatch.setattr(repo, "screening_reasons", lambda s, ids: {sl: {"ket_qua": "DO", "ly_do": {"quy_tac": [
+        {"id": "R1", "ly_do": "PEF 45% chỉ số tốt nhất (< 60%)"}, {"id": "R2", "ly_do": "SpO2 91%"}]}}})
+    monkeypatch.setattr(repo, "chat_sources", lambda s, ids: {tn: {"noi_dung": "em khó thở quá", "intent": "khan_cap"}})
+    out = service.list_open_cases(ctx("dieu_duong"), session=fake.s)
+    assert out[0]["ly_do_lam_sang"] == ["PEF 45% chỉ số tốt nhất (< 60%)", "SpO2 91%"]
+    assert out[0]["ma_sang_loc"] == sl
+    assert "em khó thở quá" in out[1]["ly_do_lam_sang"][0] and out[1]["ma_tin_nhan"] == tn
+    assert out[2]["ly_do_lam_sang"] == []

@@ -37,7 +37,9 @@ class ChatMessage(Base):
     __tablename__ = "chat_messages"
     __table_args__ = (
         UniqueConstraint("ma_hoi_thoai", "thu_tu", name="uq_chat_messages_hoi_thoai_thu_tu"),
-        CheckConstraint("vai_tro_nguoi_gui IN ('benh_nhan','tro_ly')", name="ck_chat_messages_vai_tro"),
+        CheckConstraint("vai_tro_nguoi_gui IN ('benh_nhan','tro_ly','nhan_vien')", name="ck_chat_messages_vai_tro"),
+        CheckConstraint("(vai_tro_nguoi_gui = 'nhan_vien') = (nguoi_gui_id IS NOT NULL)", name="ck_chat_messages_nhan_vien"),
+        Index("ix_chat_messages_ma_ho_so", "ma_ho_so"),
         CheckConstraint(
             "intent IS NULL OR intent IN ('kien_thuc_chung','ca_nhan_ke_hoach','bao_trieu_chung','khan_cap','ngoai_pham_vi')",
             name="ck_chat_messages_intent",
@@ -67,6 +69,8 @@ class ChatMessage(Base):
     do_tre_ms: Mapped[int | None] = mapped_column(Integer)
     ma_ke_hoach_ngu_canh: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("care_plans.ma"))
     ai_trace_id: Mapped[str | None] = mapped_column(String)
+    nguoi_gui_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.ma"))   # chỉ tin nhan_vien
+    ma_ho_so: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("care_cases.ma"))  # tin trao đổi theo hồ sơ ca
     tao_luc: Mapped[datetime] = created()
 
 
