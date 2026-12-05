@@ -1,7 +1,21 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { X, Send, Maximize2, Minimize2, PhoneCall, Plus, Trash2 } from 'lucide-react';
-import { sendChatMessage, getConversations, getConversation, deleteConversation, getMemory, deleteMemory, errorMessage } from '../../services/api';
+import { sendChatMessageStream, getConversations, getConversation, deleteConversation, getMemory, deleteMemory, errorMessage } from '../../services/api';
 import PdfViewerModal from './PdfViewerModal';
+
+// Câu trả lời ĐÃ qua Output Guard hiện dần trong khoảng 1 s (chỉ là hiệu ứng, nội dung đã đủ).
+// Người dùng bật "giảm chuyển động" thì hiện ngay.
+const RevealText = ({ text, onTick }) => {
+  const reduce = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  const [n, setN] = useState(reduce ? text.length : 0);
+  useEffect(() => {
+    if (n >= text.length) return undefined;
+    const step = Math.max(2, Math.ceil(text.length / 60));
+    const t = setTimeout(() => { setN(v => Math.min(text.length, v + step)); onTick?.(); }, 16);
+    return () => clearTimeout(t);
+  }, [n, text, onTick]);
+  return <>{text.slice(0, n)}</>;
+};
 
 export default function FloatingChatWidget({
   patientId,
@@ -17,6 +31,7 @@ export default function FloatingChatWidget({
   const [conversations, setConversations] = useState([]);
   const [inputText, setInputText] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const [loadingStatus, setLoadingStatus] = useState('');
   const [historyLoading, setHistoryLoading] = useState(true);
   const [hasOlder, setHasOlder] = useState(false);
   const [error, setError] = useState('');
@@ -47,6 +62,7 @@ export default function FloatingChatWidget({
     return () => { active = false; };
   }, [patientId]);
 
+  const scrollToEnd = () => messagesEndRef.current?.scrollIntoView({ block: 'end' });
   useEffect(() => { messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' }); }, [messages, isOpen]);
   // Điều dưỡng/bác sĩ có thể nhắn vào hội thoại bất kỳ lúc nào: tải lại định kỳ khi khung chat đang mở.
   const withStaff = conversations.some(c => c.id === conversationId && c.with_staff);
@@ -147,17 +163,18 @@ export default function FloatingChatWidget({
     busyRef.current = true; setIsLoading(true); setError(''); setInputText('');
     const id = crypto.randomUUID();
     setMessages(prev => [...prev, { id, sender: 'user', text: query }]);
+    setLoadingStatus('Đang tìm hiểu câu hỏi…');
     try {
-      const data = await sendChatMessage(patientId, query, conversationId);
+      const data = await sendChatMessageStream(patientId, query, conversationId, setLoadingStatus);
       setConversationId(data.conversation_id);
       if (!data.forwarded_to_staff) {
-        setMessages(prev => [...prev, { id: data.message_id, sender: 'bot', senderLabel: 'Trợ lý AI', text: data.response, safety_status: data.safety_status, citations: data.citations || [] }]);
+        setMessages(prev => [...prev, { id: data.message_id, sender: 'bot', senderLabel: 'Trợ lý AI', text: data.response, safety_status: data.safety_status, citations: data.citations || [], reveal: true }]);
       }
       if (showMemory) getMemory(patientId).then(setMemory).catch(() => {});
       getConversations(patientId).then(setConversations).catch(() => {});
     } catch (err) {
       setMessages(prev => prev.filter(m => m.id !== id)); setInputText(query); setError(errorMessage(err));
-    } finally { busyRef.current = false; setIsLoading(false); }
+    } finally { busyRef.current = false; setIsLoading(false); setLoadingStatus(''); }
   };
 
   const quickQuestions = [
@@ -262,7 +279,7 @@ export default function FloatingChatWidget({
                   </span>
                 )}
                 <div className="chat-bubble chat-bubble-pre">
-                  {m.text}
+                  {m.reveal ? <RevealText text={m.text} onTick={scrollToEnd} /> : m.text}
                 </div>
 
                 {/* Grounding Citations */}
@@ -291,8 +308,8 @@ export default function FloatingChatWidget({
             )}
             {isLoading && !withStaff && (
               <div className="chat-bubble-wrap bot">
-                <div className="chat-bubble chat-bubble-loading">
-                  Đang tra cứu tài liệu Bộ Y tế và GINA…
+                <div className="chat-bubble chat-bubble-loading" role="status" aria-live="polite">
+                  {loadingStatus || 'Đang tìm hiểu câu hỏi…'}
                 </div>
               </div>
             )}

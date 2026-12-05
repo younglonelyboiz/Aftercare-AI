@@ -284,8 +284,7 @@ export const getCaseMessages = async caseId => {
 };
 export const sendCaseMessage = (caseId, text) => post(`/cases/${caseId}/messages`, { text });
 
-export const sendChatMessage = async (_patientId, message, conversationId) => {
-  const r = await post('/chat', { text: message, conversation_id: conversationId || null });
+const mapChatReply = r => {
   if (r.chuyen_nhan_vien) {
     // Đang trao đổi với điều dưỡng/bác sĩ: tin đã gửi cho nhân viên, trợ lý không trả lời.
     return { conversation_id: r.conversation_id, forwarded_to_staff: true, response: '', citations: [] };
@@ -299,6 +298,54 @@ export const sendChatMessage = async (_patientId, message, conversationId) => {
     intent: r.intent,
     citations: (r.citations || []).map(mapCitation),
   };
+};
+
+export const sendChatMessage = async (_patientId, message, conversationId) =>
+  mapChatReply(await post('/chat', { text: message, conversation_id: conversationId || null }));
+
+// Bước của đồ thị chat -> dòng trạng thái cho người bệnh (POST /chat/stream phát `step` sau mỗi node).
+const CHAT_STEP_LABELS = {
+  classify_input: 'Đang tra cứu thông tin…',
+  query_cache_lookup: 'Đang tìm trong tài liệu hướng dẫn…',
+  retrieve: 'Đang soạn câu trả lời từ tài liệu…',
+  generate_answer: 'Đang kiểm tra nguồn trích dẫn…',
+};
+
+// Như sendChatMessage nhưng nhận tiến trình qua SSE: onStatus(dòng trạng thái) mỗi khi một bước xong.
+// Câu trả lời chỉ về một lần ở sự kiện `final`, sau khi đã qua Output Guard.
+export const sendChatMessageStream = async (_patientId, message, conversationId, onStatus) => {
+  const res = await fetch(`${API_BASE_URL}/chat/stream`, {
+    method: 'POST', credentials: 'include',
+    headers: { 'Content-Type': 'application/json', Accept: 'text/event-stream' },
+    body: JSON.stringify({ text: message, conversation_id: conversationId || null }),
+  });
+  if (!res.ok) {
+    if (res.status === 401) window.dispatchEvent(new Event('aftercare-session-expired'));
+    const detail = (await res.json().catch(() => ({}))).detail;
+    const err = new Error(typeof detail === 'string' ? detail : 'Không thể thực hiện. Vui lòng thử lại.');
+    err.response = { status: res.status, data: { detail: err.message } };
+    throw err;
+  }
+  const reader = res.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = '';
+  for (;;) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, { stream: true });
+    let cut;
+    while ((cut = buffer.indexOf('\n\n')) >= 0) {
+      const block = buffer.slice(0, cut); buffer = buffer.slice(cut + 2);
+      const event = /^event: (.*)$/m.exec(block)?.[1];
+      const payload = JSON.parse(/^data: (.*)$/m.exec(block)?.[1] || '{}');
+      if (event === 'step') { const label = CHAT_STEP_LABELS[payload.node]; if (label) onStatus?.(label); }
+      else if (event === 'final') { reader.cancel().catch(() => {}); return mapChatReply(payload); }
+      else if (event === 'error') {
+        const err = new Error(payload.detail); err.response = { data: { detail: payload.detail } }; throw err;
+      }
+    }
+  }
+  throw Object.assign(new Error('Mất kết nối với trợ lý.'), { response: { data: { detail: 'Mất kết nối với trợ lý. Vui lòng thử lại.' } } });
 };
 
 export const getConversations = async () => {

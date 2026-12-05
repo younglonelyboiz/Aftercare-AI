@@ -1,12 +1,15 @@
-"""API chat (A09): POST /chat, GET /conversations, GET /conversations/{ma}/messages;
+"""API chat (A09): POST /chat, POST /chat/stream (SSE tiến trình), GET /conversations, GET /conversations/{ma}/messages;
 trao đổi nhân viên - bệnh nhân theo hồ sơ: GET/POST /cases/{ma}/messages."""
 from __future__ import annotations
 
+import json
+import logging
 from dataclasses import asdict
 from functools import lru_cache
 from uuid import UUID
 
 from fastapi import APIRouter, Depends
+from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
@@ -19,6 +22,7 @@ from src.modules.assistant.guards import red_flags
 from src.modules.assistant.schemas import ChatTurn
 
 router = APIRouter(tags=["assistant"])
+logger = logging.getLogger(__name__)
 
 
 class ChatIn(BaseModel):
@@ -38,8 +42,8 @@ def _require_patient(ctx: AuthContext) -> UUID:
     return ctx.patient_id
 
 
-@router.post("/chat")
-def chat(body: ChatIn, ctx: AuthContext = Depends(get_ctx), db: Session = Depends(get_db)):
+def _start_turn(body: ChatIn, ctx: AuthContext, db: Session) -> tuple[UUID, dict | None]:
+    """Mở/lấy hội thoại. Trả (mã hội thoại, câu trả lời sẵn nếu tin được chuyển cho nhân viên)."""
     ma_bn = _require_patient(ctx)
     conv = repo.get_or_create_conversation(db, body.conversation_id, ma_bn, ctx.ma_dot, body.text)
     ma_ho_so = staff_chat.active_case_for_conversation(db, conv.ma)
@@ -47,13 +51,53 @@ def chat(body: ChatIn, ctx: AuthContext = Depends(get_ctx), db: Session = Depend
         # Đang trao đổi với nhân viên: tin gửi cho nhân viên, trợ lý không chen vào.
         repo.add_patient_case_message(db, conv.ma, body.text, ma_ho_so)
         db.commit()
-        return {"text": "", "intent": None, "citations": [], "chuyen_nhan_vien": True,
-                "ma_ho_so": str(ma_ho_so), "conversation_id": str(conv.ma)}
+        return conv.ma, {"text": "", "intent": None, "citations": [], "chuyen_nhan_vien": True,
+                         "ma_ho_so": str(ma_ho_so), "conversation_id": str(conv.ma)}
     db.commit()
-    reply = _orchestrator().handle(ChatTurn(conv.ma, body.text), ctx)  # lưu tin nhắn trong node finalize
+    return conv.ma, None
+
+
+def _reply_body(reply, ma_hoi_thoai: UUID) -> dict:
     out = asdict(reply)
-    out["conversation_id"] = str(conv.ma)
+    out["conversation_id"] = str(ma_hoi_thoai)
     return out
+
+
+@router.post("/chat")
+def chat(body: ChatIn, ctx: AuthContext = Depends(get_ctx), db: Session = Depends(get_db)):
+    ma_hoi_thoai, forwarded = _start_turn(body, ctx, db)
+    if forwarded:
+        return forwarded
+    reply = _orchestrator().handle(ChatTurn(ma_hoi_thoai, body.text), ctx)  # lưu tin nhắn trong node finalize
+    return _reply_body(reply, ma_hoi_thoai)
+
+
+def _sse(event: str, data: dict) -> str:
+    return f"event: {event}\ndata: {json.dumps(data, ensure_ascii=False, default=str)}\n\n"
+
+
+@router.post("/chat/stream")
+def chat_stream(body: ChatIn, ctx: AuthContext = Depends(get_ctx), db: Session = Depends(get_db)):
+    """Như POST /chat nhưng trả SSE: `step` khi mỗi node của đồ thị xong (để giao diện hiện tiến trình),
+    rồi `final` với đúng nội dung POST /chat trả về. Không stream token: câu trả lời chỉ gửi sau Output Guard."""
+    ma_hoi_thoai, forwarded = _start_turn(body, ctx, db)
+
+    def events():
+        if forwarded:
+            yield _sse("final", forwarded)
+            return
+        try:
+            for kind, value in _orchestrator().handle_stream(ChatTurn(ma_hoi_thoai, body.text), ctx):
+                if kind == "node":
+                    yield _sse("step", {"node": value})
+                else:
+                    yield _sse("final", _reply_body(value, ma_hoi_thoai))
+        except Exception:
+            logger.exception("Lỗi khi stream lượt chat.")
+            yield _sse("error", {"detail": "Trợ lý đang gặp sự cố. Vui lòng thử lại."})
+
+    return StreamingResponse(events(), media_type="text/event-stream",
+                             headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
 
 
 @router.get("/conversations")
