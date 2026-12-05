@@ -82,7 +82,7 @@ Lệnh: `../venv/bin/python tests/eval/run_cache_parity.py` → 235/235 quyết 
 
 ## 7. RAG
 
-Phần RAG do tác giả tự làm và đánh giá (`IR_BENCHMARK_REPORT.md`: Hit@3 80%, MRR@3 0,683). Báo cáo này không chạy lại phần đó.
+Phần RAG do tác giả tự làm và đánh giá (`reports/IR_BENCHMARK_REPORT.md`: Hit@3 80%, MRR@3 0,683). Báo cáo này không chạy lại phần đó.
 
 ## Hạn chế chung
 

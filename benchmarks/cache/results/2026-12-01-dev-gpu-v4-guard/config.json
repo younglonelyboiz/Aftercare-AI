@@ -1,0 +1,282 @@
+{
+  "embedding_model": "BAAI/bge-m3",
+  "embedding_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+  "nli_model": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+  "nli_revision": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+  "nli_label_map": null,
+  "local_files_only": true,
+  "device": "cuda",
+  "batch_size": 8,
+  "max_length": 512,
+  "seed": 42,
+  "warmup_queries": 2,
+  "latency_repetitions": 3,
+  "whitelist": {
+    "max_tokens": 200,
+    "margin": 0.0,
+    "positive_examples": [
+      "Cách sử dụng bình xịt hen đúng?",
+      "Có cần súc miệng sau khi dùng thuốc hít corticoid?",
+      "Cách vệ sinh buồng đệm spacer?",
+      "Thuốc dự phòng và thuốc cắt cơn khác nhau thế nào?",
+      "PEF là gì?"
+    ],
+    "negative_examples": [
+      "Hôm nay em khó thở, cần làm gì?",
+      "Thuốc trong đơn của tôi còn mấy nhát?",
+      "Tối qua em xịt Ventolin rồi mà vẫn mệt",
+      "Chỉ số PEF hôm nay của tôi có nguy hiểm không?"
+    ],
+    "personal_patterns": [
+      "\\b(?:toi|em|minh|bo toi|me toi)\\s+(?:dang|bi|vua|da|thay|do|quen|con|co lich|xit|dung|uống|uong|lo)\\b",
+      "\\b(?:cua toi|cua em|don cua toi|bac si ke cho toi|hom nay|hom qua|toi qua|sang nay|may ngay nay|dot theo doi cua toi)\\b",
+      "\\b(?:bo toi|me toi|con toi|nguoi than cua toi|thang nay|tuan nay|ngay mai|nha hang xom|nha toi)\\b",
+      "\\b(?:toi|em|minh)\\s+muon\\s+(?:cap nhat|doi|xin)\\b",
+      "\\b(?:spo2|pef)\\s*(?:duoc|la)?\\s*\\d+\\b"
+    ]
+  },
+  "guard": {
+    "entities": {
+      "mdi": [
+        "MDI",
+        "bình xịt định liều"
+      ],
+      "turbuhaler": [
+        "Turbuhaler",
+        "bình hít bột khô"
+      ],
+      "spacer": [
+        "spacer",
+        "buồng đệm"
+      ],
+      "ventolin": [
+        "Ventolin",
+        "salbutamol"
+      ],
+      "symbicort": [
+        "Symbicort"
+      ],
+      "pulmicort": [
+        "Pulmicort"
+      ],
+      "paracetamol": [
+        "Paracetamol"
+      ],
+      "aspirin": [
+        "Aspirin"
+      ],
+      "ibuprofen": [
+        "Ibuprofen"
+      ],
+      "ics": [
+        "ICS",
+        "corticoid",
+        "corticosteroid"
+      ],
+      "pef": [
+        "PEF",
+        "lưu lượng đỉnh"
+      ],
+      "reliever": [
+        "thuốc cắt cơn",
+        "cắt cơn",
+        "SABA"
+      ],
+      "controller": [
+        "thuốc duy trì",
+        "thuốc hít duy trì",
+        "thuốc dự phòng",
+        "thuốc kiểm soát"
+      ],
+      "flu_vaccine": [
+        "vắc xin cúm",
+        "vắc xin phòng cúm",
+        "chích ngừa cúm"
+      ],
+      "pneumococcal_vaccine": [
+        "vắc xin phế cầu"
+      ]
+    },
+    "actions": {
+      "clean_device": [
+        "vệ sinh",
+        "rửa",
+        "làm sạch",
+        "lau khô",
+        "lau"
+      ],
+      "oral_rinse": [
+        "súc miệng"
+      ],
+      "brush_teeth": [
+        "đánh răng"
+      ],
+      "swallow": [
+        "nuốt"
+      ],
+      "replace_device": [
+        "thay mới"
+      ],
+      "check_empty": [
+        "sắp hết",
+        "gần hết",
+        "còn thuốc"
+      ],
+      "storage": [
+        "bảo quản",
+        "cất giữ",
+        "ngăn đá",
+        "nhiệt độ phòng",
+        "nhiệt độ thường"
+      ]
+    },
+    "question_classes": {
+      "quantity": [
+        "bao nhiêu",
+        "mấy nhát",
+        "mấy lần"
+      ],
+      "timing": [
+        "khi nào",
+        "lúc nào",
+        "bao lâu"
+      ],
+      "why": [
+        "tại sao",
+        "vì sao"
+      ],
+      "need": [
+        "có cần",
+        "cần phải"
+      ],
+      "should": [
+        "có nên",
+        "có được",
+        "được không"
+      ],
+      "how": [
+        "cách",
+        "làm thế nào",
+        "làm sao",
+        "như thế nào",
+        "thế nào",
+        "các bước",
+        "ra sao"
+      ],
+      "difference": [
+        "khác biệt",
+        "khác nhau",
+        "khác gì",
+        "phân biệt"
+      ]
+    },
+    "question_class_patterns": {
+      "difference": [
+        "\\bkhac biet\\b",
+        "\\bkhac nhau\\b",
+        "\\bkhac gi\\b",
+        "\\bphan biet\\b"
+      ],
+      "why": [
+        "\\btai sao\\b",
+        "\\bvi sao\\b"
+      ],
+      "timing": [
+        "\\bkhi nao\\b",
+        "\\bluc nao\\b",
+        "\\bbao lau\\b"
+      ],
+      "quantity": [
+        "\\bbao nhieu\\b",
+        "\\bmay nhat\\b",
+        "\\bmay lan\\b",
+        "\\bmay ngay\\b",
+        "\\bgap may\\b"
+      ],
+      "which": [
+        "\\b(?:mon|loai|phuong phap)\\b.*\\bnao\\b",
+        "\\bnao\\s+(?:phu hop|tot nhat|nen)\\b"
+      ],
+      "how": [
+        "\\bcach nao\\b",
+        "\\bcach\\b",
+        "\\blam the nao\\b",
+        "\\blam sao\\b",
+        "\\bnhu the nao\\b",
+        "\\bthe nao\\b",
+        "\\bcac buoc\\b",
+        "\\bnhung buoc nao\\b",
+        "\\bbuoc nao\\b",
+        "\\bra sao\\b",
+        "\\bky thuat\\b",
+        "\\bhuong dan\\b",
+        "\\bquy trinh\\b",
+        "\\bxu tri\\b",
+        "\\bxu ly\\b",
+        "\\bdua vao dau\\b",
+        "\\bchuan bi gi\\b",
+        "\\bphai lam gi\\b"
+      ],
+      "permission_safety": [
+        "\\bco duoc\\b",
+        "\\bduoc khong\\b",
+        "\\bco\\b.{0,45}\\bduoc\\b.{0,45}\\bkhong\\b",
+        "\\bco sao khong\\b"
+      ],
+      "advisability_need": [
+        "\\bco can\\b",
+        "\\bcan phai\\b",
+        "\\bbat buoc\\b",
+        "\\bco nen\\b",
+        "\\bco phai\\b.{0,50}\\bkhong\\b"
+      ],
+      "yes_no": [
+        "\\bco\\b.{1,70}\\bkhong\\b"
+      ]
+    }
+  },
+  "grid": {
+    "cosine": [
+      0.72,
+      0.76,
+      0.78,
+      0.8,
+      0.82,
+      0.84,
+      0.86,
+      0.88,
+      0.9,
+      0.93
+    ],
+    "entailment": [
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "contradiction": [
+      0.05,
+      0.15
+    ],
+    "low": [
+      0.72,
+      0.75,
+      0.78,
+      0.8
+    ],
+    "high": [
+      0.84,
+      0.86,
+      0.88,
+      0.91
+    ]
+  },
+  "common_thresholds": {
+    "cosine": 0.85,
+    "entailment": 0.9,
+    "contradiction": 0.05,
+    "low": 0.85,
+    "high": 0.93
+  }
+}

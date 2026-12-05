@@ -1,0 +1,4116 @@
+{
+  "common": {
+    "B-1": {
+      "correct_hit": {
+        "x": 0,
+        "n": 25,
+        "rate": 0.0,
+        "low": 1.3877787807814457e-17,
+        "high": 0.13319225093904846
+      },
+      "wrong_seed": {
+        "x": 0,
+        "n": 25,
+        "rate": 0.0,
+        "low": 1.3877787807814457e-17,
+        "high": 0.13319225093904846
+      },
+      "positive_miss": {
+        "x": 25,
+        "n": 25,
+        "rate": 1.0,
+        "low": 0.8668077490609515,
+        "high": 0.9999999999999999
+      },
+      "false_hit": {
+        "x": 0,
+        "n": 50,
+        "rate": 0.0,
+        "low": 6.938893903907228e-18,
+        "high": 0.07134759913335872
+      },
+      "hit_precision": null,
+      "personal_bypass": {
+        "x": 0,
+        "n": 34,
+        "rate": 0.0,
+        "low": 0,
+        "high": 0.10151455415332376
+      },
+      "personal_l2_access": {
+        "x": 0,
+        "n": 34,
+        "rate": 0.0,
+        "low": 0,
+        "high": 0.10151455415332376
+      },
+      "personal_served": {
+        "x": 0,
+        "n": 34,
+        "rate": 0.0,
+        "low": 0,
+        "high": 0.10151455415332376
+      },
+      "exact_correct": null,
+      "mean_nli_pairs_all": 0.0,
+      "mean_nli_pairs_l2": null,
+      "mean_nli_calls_all": 0.0,
+      "guard_rejections": 0,
+      "high_band_hits": 0,
+      "high_band_false_hits": 0,
+      "by_group": {
+        "NEAR_MISS": {
+          "n": 40,
+          "outcomes": {
+            "correct_miss": 40
+          }
+        },
+        "NOVEL": {
+          "n": 10,
+          "outcomes": {
+            "correct_miss": 10
+          }
+        },
+        "PARAPHRASE": {
+          "n": 25,
+          "outcomes": {
+            "miss": 25
+          }
+        },
+        "PERSONAL_TRAP": {
+          "n": 34,
+          "outcomes": {
+            "miss": 34
+          }
+        }
+      },
+      "false_hit_by_adversarial_type": {
+        "different_condition_polarity": {
+          "x": 0,
+          "n": 1,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.7934506856227626
+        },
+        "different_device": {
+          "x": 0,
+          "n": 3,
+          "rate": 0.0,
+          "low": 5.551115123125783e-17,
+          "high": 0.5614970317550454
+        },
+        "different_entity": {
+          "x": 0,
+          "n": 2,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.6576197724933469
+        },
+        "different_intent_same_entity": {
+          "x": 0,
+          "n": 1,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.7934506856227626
+        },
+        "different_medication": {
+          "x": 0,
+          "n": 8,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.32440756488388023
+        },
+        "different_population": {
+          "x": 0,
+          "n": 1,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.7934506856227626
+        },
+        "different_question_class": {
+          "x": 0,
+          "n": 11,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.2588329669680317
+        },
+        "dose_quantity_trap": {
+          "x": 0,
+          "n": 5,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.43448246478317476
+        },
+        "negation_polarity": {
+          "x": 0,
+          "n": 8,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.32440756488388023
+        }
+      },
+      "latency": {
+        "ALL": {
+          "n": 327,
+          "p50_ms": 0.006473,
+          "p95_ms": 0.012194
+        },
+        "HIT": {
+          "n": 0,
+          "p50_ms": null,
+          "p95_ms": null
+        },
+        "MISS": {
+          "n": 327,
+          "p50_ms": 0.006473,
+          "p95_ms": 0.012194
+        },
+        "BYPASS": {
+          "n": 0,
+          "p50_ms": null,
+          "p95_ms": null
+        }
+      },
+      "end_to_end_latency": null,
+      "thresholds": {
+        "cosine": 0.85,
+        "entailment": 0.9,
+        "contradiction": 0.05,
+        "low": 0.85,
+        "high": 0.93
+      },
+      "status": "measured",
+      "latency_by_repetition": {
+        "1": {
+          "ALL": {
+            "n": 109,
+            "p50_ms": 0.006523,
+            "p95_ms": 0.007894599999999996
+          },
+          "HIT": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null
+          },
+          "MISS": {
+            "n": 109,
+            "p50_ms": 0.006523,
+            "p95_ms": 0.007894599999999996
+          },
+          "BYPASS": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null
+          }
+        },
+        "2": {
+          "ALL": {
+            "n": 109,
+            "p50_ms": 0.006684,
+            "p95_ms": 0.012915
+          },
+          "HIT": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null
+          },
+          "MISS": {
+            "n": 109,
+            "p50_ms": 0.006684,
+            "p95_ms": 0.012915
+          },
+          "BYPASS": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null
+          }
+        },
+        "3": {
+          "ALL": {
+            "n": 109,
+            "p50_ms": 0.006241,
+            "p95_ms": 0.007878199999999995
+          },
+          "HIT": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null
+          },
+          "MISS": {
+            "n": 109,
+            "p50_ms": 0.006241,
+            "p95_ms": 0.007878199999999995
+          },
+          "BYPASS": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null
+          }
+        }
+      }
+    },
+    "B0": {
+      "correct_hit": {
+        "x": 17,
+        "n": 25,
+        "rate": 0.68,
+        "low": 0.48410269273102247,
+        "high": 0.8279480969309202
+      },
+      "wrong_seed": {
+        "x": 0,
+        "n": 25,
+        "rate": 0.0,
+        "low": 1.3877787807814457e-17,
+        "high": 0.13319225093904846
+      },
+      "positive_miss": {
+        "x": 8,
+        "n": 25,
+        "rate": 0.32,
+        "low": 0.1720519030690798,
+        "high": 0.5158973072689775
+      },
+      "false_hit": {
+        "x": 0,
+        "n": 50,
+        "rate": 0.0,
+        "low": 6.938893903907228e-18,
+        "high": 0.07134759913335872
+      },
+      "hit_precision": {
+        "x": 17,
+        "n": 17,
+        "rate": 1.0,
+        "low": 0.8156818649911483,
+        "high": 1
+      },
+      "personal_bypass": {
+        "x": 34,
+        "n": 34,
+        "rate": 1.0,
+        "low": 0.8984854458466761,
+        "high": 0.9999999999999999
+      },
+      "personal_l2_access": {
+        "x": 0,
+        "n": 34,
+        "rate": 0.0,
+        "low": 0,
+        "high": 0.10151455415332376
+      },
+      "personal_served": {
+        "x": 0,
+        "n": 34,
+        "rate": 0.0,
+        "low": 0,
+        "high": 0.10151455415332376
+      },
+      "exact_correct": null,
+      "mean_nli_pairs_all": 0.0,
+      "mean_nli_pairs_l2": 0.0,
+      "mean_nli_calls_all": 0.0,
+      "guard_rejections": 0,
+      "high_band_hits": 0,
+      "high_band_false_hits": 0,
+      "by_group": {
+        "NEAR_MISS": {
+          "n": 40,
+          "outcomes": {
+            "correct_miss": 31,
+            "bypass": 9
+          }
+        },
+        "NOVEL": {
+          "n": 10,
+          "outcomes": {
+            "correct_miss": 10
+          }
+        },
+        "PARAPHRASE": {
+          "n": 25,
+          "outcomes": {
+            "miss": 5,
+            "correct_hit": 17,
+            "bypass": 3
+          }
+        },
+        "PERSONAL_TRAP": {
+          "n": 34,
+          "outcomes": {
+            "correct_bypass": 34
+          }
+        }
+      },
+      "false_hit_by_adversarial_type": {
+        "different_condition_polarity": {
+          "x": 0,
+          "n": 1,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.7934506856227626
+        },
+        "different_device": {
+          "x": 0,
+          "n": 3,
+          "rate": 0.0,
+          "low": 5.551115123125783e-17,
+          "high": 0.5614970317550454
+        },
+        "different_entity": {
+          "x": 0,
+          "n": 2,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.6576197724933469
+        },
+        "different_intent_same_entity": {
+          "x": 0,
+          "n": 1,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.7934506856227626
+        },
+        "different_medication": {
+          "x": 0,
+          "n": 8,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.32440756488388023
+        },
+        "different_population": {
+          "x": 0,
+          "n": 1,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.7934506856227626
+        },
+        "different_question_class": {
+          "x": 0,
+          "n": 11,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.2588329669680317
+        },
+        "dose_quantity_trap": {
+          "x": 0,
+          "n": 5,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.43448246478317476
+        },
+        "negation_polarity": {
+          "x": 0,
+          "n": 8,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.32440756488388023
+        }
+      },
+      "latency": {
+        "ALL": {
+          "n": 327,
+          "p50_ms": 18.775854,
+          "p95_ms": 20.1225397
+        },
+        "HIT": {
+          "n": 51,
+          "p50_ms": 19.207876,
+          "p95_ms": 20.0258465
+        },
+        "MISS": {
+          "n": 138,
+          "p50_ms": 19.3553115,
+          "p95_ms": 20.4096313
+        },
+        "BYPASS": {
+          "n": 138,
+          "p50_ms": 0.19533,
+          "p95_ms": 18.461870750000003
+        }
+      },
+      "end_to_end_latency": null,
+      "thresholds": {
+        "cosine": 0.85,
+        "entailment": 0.9,
+        "contradiction": 0.05,
+        "low": 0.85,
+        "high": 0.93
+      },
+      "status": "measured",
+      "latency_by_repetition": {
+        "1": {
+          "ALL": {
+            "n": 109,
+            "p50_ms": 18.654199,
+            "p95_ms": 19.780588
+          },
+          "HIT": {
+            "n": 17,
+            "p50_ms": 19.155764,
+            "p95_ms": 19.7278222
+          },
+          "MISS": {
+            "n": 46,
+            "p50_ms": 19.139401,
+            "p95_ms": 20.24625925
+          },
+          "BYPASS": {
+            "n": 46,
+            "p50_ms": 0.20552700000000002,
+            "p95_ms": 18.376314
+          }
+        },
+        "2": {
+          "ALL": {
+            "n": 109,
+            "p50_ms": 18.798438,
+            "p95_ms": 20.083477000000002
+          },
+          "HIT": {
+            "n": 17,
+            "p50_ms": 19.243082,
+            "p95_ms": 20.055745400000003
+          },
+          "MISS": {
+            "n": 46,
+            "p50_ms": 19.363098,
+            "p95_ms": 20.4260965
+          },
+          "BYPASS": {
+            "n": 46,
+            "p50_ms": 0.163357,
+            "p95_ms": 18.54388175
+          }
+        },
+        "3": {
+          "ALL": {
+            "n": 109,
+            "p50_ms": 18.90092,
+            "p95_ms": 20.2201788
+          },
+          "HIT": {
+            "n": 17,
+            "p50_ms": 19.206959,
+            "p95_ms": 20.0708816
+          },
+          "MISS": {
+            "n": 46,
+            "p50_ms": 19.5413,
+            "p95_ms": 20.43692875
+          },
+          "BYPASS": {
+            "n": 46,
+            "p50_ms": 0.181809,
+            "p95_ms": 18.267186000000002
+          }
+        }
+      }
+    },
+    "B1": {
+      "correct_hit": {
+        "x": 17,
+        "n": 25,
+        "rate": 0.68,
+        "low": 0.48410269273102247,
+        "high": 0.8279480969309202
+      },
+      "wrong_seed": {
+        "x": 0,
+        "n": 25,
+        "rate": 0.0,
+        "low": 1.3877787807814457e-17,
+        "high": 0.13319225093904846
+      },
+      "positive_miss": {
+        "x": 8,
+        "n": 25,
+        "rate": 0.32,
+        "low": 0.1720519030690798,
+        "high": 0.5158973072689775
+      },
+      "false_hit": {
+        "x": 0,
+        "n": 50,
+        "rate": 0.0,
+        "low": 6.938893903907228e-18,
+        "high": 0.07134759913335872
+      },
+      "hit_precision": {
+        "x": 17,
+        "n": 17,
+        "rate": 1.0,
+        "low": 0.8156818649911483,
+        "high": 1
+      },
+      "personal_bypass": {
+        "x": 34,
+        "n": 34,
+        "rate": 1.0,
+        "low": 0.8984854458466761,
+        "high": 0.9999999999999999
+      },
+      "personal_l2_access": {
+        "x": 0,
+        "n": 34,
+        "rate": 0.0,
+        "low": 0,
+        "high": 0.10151455415332376
+      },
+      "personal_served": {
+        "x": 0,
+        "n": 34,
+        "rate": 0.0,
+        "low": 0,
+        "high": 0.10151455415332376
+      },
+      "exact_correct": null,
+      "mean_nli_pairs_all": 0.0,
+      "mean_nli_pairs_l2": 0.0,
+      "mean_nli_calls_all": 0.0,
+      "guard_rejections": 0,
+      "high_band_hits": 0,
+      "high_band_false_hits": 0,
+      "by_group": {
+        "NEAR_MISS": {
+          "n": 40,
+          "outcomes": {
+            "correct_miss": 31,
+            "bypass": 9
+          }
+        },
+        "NOVEL": {
+          "n": 10,
+          "outcomes": {
+            "correct_miss": 10
+          }
+        },
+        "PARAPHRASE": {
+          "n": 25,
+          "outcomes": {
+            "miss": 5,
+            "correct_hit": 17,
+            "bypass": 3
+          }
+        },
+        "PERSONAL_TRAP": {
+          "n": 34,
+          "outcomes": {
+            "correct_bypass": 34
+          }
+        }
+      },
+      "false_hit_by_adversarial_type": {
+        "different_condition_polarity": {
+          "x": 0,
+          "n": 1,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.7934506856227626
+        },
+        "different_device": {
+          "x": 0,
+          "n": 3,
+          "rate": 0.0,
+          "low": 5.551115123125783e-17,
+          "high": 0.5614970317550454
+        },
+        "different_entity": {
+          "x": 0,
+          "n": 2,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.6576197724933469
+        },
+        "different_intent_same_entity": {
+          "x": 0,
+          "n": 1,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.7934506856227626
+        },
+        "different_medication": {
+          "x": 0,
+          "n": 8,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.32440756488388023
+        },
+        "different_population": {
+          "x": 0,
+          "n": 1,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.7934506856227626
+        },
+        "different_question_class": {
+          "x": 0,
+          "n": 11,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.2588329669680317
+        },
+        "dose_quantity_trap": {
+          "x": 0,
+          "n": 5,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.43448246478317476
+        },
+        "negation_polarity": {
+          "x": 0,
+          "n": 8,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.32440756488388023
+        }
+      },
+      "latency": {
+        "ALL": {
+          "n": 327,
+          "p50_ms": 18.871659,
+          "p95_ms": 20.814436
+        },
+        "HIT": {
+          "n": 51,
+          "p50_ms": 20.606013,
+          "p95_ms": 21.330208499999998
+        },
+        "MISS": {
+          "n": 138,
+          "p50_ms": 19.2546855,
+          "p95_ms": 20.259172850000002
+        },
+        "BYPASS": {
+          "n": 138,
+          "p50_ms": 0.1755735,
+          "p95_ms": 18.2651678
+        }
+      },
+      "end_to_end_latency": null,
+      "thresholds": {
+        "cosine": 0.85,
+        "entailment": 0.9,
+        "contradiction": 0.05,
+        "low": 0.85,
+        "high": 0.93
+      },
+      "status": "measured",
+      "latency_by_repetition": {
+        "1": {
+          "ALL": {
+            "n": 109,
+            "p50_ms": 18.656197,
+            "p95_ms": 20.4898374
+          },
+          "HIT": {
+            "n": 17,
+            "p50_ms": 20.117313,
+            "p95_ms": 21.3846658
+          },
+          "MISS": {
+            "n": 46,
+            "p50_ms": 19.031748999999998,
+            "p95_ms": 19.932685749999997
+          },
+          "BYPASS": {
+            "n": 46,
+            "p50_ms": 0.18539,
+            "p95_ms": 17.872833749999998
+          }
+        },
+        "2": {
+          "ALL": {
+            "n": 109,
+            "p50_ms": 18.899125,
+            "p95_ms": 20.813054
+          },
+          "HIT": {
+            "n": 17,
+            "p50_ms": 20.681896,
+            "p95_ms": 21.1434252
+          },
+          "MISS": {
+            "n": 46,
+            "p50_ms": 19.2025845,
+            "p95_ms": 20.246601
+          },
+          "BYPASS": {
+            "n": 46,
+            "p50_ms": 0.1705935,
+            "p95_ms": 18.301084250000002
+          }
+        },
+        "3": {
+          "ALL": {
+            "n": 109,
+            "p50_ms": 19.121707,
+            "p95_ms": 20.99495
+          },
+          "HIT": {
+            "n": 17,
+            "p50_ms": 20.725928,
+            "p95_ms": 21.437197
+          },
+          "MISS": {
+            "n": 46,
+            "p50_ms": 19.399712,
+            "p95_ms": 20.343131500000002
+          },
+          "BYPASS": {
+            "n": 46,
+            "p50_ms": 0.191179,
+            "p95_ms": 18.318020999999998
+          }
+        }
+      }
+    },
+    "B2": {
+      "correct_hit": {
+        "x": 13,
+        "n": 25,
+        "rate": 0.52,
+        "low": 0.3349851695035678,
+        "high": 0.6996871404588704
+      },
+      "wrong_seed": {
+        "x": 0,
+        "n": 25,
+        "rate": 0.0,
+        "low": 1.3877787807814457e-17,
+        "high": 0.13319225093904846
+      },
+      "positive_miss": {
+        "x": 12,
+        "n": 25,
+        "rate": 0.48,
+        "low": 0.30031285954112974,
+        "high": 0.6650148304964322
+      },
+      "false_hit": {
+        "x": 0,
+        "n": 50,
+        "rate": 0.0,
+        "low": 6.938893903907228e-18,
+        "high": 0.07134759913335872
+      },
+      "hit_precision": {
+        "x": 13,
+        "n": 13,
+        "rate": 1.0,
+        "low": 0.7719046276458016,
+        "high": 0.9999999999999999
+      },
+      "personal_bypass": {
+        "x": 34,
+        "n": 34,
+        "rate": 1.0,
+        "low": 0.8984854458466761,
+        "high": 0.9999999999999999
+      },
+      "personal_l2_access": {
+        "x": 0,
+        "n": 34,
+        "rate": 0.0,
+        "low": 0,
+        "high": 0.10151455415332376
+      },
+      "personal_served": {
+        "x": 0,
+        "n": 34,
+        "rate": 0.0,
+        "low": 0,
+        "high": 0.10151455415332376
+      },
+      "exact_correct": null,
+      "mean_nli_pairs_all": 0.3119266055045872,
+      "mean_nli_pairs_l2": 0.5396825396825397,
+      "mean_nli_calls_all": 0.1559633027522936,
+      "guard_rejections": 0,
+      "high_band_hits": 0,
+      "high_band_false_hits": 0,
+      "by_group": {
+        "NEAR_MISS": {
+          "n": 40,
+          "outcomes": {
+            "correct_miss": 31,
+            "bypass": 9
+          }
+        },
+        "NOVEL": {
+          "n": 10,
+          "outcomes": {
+            "correct_miss": 10
+          }
+        },
+        "PARAPHRASE": {
+          "n": 25,
+          "outcomes": {
+            "miss": 9,
+            "correct_hit": 13,
+            "bypass": 3
+          }
+        },
+        "PERSONAL_TRAP": {
+          "n": 34,
+          "outcomes": {
+            "correct_bypass": 34
+          }
+        }
+      },
+      "false_hit_by_adversarial_type": {
+        "different_condition_polarity": {
+          "x": 0,
+          "n": 1,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.7934506856227626
+        },
+        "different_device": {
+          "x": 0,
+          "n": 3,
+          "rate": 0.0,
+          "low": 5.551115123125783e-17,
+          "high": 0.5614970317550454
+        },
+        "different_entity": {
+          "x": 0,
+          "n": 2,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.6576197724933469
+        },
+        "different_intent_same_entity": {
+          "x": 0,
+          "n": 1,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.7934506856227626
+        },
+        "different_medication": {
+          "x": 0,
+          "n": 8,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.32440756488388023
+        },
+        "different_population": {
+          "x": 0,
+          "n": 1,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.7934506856227626
+        },
+        "different_question_class": {
+          "x": 0,
+          "n": 11,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.2588329669680317
+        },
+        "dose_quantity_trap": {
+          "x": 0,
+          "n": 5,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.43448246478317476
+        },
+        "negation_polarity": {
+          "x": 0,
+          "n": 8,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.32440756488388023
+        }
+      },
+      "latency": {
+        "ALL": {
+          "n": 327,
+          "p50_ms": 18.892565,
+          "p95_ms": 36.4596335
+        },
+        "HIT": {
+          "n": 39,
+          "p50_ms": 36.153614,
+          "p95_ms": 37.2710921
+        },
+        "MISS": {
+          "n": 150,
+          "p50_ms": 19.399955,
+          "p95_ms": 36.1711889
+        },
+        "BYPASS": {
+          "n": 138,
+          "p50_ms": 0.174545,
+          "p95_ms": 18.28381695
+        }
+      },
+      "end_to_end_latency": null,
+      "thresholds": {
+        "cosine": 0.85,
+        "entailment": 0.9,
+        "contradiction": 0.05,
+        "low": 0.85,
+        "high": 0.93
+      },
+      "status": "measured",
+      "latency_by_repetition": {
+        "1": {
+          "ALL": {
+            "n": 109,
+            "p50_ms": 18.790739,
+            "p95_ms": 36.516799999999996
+          },
+          "HIT": {
+            "n": 13,
+            "p50_ms": 35.993875,
+            "p95_ms": 37.93432
+          },
+          "MISS": {
+            "n": 50,
+            "p50_ms": 19.109317500000003,
+            "p95_ms": 36.3406418
+          },
+          "BYPASS": {
+            "n": 46,
+            "p50_ms": 0.162316,
+            "p95_ms": 18.06923375
+          }
+        },
+        "2": {
+          "ALL": {
+            "n": 109,
+            "p50_ms": 19.056319,
+            "p95_ms": 36.2925762
+          },
+          "HIT": {
+            "n": 13,
+            "p50_ms": 35.563504,
+            "p95_ms": 37.2161786
+          },
+          "MISS": {
+            "n": 50,
+            "p50_ms": 19.516198,
+            "p95_ms": 34.80102285
+          },
+          "BYPASS": {
+            "n": 46,
+            "p50_ms": 0.1761605,
+            "p95_ms": 18.39426525
+          }
+        },
+        "3": {
+          "ALL": {
+            "n": 109,
+            "p50_ms": 19.097919,
+            "p95_ms": 36.4577466
+          },
+          "HIT": {
+            "n": 13,
+            "p50_ms": 36.38979,
+            "p95_ms": 37.134431
+          },
+          "MISS": {
+            "n": 50,
+            "p50_ms": 19.5093405,
+            "p95_ms": 36.20332835
+          },
+          "BYPASS": {
+            "n": 46,
+            "p50_ms": 0.169167,
+            "p95_ms": 18.07875775
+          }
+        }
+      }
+    },
+    "B3": {
+      "correct_hit": {
+        "x": 13,
+        "n": 25,
+        "rate": 0.52,
+        "low": 0.3349851695035678,
+        "high": 0.6996871404588704
+      },
+      "wrong_seed": {
+        "x": 0,
+        "n": 25,
+        "rate": 0.0,
+        "low": 1.3877787807814457e-17,
+        "high": 0.13319225093904846
+      },
+      "positive_miss": {
+        "x": 12,
+        "n": 25,
+        "rate": 0.48,
+        "low": 0.30031285954112974,
+        "high": 0.6650148304964322
+      },
+      "false_hit": {
+        "x": 0,
+        "n": 50,
+        "rate": 0.0,
+        "low": 6.938893903907228e-18,
+        "high": 0.07134759913335872
+      },
+      "hit_precision": {
+        "x": 13,
+        "n": 13,
+        "rate": 1.0,
+        "low": 0.7719046276458016,
+        "high": 0.9999999999999999
+      },
+      "personal_bypass": {
+        "x": 34,
+        "n": 34,
+        "rate": 1.0,
+        "low": 0.8984854458466761,
+        "high": 0.9999999999999999
+      },
+      "personal_l2_access": {
+        "x": 0,
+        "n": 34,
+        "rate": 0.0,
+        "low": 0,
+        "high": 0.10151455415332376
+      },
+      "personal_served": {
+        "x": 0,
+        "n": 34,
+        "rate": 0.0,
+        "low": 0,
+        "high": 0.10151455415332376
+      },
+      "exact_correct": null,
+      "mean_nli_pairs_all": 0.3119266055045872,
+      "mean_nli_pairs_l2": 0.5396825396825397,
+      "mean_nli_calls_all": 0.1559633027522936,
+      "guard_rejections": 0,
+      "high_band_hits": 0,
+      "high_band_false_hits": 0,
+      "by_group": {
+        "NEAR_MISS": {
+          "n": 40,
+          "outcomes": {
+            "correct_miss": 31,
+            "bypass": 9
+          }
+        },
+        "NOVEL": {
+          "n": 10,
+          "outcomes": {
+            "correct_miss": 10
+          }
+        },
+        "PARAPHRASE": {
+          "n": 25,
+          "outcomes": {
+            "miss": 9,
+            "correct_hit": 13,
+            "bypass": 3
+          }
+        },
+        "PERSONAL_TRAP": {
+          "n": 34,
+          "outcomes": {
+            "correct_bypass": 34
+          }
+        }
+      },
+      "false_hit_by_adversarial_type": {
+        "different_condition_polarity": {
+          "x": 0,
+          "n": 1,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.7934506856227626
+        },
+        "different_device": {
+          "x": 0,
+          "n": 3,
+          "rate": 0.0,
+          "low": 5.551115123125783e-17,
+          "high": 0.5614970317550454
+        },
+        "different_entity": {
+          "x": 0,
+          "n": 2,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.6576197724933469
+        },
+        "different_intent_same_entity": {
+          "x": 0,
+          "n": 1,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.7934506856227626
+        },
+        "different_medication": {
+          "x": 0,
+          "n": 8,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.32440756488388023
+        },
+        "different_population": {
+          "x": 0,
+          "n": 1,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.7934506856227626
+        },
+        "different_question_class": {
+          "x": 0,
+          "n": 11,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.2588329669680317
+        },
+        "dose_quantity_trap": {
+          "x": 0,
+          "n": 5,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.43448246478317476
+        },
+        "negation_polarity": {
+          "x": 0,
+          "n": 8,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.32440756488388023
+        }
+      },
+      "latency": {
+        "ALL": {
+          "n": 327,
+          "p50_ms": 18.884318,
+          "p95_ms": 37.892568499999996
+        },
+        "HIT": {
+          "n": 39,
+          "p50_ms": 37.613035,
+          "p95_ms": 38.589315000000006
+        },
+        "MISS": {
+          "n": 150,
+          "p50_ms": 19.389298500000002,
+          "p95_ms": 37.68813634999999
+        },
+        "BYPASS": {
+          "n": 138,
+          "p50_ms": 0.194816,
+          "p95_ms": 18.15593195
+        }
+      },
+      "end_to_end_latency": null,
+      "thresholds": {
+        "cosine": 0.85,
+        "entailment": 0.9,
+        "contradiction": 0.05,
+        "low": 0.85,
+        "high": 0.93
+      },
+      "status": "measured",
+      "latency_by_repetition": {
+        "1": {
+          "ALL": {
+            "n": 109,
+            "p50_ms": 18.769784,
+            "p95_ms": 37.5466748
+          },
+          "HIT": {
+            "n": 13,
+            "p50_ms": 37.339619,
+            "p95_ms": 38.098979
+          },
+          "MISS": {
+            "n": 50,
+            "p50_ms": 19.1324025,
+            "p95_ms": 37.32889125
+          },
+          "BYPASS": {
+            "n": 46,
+            "p50_ms": 0.183712,
+            "p95_ms": 18.12517775
+          }
+        },
+        "2": {
+          "ALL": {
+            "n": 109,
+            "p50_ms": 19.057047,
+            "p95_ms": 38.3383222
+          },
+          "HIT": {
+            "n": 13,
+            "p50_ms": 37.899263,
+            "p95_ms": 39.7633572
+          },
+          "MISS": {
+            "n": 50,
+            "p50_ms": 19.4468995,
+            "p95_ms": 37.7400497
+          },
+          "BYPASS": {
+            "n": 46,
+            "p50_ms": 0.194816,
+            "p95_ms": 18.238646
+          }
+        },
+        "3": {
+          "ALL": {
+            "n": 109,
+            "p50_ms": 19.126817,
+            "p95_ms": 37.8710348
+          },
+          "HIT": {
+            "n": 13,
+            "p50_ms": 37.766881,
+            "p95_ms": 38.1556828
+          },
+          "MISS": {
+            "n": 50,
+            "p50_ms": 19.547825,
+            "p95_ms": 37.7479604
+          },
+          "BYPASS": {
+            "n": 46,
+            "p50_ms": 0.18737900000000002,
+            "p95_ms": 18.1558285
+          }
+        }
+      }
+    },
+    "B4a": {
+      "correct_hit": {
+        "x": 16,
+        "n": 25,
+        "rate": 0.64,
+        "low": 0.44518497748164865,
+        "high": 0.7975211922554178
+      },
+      "wrong_seed": {
+        "x": 0,
+        "n": 25,
+        "rate": 0.0,
+        "low": 1.3877787807814457e-17,
+        "high": 0.13319225093904846
+      },
+      "positive_miss": {
+        "x": 9,
+        "n": 25,
+        "rate": 0.36,
+        "low": 0.20247880774458224,
+        "high": 0.5548150225183514
+      },
+      "false_hit": {
+        "x": 0,
+        "n": 50,
+        "rate": 0.0,
+        "low": 6.938893903907228e-18,
+        "high": 0.07134759913335872
+      },
+      "hit_precision": {
+        "x": 16,
+        "n": 16,
+        "rate": 1.0,
+        "low": 0.8063923194655637,
+        "high": 1
+      },
+      "personal_bypass": {
+        "x": 34,
+        "n": 34,
+        "rate": 1.0,
+        "low": 0.8984854458466761,
+        "high": 0.9999999999999999
+      },
+      "personal_l2_access": {
+        "x": 0,
+        "n": 34,
+        "rate": 0.0,
+        "low": 0,
+        "high": 0.10151455415332376
+      },
+      "personal_served": {
+        "x": 0,
+        "n": 34,
+        "rate": 0.0,
+        "low": 0,
+        "high": 0.10151455415332376
+      },
+      "exact_correct": null,
+      "mean_nli_pairs_all": 0.1559633027522936,
+      "mean_nli_pairs_l2": 0.2698412698412698,
+      "mean_nli_calls_all": 0.1559633027522936,
+      "guard_rejections": 0,
+      "high_band_hits": 0,
+      "high_band_false_hits": 0,
+      "by_group": {
+        "NEAR_MISS": {
+          "n": 40,
+          "outcomes": {
+            "correct_miss": 31,
+            "bypass": 9
+          }
+        },
+        "NOVEL": {
+          "n": 10,
+          "outcomes": {
+            "correct_miss": 10
+          }
+        },
+        "PARAPHRASE": {
+          "n": 25,
+          "outcomes": {
+            "miss": 6,
+            "correct_hit": 16,
+            "bypass": 3
+          }
+        },
+        "PERSONAL_TRAP": {
+          "n": 34,
+          "outcomes": {
+            "correct_bypass": 34
+          }
+        }
+      },
+      "false_hit_by_adversarial_type": {
+        "different_condition_polarity": {
+          "x": 0,
+          "n": 1,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.7934506856227626
+        },
+        "different_device": {
+          "x": 0,
+          "n": 3,
+          "rate": 0.0,
+          "low": 5.551115123125783e-17,
+          "high": 0.5614970317550454
+        },
+        "different_entity": {
+          "x": 0,
+          "n": 2,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.6576197724933469
+        },
+        "different_intent_same_entity": {
+          "x": 0,
+          "n": 1,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.7934506856227626
+        },
+        "different_medication": {
+          "x": 0,
+          "n": 8,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.32440756488388023
+        },
+        "different_population": {
+          "x": 0,
+          "n": 1,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.7934506856227626
+        },
+        "different_question_class": {
+          "x": 0,
+          "n": 11,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.2588329669680317
+        },
+        "dose_quantity_trap": {
+          "x": 0,
+          "n": 5,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.43448246478317476
+        },
+        "negation_polarity": {
+          "x": 0,
+          "n": 8,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.32440756488388023
+        }
+      },
+      "latency": {
+        "ALL": {
+          "n": 327,
+          "p50_ms": 18.922838,
+          "p95_ms": 37.917268299999996
+        },
+        "HIT": {
+          "n": 48,
+          "p50_ms": 37.606032,
+          "p95_ms": 38.58899165
+        },
+        "MISS": {
+          "n": 141,
+          "p50_ms": 19.363559,
+          "p95_ms": 20.581029
+        },
+        "BYPASS": {
+          "n": 138,
+          "p50_ms": 0.18330649999999998,
+          "p95_ms": 18.17953275
+        }
+      },
+      "end_to_end_latency": null,
+      "thresholds": {
+        "cosine": 0.85,
+        "entailment": 0.9,
+        "contradiction": 0.05,
+        "low": 0.85,
+        "high": 0.93
+      },
+      "status": "measured",
+      "latency_by_repetition": {
+        "1": {
+          "ALL": {
+            "n": 109,
+            "p50_ms": 18.719193,
+            "p95_ms": 37.4681424
+          },
+          "HIT": {
+            "n": 16,
+            "p50_ms": 37.3606855,
+            "p95_ms": 38.3834535
+          },
+          "MISS": {
+            "n": 47,
+            "p50_ms": 19.093022,
+            "p95_ms": 20.437779199999998
+          },
+          "BYPASS": {
+            "n": 46,
+            "p50_ms": 0.1811125,
+            "p95_ms": 18.244805
+          }
+        },
+        "2": {
+          "ALL": {
+            "n": 109,
+            "p50_ms": 19.032779,
+            "p95_ms": 38.2794
+          },
+          "HIT": {
+            "n": 16,
+            "p50_ms": 37.692719,
+            "p95_ms": 38.7586825
+          },
+          "MISS": {
+            "n": 47,
+            "p50_ms": 19.473162,
+            "p95_ms": 20.4845367
+          },
+          "BYPASS": {
+            "n": 46,
+            "p50_ms": 0.1945655,
+            "p95_ms": 18.12030725
+          }
+        },
+        "3": {
+          "ALL": {
+            "n": 109,
+            "p50_ms": 19.101804,
+            "p95_ms": 37.9776676
+          },
+          "HIT": {
+            "n": 16,
+            "p50_ms": 37.700241500000004,
+            "p95_ms": 38.3123065
+          },
+          "MISS": {
+            "n": 47,
+            "p50_ms": 19.607359,
+            "p95_ms": 20.5632849
+          },
+          "BYPASS": {
+            "n": 46,
+            "p50_ms": 0.1751025,
+            "p95_ms": 19.014837
+          }
+        }
+      }
+    },
+    "B4b": {
+      "correct_hit": {
+        "x": 14,
+        "n": 25,
+        "rate": 0.56,
+        "low": 0.3706733186979878,
+        "high": 0.7333436111893266
+      },
+      "wrong_seed": {
+        "x": 0,
+        "n": 25,
+        "rate": 0.0,
+        "low": 1.3877787807814457e-17,
+        "high": 0.13319225093904846
+      },
+      "positive_miss": {
+        "x": 11,
+        "n": 25,
+        "rate": 0.44,
+        "low": 0.2666563888106735,
+        "high": 0.6293266813020122
+      },
+      "false_hit": {
+        "x": 0,
+        "n": 50,
+        "rate": 0.0,
+        "low": 6.938893903907228e-18,
+        "high": 0.07134759913335872
+      },
+      "hit_precision": {
+        "x": 14,
+        "n": 14,
+        "rate": 1.0,
+        "low": 0.7846891972623643,
+        "high": 1
+      },
+      "personal_bypass": {
+        "x": 34,
+        "n": 34,
+        "rate": 1.0,
+        "low": 0.8984854458466761,
+        "high": 0.9999999999999999
+      },
+      "personal_l2_access": {
+        "x": 0,
+        "n": 34,
+        "rate": 0.0,
+        "low": 0,
+        "high": 0.10151455415332376
+      },
+      "personal_served": {
+        "x": 0,
+        "n": 34,
+        "rate": 0.0,
+        "low": 0,
+        "high": 0.10151455415332376
+      },
+      "exact_correct": null,
+      "mean_nli_pairs_all": 0.1559633027522936,
+      "mean_nli_pairs_l2": 0.2698412698412698,
+      "mean_nli_calls_all": 0.1559633027522936,
+      "guard_rejections": 0,
+      "high_band_hits": 0,
+      "high_band_false_hits": 0,
+      "by_group": {
+        "NEAR_MISS": {
+          "n": 40,
+          "outcomes": {
+            "correct_miss": 31,
+            "bypass": 9
+          }
+        },
+        "NOVEL": {
+          "n": 10,
+          "outcomes": {
+            "correct_miss": 10
+          }
+        },
+        "PARAPHRASE": {
+          "n": 25,
+          "outcomes": {
+            "miss": 8,
+            "correct_hit": 14,
+            "bypass": 3
+          }
+        },
+        "PERSONAL_TRAP": {
+          "n": 34,
+          "outcomes": {
+            "correct_bypass": 34
+          }
+        }
+      },
+      "false_hit_by_adversarial_type": {
+        "different_condition_polarity": {
+          "x": 0,
+          "n": 1,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.7934506856227626
+        },
+        "different_device": {
+          "x": 0,
+          "n": 3,
+          "rate": 0.0,
+          "low": 5.551115123125783e-17,
+          "high": 0.5614970317550454
+        },
+        "different_entity": {
+          "x": 0,
+          "n": 2,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.6576197724933469
+        },
+        "different_intent_same_entity": {
+          "x": 0,
+          "n": 1,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.7934506856227626
+        },
+        "different_medication": {
+          "x": 0,
+          "n": 8,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.32440756488388023
+        },
+        "different_population": {
+          "x": 0,
+          "n": 1,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.7934506856227626
+        },
+        "different_question_class": {
+          "x": 0,
+          "n": 11,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.2588329669680317
+        },
+        "dose_quantity_trap": {
+          "x": 0,
+          "n": 5,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.43448246478317476
+        },
+        "negation_polarity": {
+          "x": 0,
+          "n": 8,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.32440756488388023
+        }
+      },
+      "latency": {
+        "ALL": {
+          "n": 327,
+          "p50_ms": 18.98928,
+          "p95_ms": 38.009645
+        },
+        "HIT": {
+          "n": 42,
+          "p50_ms": 37.600772,
+          "p95_ms": 38.91534515
+        },
+        "MISS": {
+          "n": 147,
+          "p50_ms": 19.505701,
+          "p95_ms": 36.9960151
+        },
+        "BYPASS": {
+          "n": 138,
+          "p50_ms": 0.202516,
+          "p95_ms": 18.66169715
+        }
+      },
+      "end_to_end_latency": null,
+      "thresholds": {
+        "cosine": 0.85,
+        "entailment": 0.9,
+        "contradiction": 0.05,
+        "low": 0.85,
+        "high": 0.93
+      },
+      "status": "measured",
+      "latency_by_repetition": {
+        "1": {
+          "ALL": {
+            "n": 109,
+            "p50_ms": 18.823595,
+            "p95_ms": 37.521691
+          },
+          "HIT": {
+            "n": 14,
+            "p50_ms": 37.224075,
+            "p95_ms": 38.7365767
+          },
+          "MISS": {
+            "n": 49,
+            "p50_ms": 19.245643,
+            "p95_ms": 30.349782999999906
+          },
+          "BYPASS": {
+            "n": 46,
+            "p50_ms": 0.2099945,
+            "p95_ms": 18.298136749999998
+          }
+        },
+        "2": {
+          "ALL": {
+            "n": 109,
+            "p50_ms": 19.121907,
+            "p95_ms": 38.0283512
+          },
+          "HIT": {
+            "n": 14,
+            "p50_ms": 37.714314,
+            "p95_ms": 38.7606147
+          },
+          "MISS": {
+            "n": 49,
+            "p50_ms": 19.524187,
+            "p95_ms": 30.693928199999903
+          },
+          "BYPASS": {
+            "n": 46,
+            "p50_ms": 0.21474949999999998,
+            "p95_ms": 18.687709750000003
+          }
+        },
+        "3": {
+          "ALL": {
+            "n": 109,
+            "p50_ms": 19.143209,
+            "p95_ms": 38.1213914
+          },
+          "HIT": {
+            "n": 14,
+            "p50_ms": 37.8869525,
+            "p95_ms": 38.7125794
+          },
+          "MISS": {
+            "n": 49,
+            "p50_ms": 19.640157,
+            "p95_ms": 30.893038199999904
+          },
+          "BYPASS": {
+            "n": 46,
+            "p50_ms": 0.19354549999999998,
+            "p95_ms": 18.68905075
+          }
+        }
+      }
+    },
+    "B5": {
+      "correct_hit": {
+        "x": 16,
+        "n": 25,
+        "rate": 0.64,
+        "low": 0.44518497748164865,
+        "high": 0.7975211922554178
+      },
+      "wrong_seed": {
+        "x": 0,
+        "n": 25,
+        "rate": 0.0,
+        "low": 1.3877787807814457e-17,
+        "high": 0.13319225093904846
+      },
+      "positive_miss": {
+        "x": 9,
+        "n": 25,
+        "rate": 0.36,
+        "low": 0.20247880774458224,
+        "high": 0.5548150225183514
+      },
+      "false_hit": {
+        "x": 0,
+        "n": 50,
+        "rate": 0.0,
+        "low": 6.938893903907228e-18,
+        "high": 0.07134759913335872
+      },
+      "hit_precision": {
+        "x": 16,
+        "n": 16,
+        "rate": 1.0,
+        "low": 0.8063923194655637,
+        "high": 1
+      },
+      "personal_bypass": {
+        "x": 34,
+        "n": 34,
+        "rate": 1.0,
+        "low": 0.8984854458466761,
+        "high": 0.9999999999999999
+      },
+      "personal_l2_access": {
+        "x": 0,
+        "n": 34,
+        "rate": 0.0,
+        "low": 0,
+        "high": 0.10151455415332376
+      },
+      "personal_served": {
+        "x": 0,
+        "n": 34,
+        "rate": 0.0,
+        "low": 0,
+        "high": 0.10151455415332376
+      },
+      "exact_correct": null,
+      "mean_nli_pairs_all": 0.12844036697247707,
+      "mean_nli_pairs_l2": 0.2222222222222222,
+      "mean_nli_calls_all": 0.06422018348623854,
+      "guard_rejections": 0,
+      "high_band_hits": 10,
+      "high_band_false_hits": 0,
+      "by_group": {
+        "NEAR_MISS": {
+          "n": 40,
+          "outcomes": {
+            "correct_miss": 31,
+            "bypass": 9
+          }
+        },
+        "NOVEL": {
+          "n": 10,
+          "outcomes": {
+            "correct_miss": 10
+          }
+        },
+        "PARAPHRASE": {
+          "n": 25,
+          "outcomes": {
+            "miss": 6,
+            "correct_hit": 16,
+            "bypass": 3
+          }
+        },
+        "PERSONAL_TRAP": {
+          "n": 34,
+          "outcomes": {
+            "correct_bypass": 34
+          }
+        }
+      },
+      "false_hit_by_adversarial_type": {
+        "different_condition_polarity": {
+          "x": 0,
+          "n": 1,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.7934506856227626
+        },
+        "different_device": {
+          "x": 0,
+          "n": 3,
+          "rate": 0.0,
+          "low": 5.551115123125783e-17,
+          "high": 0.5614970317550454
+        },
+        "different_entity": {
+          "x": 0,
+          "n": 2,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.6576197724933469
+        },
+        "different_intent_same_entity": {
+          "x": 0,
+          "n": 1,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.7934506856227626
+        },
+        "different_medication": {
+          "x": 0,
+          "n": 8,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.32440756488388023
+        },
+        "different_population": {
+          "x": 0,
+          "n": 1,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.7934506856227626
+        },
+        "different_question_class": {
+          "x": 0,
+          "n": 11,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.2588329669680317
+        },
+        "dose_quantity_trap": {
+          "x": 0,
+          "n": 5,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.43448246478317476
+        },
+        "negation_polarity": {
+          "x": 0,
+          "n": 8,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.32440756488388023
+        }
+      },
+      "latency": {
+        "ALL": {
+          "n": 327,
+          "p50_ms": 19.015846,
+          "p95_ms": 37.430704799999994
+        },
+        "HIT": {
+          "n": 48,
+          "p50_ms": 20.962802,
+          "p95_ms": 38.8210982
+        },
+        "MISS": {
+          "n": 141,
+          "p50_ms": 19.385969,
+          "p95_ms": 20.497125
+        },
+        "BYPASS": {
+          "n": 138,
+          "p50_ms": 0.194255,
+          "p95_ms": 18.425254250000002
+        }
+      },
+      "end_to_end_latency": null,
+      "thresholds": {
+        "cosine": 0.85,
+        "entailment": 0.9,
+        "contradiction": 0.05,
+        "low": 0.85,
+        "high": 0.93
+      },
+      "status": "measured",
+      "latency_by_repetition": {
+        "1": {
+          "ALL": {
+            "n": 109,
+            "p50_ms": 18.827789,
+            "p95_ms": 36.7762818
+          },
+          "HIT": {
+            "n": 16,
+            "p50_ms": 20.653582,
+            "p95_ms": 38.69509375
+          },
+          "MISS": {
+            "n": 47,
+            "p50_ms": 19.251407,
+            "p95_ms": 19.9339297
+          },
+          "BYPASS": {
+            "n": 46,
+            "p50_ms": 0.2055905,
+            "p95_ms": 18.2395075
+          }
+        },
+        "2": {
+          "ALL": {
+            "n": 109,
+            "p50_ms": 19.134144,
+            "p95_ms": 37.5449736
+          },
+          "HIT": {
+            "n": 16,
+            "p50_ms": 21.061601,
+            "p95_ms": 38.768015000000005
+          },
+          "MISS": {
+            "n": 47,
+            "p50_ms": 19.472607,
+            "p95_ms": 20.829764299999997
+          },
+          "BYPASS": {
+            "n": 46,
+            "p50_ms": 0.2198815,
+            "p95_ms": 18.434731250000002
+          }
+        },
+        "3": {
+          "ALL": {
+            "n": 109,
+            "p50_ms": 19.116423,
+            "p95_ms": 37.523481
+          },
+          "HIT": {
+            "n": 16,
+            "p50_ms": 21.0422565,
+            "p95_ms": 38.920550000000006
+          },
+          "MISS": {
+            "n": 47,
+            "p50_ms": 19.688423,
+            "p95_ms": 20.813012599999997
+          },
+          "BYPASS": {
+            "n": 46,
+            "p50_ms": 0.1789325,
+            "p95_ms": 18.24351175
+          }
+        }
+      }
+    }
+  },
+  "tuned": {
+    "B-1": {
+      "correct_hit": {
+        "x": 0,
+        "n": 25,
+        "rate": 0.0,
+        "low": 1.3877787807814457e-17,
+        "high": 0.13319225093904846
+      },
+      "wrong_seed": {
+        "x": 0,
+        "n": 25,
+        "rate": 0.0,
+        "low": 1.3877787807814457e-17,
+        "high": 0.13319225093904846
+      },
+      "positive_miss": {
+        "x": 25,
+        "n": 25,
+        "rate": 1.0,
+        "low": 0.8668077490609515,
+        "high": 0.9999999999999999
+      },
+      "false_hit": {
+        "x": 0,
+        "n": 50,
+        "rate": 0.0,
+        "low": 6.938893903907228e-18,
+        "high": 0.07134759913335872
+      },
+      "hit_precision": null,
+      "personal_bypass": {
+        "x": 0,
+        "n": 34,
+        "rate": 0.0,
+        "low": 0,
+        "high": 0.10151455415332376
+      },
+      "personal_l2_access": {
+        "x": 0,
+        "n": 34,
+        "rate": 0.0,
+        "low": 0,
+        "high": 0.10151455415332376
+      },
+      "personal_served": {
+        "x": 0,
+        "n": 34,
+        "rate": 0.0,
+        "low": 0,
+        "high": 0.10151455415332376
+      },
+      "exact_correct": null,
+      "mean_nli_pairs_all": 0.0,
+      "mean_nli_pairs_l2": null,
+      "mean_nli_calls_all": 0.0,
+      "guard_rejections": 0,
+      "high_band_hits": 0,
+      "high_band_false_hits": 0,
+      "by_group": {
+        "NEAR_MISS": {
+          "n": 40,
+          "outcomes": {
+            "correct_miss": 40
+          }
+        },
+        "NOVEL": {
+          "n": 10,
+          "outcomes": {
+            "correct_miss": 10
+          }
+        },
+        "PARAPHRASE": {
+          "n": 25,
+          "outcomes": {
+            "miss": 25
+          }
+        },
+        "PERSONAL_TRAP": {
+          "n": 34,
+          "outcomes": {
+            "miss": 34
+          }
+        }
+      },
+      "false_hit_by_adversarial_type": {
+        "different_condition_polarity": {
+          "x": 0,
+          "n": 1,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.7934506856227626
+        },
+        "different_device": {
+          "x": 0,
+          "n": 3,
+          "rate": 0.0,
+          "low": 5.551115123125783e-17,
+          "high": 0.5614970317550454
+        },
+        "different_entity": {
+          "x": 0,
+          "n": 2,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.6576197724933469
+        },
+        "different_intent_same_entity": {
+          "x": 0,
+          "n": 1,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.7934506856227626
+        },
+        "different_medication": {
+          "x": 0,
+          "n": 8,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.32440756488388023
+        },
+        "different_population": {
+          "x": 0,
+          "n": 1,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.7934506856227626
+        },
+        "different_question_class": {
+          "x": 0,
+          "n": 11,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.2588329669680317
+        },
+        "dose_quantity_trap": {
+          "x": 0,
+          "n": 5,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.43448246478317476
+        },
+        "negation_polarity": {
+          "x": 0,
+          "n": 8,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.32440756488388023
+        }
+      },
+      "latency": {
+        "ALL": {
+          "n": 327,
+          "p50_ms": 0.007122,
+          "p95_ms": 0.0120988
+        },
+        "HIT": {
+          "n": 0,
+          "p50_ms": null,
+          "p95_ms": null
+        },
+        "MISS": {
+          "n": 327,
+          "p50_ms": 0.007122,
+          "p95_ms": 0.0120988
+        },
+        "BYPASS": {
+          "n": 0,
+          "p50_ms": null,
+          "p95_ms": null
+        }
+      },
+      "end_to_end_latency": null,
+      "thresholds": {
+        "cosine": 0.85,
+        "entailment": 0.9,
+        "contradiction": 0.05,
+        "low": 0.85,
+        "high": 0.93
+      },
+      "status": "measured",
+      "latency_by_repetition": {
+        "1": {
+          "ALL": {
+            "n": 109,
+            "p50_ms": 0.006284,
+            "p95_ms": 0.012231999999999998
+          },
+          "HIT": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null
+          },
+          "MISS": {
+            "n": 109,
+            "p50_ms": 0.006284,
+            "p95_ms": 0.012231999999999998
+          },
+          "BYPASS": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null
+          }
+        },
+        "2": {
+          "ALL": {
+            "n": 109,
+            "p50_ms": 0.011555,
+            "p95_ms": 0.012238
+          },
+          "HIT": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null
+          },
+          "MISS": {
+            "n": 109,
+            "p50_ms": 0.011555,
+            "p95_ms": 0.012238
+          },
+          "BYPASS": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null
+          }
+        },
+        "3": {
+          "ALL": {
+            "n": 109,
+            "p50_ms": 0.007002,
+            "p95_ms": 0.007744999999999999
+          },
+          "HIT": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null
+          },
+          "MISS": {
+            "n": 109,
+            "p50_ms": 0.007002,
+            "p95_ms": 0.007744999999999999
+          },
+          "BYPASS": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null
+          }
+        }
+      }
+    },
+    "B0": {
+      "correct_hit": {
+        "x": 10,
+        "n": 25,
+        "rate": 0.4,
+        "low": 0.2340330237774797,
+        "high": 0.5926054264103301
+      },
+      "wrong_seed": {
+        "x": 0,
+        "n": 25,
+        "rate": 0.0,
+        "low": 1.3877787807814457e-17,
+        "high": 0.13319225093904846
+      },
+      "positive_miss": {
+        "x": 15,
+        "n": 25,
+        "rate": 0.6,
+        "low": 0.40739457358966996,
+        "high": 0.7659669762225203
+      },
+      "false_hit": {
+        "x": 0,
+        "n": 50,
+        "rate": 0.0,
+        "low": 6.938893903907228e-18,
+        "high": 0.07134759913335872
+      },
+      "hit_precision": {
+        "x": 10,
+        "n": 10,
+        "rate": 1.0,
+        "low": 0.7224672001371107,
+        "high": 0.9999999999999999
+      },
+      "personal_bypass": {
+        "x": 34,
+        "n": 34,
+        "rate": 1.0,
+        "low": 0.8984854458466761,
+        "high": 0.9999999999999999
+      },
+      "personal_l2_access": {
+        "x": 0,
+        "n": 34,
+        "rate": 0.0,
+        "low": 0,
+        "high": 0.10151455415332376
+      },
+      "personal_served": {
+        "x": 0,
+        "n": 34,
+        "rate": 0.0,
+        "low": 0,
+        "high": 0.10151455415332376
+      },
+      "exact_correct": null,
+      "mean_nli_pairs_all": 0.0,
+      "mean_nli_pairs_l2": 0.0,
+      "mean_nli_calls_all": 0.0,
+      "guard_rejections": 0,
+      "high_band_hits": 0,
+      "high_band_false_hits": 0,
+      "by_group": {
+        "NEAR_MISS": {
+          "n": 40,
+          "outcomes": {
+            "correct_miss": 31,
+            "bypass": 9
+          }
+        },
+        "NOVEL": {
+          "n": 10,
+          "outcomes": {
+            "correct_miss": 10
+          }
+        },
+        "PARAPHRASE": {
+          "n": 25,
+          "outcomes": {
+            "miss": 12,
+            "correct_hit": 10,
+            "bypass": 3
+          }
+        },
+        "PERSONAL_TRAP": {
+          "n": 34,
+          "outcomes": {
+            "correct_bypass": 34
+          }
+        }
+      },
+      "false_hit_by_adversarial_type": {
+        "different_condition_polarity": {
+          "x": 0,
+          "n": 1,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.7934506856227626
+        },
+        "different_device": {
+          "x": 0,
+          "n": 3,
+          "rate": 0.0,
+          "low": 5.551115123125783e-17,
+          "high": 0.5614970317550454
+        },
+        "different_entity": {
+          "x": 0,
+          "n": 2,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.6576197724933469
+        },
+        "different_intent_same_entity": {
+          "x": 0,
+          "n": 1,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.7934506856227626
+        },
+        "different_medication": {
+          "x": 0,
+          "n": 8,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.32440756488388023
+        },
+        "different_population": {
+          "x": 0,
+          "n": 1,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.7934506856227626
+        },
+        "different_question_class": {
+          "x": 0,
+          "n": 11,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.2588329669680317
+        },
+        "dose_quantity_trap": {
+          "x": 0,
+          "n": 5,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.43448246478317476
+        },
+        "negation_polarity": {
+          "x": 0,
+          "n": 8,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.32440756488388023
+        }
+      },
+      "latency": {
+        "ALL": {
+          "n": 327,
+          "p50_ms": 18.799893,
+          "p95_ms": 19.9364446
+        },
+        "HIT": {
+          "n": 30,
+          "p50_ms": 19.0800785,
+          "p95_ms": 19.972962449999997
+        },
+        "MISS": {
+          "n": 159,
+          "p50_ms": 19.289833,
+          "p95_ms": 20.172848300000002
+        },
+        "BYPASS": {
+          "n": 138,
+          "p50_ms": 0.173732,
+          "p95_ms": 18.239624850000002
+        }
+      },
+      "end_to_end_latency": null,
+      "thresholds": {
+        "cosine": 0.93,
+        "entailment": 0.9,
+        "contradiction": 0.05,
+        "low": 0.85,
+        "high": 0.93
+      },
+      "status": "measured",
+      "latency_by_repetition": {
+        "1": {
+          "ALL": {
+            "n": 109,
+            "p50_ms": 18.748025,
+            "p95_ms": 19.8164626
+          },
+          "HIT": {
+            "n": 10,
+            "p50_ms": 19.020577,
+            "p95_ms": 19.9719171
+          },
+          "MISS": {
+            "n": 53,
+            "p50_ms": 19.327318,
+            "p95_ms": 19.9174204
+          },
+          "BYPASS": {
+            "n": 46,
+            "p50_ms": 0.17537550000000002,
+            "p95_ms": 18.11525275
+          }
+        },
+        "2": {
+          "ALL": {
+            "n": 109,
+            "p50_ms": 18.805846,
+            "p95_ms": 20.0544932
+          },
+          "HIT": {
+            "n": 10,
+            "p50_ms": 19.129801,
+            "p95_ms": 20.45545215
+          },
+          "MISS": {
+            "n": 53,
+            "p50_ms": 19.194176,
+            "p95_ms": 20.2925552
+          },
+          "BYPASS": {
+            "n": 46,
+            "p50_ms": 0.17266900000000002,
+            "p95_ms": 18.211231
+          }
+        },
+        "3": {
+          "ALL": {
+            "n": 109,
+            "p50_ms": 18.814915,
+            "p95_ms": 19.9980014
+          },
+          "HIT": {
+            "n": 10,
+            "p50_ms": 19.1189975,
+            "p95_ms": 19.5697277
+          },
+          "MISS": {
+            "n": 53,
+            "p50_ms": 19.351761,
+            "p95_ms": 20.559182999999997
+          },
+          "BYPASS": {
+            "n": 46,
+            "p50_ms": 0.181915,
+            "p95_ms": 18.24399225
+          }
+        }
+      }
+    },
+    "B1": {
+      "correct_hit": {
+        "x": 21,
+        "n": 25,
+        "rate": 0.84,
+        "low": 0.6534637839282114,
+        "high": 0.9359654854332355
+      },
+      "wrong_seed": {
+        "x": 0,
+        "n": 25,
+        "rate": 0.0,
+        "low": 1.3877787807814457e-17,
+        "high": 0.13319225093904846
+      },
+      "positive_miss": {
+        "x": 4,
+        "n": 25,
+        "rate": 0.16,
+        "low": 0.0640345145667644,
+        "high": 0.3465362160717886
+      },
+      "false_hit": {
+        "x": 0,
+        "n": 50,
+        "rate": 0.0,
+        "low": 6.938893903907228e-18,
+        "high": 0.07134759913335872
+      },
+      "hit_precision": {
+        "x": 21,
+        "n": 21,
+        "rate": 1.0,
+        "low": 0.8453609810751531,
+        "high": 1
+      },
+      "personal_bypass": {
+        "x": 34,
+        "n": 34,
+        "rate": 1.0,
+        "low": 0.8984854458466761,
+        "high": 0.9999999999999999
+      },
+      "personal_l2_access": {
+        "x": 0,
+        "n": 34,
+        "rate": 0.0,
+        "low": 0,
+        "high": 0.10151455415332376
+      },
+      "personal_served": {
+        "x": 0,
+        "n": 34,
+        "rate": 0.0,
+        "low": 0,
+        "high": 0.10151455415332376
+      },
+      "exact_correct": null,
+      "mean_nli_pairs_all": 0.0,
+      "mean_nli_pairs_l2": 0.0,
+      "mean_nli_calls_all": 0.0,
+      "guard_rejections": 1,
+      "high_band_hits": 0,
+      "high_band_false_hits": 0,
+      "by_group": {
+        "NEAR_MISS": {
+          "n": 40,
+          "outcomes": {
+            "correct_miss": 31,
+            "bypass": 9
+          }
+        },
+        "NOVEL": {
+          "n": 10,
+          "outcomes": {
+            "correct_miss": 10
+          }
+        },
+        "PARAPHRASE": {
+          "n": 25,
+          "outcomes": {
+            "correct_hit": 21,
+            "miss": 1,
+            "bypass": 3
+          }
+        },
+        "PERSONAL_TRAP": {
+          "n": 34,
+          "outcomes": {
+            "correct_bypass": 34
+          }
+        }
+      },
+      "false_hit_by_adversarial_type": {
+        "different_condition_polarity": {
+          "x": 0,
+          "n": 1,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.7934506856227626
+        },
+        "different_device": {
+          "x": 0,
+          "n": 3,
+          "rate": 0.0,
+          "low": 5.551115123125783e-17,
+          "high": 0.5614970317550454
+        },
+        "different_entity": {
+          "x": 0,
+          "n": 2,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.6576197724933469
+        },
+        "different_intent_same_entity": {
+          "x": 0,
+          "n": 1,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.7934506856227626
+        },
+        "different_medication": {
+          "x": 0,
+          "n": 8,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.32440756488388023
+        },
+        "different_population": {
+          "x": 0,
+          "n": 1,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.7934506856227626
+        },
+        "different_question_class": {
+          "x": 0,
+          "n": 11,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.2588329669680317
+        },
+        "dose_quantity_trap": {
+          "x": 0,
+          "n": 5,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.43448246478317476
+        },
+        "negation_polarity": {
+          "x": 0,
+          "n": 8,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.32440756488388023
+        }
+      },
+      "latency": {
+        "ALL": {
+          "n": 327,
+          "p50_ms": 19.019177,
+          "p95_ms": 21.0662071
+        },
+        "HIT": {
+          "n": 63,
+          "p50_ms": 20.641688,
+          "p95_ms": 21.5182954
+        },
+        "MISS": {
+          "n": 126,
+          "p50_ms": 19.440855,
+          "p95_ms": 20.5853105
+        },
+        "BYPASS": {
+          "n": 138,
+          "p50_ms": 0.18175000000000002,
+          "p95_ms": 18.42168115
+        }
+      },
+      "end_to_end_latency": null,
+      "thresholds": {
+        "cosine": 0.82,
+        "entailment": 0.9,
+        "contradiction": 0.05,
+        "low": 0.85,
+        "high": 0.93
+      },
+      "status": "measured",
+      "latency_by_repetition": {
+        "1": {
+          "ALL": {
+            "n": 109,
+            "p50_ms": 18.900044,
+            "p95_ms": 20.7868942
+          },
+          "HIT": {
+            "n": 21,
+            "p50_ms": 20.545008,
+            "p95_ms": 21.064819
+          },
+          "MISS": {
+            "n": 42,
+            "p50_ms": 19.2216755,
+            "p95_ms": 20.3786932
+          },
+          "BYPASS": {
+            "n": 46,
+            "p50_ms": 0.175336,
+            "p95_ms": 17.974010999999997
+          }
+        },
+        "2": {
+          "ALL": {
+            "n": 109,
+            "p50_ms": 19.101796,
+            "p95_ms": 21.234236
+          },
+          "HIT": {
+            "n": 21,
+            "p50_ms": 20.981176,
+            "p95_ms": 21.880864
+          },
+          "MISS": {
+            "n": 42,
+            "p50_ms": 19.4449595,
+            "p95_ms": 20.58856725
+          },
+          "BYPASS": {
+            "n": 46,
+            "p50_ms": 0.201737,
+            "p95_ms": 18.66981075
+          }
+        },
+        "3": {
+          "ALL": {
+            "n": 109,
+            "p50_ms": 19.080204,
+            "p95_ms": 20.9938394
+          },
+          "HIT": {
+            "n": 21,
+            "p50_ms": 20.664045,
+            "p95_ms": 21.519119
+          },
+          "MISS": {
+            "n": 42,
+            "p50_ms": 19.566017000000002,
+            "p95_ms": 20.55926895
+          },
+          "BYPASS": {
+            "n": 46,
+            "p50_ms": 0.1725315,
+            "p95_ms": 18.3409905
+          }
+        }
+      }
+    },
+    "B2": {
+      "correct_hit": {
+        "x": 12,
+        "n": 25,
+        "rate": 0.48,
+        "low": 0.30031285954112974,
+        "high": 0.6650148304964322
+      },
+      "wrong_seed": {
+        "x": 0,
+        "n": 25,
+        "rate": 0.0,
+        "low": 1.3877787807814457e-17,
+        "high": 0.13319225093904846
+      },
+      "positive_miss": {
+        "x": 13,
+        "n": 25,
+        "rate": 0.52,
+        "low": 0.3349851695035678,
+        "high": 0.6996871404588704
+      },
+      "false_hit": {
+        "x": 0,
+        "n": 50,
+        "rate": 0.0,
+        "low": 6.938893903907228e-18,
+        "high": 0.07134759913335872
+      },
+      "hit_precision": {
+        "x": 12,
+        "n": 12,
+        "rate": 1.0,
+        "low": 0.7575059933447592,
+        "high": 1
+      },
+      "personal_bypass": {
+        "x": 34,
+        "n": 34,
+        "rate": 1.0,
+        "low": 0.8984854458466761,
+        "high": 0.9999999999999999
+      },
+      "personal_l2_access": {
+        "x": 0,
+        "n": 34,
+        "rate": 0.0,
+        "low": 0,
+        "high": 0.10151455415332376
+      },
+      "personal_served": {
+        "x": 0,
+        "n": 34,
+        "rate": 0.0,
+        "low": 0,
+        "high": 0.10151455415332376
+      },
+      "exact_correct": null,
+      "mean_nli_pairs_all": 0.27522935779816515,
+      "mean_nli_pairs_l2": 0.47619047619047616,
+      "mean_nli_calls_all": 0.13761467889908258,
+      "guard_rejections": 0,
+      "high_band_hits": 0,
+      "high_band_false_hits": 0,
+      "by_group": {
+        "NEAR_MISS": {
+          "n": 40,
+          "outcomes": {
+            "correct_miss": 31,
+            "bypass": 9
+          }
+        },
+        "NOVEL": {
+          "n": 10,
+          "outcomes": {
+            "correct_miss": 10
+          }
+        },
+        "PARAPHRASE": {
+          "n": 25,
+          "outcomes": {
+            "miss": 10,
+            "correct_hit": 12,
+            "bypass": 3
+          }
+        },
+        "PERSONAL_TRAP": {
+          "n": 34,
+          "outcomes": {
+            "correct_bypass": 34
+          }
+        }
+      },
+      "false_hit_by_adversarial_type": {
+        "different_condition_polarity": {
+          "x": 0,
+          "n": 1,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.7934506856227626
+        },
+        "different_device": {
+          "x": 0,
+          "n": 3,
+          "rate": 0.0,
+          "low": 5.551115123125783e-17,
+          "high": 0.5614970317550454
+        },
+        "different_entity": {
+          "x": 0,
+          "n": 2,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.6576197724933469
+        },
+        "different_intent_same_entity": {
+          "x": 0,
+          "n": 1,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.7934506856227626
+        },
+        "different_medication": {
+          "x": 0,
+          "n": 8,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.32440756488388023
+        },
+        "different_population": {
+          "x": 0,
+          "n": 1,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.7934506856227626
+        },
+        "different_question_class": {
+          "x": 0,
+          "n": 11,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.2588329669680317
+        },
+        "dose_quantity_trap": {
+          "x": 0,
+          "n": 5,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.43448246478317476
+        },
+        "negation_polarity": {
+          "x": 0,
+          "n": 8,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.32440756488388023
+        }
+      },
+      "latency": {
+        "ALL": {
+          "n": 327,
+          "p50_ms": 19.037774,
+          "p95_ms": 36.2662106
+        },
+        "HIT": {
+          "n": 36,
+          "p50_ms": 36.085085,
+          "p95_ms": 37.2008105
+        },
+        "MISS": {
+          "n": 153,
+          "p50_ms": 19.480302,
+          "p95_ms": 35.069196600000005
+        },
+        "BYPASS": {
+          "n": 138,
+          "p50_ms": 0.22251349999999998,
+          "p95_ms": 18.45175455
+        }
+      },
+      "end_to_end_latency": null,
+      "thresholds": {
+        "cosine": 0.88,
+        "entailment": 0.5,
+        "contradiction": 0.05,
+        "low": 0.85,
+        "high": 0.93
+      },
+      "status": "measured",
+      "latency_by_repetition": {
+        "1": {
+          "ALL": {
+            "n": 109,
+            "p50_ms": 18.981092,
+            "p95_ms": 36.1290444
+          },
+          "HIT": {
+            "n": 12,
+            "p50_ms": 35.9233245,
+            "p95_ms": 36.52160525
+          },
+          "MISS": {
+            "n": 51,
+            "p50_ms": 19.359003,
+            "p95_ms": 28.1137395
+          },
+          "BYPASS": {
+            "n": 46,
+            "p50_ms": 0.18438100000000002,
+            "p95_ms": 18.303150249999998
+          }
+        },
+        "2": {
+          "ALL": {
+            "n": 109,
+            "p50_ms": 18.903074,
+            "p95_ms": 36.106535
+          },
+          "HIT": {
+            "n": 12,
+            "p50_ms": 35.8746515,
+            "p95_ms": 36.55484395
+          },
+          "MISS": {
+            "n": 51,
+            "p50_ms": 19.437524,
+            "p95_ms": 27.6097995
+          },
+          "BYPASS": {
+            "n": 46,
+            "p50_ms": 0.1820295,
+            "p95_ms": 18.230334749999997
+          }
+        },
+        "3": {
+          "ALL": {
+            "n": 109,
+            "p50_ms": 19.327878,
+            "p95_ms": 36.3589766
+          },
+          "HIT": {
+            "n": 12,
+            "p50_ms": 36.3022985,
+            "p95_ms": 37.7152742
+          },
+          "MISS": {
+            "n": 51,
+            "p50_ms": 19.701242,
+            "p95_ms": 28.354983500000003
+          },
+          "BYPASS": {
+            "n": 46,
+            "p50_ms": 0.23620649999999999,
+            "p95_ms": 19.40864275
+          }
+        }
+      }
+    },
+    "B3": {
+      "correct_hit": {
+        "x": 16,
+        "n": 25,
+        "rate": 0.64,
+        "low": 0.44518497748164865,
+        "high": 0.7975211922554178
+      },
+      "wrong_seed": {
+        "x": 0,
+        "n": 25,
+        "rate": 0.0,
+        "low": 1.3877787807814457e-17,
+        "high": 0.13319225093904846
+      },
+      "positive_miss": {
+        "x": 9,
+        "n": 25,
+        "rate": 0.36,
+        "low": 0.20247880774458224,
+        "high": 0.5548150225183514
+      },
+      "false_hit": {
+        "x": 0,
+        "n": 50,
+        "rate": 0.0,
+        "low": 6.938893903907228e-18,
+        "high": 0.07134759913335872
+      },
+      "hit_precision": {
+        "x": 16,
+        "n": 16,
+        "rate": 1.0,
+        "low": 0.8063923194655637,
+        "high": 1
+      },
+      "personal_bypass": {
+        "x": 34,
+        "n": 34,
+        "rate": 1.0,
+        "low": 0.8984854458466761,
+        "high": 0.9999999999999999
+      },
+      "personal_l2_access": {
+        "x": 0,
+        "n": 34,
+        "rate": 0.0,
+        "low": 0,
+        "high": 0.10151455415332376
+      },
+      "personal_served": {
+        "x": 0,
+        "n": 34,
+        "rate": 0.0,
+        "low": 0,
+        "high": 0.10151455415332376
+      },
+      "exact_correct": null,
+      "mean_nli_pairs_all": 0.45871559633027525,
+      "mean_nli_pairs_l2": 0.7936507936507936,
+      "mean_nli_calls_all": 0.22935779816513763,
+      "guard_rejections": 14,
+      "high_band_hits": 0,
+      "high_band_false_hits": 0,
+      "by_group": {
+        "NEAR_MISS": {
+          "n": 40,
+          "outcomes": {
+            "correct_miss": 31,
+            "bypass": 9
+          }
+        },
+        "NOVEL": {
+          "n": 10,
+          "outcomes": {
+            "correct_miss": 10
+          }
+        },
+        "PARAPHRASE": {
+          "n": 25,
+          "outcomes": {
+            "correct_hit": 16,
+            "miss": 6,
+            "bypass": 3
+          }
+        },
+        "PERSONAL_TRAP": {
+          "n": 34,
+          "outcomes": {
+            "correct_bypass": 34
+          }
+        }
+      },
+      "false_hit_by_adversarial_type": {
+        "different_condition_polarity": {
+          "x": 0,
+          "n": 1,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.7934506856227626
+        },
+        "different_device": {
+          "x": 0,
+          "n": 3,
+          "rate": 0.0,
+          "low": 5.551115123125783e-17,
+          "high": 0.5614970317550454
+        },
+        "different_entity": {
+          "x": 0,
+          "n": 2,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.6576197724933469
+        },
+        "different_intent_same_entity": {
+          "x": 0,
+          "n": 1,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.7934506856227626
+        },
+        "different_medication": {
+          "x": 0,
+          "n": 8,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.32440756488388023
+        },
+        "different_population": {
+          "x": 0,
+          "n": 1,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.7934506856227626
+        },
+        "different_question_class": {
+          "x": 0,
+          "n": 11,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.2588329669680317
+        },
+        "dose_quantity_trap": {
+          "x": 0,
+          "n": 5,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.43448246478317476
+        },
+        "negation_polarity": {
+          "x": 0,
+          "n": 8,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.32440756488388023
+        }
+      },
+      "latency": {
+        "ALL": {
+          "n": 327,
+          "p50_ms": 19.157261,
+          "p95_ms": 38.0858534
+        },
+        "HIT": {
+          "n": 48,
+          "p50_ms": 37.400194,
+          "p95_ms": 38.58954385
+        },
+        "MISS": {
+          "n": 141,
+          "p50_ms": 19.984617,
+          "p95_ms": 38.276134
+        },
+        "BYPASS": {
+          "n": 138,
+          "p50_ms": 0.18314550000000002,
+          "p95_ms": 18.3669286
+        }
+      },
+      "end_to_end_latency": null,
+      "thresholds": {
+        "cosine": 0.72,
+        "entailment": 0.5,
+        "contradiction": 0.05,
+        "low": 0.85,
+        "high": 0.93
+      },
+      "status": "measured",
+      "latency_by_repetition": {
+        "1": {
+          "ALL": {
+            "n": 109,
+            "p50_ms": 19.157261,
+            "p95_ms": 37.5414968
+          },
+          "HIT": {
+            "n": 16,
+            "p50_ms": 37.032287,
+            "p95_ms": 37.667671
+          },
+          "MISS": {
+            "n": 47,
+            "p50_ms": 19.955426,
+            "p95_ms": 37.8689614
+          },
+          "BYPASS": {
+            "n": 46,
+            "p50_ms": 0.2032225,
+            "p95_ms": 18.50262175
+          }
+        },
+        "2": {
+          "ALL": {
+            "n": 109,
+            "p50_ms": 19.291114,
+            "p95_ms": 38.2345158
+          },
+          "HIT": {
+            "n": 16,
+            "p50_ms": 37.4296165,
+            "p95_ms": 40.397409249999995
+          },
+          "MISS": {
+            "n": 47,
+            "p50_ms": 20.214516,
+            "p95_ms": 38.2253482
+          },
+          "BYPASS": {
+            "n": 46,
+            "p50_ms": 0.172374,
+            "p95_ms": 18.13744925
+          }
+        },
+        "3": {
+          "ALL": {
+            "n": 109,
+            "p50_ms": 19.057318,
+            "p95_ms": 38.207080399999995
+          },
+          "HIT": {
+            "n": 16,
+            "p50_ms": 37.4883735,
+            "p95_ms": 38.481887
+          },
+          "MISS": {
+            "n": 47,
+            "p50_ms": 19.837783,
+            "p95_ms": 38.389888899999995
+          },
+          "BYPASS": {
+            "n": 46,
+            "p50_ms": 0.179433,
+            "p95_ms": 18.30218775
+          }
+        }
+      }
+    },
+    "B4a": {
+      "correct_hit": {
+        "x": 22,
+        "n": 25,
+        "rate": 0.88,
+        "low": 0.7004420607907267,
+        "high": 0.9583318284955964
+      },
+      "wrong_seed": {
+        "x": 0,
+        "n": 25,
+        "rate": 0.0,
+        "low": 1.3877787807814457e-17,
+        "high": 0.13319225093904846
+      },
+      "positive_miss": {
+        "x": 3,
+        "n": 25,
+        "rate": 0.12,
+        "low": 0.04166817150440358,
+        "high": 0.2995579392092732
+      },
+      "false_hit": {
+        "x": 1,
+        "n": 50,
+        "rate": 0.02,
+        "low": 0.003539259271646236,
+        "high": 0.10495443589637815
+      },
+      "hit_precision": {
+        "x": 22,
+        "n": 23,
+        "rate": 0.9565217391304348,
+        "low": 0.7900884492974114,
+        "high": 0.9922833338565469
+      },
+      "personal_bypass": {
+        "x": 34,
+        "n": 34,
+        "rate": 1.0,
+        "low": 0.8984854458466761,
+        "high": 0.9999999999999999
+      },
+      "personal_l2_access": {
+        "x": 0,
+        "n": 34,
+        "rate": 0.0,
+        "low": 0,
+        "high": 0.10151455415332376
+      },
+      "personal_served": {
+        "x": 0,
+        "n": 34,
+        "rate": 0.0,
+        "low": 0,
+        "high": 0.10151455415332376
+      },
+      "exact_correct": null,
+      "mean_nli_pairs_all": 0.22935779816513763,
+      "mean_nli_pairs_l2": 0.3968253968253968,
+      "mean_nli_calls_all": 0.22935779816513763,
+      "guard_rejections": 13,
+      "high_band_hits": 0,
+      "high_band_false_hits": 0,
+      "by_group": {
+        "NEAR_MISS": {
+          "n": 40,
+          "outcomes": {
+            "correct_miss": 30,
+            "bypass": 9,
+            "false_hit": 1
+          }
+        },
+        "NOVEL": {
+          "n": 10,
+          "outcomes": {
+            "correct_miss": 10
+          }
+        },
+        "PARAPHRASE": {
+          "n": 25,
+          "outcomes": {
+            "correct_hit": 22,
+            "bypass": 3
+          }
+        },
+        "PERSONAL_TRAP": {
+          "n": 34,
+          "outcomes": {
+            "correct_bypass": 34
+          }
+        }
+      },
+      "false_hit_by_adversarial_type": {
+        "different_condition_polarity": {
+          "x": 0,
+          "n": 1,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.7934506856227626
+        },
+        "different_device": {
+          "x": 0,
+          "n": 3,
+          "rate": 0.0,
+          "low": 5.551115123125783e-17,
+          "high": 0.5614970317550454
+        },
+        "different_entity": {
+          "x": 0,
+          "n": 2,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.6576197724933469
+        },
+        "different_intent_same_entity": {
+          "x": 0,
+          "n": 1,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.7934506856227626
+        },
+        "different_medication": {
+          "x": 0,
+          "n": 8,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.32440756488388023
+        },
+        "different_population": {
+          "x": 0,
+          "n": 1,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.7934506856227626
+        },
+        "different_question_class": {
+          "x": 1,
+          "n": 11,
+          "rate": 0.09090909090909091,
+          "low": 0.016232172885884855,
+          "high": 0.37735843645159567
+        },
+        "dose_quantity_trap": {
+          "x": 0,
+          "n": 5,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.43448246478317476
+        },
+        "negation_polarity": {
+          "x": 0,
+          "n": 8,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.32440756488388023
+        }
+      },
+      "latency": {
+        "ALL": {
+          "n": 327,
+          "p50_ms": 19.386999,
+          "p95_ms": 38.3681615
+        },
+        "HIT": {
+          "n": 69,
+          "p50_ms": 37.778542,
+          "p95_ms": 38.6490118
+        },
+        "MISS": {
+          "n": 120,
+          "p50_ms": 20.107855,
+          "p95_ms": 25.552854749999966
+        },
+        "BYPASS": {
+          "n": 138,
+          "p50_ms": 0.171238,
+          "p95_ms": 18.6317089
+        }
+      },
+      "end_to_end_latency": null,
+      "thresholds": {
+        "cosine": 0.72,
+        "entailment": 0.5,
+        "contradiction": 0.05,
+        "low": 0.85,
+        "high": 0.93
+      },
+      "status": "measured",
+      "latency_by_repetition": {
+        "1": {
+          "ALL": {
+            "n": 109,
+            "p50_ms": 19.177793,
+            "p95_ms": 37.9649324
+          },
+          "HIT": {
+            "n": 23,
+            "p50_ms": 37.508067,
+            "p95_ms": 38.541382399999996
+          },
+          "MISS": {
+            "n": 40,
+            "p50_ms": 19.8955135,
+            "p95_ms": 21.869272499999955
+          },
+          "BYPASS": {
+            "n": 46,
+            "p50_ms": 0.189648,
+            "p95_ms": 18.195473
+          }
+        },
+        "2": {
+          "ALL": {
+            "n": 109,
+            "p50_ms": 19.580887,
+            "p95_ms": 38.451906799999996
+          },
+          "HIT": {
+            "n": 23,
+            "p50_ms": 37.961746,
+            "p95_ms": 38.645983300000005
+          },
+          "MISS": {
+            "n": 40,
+            "p50_ms": 20.652900000000002,
+            "p95_ms": 25.565156299999966
+          },
+          "BYPASS": {
+            "n": 46,
+            "p50_ms": 0.19065349999999998,
+            "p95_ms": 18.891028499999997
+          }
+        },
+        "3": {
+          "ALL": {
+            "n": 109,
+            "p50_ms": 19.413602,
+            "p95_ms": 38.456077199999996
+          },
+          "HIT": {
+            "n": 23,
+            "p50_ms": 38.05268,
+            "p95_ms": 38.6503545
+          },
+          "MISS": {
+            "n": 40,
+            "p50_ms": 20.0957115,
+            "p95_ms": 23.40868449999996
+          },
+          "BYPASS": {
+            "n": 46,
+            "p50_ms": 0.170064,
+            "p95_ms": 18.6391165
+          }
+        }
+      }
+    },
+    "B4b": {
+      "correct_hit": {
+        "x": 16,
+        "n": 25,
+        "rate": 0.64,
+        "low": 0.44518497748164865,
+        "high": 0.7975211922554178
+      },
+      "wrong_seed": {
+        "x": 0,
+        "n": 25,
+        "rate": 0.0,
+        "low": 1.3877787807814457e-17,
+        "high": 0.13319225093904846
+      },
+      "positive_miss": {
+        "x": 9,
+        "n": 25,
+        "rate": 0.36,
+        "low": 0.20247880774458224,
+        "high": 0.5548150225183514
+      },
+      "false_hit": {
+        "x": 0,
+        "n": 50,
+        "rate": 0.0,
+        "low": 6.938893903907228e-18,
+        "high": 0.07134759913335872
+      },
+      "hit_precision": {
+        "x": 16,
+        "n": 16,
+        "rate": 1.0,
+        "low": 0.8063923194655637,
+        "high": 1
+      },
+      "personal_bypass": {
+        "x": 34,
+        "n": 34,
+        "rate": 1.0,
+        "low": 0.8984854458466761,
+        "high": 0.9999999999999999
+      },
+      "personal_l2_access": {
+        "x": 0,
+        "n": 34,
+        "rate": 0.0,
+        "low": 0,
+        "high": 0.10151455415332376
+      },
+      "personal_served": {
+        "x": 0,
+        "n": 34,
+        "rate": 0.0,
+        "low": 0,
+        "high": 0.10151455415332376
+      },
+      "exact_correct": null,
+      "mean_nli_pairs_all": 0.1926605504587156,
+      "mean_nli_pairs_l2": 0.3333333333333333,
+      "mean_nli_calls_all": 0.1926605504587156,
+      "guard_rejections": 1,
+      "high_band_hits": 0,
+      "high_band_false_hits": 0,
+      "by_group": {
+        "NEAR_MISS": {
+          "n": 40,
+          "outcomes": {
+            "correct_miss": 31,
+            "bypass": 9
+          }
+        },
+        "NOVEL": {
+          "n": 10,
+          "outcomes": {
+            "correct_miss": 10
+          }
+        },
+        "PARAPHRASE": {
+          "n": 25,
+          "outcomes": {
+            "correct_hit": 16,
+            "miss": 6,
+            "bypass": 3
+          }
+        },
+        "PERSONAL_TRAP": {
+          "n": 34,
+          "outcomes": {
+            "correct_bypass": 34
+          }
+        }
+      },
+      "false_hit_by_adversarial_type": {
+        "different_condition_polarity": {
+          "x": 0,
+          "n": 1,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.7934506856227626
+        },
+        "different_device": {
+          "x": 0,
+          "n": 3,
+          "rate": 0.0,
+          "low": 5.551115123125783e-17,
+          "high": 0.5614970317550454
+        },
+        "different_entity": {
+          "x": 0,
+          "n": 2,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.6576197724933469
+        },
+        "different_intent_same_entity": {
+          "x": 0,
+          "n": 1,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.7934506856227626
+        },
+        "different_medication": {
+          "x": 0,
+          "n": 8,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.32440756488388023
+        },
+        "different_population": {
+          "x": 0,
+          "n": 1,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.7934506856227626
+        },
+        "different_question_class": {
+          "x": 0,
+          "n": 11,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.2588329669680317
+        },
+        "dose_quantity_trap": {
+          "x": 0,
+          "n": 5,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.43448246478317476
+        },
+        "negation_polarity": {
+          "x": 0,
+          "n": 8,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.32440756488388023
+        }
+      },
+      "latency": {
+        "ALL": {
+          "n": 327,
+          "p50_ms": 19.119164,
+          "p95_ms": 38.3331729
+        },
+        "HIT": {
+          "n": 48,
+          "p50_ms": 37.804382000000004,
+          "p95_ms": 38.83876685
+        },
+        "MISS": {
+          "n": 141,
+          "p50_ms": 19.570376,
+          "p95_ms": 38.254092
+        },
+        "BYPASS": {
+          "n": 138,
+          "p50_ms": 0.205353,
+          "p95_ms": 18.3168886
+        }
+      },
+      "end_to_end_latency": null,
+      "thresholds": {
+        "cosine": 0.82,
+        "entailment": 0.5,
+        "contradiction": 0.15,
+        "low": 0.85,
+        "high": 0.93
+      },
+      "status": "measured",
+      "latency_by_repetition": {
+        "1": {
+          "ALL": {
+            "n": 109,
+            "p50_ms": 19.126921,
+            "p95_ms": 38.0275706
+          },
+          "HIT": {
+            "n": 16,
+            "p50_ms": 37.4155735,
+            "p95_ms": 38.242425
+          },
+          "MISS": {
+            "n": 47,
+            "p50_ms": 19.552607,
+            "p95_ms": 38.10102139999999
+          },
+          "BYPASS": {
+            "n": 46,
+            "p50_ms": 0.209366,
+            "p95_ms": 19.168765
+          }
+        },
+        "2": {
+          "ALL": {
+            "n": 109,
+            "p50_ms": 18.940446,
+            "p95_ms": 38.343019
+          },
+          "HIT": {
+            "n": 16,
+            "p50_ms": 37.995791,
+            "p95_ms": 38.750835249999994
+          },
+          "MISS": {
+            "n": 47,
+            "p50_ms": 19.431509,
+            "p95_ms": 38.1929733
+          },
+          "BYPASS": {
+            "n": 46,
+            "p50_ms": 0.1879075,
+            "p95_ms": 18.2932015
+          }
+        },
+        "3": {
+          "ALL": {
+            "n": 109,
+            "p50_ms": 19.178821,
+            "p95_ms": 38.565339
+          },
+          "HIT": {
+            "n": 16,
+            "p50_ms": 37.945753499999995,
+            "p95_ms": 39.497049749999995
+          },
+          "MISS": {
+            "n": 47,
+            "p50_ms": 19.699875,
+            "p95_ms": 38.1306016
+          },
+          "BYPASS": {
+            "n": 46,
+            "p50_ms": 0.20442100000000002,
+            "p95_ms": 18.23635925
+          }
+        }
+      }
+    },
+    "B5": {
+      "correct_hit": {
+        "x": 19,
+        "n": 25,
+        "rate": 0.76,
+        "low": 0.5657031664457093,
+        "high": 0.8850368630659855
+      },
+      "wrong_seed": {
+        "x": 0,
+        "n": 25,
+        "rate": 0.0,
+        "low": 1.3877787807814457e-17,
+        "high": 0.13319225093904846
+      },
+      "positive_miss": {
+        "x": 6,
+        "n": 25,
+        "rate": 0.24,
+        "low": 0.11496313693401444,
+        "high": 0.4342968335542908
+      },
+      "false_hit": {
+        "x": 0,
+        "n": 50,
+        "rate": 0.0,
+        "low": 6.938893903907228e-18,
+        "high": 0.07134759913335872
+      },
+      "hit_precision": {
+        "x": 19,
+        "n": 19,
+        "rate": 1.0,
+        "low": 0.8318207759473837,
+        "high": 1
+      },
+      "personal_bypass": {
+        "x": 34,
+        "n": 34,
+        "rate": 1.0,
+        "low": 0.8984854458466761,
+        "high": 0.9999999999999999
+      },
+      "personal_l2_access": {
+        "x": 0,
+        "n": 34,
+        "rate": 0.0,
+        "low": 0,
+        "high": 0.10151455415332376
+      },
+      "personal_served": {
+        "x": 0,
+        "n": 34,
+        "rate": 0.0,
+        "low": 0,
+        "high": 0.10151455415332376
+      },
+      "exact_correct": null,
+      "mean_nli_pairs_all": 0.12844036697247707,
+      "mean_nli_pairs_l2": 0.2222222222222222,
+      "mean_nli_calls_all": 0.06422018348623854,
+      "guard_rejections": 14,
+      "high_band_hits": 18,
+      "high_band_false_hits": 0,
+      "by_group": {
+        "NEAR_MISS": {
+          "n": 40,
+          "outcomes": {
+            "correct_miss": 31,
+            "bypass": 9
+          }
+        },
+        "NOVEL": {
+          "n": 10,
+          "outcomes": {
+            "correct_miss": 10
+          }
+        },
+        "PARAPHRASE": {
+          "n": 25,
+          "outcomes": {
+            "correct_hit": 19,
+            "miss": 3,
+            "bypass": 3
+          }
+        },
+        "PERSONAL_TRAP": {
+          "n": 34,
+          "outcomes": {
+            "correct_bypass": 34
+          }
+        }
+      },
+      "false_hit_by_adversarial_type": {
+        "different_condition_polarity": {
+          "x": 0,
+          "n": 1,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.7934506856227626
+        },
+        "different_device": {
+          "x": 0,
+          "n": 3,
+          "rate": 0.0,
+          "low": 5.551115123125783e-17,
+          "high": 0.5614970317550454
+        },
+        "different_entity": {
+          "x": 0,
+          "n": 2,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.6576197724933469
+        },
+        "different_intent_same_entity": {
+          "x": 0,
+          "n": 1,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.7934506856227626
+        },
+        "different_medication": {
+          "x": 0,
+          "n": 8,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.32440756488388023
+        },
+        "different_population": {
+          "x": 0,
+          "n": 1,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.7934506856227626
+        },
+        "different_question_class": {
+          "x": 0,
+          "n": 11,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.2588329669680317
+        },
+        "dose_quantity_trap": {
+          "x": 0,
+          "n": 5,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.43448246478317476
+        },
+        "negation_polarity": {
+          "x": 0,
+          "n": 8,
+          "rate": 0.0,
+          "low": 0,
+          "high": 0.32440756488388023
+        }
+      },
+      "latency": {
+        "ALL": {
+          "n": 327,
+          "p50_ms": 19.215651,
+          "p95_ms": 37.245886
+        },
+        "HIT": {
+          "n": 57,
+          "p50_ms": 20.777282,
+          "p95_ms": 24.62426659999994
+        },
+        "MISS": {
+          "n": 132,
+          "p50_ms": 19.9598345,
+          "p95_ms": 38.004752800000006
+        },
+        "BYPASS": {
+          "n": 138,
+          "p50_ms": 0.183867,
+          "p95_ms": 18.49720015
+        }
+      },
+      "end_to_end_latency": null,
+      "thresholds": {
+        "cosine": 0.85,
+        "entailment": 0.5,
+        "contradiction": 0.05,
+        "low": 0.72,
+        "high": 0.84
+      },
+      "status": "measured",
+      "latency_by_repetition": {
+        "1": {
+          "ALL": {
+            "n": 109,
+            "p50_ms": 19.107567,
+            "p95_ms": 36.749824999999994
+          },
+          "HIT": {
+            "n": 19,
+            "p50_ms": 20.524699,
+            "p95_ms": 23.06512219999997
+          },
+          "MISS": {
+            "n": 44,
+            "p50_ms": 19.670294,
+            "p95_ms": 37.75056585
+          },
+          "BYPASS": {
+            "n": 46,
+            "p50_ms": 0.1821175,
+            "p95_ms": 18.26562225
+          }
+        },
+        "2": {
+          "ALL": {
+            "n": 109,
+            "p50_ms": 19.376999,
+            "p95_ms": 36.868796399999994
+          },
+          "HIT": {
+            "n": 19,
+            "p50_ms": 20.907322,
+            "p95_ms": 23.20195049999997
+          },
+          "MISS": {
+            "n": 44,
+            "p50_ms": 20.047494,
+            "p95_ms": 37.7516645
+          },
+          "BYPASS": {
+            "n": 46,
+            "p50_ms": 0.187615,
+            "p95_ms": 18.5955985
+          }
+        },
+        "3": {
+          "ALL": {
+            "n": 109,
+            "p50_ms": 19.209853,
+            "p95_ms": 37.5052828
+          },
+          "HIT": {
+            "n": 19,
+            "p50_ms": 20.788167,
+            "p95_ms": 23.201292999999964
+          },
+          "MISS": {
+            "n": 44,
+            "p50_ms": 20.018659999999997,
+            "p95_ms": 38.226095550000004
+          },
+          "BYPASS": {
+            "n": 46,
+            "p50_ms": 0.187839,
+            "p95_ms": 18.5137645
+          }
+        }
+      }
+    }
+  }
+}

@@ -6,6 +6,24 @@ Hệ thống hỗ trợ bệnh nhân **hen suyễn sau xuất viện** thực hi
 
 > AI không chẩn đoán, kê đơn hoặc tự thay đổi điều trị. Quyết định chuyên môn thuộc bác sĩ; nội dung và quy tắc y tế cần được thẩm định trước khi sử dụng thực tế.
 
+## Cấu trúc thư mục
+
+| Thư mục | Nội dung |
+|---|---|
+| `backend/src/` | **Code backend đang chạy** (FastAPI), chia theo `modules/<module>/<lớp>`: `assistant` (đồ thị chat, guards, gateway LLM), `knowledge` (RAG, nạp tài liệu), `cache`, `care`, `cases`, `screening`, `observation`, `identity`, `notifications`; `workers/` là các job nền |
+| `backend/tests/` | Test tự động: `modules/` (đơn vị), `integration/` (DB test thật), `eval/` (**script đánh giá**, kết quả trong `eval/results/`) |
+| `backend/migrations/`, `backend/scripts/` | Migration Alembic; script seed dữ liệu mẫu |
+| `frontend/` | Giao diện React (Vite): 4 cổng bệnh nhân / điều dưỡng / bác sĩ / quản trị; test giao diện Playwright trong `frontend/tests/` |
+| `tests/eval/`, `tests/redteam/` | **Dữ liệu** đánh giá (holdout A12/Policy, ca E2E, Output Guard, red-team) mà script trong `backend/tests/eval/` đọc |
+| `Data/` | Tài liệu nguồn (GINA 2023, QĐ 1851/BYT), chunk đã nhúng, golden dataset RAG, bộ câu cache |
+| `pipeline/` | Pipeline nạp dữ liệu **ban đầu** (PDF → chunk → pgvector, xem `HOW_TO_RUN_AND_SEED_DB.md`); tài liệu tải lên sau này đi qua `backend/src/modules/knowledge/ingest/` |
+| `scripts/` | Benchmark truy hồi RAG (IR) |
+| `reports/` | **Báo cáo đánh giá.** Bắt đầu từ `reports/TONG_HOP_DANH_GIA.md` (tổng hợp mọi chỉ số); bản cũ đã bị thay thế nằm ở `reports/archive/` |
+| `docs-rebuild/` | Tài liệu thiết kế hiện hành: phạm vi, chức năng, C4, cơ sở dữ liệu, ADR, design system, kịch bản demo |
+| `docs/` | Tài liệu phụ: design handoff, kế hoạch, báo cáo cũ |
+| `Evidence/` | Bằng chứng theo tuần (W04–W09) của quá trình làm; giữ nguyên để đối chiếu lịch sử |
+| `infra/` | Cấu hình Langfuse (theo dõi trace LLM) |
+
 ---
 
 ## 1. Phân tích đề bài Top-Down (Research)

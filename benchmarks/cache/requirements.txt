@@ -1,0 +1,5 @@
+# Install only if the project's environment does not already contain these.
+numpy>=1.24
+torch>=2.0
+sentence-transformers>=2.2
+transformers>=4.35

@@ -1,3 +1,8 @@
+> **Đã thay thế bởi [`RAGAS_BENCHMARK_V2.md`](../RAGAS_BENCHMARK_V2.md) (05/12/2026). Không dùng số liệu trong file này.**
+> Prompt giám khảo có điểm mẫu (`1.0`, `0.95`) nên điểm bị neo: 19/20 câu Faithfulness = 1,0 và cả 20 câu Answer Relevancy = 0,95.
+> Answer Relevancy thực chất là Answer Correctness. Context Precision/Recall chỉ so mã chunk.
+> Nhãn chunk thuộc một phiên bản golden cũ, và model sinh (Gemini 2.5 Flash) khác model của app.
+
 # BÁO CÁO KẾT QUẢ ĐÁNH GIÁ HỆ THỐNG RAG THEO KHUNG CHỈ SỐ RAGAS
 **(Vietnamese Clinical RAGAS Benchmark Report)**
 

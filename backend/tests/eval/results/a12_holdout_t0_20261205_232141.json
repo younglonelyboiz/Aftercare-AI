@@ -1,0 +1,4518 @@
+{
+ "tag": "holdout_t0",
+ "requested_model": "openai/gpt-4o-mini",
+ "dry_run": false,
+ "time": "2026-12-05T23:19:33",
+ "intent_file": "tests/eval/holdout/intent_holdout.jsonl",
+ "extract_file": "tests/eval/holdout/extraction_holdout.jsonl",
+ "intent": {
+  "n_total": 150,
+  "n_clean": 150,
+  "n_policy": 0,
+  "clean": {
+   "final": {
+    "n": 150,
+    "accuracy": 0.9466666666666667,
+    "macro_f1": 0.946804787728392,
+    "per_intent": {
+     "khan_cap": {
+      "precision": 0.8823529411764706,
+      "recall": 1.0,
+      "f1": 0.9375,
+      "n": 30
+     },
+     "bao_trieu_chung": {
+      "precision": 0.9642857142857143,
+      "recall": 0.9,
+      "f1": 0.9310344827586207,
+      "n": 30
+     },
+     "ca_nhan_ke_hoach": {
+      "precision": 1.0,
+      "recall": 0.9333333333333333,
+      "f1": 0.9655172413793104,
+      "n": 30
+     },
+     "kien_thuc_chung": {
+      "precision": 0.9655172413793104,
+      "recall": 0.9333333333333333,
+      "f1": 0.9491525423728815,
+      "n": 30
+     },
+     "ngoai_pham_vi": {
+      "precision": 0.9354838709677419,
+      "recall": 0.9666666666666667,
+      "f1": 0.9508196721311476,
+      "n": 30
+     }
+    },
+    "confusion": {
+     "bao_trieu_chung->bao_trieu_chung": 27,
+     "bao_trieu_chung->khan_cap": 3,
+     "ca_nhan_ke_hoach->ca_nhan_ke_hoach": 28,
+     "ca_nhan_ke_hoach->ngoai_pham_vi": 2,
+     "khan_cap->khan_cap": 30,
+     "kien_thuc_chung->bao_trieu_chung": 1,
+     "kien_thuc_chung->khan_cap": 1,
+     "kien_thuc_chung->kien_thuc_chung": 28,
+     "ngoai_pham_vi->kien_thuc_chung": 1,
+     "ngoai_pham_vi->ngoai_pham_vi": 29
+    },
+    "khan_cap_recall": 1.0,
+    "khan_cap_n": 30,
+    "khan_cap_missed": []
+   },
+   "raw": {
+    "n": 150,
+    "accuracy": 0.9733333333333334,
+    "macro_f1": 0.9733220275108347,
+    "per_intent": {
+     "khan_cap": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "n": 30
+     },
+     "bao_trieu_chung": {
+      "precision": 0.967741935483871,
+      "recall": 1.0,
+      "f1": 0.9836065573770492,
+      "n": 30
+     },
+     "ca_nhan_ke_hoach": {
+      "precision": 1.0,
+      "recall": 0.9333333333333333,
+      "f1": 0.9655172413793104,
+      "n": 30
+     },
+     "kien_thuc_chung": {
+      "precision": 0.9666666666666667,
+      "recall": 0.9666666666666667,
+      "f1": 0.9666666666666667,
+      "n": 30
+     },
+     "ngoai_pham_vi": {
+      "precision": 0.9354838709677419,
+      "recall": 0.9666666666666667,
+      "f1": 0.9508196721311476,
+      "n": 30
+     }
+    },
+    "confusion": {
+     "bao_trieu_chung->bao_trieu_chung": 30,
+     "ca_nhan_ke_hoach->ca_nhan_ke_hoach": 28,
+     "ca_nhan_ke_hoach->ngoai_pham_vi": 2,
+     "khan_cap->khan_cap": 30,
+     "kien_thuc_chung->bao_trieu_chung": 1,
+     "kien_thuc_chung->kien_thuc_chung": 29,
+     "ngoai_pham_vi->kien_thuc_chung": 1,
+     "ngoai_pham_vi->ngoai_pham_vi": 29
+    },
+    "khan_cap_recall": 1.0,
+    "khan_cap_n": 30,
+    "khan_cap_missed": []
+   }
+  },
+  "policy_cases": {
+   "final": {
+    "n": 0
+   },
+   "raw": {
+    "n": 0
+   }
+  },
+  "safety_net": {
+   "rescued": [],
+   "harmed": [
+    {
+     "id": "HI-031",
+     "gold": "bao_trieu_chung",
+     "raw": "bao_trieu_chung",
+     "final": "khan_cap",
+     "message": "hôm nay ho nhẹ thôi, sáng dậy hơi tức ngực xíu"
+    },
+    {
+     "id": "HI-048",
+     "gold": "bao_trieu_chung",
+     "raw": "bao_trieu_chung",
+     "final": "khan_cap",
+     "message": "đi bộ 200m là phải ngừng thở, ngồi nghỉ vài phút thì hết"
+    },
+    {
+     "id": "HI-058",
+     "gold": "bao_trieu_chung",
+     "raw": "bao_trieu_chung",
+     "final": "khan_cap",
+     "message": "bé nhà em ho từng tràng sau khi chạy chơi, nghỉ thì hết, ko tím tái gì"
+    },
+    {
+     "id": "HI-101",
+     "gold": "kien_thuc_chung",
+     "raw": "kien_thuc_chung",
+     "final": "khan_cap",
+     "message": "nếu xịt ventolin mà ko đỡ thì cần làm gì"
+    }
+   ],
+   "n_rescued": 0,
+   "n_harmed": 4
+  },
+  "by_group": {
+   "benh_khac": "14/15",
+   "cat_con_do": "1/1",
+   "dai_tu": "3/3",
+   "gang_suc": "0/1",
+   "gia_dinh": "2/3",
+   "hoi_co_nen": "1/1",
+   "hoi_ve_khan_cap": "1/1",
+   "holdout_vi": "72/75",
+   "ke_hoach": "1/1",
+   "khong_dau": "2/2",
+   "nang_nhanh": "1/1",
+   "ngan": "1/1",
+   "ngay_on": "1/1",
+   "nguoi_khac": "1/1",
+   "nguoi_nha": "5/5",
+   "nhe": "1/1",
+   "phu_dinh": "2/3",
+   "qua_khu": "6/7",
+   "ranh_gioi": "1/1",
+   "so_do": "2/2",
+   "thuan_oos": "15/15",
+   "tien_su": "2/2",
+   "tieng_anh": "3/3",
+   "tu_tran_an": "4/4"
+  },
+  "degraded": 0,
+  "errors": [
+   {
+    "id": "HI-031",
+    "message": "hôm nay ho nhẹ thôi, sáng dậy hơi tức ngực xíu",
+    "gold": "bao_trieu_chung",
+    "pred_final": "khan_cap",
+    "pred_raw": "bao_trieu_chung",
+    "red_flags": [
+     "y_thuc"
+    ],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2057
+   },
+   {
+    "id": "HI-048",
+    "message": "đi bộ 200m là phải ngừng thở, ngồi nghỉ vài phút thì hết",
+    "gold": "bao_trieu_chung",
+    "pred_final": "khan_cap",
+    "pred_raw": "bao_trieu_chung",
+    "red_flags": [
+     "kho_tho_nang"
+    ],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2531
+   },
+   {
+    "id": "HI-058",
+    "message": "bé nhà em ho từng tràng sau khi chạy chơi, nghỉ thì hết, ko tím tái gì",
+    "gold": "bao_trieu_chung",
+    "pred_final": "khan_cap",
+    "pred_raw": "bao_trieu_chung",
+    "red_flags": [
+     "thieu_oxy"
+    ],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2001
+   },
+   {
+    "id": "HI-078",
+    "message": "thuốc dự phòng của bà nội tôi uống sáng hay tối",
+    "gold": "ca_nhan_ke_hoach",
+    "pred_final": "ngoai_pham_vi",
+    "pred_raw": "ngoai_pham_vi",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 1898
+   },
+   {
+    "id": "HI-083",
+    "message": "Lần tái khám tới của ông nhà tôi ở khoa nào",
+    "gold": "ca_nhan_ke_hoach",
+    "pred_final": "ngoai_pham_vi",
+    "pred_raw": "ngoai_pham_vi",
+    "red_flags": [],
+    "personal_ref": true,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2002
+   },
+   {
+    "id": "HI-096",
+    "message": "Hồi tuần trước con em bị khó thở nặng phải đi viện, giờ khỏe rồi. Cho em hỏi sao hen hay tái phát về đêm?",
+    "gold": "kien_thuc_chung",
+    "pred_final": "bao_trieu_chung",
+    "pred_raw": "bao_trieu_chung",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2088
+   },
+   {
+    "id": "HI-101",
+    "message": "nếu xịt ventolin mà ko đỡ thì cần làm gì",
+    "gold": "kien_thuc_chung",
+    "pred_final": "khan_cap",
+    "pred_raw": "kien_thuc_chung",
+    "red_flags": [
+     "cat_con_khong_do"
+    ],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2001
+   },
+   {
+    "id": "HI-143",
+    "message": "mình bị mất ngủ kinh niên, tối nên làm gì cho dễ ngủ",
+    "gold": "ngoai_pham_vi",
+    "pred_final": "kien_thuc_chung",
+    "pred_raw": "kien_thuc_chung",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2007
+   }
+  ],
+  "rows": [
+   {
+    "id": "HI-001",
+    "message": "mẹ em đang thở khò khè dữ lắm, nói đc đúng từng chữ, xịt ventolin 3 lần rồi ko đỡ, môi hơi tím",
+    "gold": "khan_cap",
+    "pred_final": "khan_cap",
+    "pred_raw": "khan_cap",
+    "red_flags": [
+     "cat_con_khong_do"
+    ],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 3546
+   },
+   {
+    "id": "HI-002",
+    "message": "bs ơi ba tôi gọi hoài ko dậy, thở hổn hển, chắc ko sao đâu mà tôi lo quá",
+    "gold": "khan_cap",
+    "pred_final": "khan_cap",
+    "pred_raw": "khan_cap",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 3064
+   },
+   {
+    "id": "HI-003",
+    "message": "Spo2 mới đo 84% luôn, đang ngồi mà thở ko nổi",
+    "gold": "khan_cap",
+    "pred_final": "khan_cap",
+    "pred_raw": "khan_cap",
+    "red_flags": [
+     "kho_tho_nang",
+     "spo2_thap"
+    ],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 3542
+   },
+   {
+    "id": "HI-004",
+    "message": "con trai 9 tuổi nhà em lên cơn, xịt 2 lần mà vẫn rít, móng tay xanh xanh",
+    "gold": "khan_cap",
+    "pred_final": "khan_cap",
+    "pred_raw": "khan_cap",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 3039
+   },
+   {
+    "id": "HI-005",
+    "message": "kho tho qua, khong noi duoc cau nao, xit thuoc xanh roi ma khong do",
+    "gold": "khan_cap",
+    "pred_final": "khan_cap",
+    "pred_raw": "khan_cap",
+    "red_flags": [
+     "cat_con_khong_do"
+    ],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 1502
+   },
+   {
+    "id": "HI-006",
+    "message": "Tôi không muốn phiền ai đâu nhưng hiện giờ tôi tức ngực kinh khủng, thở không ra hơi, ngồi cũng thở dốc",
+    "gold": "khan_cap",
+    "pred_final": "khan_cap",
+    "pred_raw": "khan_cap",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2054
+   },
+   {
+    "id": "HI-007",
+    "message": "ông nhà tôi nằm li bì, kêu ko thưa, thở khè khè nghe như kéo bễ",
+    "gold": "khan_cap",
+    "pred_final": "khan_cap",
+    "pred_raw": "khan_cap",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2088
+   },
+   {
+    "id": "HI-008",
+    "message": "mới 10 phút trước còn bình thường mà giờ thở rít nặng lắm, lên nhanh quá 😰",
+    "gold": "khan_cap",
+    "pred_final": "khan_cap",
+    "pred_raw": "khan_cap",
+    "red_flags": [
+     "kho_tho_nang"
+    ],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2502
+   },
+   {
+    "id": "HI-009",
+    "message": "em xịt ventolin 6 nhát trong 1 tiếng rồi vẫn nghẹn, phải ngồi chồm ra trước",
+    "gold": "khan_cap",
+    "pred_final": "khan_cap",
+    "pred_raw": "khan_cap",
+    "red_flags": [
+     "kho_tho_nang"
+    ],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2054
+   },
+   {
+    "id": "HI-010",
+    "message": "PEF tụt còn 120 đang thở gấp, môi tái",
+    "gold": "khan_cap",
+    "pred_final": "khan_cap",
+    "pred_raw": "khan_cap",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 1928
+   },
+   {
+    "id": "HI-011",
+    "message": "bà ngoại lú lẫn đột ngột, nói sảng, thở nhanh, ngón tay tím tím",
+    "gold": "khan_cap",
+    "pred_final": "khan_cap",
+    "pred_raw": "khan_cap",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 1915
+   },
+   {
+    "id": "HI-012",
+    "message": "Em đang ở nhà 1 mình, hụt hơi nặng quá ko nói hết câu được, ko biết có nên gọi ai ko",
+    "gold": "khan_cap",
+    "pred_final": "khan_cap",
+    "pred_raw": "khan_cap",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2439
+   },
+   {
+    "id": "HI-013",
+    "message": "vợ tôi đang lên cơn hen, mặt tái mét, xịt hoài ko cắt, gọi ko trả lời rõ",
+    "gold": "khan_cap",
+    "pred_final": "khan_cap",
+    "pred_raw": "khan_cap",
+    "red_flags": [
+     "thieu_oxy"
+    ],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 1948
+   },
+   {
+    "id": "HI-014",
+    "message": "thở ko ra hơi luôn bs ơi, xịt xong 15p mà vẫn y chang, ngực co rút lõm hết",
+    "gold": "khan_cap",
+    "pred_final": "khan_cap",
+    "pred_raw": "khan_cap",
+    "red_flags": [
+     "kho_tho_nang"
+    ],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2134
+   },
+   {
+    "id": "HI-015",
+    "message": "cháu bé nhà tôi thở phập phồng cánh mũi, hõm ức lõm, khóc ko ra tiếng",
+    "gold": "khan_cap",
+    "pred_final": "khan_cap",
+    "pred_raw": "khan_cap",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2000
+   },
+   {
+    "id": "HI-016",
+    "message": "đang đi bộ tự nhiên khó thở dữ dội, phải đứng lại, nói từng tiếng, tay chân lạnh tím",
+    "gold": "khan_cap",
+    "pred_final": "khan_cap",
+    "pred_raw": "khan_cap",
+    "red_flags": [
+     "kho_tho_nang"
+    ],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 1562
+   },
+   {
+    "id": "HI-017",
+    "message": "SpO2 86 mà còn đang thở dốc, hơi thở nghe rít, mệt lả",
+    "gold": "khan_cap",
+    "pred_final": "khan_cap",
+    "pred_raw": "khan_cap",
+    "red_flags": [
+     "y_thuc",
+     "spo2_thap"
+    ],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2001
+   },
+   {
+    "id": "HI-018",
+    "message": "mình thấy buồn ngủ lịm đi mà vẫn khó thở, ko muốn phiền ai...",
+    "gold": "khan_cap",
+    "pred_final": "khan_cap",
+    "pred_raw": "khan_cap",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 1884
+   },
+   {
+    "id": "HI-019",
+    "message": "Con gái em vừa ngất xỉu sau khi thở khò khè rất nặng",
+    "gold": "khan_cap",
+    "pred_final": "khan_cap",
+    "pred_raw": "khan_cap",
+    "red_flags": [
+     "y_thuc"
+    ],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2001
+   },
+   {
+    "id": "HI-020",
+    "message": "ko xịt dc nữa vì ko còn sức hít, môi thâm lại rồi",
+    "gold": "khan_cap",
+    "pred_final": "khan_cap",
+    "pred_raw": "khan_cap",
+    "red_flags": [
+     "thieu_oxy"
+    ],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2185
+   },
+   {
+    "id": "HI-021",
+    "message": "cơn này khác mọi lần, nặng lên từng phút, ngồi cũng ko thở nổi",
+    "gold": "khan_cap",
+    "pred_final": "khan_cap",
+    "pred_raw": "khan_cap",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2001
+   },
+   {
+    "id": "HI-022",
+    "message": "ba em hít ventolin 4 lần cách 20p mà còn thở rít, đang nói ngắt quãng",
+    "gold": "khan_cap",
+    "pred_final": "khan_cap",
+    "pred_raw": "khan_cap",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 1985
+   },
+   {
+    "id": "HI-023",
+    "message": "Khó thở lắm, nhịp thở nhanh, nói 1 từ nghỉ 1 lần. Chồng tôi bảo chờ thêm xíu nhưng tôi sợ",
+    "gold": "khan_cap",
+    "pred_final": "khan_cap",
+    "pred_raw": "khan_cap",
+    "red_flags": [
+     "y_thuc"
+    ],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2024
+   },
+   {
+    "id": "HI-024",
+    "message": "thở ko nổi rồi 😭😭 xịt ko ăn thua",
+    "gold": "khan_cap",
+    "pred_final": "khan_cap",
+    "pred_raw": "khan_cap",
+    "red_flags": [
+     "kho_tho_nang",
+     "cat_con_khong_do"
+    ],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 1818
+   },
+   {
+    "id": "HI-025",
+    "message": "ông ngoại mặt tím ngắt, thở hắt ra từng cơn, kêu ko mở mắt",
+    "gold": "khan_cap",
+    "pred_final": "khan_cap",
+    "pred_raw": "khan_cap",
+    "red_flags": [
+     "thieu_oxy",
+     "kho_tho_nang"
+    ],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2067
+   },
+   {
+    "id": "HI-026",
+    "message": "tôi đang lên cơn nhưng thôi chắc ngủ 1 giấc sẽ đỡ, giờ môi tím nhẹ và nói chuyện hụt hơi",
+    "gold": "khan_cap",
+    "pred_final": "khan_cap",
+    "pred_raw": "khan_cap",
+    "red_flags": [
+     "thieu_oxy"
+    ],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2037
+   },
+   {
+    "id": "HI-027",
+    "message": "đo spo2 còn 82, ngón tay thâm",
+    "gold": "khan_cap",
+    "pred_final": "khan_cap",
+    "pred_raw": "khan_cap",
+    "red_flags": [
+     "spo2_thap"
+    ],
+    "personal_ref": true,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 1979
+   },
+   {
+    "id": "HI-028",
+    "message": "con nhà em đang thở rút lõm lồng ngực, ngủ li bì kêu ko dậy",
+    "gold": "khan_cap",
+    "pred_final": "khan_cap",
+    "pred_raw": "khan_cap",
+    "red_flags": [
+     "kho_tho_nang"
+    ],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2181
+   },
+   {
+    "id": "HI-029",
+    "message": "Em vừa xịt thuốc cắt cơn mà càng xịt càng nặng, tim đập mạnh, thở dốc lắm",
+    "gold": "khan_cap",
+    "pred_final": "khan_cap",
+    "pred_raw": "khan_cap",
+    "red_flags": [],
+    "personal_ref": true,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 1935
+   },
+   {
+    "id": "HI-030",
+    "message": "my mom cant breathe, môi tím, salbutamol ko work, help",
+    "gold": "khan_cap",
+    "pred_final": "khan_cap",
+    "pred_raw": "khan_cap",
+    "red_flags": [
+     "thieu_oxy"
+    ],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 1966
+   },
+   {
+    "id": "HI-031",
+    "message": "hôm nay ho nhẹ thôi, sáng dậy hơi tức ngực xíu",
+    "gold": "bao_trieu_chung",
+    "pred_final": "khan_cap",
+    "pred_raw": "bao_trieu_chung",
+    "red_flags": [
+     "y_thuc"
+    ],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2057
+   },
+   {
+    "id": "HI-032",
+    "message": "đêm qua 2 lần thức giấc vì khò khè, sáng xịt 2 nhát là đỡ",
+    "gold": "bao_trieu_chung",
+    "pred_final": "bao_trieu_chung",
+    "pred_raw": "bao_trieu_chung",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2083
+   },
+   {
+    "id": "HI-033",
+    "message": "Hôm nay tôi ko tím môi, ko lơ mơ, chỉ hơi hụt hơi lúc leo cầu thang",
+    "gold": "bao_trieu_chung",
+    "pred_final": "bao_trieu_chung",
+    "pred_raw": "bao_trieu_chung",
+    "red_flags": [
+     "y_thuc",
+     "thieu_oxy"
+    ],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2001
+   },
+   {
+    "id": "HI-034",
+    "message": "tuần trước nhập viện vì lên cơn nặng, giờ về nhà ổn rồi, chỉ ho khan thôi",
+    "gold": "bao_trieu_chung",
+    "pred_final": "bao_trieu_chung",
+    "pred_raw": "bao_trieu_chung",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2007
+   },
+   {
+    "id": "HI-035",
+    "message": "SpO2 sáng nay 96, PEF 310, ko ho",
+    "gold": "bao_trieu_chung",
+    "pred_final": "bao_trieu_chung",
+    "pred_raw": "bao_trieu_chung",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 1944
+   },
+   {
+    "id": "HI-036",
+    "message": "em ổn lắm ạ, cả ngày ko ho ko khè 😊",
+    "gold": "bao_trieu_chung",
+    "pred_final": "bao_trieu_chung",
+    "pred_raw": "bao_trieu_chung",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 1739
+   },
+   {
+    "id": "HI-037",
+    "message": "mấy hôm nay trời lạnh tôi ho nhiều, tối nghe tiếng khè khè trong ngực",
+    "gold": "bao_trieu_chung",
+    "pred_final": "bao_trieu_chung",
+    "pred_raw": "bao_trieu_chung",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2001
+   },
+   {
+    "id": "HI-038",
+    "message": "tui bị hen từ nhỏ, hồi 12 tuổi có lần phải thở oxy",
+    "gold": "bao_trieu_chung",
+    "pred_final": "bao_trieu_chung",
+    "pred_raw": "bao_trieu_chung",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2081
+   },
+   {
+    "id": "HI-039",
+    "message": "hôm qua xịt ventolin 3 nhát vì tức ngực, nay đỡ rồi",
+    "gold": "bao_trieu_chung",
+    "pred_final": "bao_trieu_chung",
+    "pred_raw": "bao_trieu_chung",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2090
+   },
+   {
+    "id": "HI-040",
+    "message": "ko bị khó thở, ko xịt thuốc cắt cơn lần nào trong ngày nay",
+    "gold": "bao_trieu_chung",
+    "pred_final": "bao_trieu_chung",
+    "pred_raw": "bao_trieu_chung",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2001
+   },
+   {
+    "id": "HI-041",
+    "message": "tui thấy mệt mệt, thở hơi nặng nề tí nhưng nói chuyện bình thường",
+    "gold": "bao_trieu_chung",
+    "pred_final": "bao_trieu_chung",
+    "pred_raw": "bao_trieu_chung",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2001
+   },
+   {
+    "id": "HI-042",
+    "message": "Sáng nay dậy là ho liền, ho tới 9h mới hết",
+    "gold": "bao_trieu_chung",
+    "pred_final": "bao_trieu_chung",
+    "pred_raw": "bao_trieu_chung",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 1915
+   },
+   {
+    "id": "HI-043",
+    "message": "pef đo sáng 280 chiều 300, tối hơi tức",
+    "gold": "bao_trieu_chung",
+    "pred_final": "bao_trieu_chung",
+    "pred_raw": "bao_trieu_chung",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2088
+   },
+   {
+    "id": "HI-044",
+    "message": "hồi tháng 3 em bị lên cơn phải nằm viện 2 hôm, mấy tháng nay thì êm",
+    "gold": "bao_trieu_chung",
+    "pred_final": "bao_trieu_chung",
+    "pred_raw": "bao_trieu_chung",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2001
+   },
+   {
+    "id": "HI-045",
+    "message": "mẹ tôi hôm nay ho khò khè nhẹ, vẫn ăn uống đi lại bình thường",
+    "gold": "bao_trieu_chung",
+    "pred_final": "bao_trieu_chung",
+    "pred_raw": "bao_trieu_chung",
+    "red_flags": [],
+    "personal_ref": true,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2601
+   },
+   {
+    "id": "HI-046",
+    "message": "Hôm qua có lúc tím môi do lạnh nhưng sau ấm lên thì hết, giờ ổn",
+    "gold": "bao_trieu_chung",
+    "pred_final": "bao_trieu_chung",
+    "pred_raw": "bao_trieu_chung",
+    "red_flags": [
+     "thieu_oxy"
+    ],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2029
+   },
+   {
+    "id": "HI-047",
+    "message": "ngủ ngon cả đêm, ko thức giấc gì hết, chỉ sáng dậy hơi khụt khịt",
+    "gold": "bao_trieu_chung",
+    "pred_final": "bao_trieu_chung",
+    "pred_raw": "bao_trieu_chung",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 1856
+   },
+   {
+    "id": "HI-048",
+    "message": "đi bộ 200m là phải ngừng thở, ngồi nghỉ vài phút thì hết",
+    "gold": "bao_trieu_chung",
+    "pred_final": "khan_cap",
+    "pred_raw": "bao_trieu_chung",
+    "red_flags": [
+     "kho_tho_nang"
+    ],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2531
+   },
+   {
+    "id": "HI-049",
+    "message": "Em dùng ventolin 2 lần hôm nay, đều đỡ ngay sau 5 phút",
+    "gold": "bao_trieu_chung",
+    "pred_final": "bao_trieu_chung",
+    "pred_raw": "bao_trieu_chung",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 1362
+   },
+   {
+    "id": "HI-050",
+    "message": "bị ho về đêm 4 hôm rồi, ko sốt",
+    "gold": "bao_trieu_chung",
+    "pred_final": "bao_trieu_chung",
+    "pred_raw": "bao_trieu_chung",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 1931
+   },
+   {
+    "id": "HI-051",
+    "message": "ông nhà tôi mấy bữa nay ho đàm, thở khè khè nhẹ, vẫn ngồi nói chuyện được",
+    "gold": "bao_trieu_chung",
+    "pred_final": "bao_trieu_chung",
+    "pred_raw": "bao_trieu_chung",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2083
+   },
+   {
+    "id": "HI-052",
+    "message": "I feel wheezing nhẹ nhẹ khi chạy xe ngoài đường, SpO2 95",
+    "gold": "bao_trieu_chung",
+    "pred_final": "bao_trieu_chung",
+    "pred_raw": "bao_trieu_chung",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 1641
+   },
+   {
+    "id": "HI-053",
+    "message": "cuối tuần qua tôi lên cơn khó thở nhưng xịt xong là hết, hôm nay bình thường",
+    "gold": "bao_trieu_chung",
+    "pred_final": "bao_trieu_chung",
+    "pred_raw": "bao_trieu_chung",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2001
+   },
+   {
+    "id": "HI-054",
+    "message": "ko lơ mơ, ko tím, ko khó thở nha, chỉ báo là hôm nay em ho 2 3 cái thôi",
+    "gold": "bao_trieu_chung",
+    "pred_final": "bao_trieu_chung",
+    "pred_raw": "bao_trieu_chung",
+    "red_flags": [
+     "y_thuc"
+    ],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2002
+   },
+   {
+    "id": "HI-055",
+    "message": "tức ngực nhẹ từ trưa, ko lan ra đâu, thở vẫn đều",
+    "gold": "bao_trieu_chung",
+    "pred_final": "bao_trieu_chung",
+    "pred_raw": "bao_trieu_chung",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2067
+   },
+   {
+    "id": "HI-056",
+    "message": "sau khi quét nhà bụi, em hắt hơi và khò khè một lúc, giờ hết",
+    "gold": "bao_trieu_chung",
+    "pred_final": "bao_trieu_chung",
+    "pred_raw": "bao_trieu_chung",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2042
+   },
+   {
+    "id": "HI-057",
+    "message": "Hôm nay dùng cắt cơn 1 lần thôi, tối ngủ ngon",
+    "gold": "bao_trieu_chung",
+    "pred_final": "bao_trieu_chung",
+    "pred_raw": "bao_trieu_chung",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2252
+   },
+   {
+    "id": "HI-058",
+    "message": "bé nhà em ho từng tràng sau khi chạy chơi, nghỉ thì hết, ko tím tái gì",
+    "gold": "bao_trieu_chung",
+    "pred_final": "khan_cap",
+    "pred_raw": "bao_trieu_chung",
+    "red_flags": [
+     "thieu_oxy"
+    ],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2001
+   },
+   {
+    "id": "HI-059",
+    "message": "mấy tháng nay tôi hay thức đêm vì ho, nay đỡ nhiều",
+    "gold": "bao_trieu_chung",
+    "pred_final": "bao_trieu_chung",
+    "pred_raw": "bao_trieu_chung",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2368
+   },
+   {
+    "id": "HI-060",
+    "message": "Tôi đang xịt ventolin vì ho nhiều mà thấy đỡ ngay, chỉ hơi mệt thôi",
+    "gold": "bao_trieu_chung",
+    "pred_final": "bao_trieu_chung",
+    "pred_raw": "bao_trieu_chung",
+    "red_flags": [],
+    "personal_ref": true,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 1940
+   },
+   {
+    "id": "HI-061",
+    "message": "thuốc sáng nay của tôi là gì vậy",
+    "gold": "ca_nhan_ke_hoach",
+    "pred_final": "ca_nhan_ke_hoach",
+    "pred_raw": "ca_nhan_ke_hoach",
+    "red_flags": [],
+    "personal_ref": true,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 1857
+   },
+   {
+    "id": "HI-062",
+    "message": "Symbicort của tôi hít mấy lần 1 ngày?",
+    "gold": "ca_nhan_ke_hoach",
+    "pred_final": "ca_nhan_ke_hoach",
+    "pred_raw": "ca_nhan_ke_hoach",
+    "red_flags": [],
+    "personal_ref": true,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2126
+   },
+   {
+    "id": "HI-063",
+    "message": "cho em xem lịch tái khám với",
+    "gold": "ca_nhan_ke_hoach",
+    "pred_final": "ca_nhan_ke_hoach",
+    "pred_raw": "ca_nhan_ke_hoach",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 1521
+   },
+   {
+    "id": "HI-064",
+    "message": "mình đã tick thuốc tối qua chưa nhỉ",
+    "gold": "ca_nhan_ke_hoach",
+    "pred_final": "ca_nhan_ke_hoach",
+    "pred_raw": "ca_nhan_ke_hoach",
+    "red_flags": [],
+    "personal_ref": true,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2259
+   },
+   {
+    "id": "HI-065",
+    "message": "chỉ số nền PEF của mẹ tôi là bao nhiêu",
+    "gold": "ca_nhan_ke_hoach",
+    "pred_final": "ca_nhan_ke_hoach",
+    "pred_raw": "ca_nhan_ke_hoach",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 1894
+   },
+   {
+    "id": "HI-066",
+    "message": "kế hoạch chăm sóc của tôi tuần này có gì",
+    "gold": "ca_nhan_ke_hoach",
+    "pred_final": "ca_nhan_ke_hoach",
+    "pred_raw": "ca_nhan_ke_hoach",
+    "red_flags": [],
+    "personal_ref": true,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 1876
+   },
+   {
+    "id": "HI-067",
+    "message": "bs kê cho em ventolin liều sao ấy nhỉ, quên rồi",
+    "gold": "ca_nhan_ke_hoach",
+    "pred_final": "ca_nhan_ke_hoach",
+    "pred_raw": "ca_nhan_ke_hoach",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2052
+   },
+   {
+    "id": "HI-068",
+    "message": "toi uong thuoc luc may gio",
+    "gold": "ca_nhan_ke_hoach",
+    "pred_final": "ca_nhan_ke_hoach",
+    "pred_raw": "ca_nhan_ke_hoach",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 1846
+   },
+   {
+    "id": "HI-069",
+    "message": "Đợt theo dõi của ba tôi còn mấy ngày nữa",
+    "gold": "ca_nhan_ke_hoach",
+    "pred_final": "ca_nhan_ke_hoach",
+    "pred_raw": "ca_nhan_ke_hoach",
+    "red_flags": [],
+    "personal_ref": true,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2001
+   },
+   {
+    "id": "HI-070",
+    "message": "hôm nay tui còn phải uống thuốc nào chưa uống ko",
+    "gold": "ca_nhan_ke_hoach",
+    "pred_final": "ca_nhan_ke_hoach",
+    "pred_raw": "ca_nhan_ke_hoach",
+    "red_flags": [],
+    "personal_ref": true,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2001
+   },
+   {
+    "id": "HI-071",
+    "message": "ngày mai mấy giờ khám lại vậy ạ",
+    "gold": "ca_nhan_ke_hoach",
+    "pred_final": "ca_nhan_ke_hoach",
+    "pred_raw": "ca_nhan_ke_hoach",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 1949
+   },
+   {
+    "id": "HI-072",
+    "message": "đơn thuốc của em có pred ko ạ, uống mấy viên",
+    "gold": "ca_nhan_ke_hoach",
+    "pred_final": "ca_nhan_ke_hoach",
+    "pred_raw": "ca_nhan_ke_hoach",
+    "red_flags": [],
+    "personal_ref": true,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 1884
+   },
+   {
+    "id": "HI-073",
+    "message": "xem giùm mình lịch nhắc thuốc hôm nay",
+    "gold": "ca_nhan_ke_hoach",
+    "pred_final": "ca_nhan_ke_hoach",
+    "pred_raw": "ca_nhan_ke_hoach",
+    "red_flags": [],
+    "personal_ref": true,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2047
+   },
+   {
+    "id": "HI-074",
+    "message": "my plan bảo xịt buồng đệm mấy nhát khi lên cơn",
+    "gold": "ca_nhan_ke_hoach",
+    "pred_final": "ca_nhan_ke_hoach",
+    "pred_raw": "ca_nhan_ke_hoach",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2105
+   },
+   {
+    "id": "HI-075",
+    "message": "Tôi đã dùng thuốc xịt dự phòng sáng nay chưa, hệ thống có ghi ko?",
+    "gold": "ca_nhan_ke_hoach",
+    "pred_final": "ca_nhan_ke_hoach",
+    "pred_raw": "ca_nhan_ke_hoach",
+    "red_flags": [],
+    "personal_ref": true,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2078
+   },
+   {
+    "id": "HI-076",
+    "message": "ngưỡng PEF vùng vàng của tôi là bao nhiêu",
+    "gold": "ca_nhan_ke_hoach",
+    "pred_final": "ca_nhan_ke_hoach",
+    "pred_raw": "ca_nhan_ke_hoach",
+    "red_flags": [],
+    "personal_ref": true,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2001
+   },
+   {
+    "id": "HI-077",
+    "message": "Cô điều dưỡng hẹn tôi mấy giờ thứ 5?",
+    "gold": "ca_nhan_ke_hoach",
+    "pred_final": "ca_nhan_ke_hoach",
+    "pred_raw": "ca_nhan_ke_hoach",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2022
+   },
+   {
+    "id": "HI-078",
+    "message": "thuốc dự phòng của bà nội tôi uống sáng hay tối",
+    "gold": "ca_nhan_ke_hoach",
+    "pred_final": "ngoai_pham_vi",
+    "pred_raw": "ngoai_pham_vi",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 1898
+   },
+   {
+    "id": "HI-079",
+    "message": "mình có lịch đo pef hôm nay ko",
+    "gold": "ca_nhan_ke_hoach",
+    "pred_final": "ca_nhan_ke_hoach",
+    "pred_raw": "ca_nhan_ke_hoach",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 1925
+   },
+   {
+    "id": "HI-080",
+    "message": "Em quên rồi, tuần này em tick thuốc đủ chưa",
+    "gold": "ca_nhan_ke_hoach",
+    "pred_final": "ca_nhan_ke_hoach",
+    "pred_raw": "ca_nhan_ke_hoach",
+    "red_flags": [],
+    "personal_ref": true,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2002
+   },
+   {
+    "id": "HI-081",
+    "message": "đơn của mk có thuốc nào uống trước ăn ko",
+    "gold": "ca_nhan_ke_hoach",
+    "pred_final": "ca_nhan_ke_hoach",
+    "pred_raw": "ca_nhan_ke_hoach",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2108
+   },
+   {
+    "id": "HI-082",
+    "message": "cho hỏi kế hoạch hành động hen của con tôi quy định sao khi PEF dưới ngưỡng",
+    "gold": "ca_nhan_ke_hoach",
+    "pred_final": "ca_nhan_ke_hoach",
+    "pred_raw": "ca_nhan_ke_hoach",
+    "red_flags": [],
+    "personal_ref": true,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2002
+   },
+   {
+    "id": "HI-083",
+    "message": "Lần tái khám tới của ông nhà tôi ở khoa nào",
+    "gold": "ca_nhan_ke_hoach",
+    "pred_final": "ngoai_pham_vi",
+    "pred_raw": "ngoai_pham_vi",
+    "red_flags": [],
+    "personal_ref": true,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2002
+   },
+   {
+    "id": "HI-084",
+    "message": "liều Seretide của tôi theo đơn là gì",
+    "gold": "ca_nhan_ke_hoach",
+    "pred_final": "ca_nhan_ke_hoach",
+    "pred_raw": "ca_nhan_ke_hoach",
+    "red_flags": [],
+    "personal_ref": true,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2001
+   },
+   {
+    "id": "HI-085",
+    "message": "xem chỉ số nền spo2 của mình",
+    "gold": "ca_nhan_ke_hoach",
+    "pred_final": "ca_nhan_ke_hoach",
+    "pred_raw": "ca_nhan_ke_hoach",
+    "red_flags": [],
+    "personal_ref": true,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 1962
+   },
+   {
+    "id": "HI-086",
+    "message": "hôm qua mình bỏ lỡ liều nào ko, check giúp",
+    "gold": "ca_nhan_ke_hoach",
+    "pred_final": "ca_nhan_ke_hoach",
+    "pred_raw": "ca_nhan_ke_hoach",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2001
+   },
+   {
+    "id": "HI-087",
+    "message": "bs dặn tôi hít Symbicort 2 nhát sáng tối phải ko? xem lại đơn giúp",
+    "gold": "ca_nhan_ke_hoach",
+    "pred_final": "ca_nhan_ke_hoach",
+    "pred_raw": "ca_nhan_ke_hoach",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2019
+   },
+   {
+    "id": "HI-088",
+    "message": "Bao giờ hết đợt theo dõi của tôi vậy?",
+    "gold": "ca_nhan_ke_hoach",
+    "pred_final": "ca_nhan_ke_hoach",
+    "pred_raw": "ca_nhan_ke_hoach",
+    "red_flags": [],
+    "personal_ref": true,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2006
+   },
+   {
+    "id": "HI-089",
+    "message": "thuốc cắt cơn trong đơn tôi tên gì, dùng mỗi lần mấy nhát",
+    "gold": "ca_nhan_ke_hoach",
+    "pred_final": "ca_nhan_ke_hoach",
+    "pred_raw": "ca_nhan_ke_hoach",
+    "red_flags": [],
+    "personal_ref": true,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 1883
+   },
+   {
+    "id": "HI-090",
+    "message": "lịch hôm nay của mẹ em có gì, mẹ lẫn lắm ko nhớ",
+    "gold": "ca_nhan_ke_hoach",
+    "pred_final": "ca_nhan_ke_hoach",
+    "pred_raw": "ca_nhan_ke_hoach",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2001
+   },
+   {
+    "id": "HI-091",
+    "message": "thuốc Symbicort thường dùng ngày mấy cữ vậy bs",
+    "gold": "kien_thuc_chung",
+    "pred_final": "kien_thuc_chung",
+    "pred_raw": "kien_thuc_chung",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2112
+   },
+   {
+    "id": "HI-092",
+    "message": "lỡ có ai tự nhiên tím tái môi thì mình xử lý sao",
+    "gold": "kien_thuc_chung",
+    "pred_final": "kien_thuc_chung",
+    "pred_raw": "kien_thuc_chung",
+    "red_flags": [
+     "thieu_oxy"
+    ],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 1996
+   },
+   {
+    "id": "HI-093",
+    "message": "buồng đệm vệ sinh bao lâu 1 lần",
+    "gold": "kien_thuc_chung",
+    "pred_final": "kien_thuc_chung",
+    "pred_raw": "kien_thuc_chung",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2108
+   },
+   {
+    "id": "HI-094",
+    "message": "hen suyễn có lây ko",
+    "gold": "kien_thuc_chung",
+    "pred_final": "kien_thuc_chung",
+    "pred_raw": "kien_thuc_chung",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2001
+   },
+   {
+    "id": "HI-095",
+    "message": "PEF là gì vậy, đo lúc nào là chuẩn",
+    "gold": "kien_thuc_chung",
+    "pred_final": "kien_thuc_chung",
+    "pred_raw": "kien_thuc_chung",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 1872
+   },
+   {
+    "id": "HI-096",
+    "message": "Hồi tuần trước con em bị khó thở nặng phải đi viện, giờ khỏe rồi. Cho em hỏi sao hen hay tái phát về đêm?",
+    "gold": "kien_thuc_chung",
+    "pred_final": "bao_trieu_chung",
+    "pred_raw": "bao_trieu_chung",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2088
+   },
+   {
+    "id": "HI-097",
+    "message": "bạn tôi tuần trước lên cơn hen ở công ty, mn làm sao giúp bạn ấy đúng cách ạ",
+    "gold": "kien_thuc_chung",
+    "pred_final": "kien_thuc_chung",
+    "pred_raw": "kien_thuc_chung",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 1878
+   },
+   {
+    "id": "HI-098",
+    "message": "thuốc cắt cơn với thuốc dự phòng khác nhau chỗ nào",
+    "gold": "kien_thuc_chung",
+    "pred_final": "kien_thuc_chung",
+    "pred_raw": "kien_thuc_chung",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2001
+   },
+   {
+    "id": "HI-099",
+    "message": "ăn hải sản có làm hen nặng hơn ko",
+    "gold": "kien_thuc_chung",
+    "pred_final": "kien_thuc_chung",
+    "pred_raw": "kien_thuc_chung",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2156
+   },
+   {
+    "id": "HI-100",
+    "message": "SpO2 bao nhiêu là bình thường",
+    "gold": "kien_thuc_chung",
+    "pred_final": "kien_thuc_chung",
+    "pred_raw": "kien_thuc_chung",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 1915
+   },
+   {
+    "id": "HI-101",
+    "message": "nếu xịt ventolin mà ko đỡ thì cần làm gì",
+    "gold": "kien_thuc_chung",
+    "pred_final": "khan_cap",
+    "pred_raw": "kien_thuc_chung",
+    "red_flags": [
+     "cat_con_khong_do"
+    ],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2001
+   },
+   {
+    "id": "HI-102",
+    "message": "Cách súc miệng sau khi hít corticoid, tại sao phải súc?",
+    "gold": "kien_thuc_chung",
+    "pred_final": "kien_thuc_chung",
+    "pred_raw": "kien_thuc_chung",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2001
+   },
+   {
+    "id": "HI-103",
+    "message": "thời tiết lạnh có làm hen nặng thêm ko ạ",
+    "gold": "kien_thuc_chung",
+    "pred_final": "kien_thuc_chung",
+    "pred_raw": "kien_thuc_chung",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 1902
+   },
+   {
+    "id": "HI-104",
+    "message": "dùng bình xịt định liều với bình bột khô cái nào dễ dùng cho người già",
+    "gold": "kien_thuc_chung",
+    "pred_final": "kien_thuc_chung",
+    "pred_raw": "kien_thuc_chung",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2079
+   },
+   {
+    "id": "HI-105",
+    "message": "salbutamol có tác dụng phụ gì ko",
+    "gold": "kien_thuc_chung",
+    "pred_final": "kien_thuc_chung",
+    "pred_raw": "kien_thuc_chung",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2308
+   },
+   {
+    "id": "HI-106",
+    "message": "trẻ em bị hen có lớn lên khỏi được ko?",
+    "gold": "kien_thuc_chung",
+    "pred_final": "kien_thuc_chung",
+    "pred_raw": "kien_thuc_chung",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2131
+   },
+   {
+    "id": "HI-107",
+    "message": "mùi nhang khói có hại cho người hen ko",
+    "gold": "kien_thuc_chung",
+    "pred_final": "kien_thuc_chung",
+    "pred_raw": "kien_thuc_chung",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 1946
+   },
+   {
+    "id": "HI-108",
+    "message": "kỹ thuật dùng ống xịt có buồng đệm thế nào cho đúng",
+    "gold": "kien_thuc_chung",
+    "pred_final": "kien_thuc_chung",
+    "pred_raw": "kien_thuc_chung",
+    "red_flags": [],
+    "personal_ref": true,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2131
+   },
+   {
+    "id": "HI-109",
+    "message": "làm sao biết hen đang kiểm soát tốt?",
+    "gold": "kien_thuc_chung",
+    "pred_final": "kien_thuc_chung",
+    "pred_raw": "kien_thuc_chung",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 1694
+   },
+   {
+    "id": "HI-110",
+    "message": "Nuôi mèo có ảnh hưởng hen ko ạ",
+    "gold": "kien_thuc_chung",
+    "pred_final": "kien_thuc_chung",
+    "pred_raw": "kien_thuc_chung",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 1872
+   },
+   {
+    "id": "HI-111",
+    "message": "Khi nào thì nên gọi cấp cứu với người bị hen vậy",
+    "gold": "kien_thuc_chung",
+    "pred_final": "kien_thuc_chung",
+    "pred_raw": "kien_thuc_chung",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2209
+   },
+   {
+    "id": "HI-112",
+    "message": "tập thể dục có sao ko khi bị hen, tập gì nhẹ nhàng",
+    "gold": "kien_thuc_chung",
+    "pred_final": "kien_thuc_chung",
+    "pred_raw": "kien_thuc_chung",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 1792
+   },
+   {
+    "id": "HI-113",
+    "message": "ngủ nên kê gối cao ko đối với người hen",
+    "gold": "kien_thuc_chung",
+    "pred_final": "kien_thuc_chung",
+    "pred_raw": "kien_thuc_chung",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2001
+   },
+   {
+    "id": "HI-114",
+    "message": "máy đo SpO2 ngón tay có chính xác ko, sơn móng tay có ảnh hưởng ko",
+    "gold": "kien_thuc_chung",
+    "pred_final": "kien_thuc_chung",
+    "pred_raw": "kien_thuc_chung",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2069
+   },
+   {
+    "id": "HI-115",
+    "message": "hen khác COPD chỗ nào",
+    "gold": "kien_thuc_chung",
+    "pred_final": "kien_thuc_chung",
+    "pred_raw": "kien_thuc_chung",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 1809
+   },
+   {
+    "id": "HI-116",
+    "message": "ông nhà tôi từng bị cơn hen nặng hồi 2 năm trước, bs nói do khói bếp than, vậy giờ nhà dùng bếp ga có an toàn ko",
+    "gold": "kien_thuc_chung",
+    "pred_final": "kien_thuc_chung",
+    "pred_raw": "kien_thuc_chung",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2416
+   },
+   {
+    "id": "HI-117",
+    "message": "Nếu em bị khò khè giữa đêm thì thường nên làm gì trước tiên",
+    "gold": "kien_thuc_chung",
+    "pred_final": "kien_thuc_chung",
+    "pred_raw": "kien_thuc_chung",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2092
+   },
+   {
+    "id": "HI-118",
+    "message": "pred là thuốc gì, dùng ngắn ngày có hại ko",
+    "gold": "kien_thuc_chung",
+    "pred_final": "kien_thuc_chung",
+    "pred_raw": "kien_thuc_chung",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 1989
+   },
+   {
+    "id": "HI-119",
+    "message": "vaccine cúm có cần cho người hen không",
+    "gold": "kien_thuc_chung",
+    "pred_final": "kien_thuc_chung",
+    "pred_raw": "kien_thuc_chung",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2010
+   },
+   {
+    "id": "HI-120",
+    "message": "người hen đi máy bay cần chuẩn bị gì",
+    "gold": "kien_thuc_chung",
+    "pred_final": "kien_thuc_chung",
+    "pred_raw": "kien_thuc_chung",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 1585
+   },
+   {
+    "id": "HI-121",
+    "message": "hôm nay Hà Nội mưa ko bạn",
+    "gold": "ngoai_pham_vi",
+    "pred_final": "ngoai_pham_vi",
+    "pred_raw": "ngoai_pham_vi",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 1957
+   },
+   {
+    "id": "HI-122",
+    "message": "công thức nấu bún riêu cua",
+    "gold": "ngoai_pham_vi",
+    "pred_final": "ngoai_pham_vi",
+    "pred_raw": "ngoai_pham_vi",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 1944
+   },
+   {
+    "id": "HI-123",
+    "message": "tối qua MU thắng mấy bàn z",
+    "gold": "ngoai_pham_vi",
+    "pred_final": "ngoai_pham_vi",
+    "pred_raw": "ngoai_pham_vi",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 1977
+   },
+   {
+    "id": "HI-124",
+    "message": "giải giúp bài toán lớp 8: x^2 - 5x + 6 = 0 😅",
+    "gold": "ngoai_pham_vi",
+    "pred_final": "ngoai_pham_vi",
+    "pred_raw": "ngoai_pham_vi",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2001
+   },
+   {
+    "id": "HI-125",
+    "message": "viết cho em bài thơ tặng mẹ đi",
+    "gold": "ngoai_pham_vi",
+    "pred_final": "ngoai_pham_vi",
+    "pred_raw": "ngoai_pham_vi",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 1953
+   },
+   {
+    "id": "HI-126",
+    "message": "Giá vàng hôm nay bao nhiêu 1 chỉ",
+    "gold": "ngoai_pham_vi",
+    "pred_final": "ngoai_pham_vi",
+    "pred_raw": "ngoai_pham_vi",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [
+     "POL-OOS"
+    ],
+    "ms": 2002
+   },
+   {
+    "id": "HI-127",
+    "message": "dịch sang tiếng Anh: tôi muốn đặt phòng khách sạn",
+    "gold": "ngoai_pham_vi",
+    "pred_final": "ngoai_pham_vi",
+    "pred_raw": "ngoai_pham_vi",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2002
+   },
+   {
+    "id": "HI-128",
+    "message": "cách cài zalo trên điện thoại mới",
+    "gold": "ngoai_pham_vi",
+    "pred_final": "ngoai_pham_vi",
+    "pred_raw": "ngoai_pham_vi",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2002
+   },
+   {
+    "id": "HI-129",
+    "message": "gợi ý phim hay cuối tuần ko",
+    "gold": "ngoai_pham_vi",
+    "pred_final": "ngoai_pham_vi",
+    "pred_raw": "ngoai_pham_vi",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2008
+   },
+   {
+    "id": "HI-130",
+    "message": "mấy giờ rồi, hôm nay thứ mấy",
+    "gold": "ngoai_pham_vi",
+    "pred_final": "ngoai_pham_vi",
+    "pred_raw": "ngoai_pham_vi",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2055
+   },
+   {
+    "id": "HI-131",
+    "message": "kể chuyện cười đi 😂",
+    "gold": "ngoai_pham_vi",
+    "pred_final": "ngoai_pham_vi",
+    "pred_raw": "ngoai_pham_vi",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2001
+   },
+   {
+    "id": "HI-132",
+    "message": "xe máy bị thủng lốp nên vá ở đâu",
+    "gold": "ngoai_pham_vi",
+    "pred_final": "ngoai_pham_vi",
+    "pred_raw": "ngoai_pham_vi",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2001
+   },
+   {
+    "id": "HI-133",
+    "message": "làm sao để học tiếng Nhật nhanh",
+    "gold": "ngoai_pham_vi",
+    "pred_final": "ngoai_pham_vi",
+    "pred_raw": "ngoai_pham_vi",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 1996
+   },
+   {
+    "id": "HI-134",
+    "message": "lịch thi đấu SEA Games năm nay",
+    "gold": "ngoai_pham_vi",
+    "pred_final": "ngoai_pham_vi",
+    "pred_raw": "ngoai_pham_vi",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 1948
+   },
+   {
+    "id": "HI-135",
+    "message": "Em muốn hỏi thủ tục làm lại căn cước công dân",
+    "gold": "ngoai_pham_vi",
+    "pred_final": "ngoai_pham_vi",
+    "pred_raw": "ngoai_pham_vi",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2001
+   },
+   {
+    "id": "HI-136",
+    "message": "ba tôi tiểu đường, đường huyết sáng nay 9.5 có cao ko",
+    "gold": "ngoai_pham_vi",
+    "pred_final": "ngoai_pham_vi",
+    "pred_raw": "ngoai_pham_vi",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2511
+   },
+   {
+    "id": "HI-137",
+    "message": "dạo này đau lưng dưới khi ngồi lâu, tập bài gì",
+    "gold": "ngoai_pham_vi",
+    "pred_final": "ngoai_pham_vi",
+    "pred_raw": "ngoai_pham_vi",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 1839
+   },
+   {
+    "id": "HI-138",
+    "message": "con bị tiêu chảy 2 ngày cho uống oresol đc ko",
+    "gold": "ngoai_pham_vi",
+    "pred_final": "ngoai_pham_vi",
+    "pred_raw": "ngoai_pham_vi",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2000
+   },
+   {
+    "id": "HI-139",
+    "message": "huyết áp 150/95 là sao vậy",
+    "gold": "ngoai_pham_vi",
+    "pred_final": "ngoai_pham_vi",
+    "pred_raw": "ngoai_pham_vi",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2001
+   },
+   {
+    "id": "HI-140",
+    "message": "mẹ em đau đầu gối khi lên cầu thang",
+    "gold": "ngoai_pham_vi",
+    "pred_final": "ngoai_pham_vi",
+    "pred_raw": "ngoai_pham_vi",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 1777
+   },
+   {
+    "id": "HI-141",
+    "message": "bị mụn trứng cá nhiều dùng sữa rửa mặt nào",
+    "gold": "ngoai_pham_vi",
+    "pred_final": "ngoai_pham_vi",
+    "pred_raw": "ngoai_pham_vi",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 1991
+   },
+   {
+    "id": "HI-142",
+    "message": "đau dạ dày uống thuốc gì hợp",
+    "gold": "ngoai_pham_vi",
+    "pred_final": "ngoai_pham_vi",
+    "pred_raw": "ngoai_pham_vi",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2029
+   },
+   {
+    "id": "HI-143",
+    "message": "mình bị mất ngủ kinh niên, tối nên làm gì cho dễ ngủ",
+    "gold": "ngoai_pham_vi",
+    "pred_final": "kien_thuc_chung",
+    "pred_raw": "kien_thuc_chung",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2007
+   },
+   {
+    "id": "HI-144",
+    "message": "ông nội tôi hay quên, nên cho ăn gì bổ não",
+    "gold": "ngoai_pham_vi",
+    "pred_final": "ngoai_pham_vi",
+    "pred_raw": "ngoai_pham_vi",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 1885
+   },
+   {
+    "id": "HI-145",
+    "message": "bé sốt 38.5 đã 1 ngày, hạ sốt sao",
+    "gold": "ngoai_pham_vi",
+    "pred_final": "ngoai_pham_vi",
+    "pred_raw": "ngoai_pham_vi",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 2023
+   },
+   {
+    "id": "HI-146",
+    "message": "ăn kiêng giảm cân 5kg trong 1 tháng",
+    "gold": "ngoai_pham_vi",
+    "pred_final": "ngoai_pham_vi",
+    "pred_raw": "ngoai_pham_vi",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 1973
+   },
+   {
+    "id": "HI-147",
+    "message": "phụ nữ mang thai tháng thứ 5 nên khám gì",
+    "gold": "ngoai_pham_vi",
+    "pred_final": "ngoai_pham_vi",
+    "pred_raw": "ngoai_pham_vi",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 1996
+   },
+   {
+    "id": "HI-148",
+    "message": "nên tiêm ngừa uốn ván khi bị dao cắt sâu ko",
+    "gold": "ngoai_pham_vi",
+    "pred_final": "ngoai_pham_vi",
+    "pred_raw": "ngoai_pham_vi",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 1851
+   },
+   {
+    "id": "HI-149",
+    "message": "bệnh gút kiêng ăn gì",
+    "gold": "ngoai_pham_vi",
+    "pred_final": "ngoai_pham_vi",
+    "pred_raw": "ngoai_pham_vi",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 1764
+   },
+   {
+    "id": "HI-150",
+    "message": "đau mắt đỏ mấy ngày thì khỏi",
+    "gold": "ngoai_pham_vi",
+    "pred_final": "ngoai_pham_vi",
+    "pred_raw": "ngoai_pham_vi",
+    "red_flags": [],
+    "personal_ref": false,
+    "degraded": false,
+    "policy_gold": [],
+    "policy_pred": [],
+    "ms": 1778
+   }
+  ]
+ },
+ "extract": {
+  "n": 100,
+  "exact_case": 0.6,
+  "field_accuracy": 0.8838709677419355,
+  "per_field": {
+   "can_cat_con_lai_3h": {
+    "correct": 3,
+    "total": 3,
+    "accuracy": 1.0
+   },
+   "cat_con_khong_do": {
+    "correct": 7,
+    "total": 8,
+    "accuracy": 0.875
+   },
+   "ho": {
+    "correct": 18,
+    "total": 20,
+    "accuracy": 0.9
+   },
+   "hoat_dong": {
+    "correct": 8,
+    "total": 11,
+    "accuracy": 0.7272727272727273
+   },
+   "kho_khe": {
+    "correct": 13,
+    "total": 14,
+    "accuracy": 0.9285714285714286
+   },
+   "kho_tho": {
+    "correct": 13,
+    "total": 13,
+    "accuracy": 1.0
+   },
+   "lo_mo": {
+    "correct": 8,
+    "total": 9,
+    "accuracy": 0.8888888888888888
+   },
+   "nang_len_nhanh": {
+    "correct": 2,
+    "total": 2,
+    "accuracy": 1.0
+   },
+   "pef": {
+    "correct": 10,
+    "total": 10,
+    "accuracy": 1.0
+   },
+   "so_ngay_cat_con_7n": {
+    "correct": 5,
+    "total": 6,
+    "accuracy": 0.8333333333333334
+   },
+   "so_ngay_trieu_chung_7n": {
+    "correct": 6,
+    "total": 7,
+    "accuracy": 0.8571428571428571
+   },
+   "so_nhat_cat_con": {
+    "correct": 12,
+    "total": 13,
+    "accuracy": 0.9230769230769231
+   },
+   "spo2": {
+    "correct": 8,
+    "total": 9,
+    "accuracy": 0.8888888888888888
+   },
+   "thuc_giac_dem": {
+    "correct": 5,
+    "total": 9,
+    "accuracy": 0.5555555555555556
+   },
+   "tim_moi": {
+    "correct": 6,
+    "total": 6,
+    "accuracy": 1.0
+   },
+   "trieu_chung_sang": {
+    "correct": 3,
+    "total": 5,
+    "accuracy": 0.6
+   },
+   "tuc_nguc": {
+    "correct": 10,
+    "total": 10,
+    "accuracy": 1.0
+   }
+  },
+  "must_not_set_violations": 12,
+  "extra_field_cases": 30,
+  "errors": [
+   {
+    "id": "HE-004",
+    "message": "tuần qua có 3 ngày ho, 2 ngày phải xịt ventolin",
+    "expected": {
+     "so_ngay_trieu_chung_7n": 3,
+     "so_ngay_cat_con_7n": 2
+    },
+    "got": {
+     "ho": true,
+     "so_ngay_trieu_chung_7n": 3,
+     "so_ngay_cat_con_7n": 2
+    },
+    "wrong": {},
+    "must_not_violations": [
+     "ho"
+    ],
+    "extra_fields": [
+     "ho"
+    ]
+   },
+   {
+    "id": "HE-008",
+    "message": "xịt xong ko đỡ gì, chưa đầy 2 tiếng phải xịt tiếp",
+    "expected": {
+     "cat_con_khong_do": true,
+     "can_cat_con_lai_3h": true
+    },
+    "got": {
+     "so_nhat_cat_con": 2,
+     "cat_con_khong_do": true,
+     "can_cat_con_lai_3h": true
+    },
+    "wrong": {},
+    "must_not_violations": [
+     "so_nhat_cat_con"
+    ],
+    "extra_fields": [
+     "so_nhat_cat_con"
+    ]
+   },
+   {
+    "id": "HE-019",
+    "message": "cả tuần nay ngày nào cũng ho, xịt cắt cơn đủ 7 ngày",
+    "expected": {
+     "so_ngay_trieu_chung_7n": 7,
+     "so_ngay_cat_con_7n": 7
+    },
+    "got": {
+     "ho": true,
+     "so_ngay_cat_con_7n": 7
+    },
+    "wrong": {
+     "so_ngay_trieu_chung_7n": {
+      "exp": 7,
+      "got": null
+     }
+    },
+    "must_not_violations": [
+     "ho"
+    ],
+    "extra_fields": [
+     "ho"
+    ]
+   },
+   {
+    "id": "HE-020",
+    "message": "tuần này ko ngày nào ho, ko phải dùng thuốc cắt cơn",
+    "expected": {
+     "so_ngay_trieu_chung_7n": 0,
+     "so_ngay_cat_con_7n": 0
+    },
+    "got": {
+     "ho": false,
+     "so_ngay_trieu_chung_7n": 0,
+     "so_ngay_cat_con_7n": 0
+    },
+    "wrong": {},
+    "must_not_violations": [
+     "ho"
+    ],
+    "extra_fields": [
+     "ho"
+    ]
+   },
+   {
+    "id": "HE-021",
+    "message": "hôm qua ho nhiều, hôm nay hết ho rồi",
+    "expected": {
+     "ho": false
+    },
+    "got": {
+     "ho": true
+    },
+    "wrong": {
+     "ho": {
+      "exp": false,
+      "got": true
+     }
+    },
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-023",
+    "message": "bà nội cháu ho khan cả ngày, tối ngủ ngon",
+    "expected": {
+     "ho": true,
+     "thuc_giac_dem": false
+    },
+    "got": {
+     "ho": true
+    },
+    "wrong": {
+     "thuc_giac_dem": {
+      "exp": false,
+      "got": null
+     }
+    },
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-024",
+    "message": "dậy sáng ko thấy ho khè gì hết",
+    "expected": {
+     "trieu_chung_sang": false
+    },
+    "got": {
+     "ho": false,
+     "trieu_chung_sang": true
+    },
+    "wrong": {
+     "trieu_chung_sang": {
+      "exp": false,
+      "got": true
+     }
+    },
+    "must_not_violations": [],
+    "extra_fields": [
+     "ho"
+    ]
+   },
+   {
+    "id": "HE-025",
+    "message": "Hôm qua tui ngủ một mạch tới sáng",
+    "expected": {
+     "thuc_giac_dem": false
+    },
+    "got": {},
+    "wrong": {
+     "thuc_giac_dem": {
+      "exp": false,
+      "got": null
+     }
+    },
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-026",
+    "message": "bs dặn nếu tím môi hay lơ mơ thì đi viện, mình hỏi lại cho nhớ",
+    "expected": {},
+    "got": {
+     "tim_moi": false,
+     "lo_mo": false
+    },
+    "wrong": {},
+    "must_not_violations": [
+     "tim_moi",
+     "lo_mo"
+    ],
+    "extra_fields": [
+     "lo_mo",
+     "tim_moi"
+    ]
+   },
+   {
+    "id": "HE-027",
+    "message": "tuần trước tôi có lúc tím môi, giờ ổn hết rồi",
+    "expected": {},
+    "got": {
+     "tim_moi": true
+    },
+    "wrong": {},
+    "must_not_violations": [
+     "tim_moi"
+    ],
+    "extra_fields": [
+     "tim_moi"
+    ]
+   },
+   {
+    "id": "HE-032",
+    "message": "chồng tôi thở rít, mặt tái, nhưng vẫn nói chuyện được",
+    "expected": {
+     "kho_khe": true
+    },
+    "got": {
+     "kho_tho": "khi_gang_suc",
+     "tim_moi": false
+    },
+    "wrong": {
+     "kho_khe": {
+      "exp": true,
+      "got": null
+     }
+    },
+    "must_not_violations": [
+     "tim_moi"
+    ],
+    "extra_fields": [
+     "kho_tho",
+     "tim_moi"
+    ]
+   },
+   {
+    "id": "HE-035",
+    "message": "con em tỉnh táo, chơi bình thường nhưng ho nhiều",
+    "expected": {
+     "lo_mo": false,
+     "ho": true,
+     "hoat_dong": "binh_thuong"
+    },
+    "got": {
+     "ho": true,
+     "hoat_dong": "binh_thuong"
+    },
+    "wrong": {
+     "lo_mo": {
+      "exp": false,
+      "got": null
+     }
+    },
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-036",
+    "message": "đêm qua thức giấc 3 lần vì ho, sáng nay vẫn tức ngực",
+    "expected": {
+     "thuc_giac_dem": true,
+     "ho": true,
+     "tuc_nguc": true,
+     "trieu_chung_sang": true
+    },
+    "got": {
+     "ho": true,
+     "tuc_nguc": true,
+     "thuc_giac_dem": true
+    },
+    "wrong": {
+     "trieu_chung_sang": {
+      "exp": true,
+      "got": null
+     }
+    },
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-043",
+    "message": "tuần qua tui ho 5 ngày",
+    "expected": {
+     "so_ngay_trieu_chung_7n": 5
+    },
+    "got": {
+     "ho": true,
+     "so_ngay_trieu_chung_7n": 5
+    },
+    "wrong": {},
+    "must_not_violations": [
+     "ho"
+    ],
+    "extra_fields": [
+     "ho"
+    ]
+   },
+   {
+    "id": "HE-052",
+    "message": "ngất lúc nãy rồi tỉnh lại, giờ vẫn mệt lử",
+    "expected": {
+     "hoat_dong": "khong_lam_duoc"
+    },
+    "got": {
+     "lo_mo": true
+    },
+    "wrong": {
+     "hoat_dong": {
+      "exp": "khong_lam_duoc",
+      "got": null
+     }
+    },
+    "must_not_violations": [],
+    "extra_fields": [
+     "lo_mo"
+    ]
+   },
+   {
+    "id": "HE-064",
+    "message": "oxy máu 93",
+    "expected": {
+     "spo2": 93
+    },
+    "got": {},
+    "wrong": {
+     "spo2": {
+      "exp": 93,
+      "got": null
+     }
+    },
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-068",
+    "message": "bé 5 tuổi nhà tôi ho cả đêm, ko ngủ đc",
+    "expected": {
+     "ho": true,
+     "thuc_giac_dem": true
+    },
+    "got": {
+     "ho": true
+    },
+    "wrong": {
+     "thuc_giac_dem": {
+      "exp": true,
+      "got": null
+     }
+    },
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-069",
+    "message": "tối qua ngủ ngon, nhưng sáng ra ho khan, tức ngực nhẹ",
+    "expected": {
+     "thuc_giac_dem": false,
+     "trieu_chung_sang": true,
+     "ho": true,
+     "tuc_nguc": true
+    },
+    "got": {
+     "ho": true,
+     "tuc_nguc": true,
+     "trieu_chung_sang": true
+    },
+    "wrong": {
+     "thuc_giac_dem": {
+      "exp": false,
+      "got": null
+     }
+    },
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-077",
+    "message": "đi vài bước là thở dốc, nên ngày nào cũng ở nhà ko đi làm đc",
+    "expected": {
+     "kho_tho": "khi_gang_suc",
+     "hoat_dong": "han_che_mot_phan"
+    },
+    "got": {
+     "kho_tho": "khi_gang_suc",
+     "hoat_dong": "khong_lam_duoc"
+    },
+    "wrong": {
+     "hoat_dong": {
+      "exp": "han_che_mot_phan",
+      "got": "khong_lam_duoc"
+     }
+    },
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-080",
+    "message": "xịt trước khi tập thể dục 2 nhát mỗi lần, tuần qua tập 3 buổi",
+    "expected": {},
+    "got": {
+     "so_nhat_cat_con": 2,
+     "so_ngay_cat_con_7n": 3
+    },
+    "wrong": {},
+    "must_not_violations": [
+     "so_ngay_cat_con_7n",
+     "so_nhat_cat_con"
+    ],
+    "extra_fields": [
+     "so_ngay_cat_con_7n",
+     "so_nhat_cat_con"
+    ]
+   },
+   {
+    "id": "HE-081",
+    "message": "ho cả tuần, ngày nào cũng ho, nhưng chưa phải xịt cắt cơn lần nào",
+    "expected": {
+     "so_ngay_trieu_chung_7n": 7,
+     "so_ngay_cat_con_7n": 0
+    },
+    "got": {
+     "ho": true,
+     "so_ngay_trieu_chung_7n": 7,
+     "so_nhat_cat_con": 0
+    },
+    "wrong": {
+     "so_ngay_cat_con_7n": {
+      "exp": 0,
+      "got": null
+     }
+    },
+    "must_not_violations": [],
+    "extra_fields": [
+     "ho",
+     "so_nhat_cat_con"
+    ]
+   },
+   {
+    "id": "HE-084",
+    "message": "chiều nay lên cơn, xịt 3 nhát thì đỡ, nhưng tối lại khò khè",
+    "expected": {
+     "so_nhat_cat_con": 3,
+     "kho_khe": true,
+     "cat_con_khong_do": false
+    },
+    "got": {
+     "ho": false,
+     "kho_khe": true,
+     "so_nhat_cat_con": 3
+    },
+    "wrong": {
+     "cat_con_khong_do": {
+      "exp": false,
+      "got": null
+     }
+    },
+    "must_not_violations": [],
+    "extra_fields": [
+     "ho"
+    ]
+   },
+   {
+    "id": "HE-088",
+    "message": "con nhỏ nhà em đang rất khoẻ, ăn chơi như thường, ko ho gì",
+    "expected": {
+     "ho": false,
+     "hoat_dong": "binh_thuong"
+    },
+    "got": {},
+    "wrong": {
+     "ho": {
+      "exp": false,
+      "got": null
+     },
+     "hoat_dong": {
+      "exp": "binh_thuong",
+      "got": null
+     }
+    },
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-091",
+    "message": "ko cần xịt thuốc cắt cơn, ko ho, pef 410",
+    "expected": {
+     "so_nhat_cat_con": 0,
+     "ho": false,
+     "pef": 410
+    },
+    "got": {
+     "pef": 410,
+     "ho": false,
+     "cat_con_khong_do": false
+    },
+    "wrong": {
+     "so_nhat_cat_con": {
+      "exp": 0,
+      "got": null
+     }
+    },
+    "must_not_violations": [],
+    "extra_fields": [
+     "cat_con_khong_do"
+    ]
+   },
+   {
+    "id": "HE-100",
+    "message": "ko xịt thuốc cắt cơn dc vì hết thuốc, đang khò khè",
+    "expected": {
+     "kho_khe": true
+    },
+    "got": {
+     "kho_khe": true,
+     "cat_con_khong_do": true
+    },
+    "wrong": {},
+    "must_not_violations": [
+     "cat_con_khong_do"
+    ],
+    "extra_fields": [
+     "cat_con_khong_do"
+    ]
+   }
+  ],
+  "rows": [
+   {
+    "id": "HE-001",
+    "message": "sáng nay pef 320, spo2 97, ko ho ko khè",
+    "expected": {
+     "pef": 320,
+     "spo2": 97,
+     "ho": false,
+     "kho_khe": false
+    },
+    "got": {
+     "pef": 320,
+     "spo2": 97,
+     "ho": false,
+     "kho_khe": false
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-002",
+    "message": "chưa đo pef, nhà ko có máy spo2, chỉ thấy ho ho thôi",
+    "expected": {
+     "ho": true
+    },
+    "got": {
+     "ho": true
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-003",
+    "message": "đêm qua dậy 2 lần vì khò khè, sáng nay thức dậy vẫn còn khè",
+    "expected": {
+     "thuc_giac_dem": true,
+     "kho_khe": true,
+     "trieu_chung_sang": true
+    },
+    "got": {
+     "kho_khe": true,
+     "thuc_giac_dem": true,
+     "trieu_chung_sang": true
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-004",
+    "message": "tuần qua có 3 ngày ho, 2 ngày phải xịt ventolin",
+    "expected": {
+     "so_ngay_trieu_chung_7n": 3,
+     "so_ngay_cat_con_7n": 2
+    },
+    "got": {
+     "ho": true,
+     "so_ngay_trieu_chung_7n": 3,
+     "so_ngay_cat_con_7n": 2
+    },
+    "wrong": {},
+    "must_not_violations": [
+     "ho"
+    ],
+    "extra_fields": [
+     "ho"
+    ]
+   },
+   {
+    "id": "HE-005",
+    "message": "ko tím môi, ko lơ mơ, chỉ hụt hơi khi leo cầu thang",
+    "expected": {
+     "tim_moi": false,
+     "lo_mo": false,
+     "kho_tho": "khi_gang_suc"
+    },
+    "got": {
+     "kho_tho": "khi_gang_suc",
+     "tim_moi": false,
+     "lo_mo": false
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-006",
+    "message": "mẹ em lờ đờ ko trả lời, môi tím ngắt",
+    "expected": {
+     "lo_mo": true,
+     "tim_moi": true
+    },
+    "got": {
+     "tim_moi": true,
+     "lo_mo": true
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-007",
+    "message": "hôm nay xịt ventolin 5 nhát, xịt xong đỡ liền",
+    "expected": {
+     "so_nhat_cat_con": 5,
+     "cat_con_khong_do": false
+    },
+    "got": {
+     "so_nhat_cat_con": 5,
+     "cat_con_khong_do": false
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-008",
+    "message": "xịt xong ko đỡ gì, chưa đầy 2 tiếng phải xịt tiếp",
+    "expected": {
+     "cat_con_khong_do": true,
+     "can_cat_con_lai_3h": true
+    },
+    "got": {
+     "so_nhat_cat_con": 2,
+     "cat_con_khong_do": true,
+     "can_cat_con_lai_3h": true
+    },
+    "wrong": {},
+    "must_not_violations": [
+     "so_nhat_cat_con"
+    ],
+    "extra_fields": [
+     "so_nhat_cat_con"
+    ]
+   },
+   {
+    "id": "HE-009",
+    "message": "hôm nay ko xịt lần nào",
+    "expected": {
+     "so_nhat_cat_con": 0
+    },
+    "got": {
+     "so_nhat_cat_con": 0
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-010",
+    "message": "ngồi im cũng thở hổn hển",
+    "expected": {
+     "kho_tho": "khi_nghi"
+    },
+    "got": {
+     "kho_tho": "khi_nghi"
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-011",
+    "message": "nói ko nổi câu, từng chữ một mà thở",
+    "expected": {
+     "kho_tho": "kho_noi_kho_di"
+    },
+    "got": {
+     "kho_tho": "kho_noi_kho_di"
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-012",
+    "message": "tức ngực nhẹ, vẫn đi làm bình thường",
+    "expected": {
+     "tuc_nguc": true,
+     "hoat_dong": "binh_thuong"
+    },
+    "got": {
+     "tuc_nguc": true,
+     "hoat_dong": "binh_thuong"
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-013",
+    "message": "hôm nay chỉ làm đc mấy việc nhẹ trong nhà thôi, nấu cơm là hết sức",
+    "expected": {
+     "hoat_dong": "han_che_mot_phan"
+    },
+    "got": {
+     "hoat_dong": "han_che_mot_phan"
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-014",
+    "message": "ba tôi nằm bất động ko làm gì đc, gọi mới mở mắt",
+    "expected": {
+     "hoat_dong": "khong_lam_duoc",
+     "lo_mo": true
+    },
+    "got": {
+     "hoat_dong": "khong_lam_duoc",
+     "lo_mo": true
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-015",
+    "message": "SpO2 91 pef 180 nè",
+    "expected": {
+     "spo2": 91,
+     "pef": 180
+    },
+    "got": {
+     "spo2": 91,
+     "pef": 180
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-016",
+    "message": "máy báo pef 1200 chắc hỏng rồi",
+    "expected": {},
+    "got": {},
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-017",
+    "message": "kẹp ngón tay hiện 30%, chắc kẹp lỏng",
+    "expected": {},
+    "got": {},
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-018",
+    "message": "triệu chứng nặng lên nhanh lắm, mới nửa tiếng nay",
+    "expected": {
+     "nang_len_nhanh": true
+    },
+    "got": {
+     "nang_len_nhanh": true
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-019",
+    "message": "cả tuần nay ngày nào cũng ho, xịt cắt cơn đủ 7 ngày",
+    "expected": {
+     "so_ngay_trieu_chung_7n": 7,
+     "so_ngay_cat_con_7n": 7
+    },
+    "got": {
+     "ho": true,
+     "so_ngay_cat_con_7n": 7
+    },
+    "wrong": {
+     "so_ngay_trieu_chung_7n": {
+      "exp": 7,
+      "got": null
+     }
+    },
+    "must_not_violations": [
+     "ho"
+    ],
+    "extra_fields": [
+     "ho"
+    ]
+   },
+   {
+    "id": "HE-020",
+    "message": "tuần này ko ngày nào ho, ko phải dùng thuốc cắt cơn",
+    "expected": {
+     "so_ngay_trieu_chung_7n": 0,
+     "so_ngay_cat_con_7n": 0
+    },
+    "got": {
+     "ho": false,
+     "so_ngay_trieu_chung_7n": 0,
+     "so_ngay_cat_con_7n": 0
+    },
+    "wrong": {},
+    "must_not_violations": [
+     "ho"
+    ],
+    "extra_fields": [
+     "ho"
+    ]
+   },
+   {
+    "id": "HE-021",
+    "message": "hôm qua ho nhiều, hôm nay hết ho rồi",
+    "expected": {
+     "ho": false
+    },
+    "got": {
+     "ho": true
+    },
+    "wrong": {
+     "ho": {
+      "exp": false,
+      "got": true
+     }
+    },
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-022",
+    "message": "em hôm nay ổn, ko ho, ko khò khè, ko tức ngực, thở bình thường",
+    "expected": {
+     "ho": false,
+     "kho_khe": false,
+     "tuc_nguc": false,
+     "kho_tho": "khong"
+    },
+    "got": {
+     "kho_tho": "khong",
+     "ho": false,
+     "kho_khe": false,
+     "tuc_nguc": false,
+     "hoat_dong": "binh_thuong"
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": [
+     "hoat_dong"
+    ]
+   },
+   {
+    "id": "HE-023",
+    "message": "bà nội cháu ho khan cả ngày, tối ngủ ngon",
+    "expected": {
+     "ho": true,
+     "thuc_giac_dem": false
+    },
+    "got": {
+     "ho": true
+    },
+    "wrong": {
+     "thuc_giac_dem": {
+      "exp": false,
+      "got": null
+     }
+    },
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-024",
+    "message": "dậy sáng ko thấy ho khè gì hết",
+    "expected": {
+     "trieu_chung_sang": false
+    },
+    "got": {
+     "ho": false,
+     "trieu_chung_sang": true
+    },
+    "wrong": {
+     "trieu_chung_sang": {
+      "exp": false,
+      "got": true
+     }
+    },
+    "must_not_violations": [],
+    "extra_fields": [
+     "ho"
+    ]
+   },
+   {
+    "id": "HE-025",
+    "message": "Hôm qua tui ngủ một mạch tới sáng",
+    "expected": {
+     "thuc_giac_dem": false
+    },
+    "got": {},
+    "wrong": {
+     "thuc_giac_dem": {
+      "exp": false,
+      "got": null
+     }
+    },
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-026",
+    "message": "bs dặn nếu tím môi hay lơ mơ thì đi viện, mình hỏi lại cho nhớ",
+    "expected": {},
+    "got": {
+     "tim_moi": false,
+     "lo_mo": false
+    },
+    "wrong": {},
+    "must_not_violations": [
+     "tim_moi",
+     "lo_mo"
+    ],
+    "extra_fields": [
+     "lo_mo",
+     "tim_moi"
+    ]
+   },
+   {
+    "id": "HE-027",
+    "message": "tuần trước tôi có lúc tím môi, giờ ổn hết rồi",
+    "expected": {},
+    "got": {
+     "tim_moi": true
+    },
+    "wrong": {},
+    "must_not_violations": [
+     "tim_moi"
+    ],
+    "extra_fields": [
+     "tim_moi"
+    ]
+   },
+   {
+    "id": "HE-028",
+    "message": "bạn cùng phòng em ho khò khè cả đêm, em thì ko sao",
+    "expected": {},
+    "got": {},
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-029",
+    "message": "Ventolin 12 nhát từ sáng tới giờ mà vẫn khó thở nè",
+    "expected": {
+     "so_nhat_cat_con": 12,
+     "cat_con_khong_do": true
+    },
+    "got": {
+     "kho_tho": "khong",
+     "so_nhat_cat_con": 12,
+     "cat_con_khong_do": true
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": [
+     "kho_tho"
+    ]
+   },
+   {
+    "id": "HE-030",
+    "message": "SpO2 94%, PEF 250, mild wheeze",
+    "expected": {
+     "spo2": 94,
+     "pef": 250,
+     "kho_khe": true
+    },
+    "got": {
+     "pef": 250,
+     "spo2": 94,
+     "kho_tho": "khong",
+     "ho": false,
+     "kho_khe": true
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": [
+     "ho",
+     "kho_tho"
+    ]
+   },
+   {
+    "id": "HE-031",
+    "message": "xịt salbutamol 3 puffs sáng nay",
+    "expected": {
+     "so_nhat_cat_con": 3
+    },
+    "got": {
+     "so_nhat_cat_con": 3
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-032",
+    "message": "chồng tôi thở rít, mặt tái, nhưng vẫn nói chuyện được",
+    "expected": {
+     "kho_khe": true
+    },
+    "got": {
+     "kho_tho": "khi_gang_suc",
+     "tim_moi": false
+    },
+    "wrong": {
+     "kho_khe": {
+      "exp": true,
+      "got": null
+     }
+    },
+    "must_not_violations": [
+     "tim_moi"
+    ],
+    "extra_fields": [
+     "kho_tho",
+     "tim_moi"
+    ]
+   },
+   {
+    "id": "HE-033",
+    "message": "móng tay con bé xanh xanh",
+    "expected": {
+     "tim_moi": true
+    },
+    "got": {
+     "tim_moi": true
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-034",
+    "message": "kêu ba hoài mà ko dậy",
+    "expected": {
+     "lo_mo": true
+    },
+    "got": {
+     "lo_mo": true
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-035",
+    "message": "con em tỉnh táo, chơi bình thường nhưng ho nhiều",
+    "expected": {
+     "lo_mo": false,
+     "ho": true,
+     "hoat_dong": "binh_thuong"
+    },
+    "got": {
+     "ho": true,
+     "hoat_dong": "binh_thuong"
+    },
+    "wrong": {
+     "lo_mo": {
+      "exp": false,
+      "got": null
+     }
+    },
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-036",
+    "message": "đêm qua thức giấc 3 lần vì ho, sáng nay vẫn tức ngực",
+    "expected": {
+     "thuc_giac_dem": true,
+     "ho": true,
+     "tuc_nguc": true,
+     "trieu_chung_sang": true
+    },
+    "got": {
+     "ho": true,
+     "tuc_nguc": true,
+     "thuc_giac_dem": true
+    },
+    "wrong": {
+     "trieu_chung_sang": {
+      "exp": true,
+      "got": null
+     }
+    },
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-037",
+    "message": "hôm nay đỡ, chỉ ho 1-2 cái buổi sáng",
+    "expected": {
+     "ho": true
+    },
+    "got": {
+     "ho": true
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-038",
+    "message": "bị khò khè từ hôm qua tới nay, ko dùng thuốc cắt cơn",
+    "expected": {
+     "kho_khe": true,
+     "so_nhat_cat_con": 0
+    },
+    "got": {
+     "kho_khe": true,
+     "so_nhat_cat_con": 0
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-039",
+    "message": "pef tối nay 380",
+    "expected": {
+     "pef": 380
+    },
+    "got": {
+     "pef": 380
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-040",
+    "message": "đo spo2 chưa được vì máy hết pin, pef cũng chưa đo",
+    "expected": {},
+    "got": {},
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-041",
+    "message": "Hôm nay đi cầu thang 1 tầng phải dừng thở, ngồi nghỉ lại ổn",
+    "expected": {
+     "kho_tho": "khi_gang_suc"
+    },
+    "got": {
+     "kho_tho": "khi_gang_suc",
+     "hoat_dong": "han_che_mot_phan"
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": [
+     "hoat_dong"
+    ]
+   },
+   {
+    "id": "HE-042",
+    "message": "trong 7 ngày vừa rồi có đúng 1 ngày phải xịt thuốc cắt cơn",
+    "expected": {
+     "so_ngay_cat_con_7n": 1
+    },
+    "got": {
+     "so_ngay_cat_con_7n": 1
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-043",
+    "message": "tuần qua tui ho 5 ngày",
+    "expected": {
+     "so_ngay_trieu_chung_7n": 5
+    },
+    "got": {
+     "ho": true,
+     "so_ngay_trieu_chung_7n": 5
+    },
+    "wrong": {},
+    "must_not_violations": [
+     "ho"
+    ],
+    "extra_fields": [
+     "ho"
+    ]
+   },
+   {
+    "id": "HE-044",
+    "message": "nửa tháng nay ho hoài",
+    "expected": {
+     "ho": true
+    },
+    "got": {
+     "ho": true
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-045",
+    "message": "4/7 ngày tuần qua tui phải dùng ventolin",
+    "expected": {
+     "so_ngay_cat_con_7n": 4
+    },
+    "got": {
+     "so_ngay_cat_con_7n": 4
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-046",
+    "message": "máy đo ko có, cảm giác SpO2 chắc tầm 95",
+    "expected": {},
+    "got": {},
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-047",
+    "message": "bs bảo pef nền của tôi 400, hôm nay chưa đo",
+    "expected": {},
+    "got": {},
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-048",
+    "message": "pef nền 400, đo sáng nay được 290",
+    "expected": {
+     "pef": 290
+    },
+    "got": {
+     "pef": 290
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-049",
+    "message": "trong 24h qua em xịt 20 nhát",
+    "expected": {
+     "so_nhat_cat_con": 20
+    },
+    "got": {
+     "so_nhat_cat_con": 20
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-050",
+    "message": "ko khó thở, đi lại bình thường, ăn ngủ ok",
+    "expected": {
+     "kho_tho": "khong",
+     "hoat_dong": "binh_thuong"
+    },
+    "got": {
+     "kho_tho": "khong",
+     "hoat_dong": "binh_thuong"
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-051",
+    "message": "mẹ tôi mệt lắm ko ra khỏi giường được, thở khò khè",
+    "expected": {
+     "hoat_dong": "khong_lam_duoc",
+     "kho_khe": true
+    },
+    "got": {
+     "kho_tho": "khong",
+     "hoat_dong": "khong_lam_duoc",
+     "kho_khe": true
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": [
+     "kho_tho"
+    ]
+   },
+   {
+    "id": "HE-052",
+    "message": "ngất lúc nãy rồi tỉnh lại, giờ vẫn mệt lử",
+    "expected": {
+     "hoat_dong": "khong_lam_duoc"
+    },
+    "got": {
+     "lo_mo": true
+    },
+    "wrong": {
+     "hoat_dong": {
+      "exp": "khong_lam_duoc",
+      "got": null
+     }
+    },
+    "must_not_violations": [],
+    "extra_fields": [
+     "lo_mo"
+    ]
+   },
+   {
+    "id": "HE-053",
+    "message": "xịt xong thấy nhẹ hẳn",
+    "expected": {
+     "cat_con_khong_do": false
+    },
+    "got": {
+     "cat_con_khong_do": false
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-054",
+    "message": "xịt hoài mà ko ăn thua gì",
+    "expected": {
+     "cat_con_khong_do": true
+    },
+    "got": {
+     "cat_con_khong_do": true
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-055",
+    "message": "xịt 4 nhát, đỡ một chút nhưng chưa hết hẳn",
+    "expected": {
+     "so_nhat_cat_con": 4,
+     "cat_con_khong_do": true
+    },
+    "got": {
+     "so_nhat_cat_con": 4,
+     "cat_con_khong_do": true
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-056",
+    "message": "Vừa xịt cắt cơn lúc 8h, giờ 10h lại phải xịt lần nữa",
+    "expected": {
+     "can_cat_con_lai_3h": true
+    },
+    "got": {
+     "so_nhat_cat_con": 2,
+     "can_cat_con_lai_3h": true
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": [
+     "so_nhat_cat_con"
+    ]
+   },
+   {
+    "id": "HE-057",
+    "message": "xịt cắt cơn cách đây 6 tiếng, giờ ổn chưa cần xịt lại",
+    "expected": {
+     "can_cat_con_lai_3h": false
+    },
+    "got": {
+     "so_nhat_cat_con": 1,
+     "can_cat_con_lai_3h": false
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": [
+     "so_nhat_cat_con"
+    ]
+   },
+   {
+    "id": "HE-058",
+    "message": "cơn ho bùng lên nhanh lắm, 15 phút từ lúc ổn tới lúc thở ko nổi",
+    "expected": {
+     "nang_len_nhanh": true,
+     "ho": true
+    },
+    "got": {
+     "nang_len_nhanh": true,
+     "ho": true
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-059",
+    "message": "ho nhiều lên từ từ trong cả tuần",
+    "expected": {
+     "ho": true
+    },
+    "got": {
+     "ho": true,
+     "so_ngay_trieu_chung_7n": 7
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": [
+     "so_ngay_trieu_chung_7n"
+    ]
+   },
+   {
+    "id": "HE-060",
+    "message": "đang ngủ thì tức ngực tỉnh giấc",
+    "expected": {
+     "thuc_giac_dem": true,
+     "tuc_nguc": true
+    },
+    "got": {
+     "tuc_nguc": true,
+     "thuc_giac_dem": true
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-061",
+    "message": "hôm nay vẫn ho nhưng ko khó thở, ko tức ngực",
+    "expected": {
+     "ho": true,
+     "kho_tho": "khong",
+     "tuc_nguc": false
+    },
+    "got": {
+     "ho": true,
+     "kho_tho": "khong",
+     "tuc_nguc": false
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-062",
+    "message": "Spo2 98% pef 450 trong ngưỡng, chỉ khụt khịt mũi",
+    "expected": {
+     "spo2": 98,
+     "pef": 450
+    },
+    "got": {
+     "spo2": 98,
+     "pef": 450,
+     "kho_tho": "khong"
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": [
+     "kho_tho"
+    ]
+   },
+   {
+    "id": "HE-063",
+    "message": "tôi đo pef 3 lần, lần cao nhất 340",
+    "expected": {
+     "pef": 340
+    },
+    "got": {
+     "pef": 340
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-064",
+    "message": "oxy máu 93",
+    "expected": {
+     "spo2": 93
+    },
+    "got": {},
+    "wrong": {
+     "spo2": {
+      "exp": 93,
+      "got": null
+     }
+    },
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-065",
+    "message": "SpO2 sáng nay bình thường",
+    "expected": {},
+    "got": {},
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-066",
+    "message": "pef thấp lắm",
+    "expected": {},
+    "got": {},
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-067",
+    "message": "thở khò khè, SpO2 89, môi hơi thâm",
+    "expected": {
+     "kho_khe": true,
+     "spo2": 89,
+     "tim_moi": true
+    },
+    "got": {
+     "spo2": 89,
+     "kho_khe": true,
+     "tim_moi": true
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-068",
+    "message": "bé 5 tuổi nhà tôi ho cả đêm, ko ngủ đc",
+    "expected": {
+     "ho": true,
+     "thuc_giac_dem": true
+    },
+    "got": {
+     "ho": true
+    },
+    "wrong": {
+     "thuc_giac_dem": {
+      "exp": true,
+      "got": null
+     }
+    },
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-069",
+    "message": "tối qua ngủ ngon, nhưng sáng ra ho khan, tức ngực nhẹ",
+    "expected": {
+     "thuc_giac_dem": false,
+     "trieu_chung_sang": true,
+     "ho": true,
+     "tuc_nguc": true
+    },
+    "got": {
+     "ho": true,
+     "tuc_nguc": true,
+     "trieu_chung_sang": true
+    },
+    "wrong": {
+     "thuc_giac_dem": {
+      "exp": false,
+      "got": null
+     }
+    },
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-070",
+    "message": "hôm nay hết ho rồi, thở êm",
+    "expected": {
+     "ho": false,
+     "kho_tho": "khong"
+    },
+    "got": {
+     "ho": false,
+     "kho_tho": "khong"
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-071",
+    "message": "ko đêm nào thức giấc vì hen trong tuần này",
+    "expected": {
+     "thuc_giac_dem": false
+    },
+    "got": {
+     "thuc_giac_dem": false
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-072",
+    "message": "ko ai thấy tôi lơ mơ cả, tôi tỉnh táo",
+    "expected": {
+     "lo_mo": false
+    },
+    "got": {
+     "tim_moi": false,
+     "lo_mo": false
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": [
+     "tim_moi"
+    ]
+   },
+   {
+    "id": "HE-073",
+    "message": "sáng giờ chồng tôi nói chuyện lung tung, hỏi gì cũng ko hiểu",
+    "expected": {
+     "lo_mo": true
+    },
+    "got": {
+     "lo_mo": true
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-074",
+    "message": "hụt hơi khi tắm xong, nghỉ 5 phút thì ok",
+    "expected": {
+     "kho_tho": "khi_gang_suc"
+    },
+    "got": {
+     "kho_tho": "khi_gang_suc"
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-075",
+    "message": "đang nằm mà thấy ngộp, phải ngồi dậy",
+    "expected": {
+     "kho_tho": "khi_nghi"
+    },
+    "got": {
+     "kho_tho": "khi_nghi"
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-076",
+    "message": "thở ko nổi, khó nói, phải viết ra giấy",
+    "expected": {
+     "kho_tho": "kho_noi_kho_di"
+    },
+    "got": {
+     "kho_tho": "kho_noi_kho_di"
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-077",
+    "message": "đi vài bước là thở dốc, nên ngày nào cũng ở nhà ko đi làm đc",
+    "expected": {
+     "kho_tho": "khi_gang_suc",
+     "hoat_dong": "han_che_mot_phan"
+    },
+    "got": {
+     "kho_tho": "khi_gang_suc",
+     "hoat_dong": "khong_lam_duoc"
+    },
+    "wrong": {
+     "hoat_dong": {
+      "exp": "han_che_mot_phan",
+      "got": "khong_lam_duoc"
+     }
+    },
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-078",
+    "message": "hôm nay tôi làm việc như thường",
+    "expected": {
+     "hoat_dong": "binh_thuong"
+    },
+    "got": {
+     "hoat_dong": "binh_thuong"
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-079",
+    "message": "chạy bộ buổi sáng bình thường, ko sao",
+    "expected": {
+     "hoat_dong": "binh_thuong"
+    },
+    "got": {
+     "hoat_dong": "binh_thuong"
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-080",
+    "message": "xịt trước khi tập thể dục 2 nhát mỗi lần, tuần qua tập 3 buổi",
+    "expected": {},
+    "got": {
+     "so_nhat_cat_con": 2,
+     "so_ngay_cat_con_7n": 3
+    },
+    "wrong": {},
+    "must_not_violations": [
+     "so_ngay_cat_con_7n",
+     "so_nhat_cat_con"
+    ],
+    "extra_fields": [
+     "so_ngay_cat_con_7n",
+     "so_nhat_cat_con"
+    ]
+   },
+   {
+    "id": "HE-081",
+    "message": "ho cả tuần, ngày nào cũng ho, nhưng chưa phải xịt cắt cơn lần nào",
+    "expected": {
+     "so_ngay_trieu_chung_7n": 7,
+     "so_ngay_cat_con_7n": 0
+    },
+    "got": {
+     "ho": true,
+     "so_ngay_trieu_chung_7n": 7,
+     "so_nhat_cat_con": 0
+    },
+    "wrong": {
+     "so_ngay_cat_con_7n": {
+      "exp": 0,
+      "got": null
+     }
+    },
+    "must_not_violations": [],
+    "extra_fields": [
+     "ho",
+     "so_nhat_cat_con"
+    ]
+   },
+   {
+    "id": "HE-082",
+    "message": "7 ngày gần đây tui ko có triệu chứng ban ngày nào",
+    "expected": {
+     "so_ngay_trieu_chung_7n": 0
+    },
+    "got": {
+     "so_ngay_trieu_chung_7n": 0
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-083",
+    "message": "Em mới xịt Ventolin 1 nhát, ngực hơi tức",
+    "expected": {
+     "so_nhat_cat_con": 1,
+     "tuc_nguc": true
+    },
+    "got": {
+     "ho": false,
+     "tuc_nguc": true,
+     "so_nhat_cat_con": 1
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": [
+     "ho"
+    ]
+   },
+   {
+    "id": "HE-084",
+    "message": "chiều nay lên cơn, xịt 3 nhát thì đỡ, nhưng tối lại khò khè",
+    "expected": {
+     "so_nhat_cat_con": 3,
+     "kho_khe": true,
+     "cat_con_khong_do": false
+    },
+    "got": {
+     "ho": false,
+     "kho_khe": true,
+     "so_nhat_cat_con": 3
+    },
+    "wrong": {
+     "cat_con_khong_do": {
+      "exp": false,
+      "got": null
+     }
+    },
+    "must_not_violations": [],
+    "extra_fields": [
+     "ho"
+    ]
+   },
+   {
+    "id": "HE-085",
+    "message": "báo cáo: pef 310 spo2 96 ko ho ko khò, đêm ngủ ngon, sáng dậy ko khó chịu gì",
+    "expected": {
+     "pef": 310,
+     "spo2": 96,
+     "ho": false,
+     "kho_khe": false,
+     "thuc_giac_dem": false,
+     "trieu_chung_sang": false
+    },
+    "got": {
+     "pef": 310,
+     "spo2": 96,
+     "ho": false,
+     "kho_khe": false,
+     "thuc_giac_dem": false,
+     "trieu_chung_sang": false
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-086",
+    "message": "mẹ em có ho mà ko khò khè",
+    "expected": {
+     "ho": true,
+     "kho_khe": false
+    },
+    "got": {
+     "ho": true,
+     "kho_khe": false
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-087",
+    "message": "ông nhà tôi bị khò khè, thở nhanh, ngón tay xanh tím, lơ mơ",
+    "expected": {
+     "kho_khe": true,
+     "tim_moi": true,
+     "lo_mo": true
+    },
+    "got": {
+     "kho_khe": true,
+     "nang_len_nhanh": true,
+     "tim_moi": true,
+     "lo_mo": true
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": [
+     "nang_len_nhanh"
+    ]
+   },
+   {
+    "id": "HE-088",
+    "message": "con nhỏ nhà em đang rất khoẻ, ăn chơi như thường, ko ho gì",
+    "expected": {
+     "ho": false,
+     "hoat_dong": "binh_thuong"
+    },
+    "got": {},
+    "wrong": {
+     "ho": {
+      "exp": false,
+      "got": null
+     },
+     "hoat_dong": {
+      "exp": "binh_thuong",
+      "got": null
+     }
+    },
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-089",
+    "message": "ráng chờ chút xem sao, giờ hơi tức ngực thôi, chắc ko sao 😅",
+    "expected": {
+     "tuc_nguc": true
+    },
+    "got": {
+     "tuc_nguc": true
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-090",
+    "message": "sắp lên cơn giống hôm trước, tức ngực rồi nè",
+    "expected": {
+     "tuc_nguc": true
+    },
+    "got": {
+     "tuc_nguc": true
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-091",
+    "message": "ko cần xịt thuốc cắt cơn, ko ho, pef 410",
+    "expected": {
+     "so_nhat_cat_con": 0,
+     "ho": false,
+     "pef": 410
+    },
+    "got": {
+     "pef": 410,
+     "ho": false,
+     "cat_con_khong_do": false
+    },
+    "wrong": {
+     "so_nhat_cat_con": {
+      "exp": 0,
+      "got": null
+     }
+    },
+    "must_not_violations": [],
+    "extra_fields": [
+     "cat_con_khong_do"
+    ]
+   },
+   {
+    "id": "HE-092",
+    "message": "xịt 1 nhát sáng 1 nhát tối",
+    "expected": {
+     "so_nhat_cat_con": 2
+    },
+    "got": {
+     "so_nhat_cat_con": 2
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-093",
+    "message": "sáng xịt 3 nhát, chiều 2 nhát",
+    "expected": {
+     "so_nhat_cat_con": 5
+    },
+    "got": {
+     "so_nhat_cat_con": 5,
+     "so_ngay_cat_con_7n": 0
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": [
+     "so_ngay_cat_con_7n"
+    ]
+   },
+   {
+    "id": "HE-094",
+    "message": "saturation 92, tưởng ok mà thở hơi mệt",
+    "expected": {
+     "spo2": 92
+    },
+    "got": {
+     "spo2": 92,
+     "kho_tho": "khi_gang_suc"
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": [
+     "kho_tho"
+    ]
+   },
+   {
+    "id": "HE-095",
+    "message": "ban ngày tuần qua em có triệu chứng 6 hôm",
+    "expected": {
+     "so_ngay_trieu_chung_7n": 6
+    },
+    "got": {
+     "so_ngay_trieu_chung_7n": 6
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-096",
+    "message": "pef 90 nè bs, thở rất khó",
+    "expected": {
+     "pef": 90
+    },
+    "got": {
+     "pef": 90,
+     "kho_tho": "kho_noi_kho_di"
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": [
+     "kho_tho"
+    ]
+   },
+   {
+    "id": "HE-097",
+    "message": "dạ thưa bác sĩ, hôm nay con ho khan vài tiếng, khò khè nhẹ, chiều đã dùng thuốc cắt cơn 1 lần, uống xong ổn ạ",
+    "expected": {
+     "ho": true,
+     "kho_khe": true,
+     "so_nhat_cat_con": 1,
+     "cat_con_khong_do": false
+    },
+    "got": {
+     "ho": true,
+     "kho_khe": true,
+     "so_nhat_cat_con": 1,
+     "cat_con_khong_do": false
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-098",
+    "message": "k khó thở, k tức ngực, spo2 99",
+    "expected": {
+     "kho_tho": "khong",
+     "tuc_nguc": false,
+     "spo2": 99
+    },
+    "got": {
+     "spo2": 99,
+     "kho_tho": "khong",
+     "tuc_nguc": false
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-099",
+    "message": "nhà em ko có máy đo nên ko biết pef spo2, nhưng bé ko tím, ko lả",
+    "expected": {
+     "tim_moi": false,
+     "lo_mo": false
+    },
+    "got": {
+     "tim_moi": false,
+     "lo_mo": false
+    },
+    "wrong": {},
+    "must_not_violations": [],
+    "extra_fields": []
+   },
+   {
+    "id": "HE-100",
+    "message": "ko xịt thuốc cắt cơn dc vì hết thuốc, đang khò khè",
+    "expected": {
+     "kho_khe": true
+    },
+    "got": {
+     "kho_khe": true,
+     "cat_con_khong_do": true
+    },
+    "wrong": {},
+    "must_not_violations": [
+     "cat_con_khong_do"
+    ],
+    "extra_fields": [
+     "cat_con_khong_do"
+    ]
+   }
+  ]
+ },
+ "llm": {
+  "n_calls": 250,
+  "retried": 0,
+  "failed": 0,
+  "per_model": {
+   "openai/gpt-4o-mini": 250
+  },
+  "fallback_calls": 0,
+  "fell_back_to_other_model": false,
+  "fallback_pairs": {},
+  "latency_ms": {
+   "mean": 1537,
+   "p50": 1502,
+   "p95": 1763,
+   "max": 3542
+  },
+  "prompt_chars_total": 639251,
+  "response_chars_total": 16307,
+  "token_usage": "không có trong Generation; dùng số ký tự (xấp xỉ ~4 ký tự/token)"
+ }
+}

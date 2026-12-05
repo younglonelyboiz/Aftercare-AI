@@ -211,7 +211,7 @@ python3 scripts/benchmark_2_stores_configurations.py
 python scripts/benchmark_2_stores_configurations.py
 ```
 
-Báo cáo kết quả chi tiết sẽ được tự động xuất ra file `IR_BENCHMARK_REPORT.md`.
+Báo cáo kết quả chi tiết sẽ được tự động xuất ra file `reports/IR_BENCHMARK_REPORT.md`.
 
 ---
 

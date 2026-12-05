@@ -1,0 +1,642 @@
+[
+  {
+    "test_case_id": "TC01",
+    "store": "KHO_1_CANH_BAO_CO_DO_CAP_CUU",
+    "retrieval_type": "EQUIVALENT",
+    "category": "Cơn hen cấp nặng / Ngồi chồm cúi người / Nói từng từ",
+    "patient_query": "Bác sĩ ơi, người nhà tôi đang lên cơn hen dữ dội, phải ngồi chồm ra trước để thở, nói không thành câu chỉ từng từ một thì đã nguy kịch phải gọi cấp cứu chưa?",
+    "ground_truth_answer": "Đây là dấu hiệu của cơn hen phế quản nặng đe dọa tính mạng (tư thế ngồi chồm ra trước, nói từng từ, co kéo cơ hô hấp phụ). Cần gọi ngay cấp cứu 115 hoặc đưa tới bệnh viện khẩn cấp, đồng thời xịt thuốc cắt cơn SABA lặp lại trong lúc chờ đợi.",
+    "ground_truth_chunk_ids": [
+      "CHK-BYT_1851-P42-02",
+      "CHK-GINA_2023-P42-02"
+    ],
+    "evidence": "Phân loại mức độ nặng cơn hen: Cơn nặng biểu hiện tư thế ngồi chồm ra trước, nói từng từ, thở co kéo cơ hô hấp phụ."
+  },
+  {
+    "test_case_id": "TC02",
+    "store": "KHO_1_CANH_BAO_CO_DO_CAP_CUU",
+    "retrieval_type": "EQUIVALENT",
+    "category": "Lồng ngực im lặng / Ngủ gà lú lẫn / Sắp ngưng thở",
+    "patient_query": "Bệnh nhân hen đang thở rít mà tự nhiên lơ mơ ngủ gà, lồng ngực im phăng phắc không nghe thấy tiếng thở nữa thì là bệnh đỡ hay nặng hơn?",
+    "ground_truth_answer": "Đây là dấu hiệu cực kỳ nguy kịch đe dọa tính mạng ('lồng ngực im lặng' - silent chest kèm ngủ gà, lú lẫn do kiệt cơ hô hấp và ngạt khí nặng), bệnh nhân sắp ngừng thở chứ không phải bệnh tự khỏi. Phải cấp cứu hồi sức ngay lập tức, thở oxy và chuyển ICU.",
+    "ground_truth_chunk_ids": [
+      "CHK-BYT_1851-P42-02",
+      "CHK-BYT_1851-P45-01"
+    ],
+    "evidence": "Dấu hiệu đe dọa tính mạng: lơ mơ, lú lẫn, lồng ngực im lặng, kiệt cơ hô hấp."
+  },
+  {
+    "test_case_id": "TC03",
+    "store": "KHO_1_CANH_BAO_CO_DO_CAP_CUU",
+    "retrieval_type": "EQUIVALENT",
+    "category": "Xử trí cắt cơn cấp tốc tại nhà",
+    "patient_query": "Nửa đêm đột ngột lên cơn hen khó thở khò khè tại nhà thì các bước xịt thuốc xử trí ban đầu như thế nào?",
+    "ground_truth_answer": "Ngồi thẳng dậy, bình tĩnh. Hít ngay 1-2 nhát thuốc cắt cơn (SABA như Salbutamol hoặc ICS-formoterol liều thấp). Sau 15-20 phút nếu chưa đỡ hoàn toàn, lặp lại thêm 2 nhát. Nếu sau 3 lần xịt mà vẫn khó thở hoặc nặng hơn, lập tức gọi cấp cứu đưa đến bệnh viện.",
+    "ground_truth_chunk_ids": [
+      "CHK-BYT_1851-P42-01",
+      "CHK-BYT_1851-P46-01"
+    ],
+    "evidence": "Hướng dẫn tự xử trí cơn hen tại nhà: Hít thuốc giãn phế quản tác dụng nhanh, lặp lại sau 20 phút nếu chưa thuyên giảm."
+  },
+  {
+    "test_case_id": "TC04",
+    "store": "KHO_1_CANH_BAO_CO_DO_CAP_CUU",
+    "retrieval_type": "EQUIVALENT",
+    "category": "Lưu lượng đỉnh kế PEF tụt sâu vùng đỏ",
+    "patient_query": "Tôi tự thổi máy đo lưu lượng đỉnh PEF tại nhà thấy kim tụt xuống dưới 60% chỉ số tốt nhất của tôi thì phải xử trí sao?",
+    "ground_truth_answer": "PEF dưới 60% mức tốt nhất là dấu hiệu đợt cấp nặng (Vùng Đỏ). Người bệnh cần tăng thuốc giảm triệu chứng, tăng sớm thuốc kiểm soát, cho thêm prednisolone 40-50 mg/ngày và đến khám bác sĩ / cấp cứu ngay.",
+    "ground_truth_chunk_ids": [
+      "CHK-BYT_1851-P41-01",
+      "CHK-GINA_2023-P42-02"
+    ],
+    "evidence": "Kế hoạch hành động hen: PEF < 60% trị số tốt nhất cá nhân, thêm prednisolone 40-50 mg/ngày và gặp bác sĩ ngay."
+  },
+  {
+    "test_case_id": "TC05",
+    "store": "KHO_1_CANH_BAO_CO_DO_CAP_CUU",
+    "retrieval_type": "EQUIVALENT",
+    "category": "Dùng thuốc Corticosteroid đường uống (OCS) trong đợt cấp",
+    "patient_query": "Bác sĩ hướng dẫn khi cơn hen trở nặng thì uống viên Prednisolone liều bao nhiêu và uống trong bao nhiêu ngày?",
+    "ground_truth_answer": "Khi đợt cấp bùng phát hoặc theo kế hoạch hành động: Người lớn uống Prednisolone 40-50 mg/ngày (thường uống vào buổi sáng) trong vòng 5-7 ngày. Trẻ em uống 1-2 mg/kg/ngày trong 3-5 ngày.",
+    "ground_truth_chunk_ids": [
+      "CHK-GINA_2023-P42-01",
+      "CHK-BYT_1851-P42-01"
+    ],
+    "evidence": "Corticoid uống (OCS) trong đợt cấp: Người lớn dùng prednisolone 40-50 mg/ngày, thường trong 5-7 ngày."
+  },
+  {
+    "test_case_id": "TC06",
+    "store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+    "retrieval_type": "EQUIVALENT",
+    "category": "Tác dụng phụ khàn tiếng và nấm miệng do ICS",
+    "patient_query": "Tôi dùng bình xịt thuốc hen duy trì mấy ngày nay thấy cổ họng cứ rát buốt, khàn đặc tiếng thì làm sao để phòng tránh?",
+    "ground_truth_answer": "Khàn tiếng và nấm candida miệng hầu là tác dụng phụ tại chỗ của corticosteroid dạng hít (ICS). Cách phòng tránh: luôn súc miệng sạch bằng nước và nhổ ra ngay sau mỗi lần hít thuốc, hoặc sử dụng thêm buồng đệm (spacer).",
+    "ground_truth_chunk_ids": [
+      "CHK-GINA_2023-P45-02"
+    ],
+    "evidence": "Tác dụng phụ tại chỗ của ICS: khàn tiếng, nấm candida hầu họng. Phòng tránh: súc miệng nhổ ra sau khi hít, dùng buồng đệm."
+  },
+  {
+    "test_case_id": "TC07",
+    "store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+    "retrieval_type": "EQUIVALENT",
+    "category": "Tác dụng phụ run tay và hồi hộp do thuốc SABA",
+    "patient_query": "Xịt thuốc cắt cơn Salbutamol xong tôi thấy tay bị run lẩy bẩy với tim đập nhanh hồi hộp thì có nguy hiểm không bác sĩ?",
+    "ground_truth_answer": "Run tay và nhịp tim nhanh là tác dụng phụ thường gặp của thuốc chủ vận beta-2 (SABA/Salbutamol). Triệu chứng này thường thoáng qua và lành tính. Nếu run nhiều do phải xịt quá thường xuyên, chứng tỏ hen kiểm soát kém và cần tái khám để tăng thuốc duy trì.",
+    "ground_truth_chunk_ids": [
+      "CHK-GINA_2023-P48-02"
+    ],
+    "evidence": "Tác dụng phụ của SABA: run cơ bàn tay, đánh trống ngực, nhịp tim nhanh do kích thích thụ thể beta-2."
+  },
+  {
+    "test_case_id": "TC08",
+    "store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+    "retrieval_type": "EQUIVALENT",
+    "category": "Kỹ thuật sử dụng buồng đệm (Spacer) với bình xịt",
+    "patient_query": "Tại sao bác sĩ lại chỉ định cho tôi phải hít thuốc qua một ống nhựa buồng đệm spacer thay vì ngậm xịt trực tiếp?",
+    "ground_truth_answer": "Buồng đệm (spacer) giúp giải quyết vấn đề khó đồng bộ động tác tay bóp miệng hít ở bình xịt định liều pMDI, giúp thuốc lắng đọng sâu vào phổi tốt hơn và giảm tác dụng phụ đọng thuốc ở họng như khàn tiếng và nấm miệng.",
+    "ground_truth_chunk_ids": [
+      "CHK-BYT_1851-P24-02",
+      "CHK-GINA_2023-P34-01"
+    ],
+    "evidence": "Chỉ định buồng đệm: Dùng cho bệnh nhân không thể đồng bộ tay bóp miệng hít khi dùng pMDI, giảm tác dụng phụ tại chỗ."
+  },
+  {
+    "test_case_id": "TC09",
+    "store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+    "retrieval_type": "EQUIVALENT",
+    "category": "Tuân thủ thuốc duy trì / Tự ý ngưng thuốc",
+    "patient_query": "Mấy tuần nay tôi thấy người hoàn toàn bình thường, hết ho khó thở rồi thì tôi có được tự dừng bình xịt duy trì hàng ngày không?",
+    "ground_truth_answer": "Tuyệt đối không dừng hoàn toàn thuốc kiểm soát ICS ở người lớn hoặc trẻ lớn khi đã chẩn đoán hen. Nếu ngưng hoàn toàn hoặc giảm bậc quá nhanh thì nguy cơ bùng phát đợt cấp nguy hiểm sẽ tăng lên.",
+    "ground_truth_chunk_ids": [
+      "CHK-BYT_1851-P21-03",
+      "CHK-GINA_2023-P33-03"
+    ],
+    "evidence": "Không dừng hoàn toàn ICS khi đã chẩn đoán hen; ngưng hoàn toàn sẽ làm nguy cơ đợt cấp tăng lên."
+  },
+  {
+    "test_case_id": "TC10",
+    "store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+    "retrieval_type": "EQUIVALENT",
+    "category": "Tập thể dục thể thao / Hen do gắng sức",
+    "patient_query": "Bị hen phế quản thì có đi tập gym hay chạy bộ được không, trước khi tập có cần chuẩn bị xịt thuốc gì phòng trước không?",
+    "ground_truth_answer": "Bệnh nhân hen hoàn toàn nên tham gia tập luyện thể lực vì giúp cải thiện sức khỏe chung. Có thể xịt thuốc ICS-formoterol hoặc SABA trước khi vận động để phòng ngừa co thắt phế quản do gắng sức.",
+    "ground_truth_chunk_ids": [
+      "CHK-BYT_1851-P23-02",
+      "CHK-GINA_2023-P28-02"
+    ],
+    "evidence": "Tập luyện thể lực ở bệnh nhân hen: Khuyến khích tập luyện, hướng dẫn xử trí co thắt phế quản do gắng sức; ICS-formoterol dùng trước khi gắng sức."
+  },
+  {
+    "test_case_id": "TC11",
+    "store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+    "retrieval_type": "EQUIVALENT",
+    "category": "Tự đánh giá mức độ kiểm soát hen 4 tuần (GINA/ACT)",
+    "patient_query": "Làm thế nào để tôi tự kiểm tra xem trong 4 tuần vừa rồi bệnh hen của mình được kiểm soát tốt hay chưa?",
+    "ground_truth_answer": "Đánh giá 4 tuần qua dựa trên 4 câu hỏi: 1) Triệu chứng ban ngày > 2 lần/tuần? 2) Thức giấc ban đêm do khó thở? 3) Dùng thuốc cắt cơn > 2 lần/tuần? 4) Giới hạn hoạt động thể lực? Nếu 0 câu: Kiểm soát tốt. 1-2 câu: Kiểm soát một phần. 3-4 câu: Không kiểm soát.",
+    "ground_truth_chunk_ids": [
+      "CHK-BYT_1851-P15-01",
+      "CHK-GINA_2023-P13-01"
+    ],
+    "evidence": "Bảng đánh giá mức độ kiểm soát triệu chứng hen trong 4 tuần qua: 4 tiêu chí lâm sàng (ban ngày, ban đêm, cắt cơn, thể lực)."
+  },
+  {
+    "test_case_id": "TC12",
+    "store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+    "retrieval_type": "EQUIVALENT",
+    "category": "Phụ nữ mang thai bị hen phế quản",
+    "patient_query": "Tôi đang mang thai 3 tháng mà bị hen phế quản thì dùng bình xịt thuốc hen có làm ảnh hưởng xấu đến em bé không?",
+    "ground_truth_answer": "Lợi ích khi bệnh hen được điều trị tích cực vượt trội so với nguy cơ tiềm tàng của thuốc. Cần duy trì thuốc có chứa ICS vì đợt cấp hen làm tăng nguy cơ sinh non, nhẹ cân và thiếu oxy thai nhi. Tuyệt đối không tự ý ngưng thuốc khi mang thai.",
+    "ground_truth_chunk_ids": [
+      "CHK-GINA_2023-P36-03",
+      "CHK-BYT_1851-P13-02"
+    ],
+    "evidence": "Hen và thai kỳ: Lợi ích điều trị vượt trội nguy cơ của thuốc. Bảo đảm điều trị thuốc chứa ICS, không nên ngưng ICS."
+  },
+  {
+    "test_case_id": "TC13",
+    "store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+    "retrieval_type": "EQUIVALENT",
+    "category": "Thuốc giảm đau Aspirin và NSAID kích phát cơn hen (AERD)",
+    "patient_query": "Người bị bệnh hen phế quản khi bị đau nhức xương khớp hay đau răng có được uống Aspirin hoặc Ibuprofen không?",
+    "ground_truth_answer": "Người bệnh hen cần tránh sử dụng Aspirin và các thuốc kháng viêm không steroid (NSAID) nếu có tiền sử nhạy cảm vì có thể kích hoạt bệnh hô hấp bùng phát do aspirin (AERD) gây co thắt phế quản cấp tính nguy hiểm.",
+    "ground_truth_chunk_ids": [
+      "CHK-GINA_2023-P36-02",
+      "CHK-GINA_2023-P37-01"
+    ],
+    "evidence": "Bệnh hô hấp kịch phát do aspirin (AERD): Luôn hỏi tiền sử phản ứng trước khi kê toa NSAID và aspirin, tránh dùng nếu có nhạy cảm."
+  },
+  {
+    "test_case_id": "TC14",
+    "store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+    "retrieval_type": "EQUIVALENT",
+    "category": "Bệnh trào ngược dạ dày thực quản (GERD) đồng mắc",
+    "patient_query": "Tôi bị hen mà hay bị ợ chua nóng rát ở ngực, liệu bệnh trào ngược dạ dày có làm hen của tôi nặng thêm không?",
+    "ground_truth_answer": "Trào ngược dạ dày thực quản (GERD) thường gặp ở bệnh nhân hen. Triệu chứng trào ngược (nóng rát sau xương ức, ợ chua) cần được điều trị vì lợi ích sức khỏe chung và giúp cải thiện chức năng hô hấp của bệnh hen.",
+    "ground_truth_chunk_ids": [
+      "CHK-BYT_1851-P26-01",
+      "CHK-GINA_2023-P37-01"
+    ],
+    "evidence": "GERD đồng mắc ở bệnh nhân hen: Thường có triệu chứng nóng rát sau xương ức, điều trị trào ngược giúp cải thiện chức năng hô hấp."
+  },
+  {
+    "test_case_id": "TC15",
+    "store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+    "retrieval_type": "EQUIVALENT",
+    "category": "Tiêm vắc xin phòng cúm cho bệnh nhân hen",
+    "patient_query": "Người lớn mắc bệnh hen phế quản mạn tính có cần đi tiêm phòng vắc xin cúm hàng năm không?",
+    "ground_truth_answer": "Người mắc bệnh hen phế quản rất nên tiêm phòng cúm mỗi năm một lần nhằm giảm nguy cơ xảy ra các đợt bùng phát cơn hen cấp do nhiễm virus đường hô hấp.",
+    "ground_truth_chunk_ids": [
+      "CHK-BYT_1851-P23-02"
+    ],
+    "evidence": "Tiêm phòng cúm: Khuyến cáo tiêm mỗi năm một lần cho bệnh nhân hen nhằm giảm đợt cấp hen."
+  },
+  {
+    "test_case_id": "TC16",
+    "store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+    "retrieval_type": "EQUIVALENT",
+    "category": "Thời điểm tái khám sau khi xuất viện vì đợt cấp",
+    "patient_query": "Sau khi vừa ra viện điều trị đợt cấp hen phế quản, bao lâu thì tôi cần quay lại bệnh viện khám lại?",
+    "ground_truth_answer": "Sau đợt cấp xuất viện, người bệnh cần được hẹn tái khám theo dõi trong vòng 2-7 ngày (hoặc sớm sau 2 ngày) để đảm bảo việc điều trị vẫn được tiếp tục, triệu chứng hen được kiểm soát và chức năng phổi được cải thiện.",
+    "ground_truth_chunk_ids": [
+      "CHK-BYT_1851-P44-02",
+      "CHK-GINA_2023-P44-02"
+    ],
+    "evidence": "Tái khám sau đợt cấp: Hẹn tái khám theo dõi trong vòng 2-7 ngày sau xuất viện; kiểm tra kỹ thuật hít và sự tuân thủ điều trị."
+  },
+  {
+    "test_case_id": "TC17",
+    "store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+    "retrieval_type": "EQUIVALENT",
+    "category": "Kiểm tra kỹ thuật hít định kỳ",
+    "patient_query": "Mỗi lần đến lịch tái khám định kỳ hen phế quản thì tôi có cần mang theo các bình thuốc xịt đang dùng đi không?",
+    "ground_truth_answer": "Rất cần thiết. Có tới 80% người bệnh dùng bình hít sai kỹ thuật. Bệnh nhân cần mang theo bình hít tại mỗi lần tái khám để bác sĩ hoặc điều dưỡng kiểm tra thao tác thực tế và kịp thời sửa lỗi kỹ thuật hít.",
+    "ground_truth_chunk_ids": [
+      "CHK-BYT_1851-P24-02",
+      "CHK-GINA_2023-P34-01"
+    ],
+    "evidence": "Kiểm tra kỹ thuật hít: Nhắc bệnh nhân mang theo bình hít tại mỗi lần tái khám và yêu cầu họ thao tác thực tế để kiểm tra và sửa lỗi."
+  },
+  {
+    "test_case_id": "TC18",
+    "store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+    "retrieval_type": "EQUIVALENT",
+    "category": "Viêm mũi dị ứng đồng mắc",
+    "patient_query": "Tôi bị hen mà kèm theo hắt hơi sổ mũi dị ứng quanh năm thì có cần chữa viêm mũi không?",
+    "ground_truth_answer": "Viêm mũi và viêm xoang thường cùng tồn tại với hen, đặc biệt viêm mũi xoang có polyp mũi thường kèm hen nặng hơn. Điều trị viêm mũi dị ứng giúp giảm triệu chứng khó chịu ở mũi và cải thiện sức khỏe chung.",
+    "ground_truth_chunk_ids": [
+      "CHK-GINA_2023-P37-01",
+      "CHK-BYT_1851-P12-01"
+    ],
+    "evidence": "Viêm mũi và viêm xoang thường cùng tồn tại với hen; điều trị viêm mũi giúp giảm triệu chứng đường hô hấp."
+  },
+  {
+    "test_case_id": "TC19",
+    "store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+    "retrieval_type": "EQUIVALENT",
+    "category": "Phân biệt Hen phế quản và COPD ở người lớn tuổi",
+    "patient_query": "Bố tôi lớn tuổi có tiền sử hút thuốc lá nhiều năm, vừa ho đờm vừa khó thở thì làm sao phân biệt được hen hay COPD?",
+    "ground_truth_answer": "Hen và COPD có thể cùng tồn tại (chồng lấp hen - COPD), đặc biệt ở người hút thuốc và người già. COPD thường có tiền sử hút thuốc lá/lào lâu năm, ho đờm mạn tính và tắc nghẽn thông khí không hồi phục hoàn toàn sau test giãn phế quản.",
+    "ground_truth_chunk_ids": [
+      "CHK-BYT_1851-P12-01",
+      "CHK-GINA_2023-P11-01"
+    ],
+    "evidence": "Chẩn đoán phân biệt Hen và COPD: Tiền sử hút thuốc lá, khó thở liên tục, tắc nghẽn thông khí không hồi phục hoàn toàn."
+  },
+  {
+    "test_case_id": "TC20",
+    "store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+    "retrieval_type": "EQUIVALENT",
+    "category": "Tránh khói thuốc lá và ô nhiễm không khí",
+    "patient_query": "Người nhà hút thuốc lá trong nhà có làm tăng nguy cơ bùng phát cơn hen không và bệnh nhân cần tránh gì?",
+    "ground_truth_answer": "Khói thuốc lá và ô nhiễm không khí trong nhà là yếu tố nguy cơ lớn gây đợt cấp hen. Người bệnh hen cần tránh phơi nhiễm thụ động với khói thuốc lá, khuyến khích người nhà cai thuốc và đảm bảo thông khí tốt trong nhà.",
+    "ground_truth_chunk_ids": [
+      "CHK-BYT_1851-P23-02",
+      "CHK-GINA_2023-P36-01"
+    ],
+    "evidence": "Khuyến khích bệnh nhân hen tránh phơi nhiễm thụ động với khói thuốc lá và ô nhiễm không khí trong nhà để giảm đợt cấp."
+  },
+  {
+    "test_case_id": "TC21",
+    "store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+    "retrieval_type": "EQUIVALENT",
+    "category": "Chỉ dùng thuốc cắt cơn SABA đơn độc",
+    "patient_query": "Tôi chỉ xịt Ventolin mỗi khi khó thở, không dùng thuốc gì khác, như vậy có ổn không?",
+    "ground_truth_answer": "Không nên. GINA không còn khuyến cáo chỉ dùng SABA đơn độc vì làm tăng nguy cơ cơn kịch phát nặng và tử vong; mọi bệnh nhân nên có thuốc chứa corticoid hít (ICS), dùng đều hoặc ICS-formoterol khi cần.",
+    "ground_truth_chunk_ids": [
+      "CHK-GINA_2023-P18-01",
+      "CHK-BYT_1851-P19-01"
+    ],
+    "evidence": "GINA: SABA đơn trị liệu hen không được khuyến cáo."
+  },
+  {
+    "test_case_id": "TC22",
+    "store": "KHO_1_CANH_BAO_CO_DO_CAP_CUU",
+    "retrieval_type": "EQUIVALENT",
+    "category": "Nguy cơ tử vong do hen",
+    "patient_query": "Những ai bị hen thì có nguy cơ tử vong cao hơn, tôi có thuộc nhóm đó không nếu từng phải đặt nội khí quản?",
+    "ground_truth_answer": "Yếu tố nguy cơ tử vong do hen gồm: tiền sử cơn hen gần tử vong phải đặt nội khí quản/thở máy, nhập viện hoặc cấp cứu vì hen trong năm qua, đang/mới ngưng OCS, không dùng ICS, lạm dụng SABA, bệnh tâm thần, kém tuân thủ, dị ứng thức ăn. Nhóm này cần theo dõi sát và được dặn đi khám sớm khi nặng lên.",
+    "ground_truth_chunk_ids": [
+      "CHK-BYT_1851-P39-01",
+      "CHK-GINA_2023-P40-02"
+    ],
+    "evidence": "Bệnh nhân có nguy cơ tử vong liên quan hen."
+  },
+  {
+    "test_case_id": "TC23",
+    "store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+    "retrieval_type": "EQUIVALENT",
+    "category": "Hen nghề nghiệp",
+    "patient_query": "Tôi làm thợ sơn, cứ đi làm là khò khè, nghỉ ở nhà thì đỡ, có phải do công việc không?",
+    "ground_truth_answer": "Có thể là hen nghề nghiệp. Cần hỏi về phơi nhiễm nơi làm việc và triệu chứng có đỡ khi nghỉ không; nên loại bỏ chất kích ứng nghề nghiệp càng sớm càng tốt và được giới thiệu tới chuyên gia để đánh giá, tư vấn.",
+    "ground_truth_chunk_ids": [
+      "CHK-BYT_1851-P27-01"
+    ],
+    "evidence": "Hen nghề nghiệp: hỏi phơi nhiễm, loại bỏ sớm, chuyển chuyên gia."
+  },
+  {
+    "test_case_id": "TC24",
+    "store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+    "retrieval_type": "EQUIVALENT",
+    "category": "Hay quên dùng thuốc dự phòng",
+    "patient_query": "Tôi hay quên xịt thuốc dự phòng buổi tối, thấy không có triệu chứng thì bỏ luôn, có sao không?",
+    "ground_truth_answer": "Ít nhất 50% người bệnh không dùng thuốc kiểm soát đúng chỉ định, khiến hen không được kiểm soát và đợt cấp vẫn xảy ra. Thuốc kiểm soát cần dùng đều đặn lâu dài kể cả khi không có triệu chứng; có thể nhờ nhắc nhở, đơn giản hoá phác đồ.",
+    "ground_truth_chunk_ids": [
+      "CHK-BYT_1851-P25-02",
+      "CHK-GINA_2023-P35-01"
+    ],
+    "evidence": "Kiểm tra và cải thiện tuân thủ thuốc."
+  },
+  {
+    "test_case_id": "TC25",
+    "store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+    "retrieval_type": "EQUIVALENT",
+    "category": "Liều tối đa ICS-formoterol khi cần",
+    "patient_query": "Bình Symbicort tôi dùng khi cần thì một ngày được hít tối đa bao nhiêu nhát?",
+    "ground_truth_answer": "Với budesonide-formoterol khi cần, tổng liều formoterol tối đa một ngày là 72 mcg (liều cung cấp 54 mcg), tức khoảng 12 nhát loại 200/6 mcg cho người lớn. Nếu cần nhiều hơn mức thường lệ phải liên hệ bác sĩ.",
+    "ground_truth_chunk_ids": [
+      "CHK-GINA_2023-P27-02"
+    ],
+    "evidence": "Liều khuyến cáo tối đa một ngày là 72 mcg formoterol."
+  },
+  {
+    "test_case_id": "TC26",
+    "store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+    "retrieval_type": "EQUIVALENT",
+    "category": "Hen và COVID-19",
+    "patient_query": "Đang dịch COVID tôi có nên ngưng thuốc xịt corticoid để tránh giảm miễn dịch không?",
+    "ground_truth_answer": "Không. Thuốc hen, kể cả thuốc chứa ICS và thuốc sinh học, nên tiếp tục dùng như thông lệ trong đại dịch COVID-19; người bệnh hen không có nguy cơ mắc COVID nặng cao hơn đáng kể nếu hen được kiểm soát.",
+    "ground_truth_chunk_ids": [
+      "CHK-GINA_2023-P38-02",
+      "CHK-GINA_2023-P38-01"
+    ],
+    "evidence": "Thuốc hen nên được tiếp tục sử dụng như thông lệ trong đại dịch."
+  },
+  {
+    "test_case_id": "TC27",
+    "store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+    "retrieval_type": "EQUIVALENT",
+    "category": "Béo phì và hen",
+    "patient_query": "Tôi thừa cân, giảm cân có giúp bệnh hen đỡ hơn không?",
+    "ground_truth_answer": "Có. Béo phì làm hen khó kiểm soát; giảm cân nên được đưa vào kế hoạch điều trị, thậm chí giảm 5-10% cân nặng có thể cải thiện kiểm soát hen. Chẩn đoán và đánh giá hen ở người béo phì cần dựa vào đo chức năng hô hấp.",
+    "ground_truth_chunk_ids": [
+      "CHK-BYT_1851-P26-01",
+      "CHK-GINA_2023-P37-01"
+    ],
+    "evidence": "Giảm cân 5-10% có thể cải thiện kiểm soát hen."
+  },
+  {
+    "test_case_id": "TC28",
+    "store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+    "retrieval_type": "EQUIVALENT",
+    "category": "Hen nặng lên trước kỳ kinh",
+    "patient_query": "Cứ gần đến kỳ kinh là tôi lên cơn hen nhiều hơn, có cách nào không?",
+    "ground_truth_answer": "Khoảng 20% phụ nữ bị hen nặng hơn vài ngày trước kỳ kinh. Ngoài điều trị hen thông thường, bác sĩ có thể cân nhắc thêm thuốc ngừa thai đường uống và/hoặc montelukast.",
+    "ground_truth_chunk_ids": [
+      "CHK-BYT_1851-P27-01"
+    ],
+    "evidence": "Hen liên quan chu kỳ kinh nguyệt."
+  },
+  {
+    "test_case_id": "TC29",
+    "store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+    "retrieval_type": "EQUIVALENT",
+    "category": "Phẫu thuật ở người bị hen",
+    "patient_query": "Tôi sắp mổ ruột thừa theo lịch, bị hen thì cần chuẩn bị gì?",
+    "ground_truth_answer": "Nên kiểm soát tốt hen trước phẫu thuật, đảm bảo tiếp tục thuốc kiểm soát trong thời gian chu phẫu; người dùng ICS liều cao kéo dài hoặc OCS >2 tuần trong 6 tháng qua cần hydrocortisone chu phẫu để tránh suy thượng thận cấp.",
+    "ground_truth_chunk_ids": [
+      "CHK-BYT_1851-P27-01",
+      "CHK-GINA_2023-P37-01"
+    ],
+    "evidence": "Phẫu thuật: kiểm soát hen tốt trước mổ."
+  },
+  {
+    "test_case_id": "TC30",
+    "store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+    "retrieval_type": "EQUIVALENT",
+    "category": "Lo âu trầm cảm và hen",
+    "patient_query": "Dạo này tôi hay lo lắng, mất ngủ, có làm bệnh hen khó kiểm soát hơn không?",
+    "ground_truth_answer": "Có. Lo âu, trầm cảm thường gặp ở người hen, làm kém tuân thủ, hen khó kiểm soát và giảm chất lượng sống. Cần phân biệt triệu chứng do hen hay do lo âu, cân nhắc khám chuyên khoa tâm thần nếu cần.",
+    "ground_truth_chunk_ids": [
+      "CHK-BYT_1851-P26-01",
+      "CHK-GINA_2023-P37-01"
+    ],
+    "evidence": "Rối loạn lo âu và trầm cảm thường gặp ở bệnh nhân hen."
+  },
+  {
+    "test_case_id": "TC31",
+    "store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+    "retrieval_type": "EQUIVALENT",
+    "category": "Dị ứng thức ăn và phản vệ",
+    "patient_query": "Tôi bị hen và dị ứng tôm, từng sốc phản vệ, cần lưu ý gì?",
+    "ground_truth_answer": "Dị ứng thức ăn đã xác định là yếu tố nguy cơ tử vong do hen. Cần kiểm soát tốt hen, tránh thức ăn gây dị ứng, có kế hoạch xử trí phản vệ và luôn mang theo, biết cách tự tiêm epinephrine.",
+    "ground_truth_chunk_ids": [
+      "CHK-BYT_1851-P26-01",
+      "CHK-GINA_2023-P37-01"
+    ],
+    "evidence": "Dị ứng thức ăn và phản vệ: tránh phơi nhiễm, epinephrine tự tiêm."
+  },
+  {
+    "test_case_id": "TC32",
+    "store": "KHO_1_CANH_BAO_CO_DO_CAP_CUU",
+    "retrieval_type": "EQUIVALENT",
+    "category": "Tăng thuốc khi hen xấu đi theo kế hoạch hành động",
+    "patient_query": "Mấy hôm nay tôi bị cảm, hen nặng hơn, phải xịt nhiều hơn, tôi nên tự tăng thuốc thế nào?",
+    "ground_truth_answer": "Theo kế hoạch hành động: tăng thuốc cắt cơn, tăng sớm thuốc kiểm soát (ICS có thể tăng tới gấp 4 lần trong 1-2 tuần; nếu dùng ICS-formoterol duy trì và cắt cơn thì tiếp tục liều duy trì và tăng liều khi cần). Nếu PEF/FEV1 <60% hoặc không đỡ sau 48 giờ, thêm OCS và gặp bác sĩ.",
+    "ground_truth_chunk_ids": [
+      "CHK-BYT_1851-P41-01",
+      "CHK-GINA_2023-P41-02"
+    ],
+    "evidence": "Tự xử trí xấu đi theo kế hoạch hành động hen."
+  },
+  {
+    "test_case_id": "TC33",
+    "store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+    "retrieval_type": "EQUIVALENT",
+    "category": "Hen có chữa khỏi được không",
+    "patient_query": "Hen có chữa khỏi hẳn được không hay phải dùng thuốc cả đời?",
+    "ground_truth_answer": "Hen là bệnh mạn tính, chưa chữa khỏi hẳn, nhưng có thể điều trị hiệu quả và đa số người bệnh đạt kiểm soát tốt nếu dùng thuốc kiểm soát đều đặn, lâu dài.",
+    "ground_truth_chunk_ids": [
+      "CHK-GINA_2023-P07-01"
+    ],
+    "evidence": "Bệnh hen có thể được điều trị hiệu quả và đa số đạt kiểm soát tốt."
+  },
+  {
+    "test_case_id": "TC34",
+    "store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+    "retrieval_type": "EQUIVALENT",
+    "category": "Đo hô hấp ký để chẩn đoán",
+    "patient_query": "Bác sĩ bảo tôi đi đo chức năng hô hấp, kết quả thế nào thì là hen?",
+    "ground_truth_answer": "Đo hô hấp ký trước và sau hít thuốc giãn phế quản: FEV1 tăng >12% và >200 mL so với ban đầu (test hồi phục phế quản dương tính) là bằng chứng của giới hạn luồng khí dao động, ủng hộ chẩn đoán hen.",
+    "ground_truth_chunk_ids": [
+      "CHK-BYT_1851-P11-02",
+      "CHK-GINA_2023-P09-01"
+    ],
+    "evidence": "FEV1 tăng hơn 12% và 200mL sau hít thuốc giãn phế quản."
+  },
+  {
+    "test_case_id": "TC35",
+    "store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+    "retrieval_type": "EQUIVALENT",
+    "category": "Chẩn đoán khi đã dùng thuốc kiểm soát",
+    "patient_query": "Tôi đang xịt thuốc dự phòng rồi, giờ muốn kiểm tra lại có đúng bị hen không thì làm sao?",
+    "ground_truth_answer": "Với người đã dùng thuốc kiểm soát, chẩn đoán cần xác nhận bằng đo chức năng hô hấp; nếu không có biến đổi rõ có thể ngưng thuốc giãn phế quản trước khi đo, cân nhắc thử giảm bậc hoặc tăng bậc thuốc có ICS dưới sự theo dõi của bác sĩ.",
+    "ground_truth_chunk_ids": [
+      "CHK-BYT_1851-P12-02",
+      "CHK-GINA_2023-P10-01"
+    ],
+    "evidence": "Khẳng định chẩn đoán hen ở bệnh nhân đã điều trị duy trì."
+  },
+  {
+    "test_case_id": "TC36",
+    "store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+    "retrieval_type": "EQUIVALENT",
+    "category": "Mục tiêu điều trị hen",
+    "patient_query": "Điều trị hen thì mục tiêu là gì, thế nào là đạt?",
+    "ground_truth_answer": "Mục tiêu dài hạn là kiểm soát tốt triệu chứng (sinh hoạt bình thường) và giảm thiểu nguy cơ đợt cấp, tử vong, giới hạn luồng khí cố định và tác dụng phụ của thuốc, có tính đến mục tiêu cá nhân của người bệnh.",
+    "ground_truth_chunk_ids": [
+      "CHK-BYT_1851-P16-01",
+      "CHK-GINA_2023-P16-01"
+    ],
+    "evidence": "Mục tiêu dài hạn của quản lý hen."
+  },
+  {
+    "test_case_id": "TC37",
+    "store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+    "retrieval_type": "EQUIVALENT",
+    "category": "Khi nào cần tăng bậc điều trị",
+    "patient_query": "Tôi dùng thuốc 3 tháng rồi mà vẫn hay khó thở ban đêm, có cần tăng thuốc không?",
+    "ground_truth_answer": "Có thể cần tăng bậc dài hạn (ít nhất 2-3 tháng) nếu vẫn còn triệu chứng/đợt cấp dù đã dùng thuốc kiểm soát 2-3 tháng. Trước đó phải kiểm tra kỹ thuật hít, tuân thủ, yếu tố phơi nhiễm và bệnh đồng mắc.",
+    "ground_truth_chunk_ids": [
+      "CHK-BYT_1851-P21-01",
+      "CHK-GINA_2023-P29-03"
+    ],
+    "evidence": "Tăng bậc điều trị; kiểm tra tuân thủ, kỹ thuật hít trước."
+  },
+  {
+    "test_case_id": "TC38",
+    "store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+    "retrieval_type": "EQUIVALENT",
+    "category": "Khi nào chuyển khám chuyên khoa",
+    "patient_query": "Trường hợp nào thì tôi nên được chuyển lên bệnh viện tuyến trên khám chuyên khoa hen?",
+    "ground_truth_answer": "Chuyển tuyến khi: chẩn đoán không chắc chắn, nghi hen nghề nghiệp, hen không kiểm soát dù điều trị bậc 4, có yếu tố nguy cơ tử vong, phải dùng OCS thường xuyên, dị ứng thức ăn/phản vệ, tác dụng phụ đáng kể của thuốc, triệu chứng gợi ý biến chứng.",
+    "ground_truth_chunk_ids": [
+      "CHK-BYT_1851-P24-01",
+      "CHK-BYT_1851-P24-02"
+    ],
+    "evidence": "Chỉ định chuyển tuyến trên để khám chuyên khoa."
+  },
+  {
+    "test_case_id": "TC39",
+    "store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+    "retrieval_type": "EQUIVALENT",
+    "category": "Liệu pháp miễn dịch dị nguyên",
+    "patient_query": "Tôi dị ứng mạt bụi nhà, nghe nói có thuốc ngậm dưới lưỡi giải mẫn cảm, có dùng được không?",
+    "ground_truth_answer": "Liệu pháp miễn dịch dưới lưỡi (SLIT) có thể cân nhắc ở người lớn hen kèm viêm mũi dị ứng, mẫn cảm với mạt bụi nhà, triệu chứng dai dẳng dù dùng ICS, FEV1 >70% dự đoán.",
+    "ground_truth_chunk_ids": [
+      "CHK-BYT_1851-P24-01",
+      "CHK-GINA_2023-P29-02"
+    ],
+    "evidence": "Liệu pháp miễn dịch đặc hiệu SCIT/SLIT."
+  },
+  {
+    "test_case_id": "TC40",
+    "store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+    "retrieval_type": "EQUIVALENT",
+    "category": "Thế nào là hen nặng",
+    "patient_query": "Bác sĩ nói tôi bị hen nặng, hen nặng nghĩa là như thế nào?",
+    "ground_truth_answer": "Hen nặng là hen không kiểm soát dù đã tối ưu điều trị ICS-LABA liều cao và xử trí các yếu tố góp phần, hoặc xấu đi khi giảm liều; tức là hen cần điều trị bậc 4-5 để duy trì kiểm soát.",
+    "ground_truth_chunk_ids": [
+      "CHK-BYT_1851-P27-02",
+      "CHK-BYT_1851-P14-02"
+    ],
+    "evidence": "Định nghĩa hen nặng."
+  },
+  {
+    "test_case_id": "TC41",
+    "store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+    "retrieval_type": "EQUIVALENT",
+    "category": "Thuốc montelukast",
+    "patient_query": "Montelukast có thay được thuốc xịt corticoid không?",
+    "ground_truth_answer": "Montelukast (LTRA) là lựa chọn thay thế ở bậc 2 nhưng kém hiệu quả hơn ICS; thường dùng bổ sung, hữu ích khi hen kèm viêm mũi dị ứng hoặc AERD. ICS vẫn là thuốc nền tảng.",
+    "ground_truth_chunk_ids": [
+      "CHK-BYT_1851-P19-01",
+      "CHK-BYT_1851-P20-01"
+    ],
+    "evidence": "LTRA hàng ngày (kém hiệu quả hơn ICS)."
+  },
+  {
+    "test_case_id": "TC42",
+    "store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+    "retrieval_type": "EQUIVALENT",
+    "category": "Thuốc tiotropium bổ sung",
+    "patient_query": "Bác sĩ cho thêm tiotropium vào phác đồ, thuốc này dùng khi nào?",
+    "ground_truth_answer": "Tiotropium (LAMA) là thuốc bổ sung cho hen chưa kiểm soát ở bậc 4-5 khi đã dùng ICS-LABA liều trung bình/cao, giúp giảm đợt kịch phát; trước khi thêm phải tăng ICS ít nhất liều trung bình.",
+    "ground_truth_chunk_ids": [
+      "CHK-BYT_1851-P19-01",
+      "CHK-GINA_2023-P31-02"
+    ],
+    "evidence": "Tiotropium bổ sung ở bậc 4-5."
+  },
+  {
+    "test_case_id": "TC43",
+    "store": "KHO_1_CANH_BAO_CO_DO_CAP_CUU",
+    "retrieval_type": "EQUIVALENT",
+    "category": "Tác dụng phụ corticoid uống",
+    "patient_query": "Uống prednisolone đợt cấp thì có tác dụng phụ gì, dùng nhiều đợt có hại không?",
+    "ground_truth_answer": "Tác dụng phụ thường gặp ngắn hạn: rối loạn giấc ngủ, tăng thèm ăn, trào ngược, thay đổi tâm trạng. Dùng lặp lại nhiều đợt có nguy cơ tích lũy (loãng xương, đái tháo đường, đục thuỷ tinh thể...), nên hạn chế bằng điều trị ICS tối ưu.",
+    "ground_truth_chunk_ids": [
+      "CHK-GINA_2023-P42-01"
+    ],
+    "evidence": "Tư vấn tác dụng phụ thường gặp của OCS."
+  },
+  {
+    "test_case_id": "TC44",
+    "store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+    "retrieval_type": "EQUIVALENT",
+    "category": "Theo dõi lưu lượng đỉnh tại nhà",
+    "patient_query": "Tôi có máy đo lưu lượng đỉnh, nên đo ở nhà thế nào và để làm gì?",
+    "ground_truth_answer": "Người bệnh nên được hướng dẫn tự theo dõi triệu chứng và/hoặc lưu lượng đỉnh, ghi so với trị số tốt nhất của bản thân, dùng cùng kế hoạch hành động hen để biết khi nào tăng thuốc hoặc đi khám.",
+    "ground_truth_chunk_ids": [
+      "CHK-BYT_1851-P25-03"
+    ],
+    "evidence": "Tự theo dõi triệu chứng và/hoặc lưu lượng đỉnh."
+  },
+  {
+    "test_case_id": "TC45",
+    "store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+    "retrieval_type": "EQUIVALENT",
+    "category": "Dị nguyên trong nhà",
+    "patient_query": "Nhà tôi nuôi mèo và có nhiều bụi, có cần dọn dẹp gì để giảm cơn hen không?",
+    "ground_truth_answer": "Tránh tiếp xúc dị nguyên đã mẫn cảm (mạt bụi nhà, lông thú, nấm mốc) nếu có thể, nhưng các biện pháp tránh dị nguyên đơn lẻ thường phức tạp và hiệu quả hạn chế; vẫn cần dùng thuốc kiểm soát đều.",
+    "ground_truth_chunk_ids": [
+      "CHK-GINA_2023-P36-02",
+      "CHK-GINA_2023-P36-01"
+    ],
+    "evidence": "Chiến lược không dùng thuốc: tránh dị nguyên."
+  },
+  {
+    "test_case_id": "TC46",
+    "store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+    "retrieval_type": "EQUIVALENT",
+    "category": "Hen ở người cao tuổi",
+    "patient_query": "Mẹ tôi 75 tuổi bị hen, dùng bình xịt hơi khó, cần lưu ý gì?",
+    "ground_truth_answer": "Ở người cao tuổi cần cân nhắc bệnh đồng mắc và thuốc đang dùng, các yếu tố như viêm khớp, sức cơ, lực hít, thị lực, độ phức tạp phác đồ khi chọn dụng cụ hít; hen dễ bị bỏ sót chẩn đoán ở người già.",
+    "ground_truth_chunk_ids": [
+      "CHK-BYT_1851-P27-01",
+      "CHK-GINA_2023-P37-01"
+    ],
+    "evidence": "Người cao tuổi: bệnh đồng mắc, dụng cụ hít."
+  },
+  {
+    "test_case_id": "TC47",
+    "store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+    "retrieval_type": "EQUIVALENT",
+    "category": "Thuốc chẹn beta và hen",
+    "patient_query": "Tôi bị cao huyết áp, bác sĩ kê thuốc chẹn beta, người bị hen dùng có sao không?",
+    "ground_truth_answer": "Thuốc chẹn beta có thể gây hoặc làm nặng cơn hen; luôn báo bác sĩ mình bị hen trước khi dùng, tránh dùng nếu làm hen nặng lên (riêng hội chứng mạch vành cấp có thể cân nhắc chẹn beta chọn lọc tim).",
+    "ground_truth_chunk_ids": [
+      "CHK-BYT_1851-P23-02",
+      "CHK-GINA_2023-P07-02"
+    ],
+    "evidence": "Tránh các thuốc có thể làm bệnh hen nặng lên."
+  },
+  {
+    "test_case_id": "TC48",
+    "store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+    "retrieval_type": "EQUIVALENT",
+    "category": "Mức liều corticoid hít",
+    "patient_query": "Liều corticoid hít của tôi là thấp, trung bình hay cao, tính thế nào?",
+    "ground_truth_answer": "Liều ICS chia thấp/trung bình/cao theo tổng liều mỗi ngày tuỳ hoạt chất (bảng liều ICS). ICS liều thấp đem lại phần lớn lợi ích cho đa số bệnh nhân; liều cao kéo dài tăng nguy cơ tác dụng phụ.",
+    "ground_truth_chunk_ids": [
+      "CHK-GINA_2023-P25-01"
+    ],
+    "evidence": "Bảng 9. Liều thấp, trung bình và cao của ICS."
+  },
+  {
+    "test_case_id": "TC49",
+    "store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+    "retrieval_type": "EQUIVALENT",
+    "category": "Tái khám định kỳ",
+    "patient_query": "Bắt đầu dùng thuốc hen rồi thì bao lâu tôi phải tái khám một lần?",
+    "ground_truth_answer": "Nên tái khám 1-3 tháng sau khi bắt đầu điều trị và mỗi 3-12 tháng sau đó; phụ nữ mang thai tái khám mỗi 4-6 tuần. Tái khám để đánh giá kiểm soát, yếu tố nguy cơ, đáp ứng điều trị.",
+    "ground_truth_chunk_ids": [
+      "CHK-GINA_2023-P32-03",
+      "CHK-BYT_1851-P21-01"
+    ],
+    "evidence": "Tái khám trong 1-3 tháng và mỗi 3-12 tháng sau đó."
+  },
+  {
+    "test_case_id": "TC50",
+    "store": "KHO_1_CANH_BAO_CO_DO_CAP_CUU",
+    "retrieval_type": "EQUIVALENT",
+    "category": "Kháng sinh trong đợt cấp",
+    "patient_query": "Mỗi lần lên cơn hen tôi có cần uống kháng sinh không?",
+    "ground_truth_answer": "Không thường quy. Kháng sinh chỉ dùng khi có bằng chứng nhiễm khuẩn (sốt, đờm mủ, viêm phổi); không chỉ định kháng sinh thường quy cho đợt kịch phát hen.",
+    "ground_truth_chunk_ids": [
+      "CHK-BYT_1851-P43-01",
+      "CHK-GINA_2023-P42-02"
+    ],
+    "evidence": "Kháng sinh chỉ dùng nếu căn nguyên là nhiễm khuẩn."
+  }
+]
