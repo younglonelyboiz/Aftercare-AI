@@ -10,7 +10,7 @@ Kịch bản đi theo **một tuần sau xuất viện của bệnh nhân Trần
 2. Chạy backend, frontend và Langfuse (`infra/langfuse`, cổng 3000).
 3. Nhắc thuốc chỉ hiện đúng giờ trong kế hoạch (08:00 và 20:00, check-in 19:00). Có hai cách:
    - Demo gần các mốc giờ đó.
-   - Dùng đồng hồ demo ở trang Quản trị để đặt giờ giả 07:58. Tính năng này đang được làm ở phiên khác, chưa commit.
+   - Dùng đồng hồ demo ở trang Quản trị để đặt giờ giả 07:58.
 4. Gửi trước 1 câu kiến thức chung, để lần hỏi lại trong demo trúng query cache.
 5. Chạy `E2E_LIVE=1 npx playwright test demo-live` một lần trên DB test.
 6. Quay sẵn video toàn bộ kịch bản, phòng khi mạng hoặc API LLM gặp sự cố.
