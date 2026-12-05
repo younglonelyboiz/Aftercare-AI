@@ -1,0 +1,20 @@
+# Chỉ gửi vào build context những gì image cần
+**
+!backend/src/**
+!backend/migrations/**
+!backend/scripts/**
+!backend/alembic.ini
+!Data/seeds/**
+!requirements.txt
+!frontend/package.json
+!frontend/package-lock.json
+!frontend/index.html
+!frontend/vite.config.js
+!frontend/public/**
+!frontend/src/**
+!deploy/nginx.conf
+!deploy/proxy_params.inc
+!deploy/backend-entrypoint.sh
+**/__pycache__
+**/*.pyc
+**/node_modules

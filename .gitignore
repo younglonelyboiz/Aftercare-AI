@@ -3,6 +3,7 @@
 # ==========================================
 .env
 .env.local
+.env.prod
 .env.*.local
 *.env
 !*.env.example
@@ -113,3 +114,7 @@ benchmarks/cache/results/*/*/traces.jsonl
 
 # PDF tài liệu admin tải lên (knowledge upload)
 backend/storage/
+
+# Kết quả Playwright (sinh ra khi chạy test)
+frontend/test-results/
+frontend/playwright-report/
