@@ -1,0 +1,102 @@
+"""Admin quản lý tài liệu tri thức: tải PDF (tự ra vector), phiên bản, ẩn/hiện, sửa nhãn kho."""
+from __future__ import annotations
+
+from datetime import datetime
+from uuid import UUID
+
+from fastapi import APIRouter, BackgroundTasks, Depends, File, Form, UploadFile
+from pydantic import BaseModel
+from sqlalchemy.orm import Session
+
+from src.core.db import get_db
+from src.core.security import AuthContext, get_ctx
+from src.modules.knowledge import service
+
+router = APIRouter(prefix="/admin/knowledge", tags=["knowledge-admin"])
+
+MAX_PDF_BYTES = 50 * 1024 * 1024
+
+
+class DocumentOut(BaseModel):
+    ma: UUID
+    khoa_tai_lieu: str
+    nhan_phien_ban: str
+    ten_tai_lieu: str
+    ten_file: str | None = None
+    trang_thai: str
+    trang_thai_xu_ly: str
+    loi_xu_ly: str | None = None
+    so_chunk: int | None = None
+    tao_luc: datetime | None = None
+    duyet_luc: datetime | None = None
+
+
+class ChunkOut(BaseModel):
+    chunk_id: str
+    pdf_page: int | None = None
+    section_title: str | None = None
+    knowledge_store: str | None = None
+    safety_tier: str | None = None
+    has_table: bool = False
+    content: str
+    nhan_sua_tay: bool = False
+
+
+class VisibilityIn(BaseModel):
+    hien: bool
+
+
+class RelabelIn(BaseModel):
+    knowledge_store: str
+    safety_tier: str
+
+
+@router.get("/documents", response_model=list[DocumentOut])
+def list_documents(ctx: AuthContext = Depends(get_ctx), db: Session = Depends(get_db)):
+    return service.list_documents(ctx, db)
+
+
+@router.post("/documents", response_model=DocumentOut, status_code=202)
+async def upload_document(background: BackgroundTasks, file: UploadFile = File(...),
+                          khoa_tai_lieu: str = Form(...), nhan_phien_ban: str = Form(...),
+                          ten_tai_lieu: str = Form(""), trang_cap_cuu: str = Form(""),
+                          trang_canh_bao: str = Form(""), ctx: AuthContext = Depends(get_ctx),
+                          db: Session = Depends(get_db)):
+    data = await file.read(MAX_PDF_BYTES + 1)
+    if len(data) > MAX_PDF_BYTES:
+        raise service.Invalid("PDF vượt quá 50 MB.")
+    out = service.create_upload(ctx, db, khoa_tai_lieu=khoa_tai_lieu, nhan_phien_ban=nhan_phien_ban,
+                                ten_tai_lieu=ten_tai_lieu, ten_file=file.filename or "tai_lieu.pdf", pdf_bytes=data,
+                                trang_cap_cuu=trang_cap_cuu, trang_canh_bao=trang_canh_bao)
+    db.commit()
+    crit, warn = out.pop("_pages")
+    background.add_task(service.process_upload, out["ma"], crit, warn)
+    return out
+
+
+@router.patch("/documents/{ma}", response_model=DocumentOut)
+def set_visibility(ma: UUID, body: VisibilityIn, ctx: AuthContext = Depends(get_ctx), db: Session = Depends(get_db)):
+    out = service.set_visibility(ctx, db, ma, body.hien)
+    db.commit()
+    service.reload_corpus()
+    return out
+
+
+@router.delete("/documents/{ma}", status_code=204)
+def delete_document(ma: UUID, ctx: AuthContext = Depends(get_ctx), db: Session = Depends(get_db)):
+    service.delete_document(ctx, db, ma)
+    db.commit()
+    service.reload_corpus()
+
+
+@router.get("/documents/{ma}/chunks", response_model=list[ChunkOut])
+def document_chunks(ma: UUID, ctx: AuthContext = Depends(get_ctx), db: Session = Depends(get_db)):
+    return service.document_chunks(ctx, db, ma)
+
+
+@router.patch("/chunks/{chunk_id}")
+def relabel_chunk(chunk_id: str, body: RelabelIn, ctx: AuthContext = Depends(get_ctx), db: Session = Depends(get_db)):
+    out = service.relabel_chunk(ctx, db, chunk_id, body.knowledge_store, body.safety_tier)
+    db.commit()
+    service.reload_corpus()
+    return out

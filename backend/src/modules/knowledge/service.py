@@ -6,8 +6,10 @@ from __future__ import annotations
 
 import hashlib
 import threading
+from pathlib import Path
 from typing import Optional
 
+from src.core.errors import Conflict, DomainError, Forbidden, NotFound
 from src.core.security import AuthContext
 from src.modules.assistant.schemas import Evidence
 
@@ -138,3 +140,182 @@ def evidence_for(chunk_ids: list[str], session=None) -> list[Evidence]:
         rows = s.execute(select(MedicalKnowledgeChunk.chunk_id, MedicalKnowledgeChunk.content)
                          .where(MedicalKnowledgeChunk.chunk_id.in_(chunk_ids)))
         return [Evidence(kind="tai_lieu", ref_id=cid, text=t, hash=content_hash(t)) for cid, t in rows]
+
+
+# ---- Quản lý tài liệu (admin): tải PDF -> vector, phiên bản, ẩn/hiện ----
+#
+# Trạng thái (cột có sẵn trang_thai):
+#   NHAP          đang xử lý hoặc xử lý lỗi (trang_thai_xu_ly = DANG_XU_LY / LOI)
+#   DA_DUYET      đang hiện: chatbot dùng được. Mỗi khoá tài liệu tối đa một phiên bản hiện.
+#   HET_HIEU_LUC  bị phiên bản mới hơn thay thế (tự động)
+#   THU_HOI       admin ẩn tay
+# Mọi lần đổi trạng thái tăng phien_duyet (repository.set_status) -> cache có snapshot cũ tự MISS.
+
+STORAGE_DIR = Path(__file__).resolve().parents[3] / "storage" / "knowledge"
+_ingest_lock = threading.Lock()
+
+
+class Invalid(DomainError):
+    status_code = 422
+    code = "invalid"   # một PDF một lúc: Docling + bge-m3 cùng GPU 4GB
+
+
+def _ensure_admin(ctx: AuthContext) -> None:
+    if ctx.role != "quan_tri_vien":
+        raise Forbidden("Chỉ quản trị viên được quản lý tài liệu.")
+
+
+def _doc_dict(d, so_chunk: int | None = None) -> dict:
+    return {"ma": d.ma, "khoa_tai_lieu": d.khoa_tai_lieu, "nhan_phien_ban": d.nhan_phien_ban,
+            "ten_tai_lieu": d.ten_tai_lieu or d.khoa_tai_lieu, "ten_file": d.ten_file, "trang_thai": d.trang_thai,
+            "trang_thai_xu_ly": d.trang_thai_xu_ly, "loi_xu_ly": d.loi_xu_ly,
+            "so_chunk": d.so_chunk if d.so_chunk is not None else so_chunk, "tao_luc": d.tao_luc,
+            "duyet_luc": d.duyet_luc}
+
+
+def reload_corpus() -> None:
+    """Chunk vừa thêm / đổi nhãn: nạp lại corpus BM25 + metadata của retriever đang chạy (không nạp lại model)."""
+    r = _retriever
+    if r is not None and hasattr(r, "_load_corpus"):
+        with _lock:
+            r.chunk_by_id = {}
+            r._load_corpus()
+
+
+def list_documents(ctx: AuthContext, session) -> list[dict]:
+    from src.modules.knowledge import repository
+    _ensure_admin(ctx)
+    counts = repository.chunk_counts(session)
+    return [_doc_dict(d, counts.get(d.ma, 0)) for d in repository.list_documents(session)]
+
+
+def create_upload(ctx: AuthContext, session, *, khoa_tai_lieu: str, nhan_phien_ban: str, ten_tai_lieu: str,
+                  ten_file: str, pdf_bytes: bytes, trang_cap_cuu: str = "", trang_canh_bao: str = "") -> dict:
+    """Lưu PDF + tạo bản ghi NHAP/DANG_XU_LY. Gọi process_upload (nền) sau khi commit.
+
+    trang_cap_cuu / trang_canh_bao: dải trang "38-46, 49" -> KHO_1 (CRITICAL / HIGH_RISK); trang khác KHO_2.
+    """
+    from src.modules.knowledge.ingest.labeler import parse_pages
+    from src.modules.knowledge import repository
+    _ensure_admin(ctx)
+    khoa, nhan, ten = khoa_tai_lieu.strip(), nhan_phien_ban.strip(), (ten_tai_lieu or "").strip()
+    if not khoa or not nhan:
+        raise Invalid("Thiếu khoá tài liệu hoặc nhãn phiên bản.")
+    if not pdf_bytes.startswith(b"%PDF"):
+        raise Invalid("File tải lên không phải PDF.")
+    try:
+        crit, warn = parse_pages(trang_cap_cuu), parse_pages(trang_canh_bao)
+    except ValueError as exc:
+        raise Invalid(str(exc)) from exc
+    if repository.get_document_by_key(session, khoa, nhan) is not None:
+        raise Conflict(f"Tài liệu '{khoa}' đã có phiên bản '{nhan}'.")
+    if not ten:  # phiên bản mới của tài liệu cũ: giữ tên hiển thị cũ để trích dẫn nhất quán
+        prev = repository.versions_of(session, khoa)
+        ten = next((v.ten_tai_lieu for v in prev if v.ten_tai_lieu), None) or khoa
+    d = repository.add_document(session, khoa_tai_lieu=khoa, nhan_phien_ban=nhan, ten_tai_lieu=ten,
+                                ten_file=ten_file, trang_thai="NHAP", trang_thai_xu_ly="DANG_XU_LY",
+                                nguoi_duyet=ctx.user_id, ma_bam_noi_dung=hashlib.sha256(pdf_bytes).hexdigest())
+    STORAGE_DIR.mkdir(parents=True, exist_ok=True)
+    path = STORAGE_DIR / f"{d.ma}.pdf"
+    path.write_bytes(pdf_bytes)
+    d.dia_chi_nguon = str(path)
+    return {**_doc_dict(d, 0), "_pages": (crit, warn)}
+
+
+def _show(session, d) -> None:
+    """Hiện một phiên bản; phiên bản đang hiện khác của cùng khoá -> HET_HIEU_LUC."""
+    from datetime import datetime, timezone
+
+    from src.modules.knowledge import repository
+    for other in repository.versions_of(session, d.khoa_tai_lieu):
+        if other.ma != d.ma and other.trang_thai == "DA_DUYET":
+            repository.set_status(session, other.ma, "HET_HIEU_LUC")
+    repository.set_status(session, d.ma, "DA_DUYET")
+    d.duyet_luc = datetime.now(timezone.utc)
+
+
+def process_upload(ma_tai_lieu, critical_pages=frozenset(), warning_pages=frozenset(),
+                   embed_batch=None, to_rows=None) -> None:
+    """Chạy nền: PDF -> chunk -> vector -> DB; xong thì tự hiện phiên bản này. Lỗi ghi vào loi_xu_ly."""
+    from src.modules.knowledge import repository
+    from src.modules.knowledge.ingest import pipeline
+
+    if embed_batch is None:
+        from src.modules.knowledge.embedder import BGEM3Embedder
+        embed_batch = BGEM3Embedder().embed_batch
+    to_rows = to_rows or pipeline.pdf_to_rows
+    with _ingest_lock, _scope(None) as s:
+        d = repository.get_document(s, ma_tai_lieu)
+        if d is None:
+            return
+        try:
+            rows = to_rows(d.dia_chi_nguon, d.ma, d.khoa_tai_lieu, d.ten_tai_lieu or d.khoa_tai_lieu,
+                           d.nhan_phien_ban, embed_batch, set(critical_pages), set(warning_pages))
+            repository.insert_chunks(s, d.ma, rows)
+            d.so_chunk = len(rows)
+            d.trang_thai_xu_ly, d.loi_xu_ly = "XONG", None
+            _show(s, d)
+            s.commit()
+        except Exception as exc:  # noqa: BLE001 - mọi lỗi đều phải hiện cho admin, không để kẹt DANG_XU_LY
+            s.rollback()
+            d = repository.get_document(s, ma_tai_lieu)
+            d.trang_thai_xu_ly, d.loi_xu_ly = "LOI", f"{type(exc).__name__}: {exc}"[:2000]
+            s.commit()
+            return
+    reload_corpus()
+
+
+def set_visibility(ctx: AuthContext, session, ma_tai_lieu, hien: bool) -> dict:
+    from src.modules.knowledge import repository
+    _ensure_admin(ctx)
+    d = repository.get_document(session, ma_tai_lieu)
+    if d is None:
+        raise NotFound("Không tìm thấy tài liệu.")
+    if d.trang_thai_xu_ly != "XONG":
+        raise Invalid("Tài liệu chưa xử lý xong, chưa thể ẩn/hiện.")
+    if hien:
+        _show(session, d)
+    elif d.trang_thai == "DA_DUYET":
+        repository.set_status(session, d.ma, "THU_HOI")
+    return _doc_dict(d)
+
+
+def delete_document(ctx: AuthContext, session, ma_tai_lieu) -> None:
+    from src.modules.knowledge import repository
+    _ensure_admin(ctx)
+    d = repository.get_document(session, ma_tai_lieu)
+    if d is None:
+        raise NotFound("Không tìm thấy tài liệu.")
+    if d.trang_thai == "DA_DUYET" or d.trang_thai_xu_ly == "DANG_XU_LY":
+        raise Invalid("Chỉ xoá được phiên bản đang ẩn hoặc xử lý lỗi. Hãy ẩn trước.")
+    path = d.dia_chi_nguon
+    repository.delete_document(session, d.ma)
+    if path and str(path).startswith(str(STORAGE_DIR)):
+        Path(path).unlink(missing_ok=True)
+
+
+def document_chunks(ctx: AuthContext, session, ma_tai_lieu) -> list[dict]:
+    from src.modules.knowledge import repository
+    _ensure_admin(ctx)
+    return [{"chunk_id": c.chunk_id, "pdf_page": c.pdf_page, "section_title": c.section_title,
+             "knowledge_store": c.knowledge_store, "safety_tier": c.safety_tier, "has_table": bool(c.has_table),
+             "content": c.content, "nhan_sua_tay": bool((c.meta or {}).get("nhan_sua_tay"))}
+            for c in repository.document_chunks(session, ma_tai_lieu)]
+
+
+def relabel_chunk(ctx: AuthContext, session, chunk_id: str, knowledge_store: str, safety_tier: str) -> dict:
+    """Admin sửa nhãn kho / mức an toàn. Nội dung không đổi nên mã băm liên kết vẫn hợp lệ."""
+    from src.modules.knowledge import repository
+    from src.modules.knowledge.ingest.labeler import STORES, TIERS
+    _ensure_admin(ctx)
+    if knowledge_store not in STORES or safety_tier not in TIERS:
+        raise Invalid("Kho hoặc mức an toàn không hợp lệ.")
+    c = repository.get_chunk(session, chunk_id)
+    if c is None:
+        raise NotFound("Không tìm thấy đoạn tài liệu.")
+    c.knowledge_store, c.safety_tier = knowledge_store, safety_tier
+    c.meta = {**(c.meta or {}), "knowledge_store": knowledge_store, "safety_tier": safety_tier, "nhan_sua_tay": True}
+    d = repository.document_of_chunk(session, chunk_id)
+    if d is not None and d.trang_thai == "DA_DUYET":
+        repository.set_status(session, d.ma, "DA_DUYET")   # tăng phien_duyet -> cache cũ MISS
+    return {"chunk_id": chunk_id, "knowledge_store": knowledge_store, "safety_tier": safety_tier}

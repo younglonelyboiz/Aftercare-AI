@@ -17,7 +17,10 @@ TZ = ZoneInfo("Asia/Ho_Chi_Minh")
 def run(session: Session, now: datetime | None = None, horizon_minutes: int = 15) -> int:
     """Tạo nhắc thuốc / nhắc check-in cho các mốc trong [now, now+horizon], rồi phát các thông báo đã đến hạn
     (CHO_GUI -> DA_GUI, kênh trong ứng dụng). Idempotent theo khoa. Trả số thông báo được tạo hoặc đã có."""
-    now = (now or datetime.now(TZ)).astimezone(TZ)
+    if now is None:
+        from src.workers import demo_clock  # giờ giả của đồng hồ demo (= giờ thật nếu chưa chỉnh)
+        now = demo_clock.now()
+    now = now.astimezone(TZ)
     end = now + timedelta(minutes=horizon_minutes)
     today = now.date()
     n = 0

@@ -134,6 +134,23 @@ export const updateUser = (id, data) => ('is_active' in data
   : unsupported('Không hỗ trợ đổi vai trò; hãy tạo tài khoản mới.'));
 
 // Phạm vi demo chỉ có 1 điều dưỡng nên không có phân công.
+// Tài liệu tri thức (quản trị viên): tải PDF -> tự ra vector, phiên bản, ẩn/hiện, sửa nhãn kho.
+export const getKnowledgeDocuments = () => get('/admin/knowledge/documents');
+export const uploadKnowledgeDocument = ({ file, khoa_tai_lieu, nhan_phien_ban, ten_tai_lieu, trang_cap_cuu, trang_canh_bao }) => {
+  const form = new FormData();
+  form.append('file', file);
+  form.append('khoa_tai_lieu', khoa_tai_lieu);
+  form.append('nhan_phien_ban', nhan_phien_ban);
+  form.append('ten_tai_lieu', ten_tai_lieu || '');
+  form.append('trang_cap_cuu', trang_cap_cuu || '');
+  form.append('trang_canh_bao', trang_canh_bao || '');
+  return apiClient.post('/admin/knowledge/documents', form, { headers: { 'Content-Type': 'multipart/form-data' } }).then(data);
+};
+export const setKnowledgeDocumentVisible = (id, hien) => apiClient.patch(`/admin/knowledge/documents/${id}`, { hien }).then(data);
+export const deleteKnowledgeDocument = id => apiClient.delete(`/admin/knowledge/documents/${id}`);
+export const getKnowledgeChunks = id => get(`/admin/knowledge/documents/${id}/chunks`);
+export const relabelKnowledgeChunk = (chunkId, knowledge_store, safety_tier) =>
+  apiClient.patch(`/admin/knowledge/chunks/${encodeURIComponent(chunkId)}`, { knowledge_store, safety_tier }).then(data);
 
 export const updateAssignments = () => unsupported('Phạm vi hiện tại không có phân công điều dưỡng.');
 
@@ -441,13 +458,21 @@ export const getCheckinHistory = async (patientId, days = 30) => {
 // -------------------------------------------------------------
 // NHẮC NHỞ (map từ notifications: nhac_thuoc / nhac_theo_doi)
 // -------------------------------------------------------------
+// Đồng hồ demo (DEMO_MODE): quản trị viên đặt giờ giả cho toàn hệ thống; backend tạo nhắc theo giờ đó.
+// Trả { now, offset_giay, dang_gia, label?, created? }.
+export const getDemoClock = () => get('/demo/clock');
+export const setDemoClock = body => apiClient.put('/demo/clock', body).then(data);
+// Giờ hiện tại theo đồng hồ demo; không có API (tắt DEMO_MODE / lỗi mạng) thì dùng giờ thật.
+const clockNow = async () => {
+  try { return Date.now() + ((await getDemoClock())?.offset_giay || 0) * 1000; } catch { return Date.now(); }
+};
+
 // Nhắc thuốc -> liều cần ghi vào nhật ký dùng thuốc khi bệnh nhân bấm "Đã thực hiện".
 const reminderSlots = new Map();
 
 export const getActiveReminders = async patientId => {
   if (session.rawRole !== 'benh_nhan') return [];
-  const rows = await get('/notifications', { params: { chi_chua_doc: true, limit: 50 } });
-  const now = Date.now();
+  const [rows, now] = await Promise.all([get('/notifications', { params: { chi_chua_doc: true, limit: 50 } }), clockNow()]);
   return rows
     .filter(n => (n.loai === 'nhac_thuoc' || n.loai === 'nhac_theo_doi') && new Date(n.du_kien_gui).getTime() <= now)
     .map(n => {

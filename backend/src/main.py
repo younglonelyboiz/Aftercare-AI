@@ -14,6 +14,7 @@ from src.modules.care.router import router as care_router
 from src.modules.cases.router import router as cases_router
 from src.modules.identity import service as identity_service
 from src.modules.identity.router import router as identity_router
+from src.modules.knowledge.router import router as knowledge_router
 from src.modules.notifications.router import router as notifications_router
 from src.modules.observation.router import router as observation_router
 from src.modules.screening.router import router as screening_router
@@ -45,8 +46,12 @@ def create_app() -> FastAPI:
                        allow_methods=["*"], allow_headers=["*"])
     set_ctx_resolver(identity_service.resolve_ctx)  # get_ctx tra DB: tài khoản còn hoạt động, đợt đang mở
     prefix = settings.API_V1_STR
-    for r in (identity_router, care_router, observation_router, screening_router, cases_router, notifications_router):
+    for r in (identity_router, care_router, observation_router, screening_router, cases_router, notifications_router,
+              knowledge_router):
         app.include_router(r, prefix=prefix)
+    if settings.DEMO_MODE:
+        from src.workers.demo_clock import router as demo_router
+        app.include_router(demo_router, prefix=prefix)
     try:
         from src.modules.assistant.router import router as assistant_router
         app.include_router(assistant_router, prefix=prefix)

@@ -39,3 +39,15 @@ class BGEM3Embedder:
             emb = self.model.encode(text, batch_size=1, show_progress_bar=False,
                                     normalize_embeddings=True)
         return emb.tolist()
+
+    def embed_batch(self, texts: List[str], batch_size: int = 4) -> List[List[float]]:
+        """Theo lô (batch 4 chống OOM GPU 4GB), giống pipeline/embedder_bge_m3.py."""
+        if not texts:
+            return []
+        import torch
+        with torch.no_grad():
+            embs = self.model.encode(texts, batch_size=batch_size, show_progress_bar=False,
+                                     normalize_embeddings=True)
+        if self.device == "cuda":
+            torch.cuda.empty_cache()
+        return embs.tolist()

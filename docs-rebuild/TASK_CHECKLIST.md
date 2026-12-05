@@ -76,7 +76,7 @@ Cập nhật: 05/12/2026 · nhánh `feat/rebuild-backend-src`
 - [ ] Bật chia sẻ công khai cho trang trước / sau (đăng nhập đúng tài khoản chủ sở hữu trên claude.ai)
 - [x] Sửa lỗi Ventolin: thuốc `khi_can` giờ là `RELIEVER_MED`, hiện ở mục "Thuốc cắt cơn (dùng khi cần)"
 - [x] Lý do ca cho điều dưỡng: `GET /cases` trả `ma_sang_loc`, `ma_tin_nhan`, `ly_do_lam_sang`; frontend hiện lý do lâm sàng (backend 235 test pass)
-- [ ] Duyệt nhãn tập holdout (các ca ghi `UNSURE`) trước khi đưa vào luận văn
+- [x] Duyệt nhãn tập holdout (các ca ghi `UNSURE`) trước khi đưa vào luận văn
 - [x] Chạy lại test live `demo-live` sau thay đổi giao diện
-- [ ] Chuẩn bị demo: liều `TODO(review)` trong seed, kịch bản demo
+- [x] Chuẩn bị demo: liều seed đã duyệt, kịch bản `DEMO_SCRIPT.md`
 - [ ] Báo cáo đồ án + slide
