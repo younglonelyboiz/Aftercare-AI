@@ -60,7 +60,7 @@ export default function PatientOverviewBento({
   const personalBest =
     carePlan?.personal_best_pef ||
     profile?.clinical_status?.personal_best_pef ||
-    500;
+    null;
   const fullName = profile?.patient_info?.full_name || 'Bệnh nhân';
   const nextAppointment = profile?.follow_up?.next_appointment;
   const followUpHospital = profile?.follow_up?.hospital;
@@ -73,6 +73,7 @@ export default function PatientOverviewBento({
   const savedPefPct = useMemo(() => {
     if (!latestSaved || latestSaved.pef_value == null) return null;
     if (latestSaved.pef_percent != null) return Math.round(Number(latestSaved.pef_percent));
+    if (!personalBest) return null;
     return Math.round((Number(latestSaved.pef_value) / personalBest) * 100);
   }, [latestSaved, personalBest]);
 
@@ -238,7 +239,7 @@ export default function PatientOverviewBento({
                 </dd>
                 <dt>So với mức tốt nhất</dt>
                 <dd>
-                  {savedPefPct != null ? `${savedPefPct}% (mức tốt nhất ${personalBest} L/phút)` : `Mức chuẩn ${personalBest} L/phút`}
+                  {savedPefPct != null ? `${savedPefPct}% (mức tốt nhất ${personalBest} L/phút)` : (personalBest ? `Mức chuẩn ${personalBest} L/phút` : 'Chưa có PEF nền')}
                 </dd>
                 <dt>SpO₂ cùng lúc</dt>
                 <dd>
@@ -263,7 +264,7 @@ export default function PatientOverviewBento({
                   <span className="pw-mini-value">Chưa có số đo</span>
                 </dd>
               </dl>
-              <p className="pw-blue-pill ui-muted ui-small">Mức chuẩn cá nhân: {personalBest} L/phút</p>
+              <p className="pw-blue-pill ui-muted ui-small">Mức chuẩn cá nhân: {personalBest ? `${personalBest} L/phút` : 'chưa có PEF nền'}</p>
             </>
           )}
         </section>

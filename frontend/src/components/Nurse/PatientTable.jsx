@@ -31,7 +31,7 @@ export default function PatientTable({ rows, selectedPid, onSelect }) {
                   </button>
                   <span className="ui-mono">{r.code}</span>
                 </td>
-                <td className="num">{r.pef ? <>{r.pef} <span className="ui-muted">({r.pefPct}%)</span></> : <span className="ui-muted">—</span>}</td>
+                <td className="num">{r.pef ? <>{r.pef} {r.pefPct != null && r.pefPct !== '' && <span className="ui-muted">({r.pefPct}%)</span>}</> : <span className="ui-muted">—</span>}</td>
                 <td className={`num ${spo2 && spo2 < 92 ? 'nc-low' : ''}`}>{spo2 ? `${spo2}%` : <span className="ui-muted">—</span>}</td>
                 <td className="num">{r.adherence_rate_7d}%</td>
                 <td>{r.kase ? <CaseStatus kase={r.kase} withAge /> : <span className="ui-muted">—</span>}</td>

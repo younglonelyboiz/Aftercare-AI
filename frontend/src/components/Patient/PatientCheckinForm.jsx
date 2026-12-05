@@ -7,7 +7,7 @@ import { formatCheckinDateTimeVN } from '../../utils/patientDate';
 
 export default function PatientCheckinForm({
   patientId,
-  personalBestPef = 500,
+  personalBestPef = null,
   actionPlan: _actionPlan,
   pef,
   setPef,
@@ -37,7 +37,7 @@ export default function PatientCheckinForm({
     action_instructions: "Tình trạng ổn định. Tiếp tục duy trì phác đồ điều trị."
   });
 
-  const pefRatio = personalBestPef > 0 ? Math.round((pef / personalBestPef) * 100) : 100;
+  const pefRatio = personalBestPef > 0 && pef ? Math.round((pef / personalBestPef) * 100) : null;
 
   // Gọi evaluateScreener khi bệnh nhân thay đổi chỉ số
   useEffect(() => {
@@ -117,7 +117,7 @@ export default function PatientCheckinForm({
 
     try {
       if (onSubmitCheckin) {
-        await onSubmitCheckin();
+        await onSubmitCheckin({ noSpo2Device });
       }
       setSubmitSuccess(true);
       setTimeout(() => setSubmitSuccess(false), 5000);

@@ -49,7 +49,7 @@ def _validate(du_lieu: dict) -> dict:
 
 def _obs_dict(obs, screening: dict | None = None, created: bool = True) -> dict:
     return {"ma_observation": obs.ma, "ma_dot": obs.ma_dot, "loai": obs.loai, "nguon": obs.nguon,
-            "du_lieu": obs.du_lieu, "ngay_lich": obs.ngay_lich, "created": created, "screening": screening}
+            "du_lieu": obs.du_lieu, "ngay_lich": obs.ngay_lich, "tao_luc": obs.tao_luc, "created": created, "screening": screening}
 
 
 def _log_dict(log) -> dict:

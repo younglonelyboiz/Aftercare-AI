@@ -44,7 +44,7 @@ export default function PatientSummaryView({ profile }) {
         </div>
         <dl className="ui-kv">
           <dt>PEF tốt nhất</dt>
-          <dd>{clinical_status.personal_best_pef || 500} L/phút</dd>
+          <dd>{clinical_status.personal_best_pef ? `${clinical_status.personal_best_pef} L/phút` : 'Chưa có'}</dd>
           <dt>SpO₂ nền</dt>
           <dd>{clinical_status.baseline_spo2 ? `${clinical_status.baseline_spo2}%` : NOT_UPDATED}</dd>
           <dt>Chẩn đoán ra viện</dt>

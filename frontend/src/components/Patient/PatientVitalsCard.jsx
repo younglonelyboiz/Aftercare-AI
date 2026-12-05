@@ -3,8 +3,8 @@ import React from 'react';
 export default function PatientVitalsCard({
   pef,
   setPef,
-  personalBestPef = 500,
-  pefRatio = 100,
+  personalBestPef = null,
+  pefRatio = null,
   currentZone = 'green',
   spo2,
   setSpo2,
@@ -19,6 +19,7 @@ export default function PatientVitalsCard({
 
   const getSpo2Status = (val) => {
     if (noSpo2Device) return { text: 'Chưa có thiết bị đo', cls: '' };
+    if (val == null) return { text: 'Chưa nhập', cls: '' };
     if (val >= 95) return { text: 'Ổn định (≥ 95%)', cls: 'ui-status-ok' };
     if (val >= 92) return { text: 'Cảnh báo giảm nhẹ (92–94%)', cls: 'ui-status-warn' };
     return { text: 'Nguy hiểm (< 92% thiếu oxy)', cls: 'ui-status-danger' };
@@ -44,15 +45,18 @@ export default function PatientVitalsCard({
               type="number"
               min="100"
               max="800"
-              value={pef}
-              onChange={(e) => setPef(Number(e.target.value))}
+              value={pef ?? ''}
+              placeholder="Nhập số đo"
+              onChange={(e) => setPef(e.target.value === '' ? null : Number(e.target.value))}
               className="ui-input pw-num-input"
               aria-label="Chỉ số PEF đo được"
             />
             <span className="ui-muted">L/phút</span>
-            <span className={`ui-status ${zoneStatusClass[currentZone] || zoneStatusClass.green}`}>
-              {pefRatio}% chuẩn
-            </span>
+            {pefRatio !== null && (
+              <span className={`ui-status ${zoneStatusClass[currentZone] || zoneStatusClass.green}`}>
+                {pefRatio}% chuẩn
+              </span>
+            )}
           </div>
         </div>
 
@@ -60,8 +64,8 @@ export default function PatientVitalsCard({
           id="pef-input-slider"
           type="range"
           min="100"
-          max={Math.max(800, Math.round(personalBestPef * 1.2))}
-          value={pef}
+          max={Math.max(800, Math.round((personalBestPef || 0) * 1.2))}
+          value={pef ?? personalBestPef ?? 300}
           onChange={(e) => setPef(Number(e.target.value))}
           className="pw-slider"
           aria-label="Thanh trượt lưu lượng đỉnh PEF"
@@ -69,7 +73,7 @@ export default function PatientVitalsCard({
 
         <div className="pw-slider-scale ui-muted ui-small">
           <span>100 L/phút</span>
-          <span>Chuẩn cá nhân: {personalBestPef} L/phút</span>
+          <span>Chuẩn cá nhân: {personalBestPef ? `${personalBestPef} L/phút` : 'chưa có (theo dõi SpO₂)'}</span>
           <span>800 L/phút</span>
         </div>
       </div>
@@ -84,9 +88,9 @@ export default function PatientVitalsCard({
               min="70"
               max="100"
               disabled={noSpo2Device}
-              value={noSpo2Device ? '' : spo2}
-              placeholder={noSpo2Device ? '' : '98'}
-              onChange={(e) => setSpo2(Number(e.target.value))}
+              value={noSpo2Device ? '' : (spo2 ?? '')}
+              placeholder={noSpo2Device ? '' : 'Nhập số đo'}
+              onChange={(e) => setSpo2(e.target.value === '' ? null : Number(e.target.value))}
               className="ui-input pw-num-input"
               aria-label="Nồng độ SpO2"
             />

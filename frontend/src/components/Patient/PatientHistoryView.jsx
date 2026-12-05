@@ -62,7 +62,7 @@ export default function PatientHistoryView({
   const personalBest =
     carePlan?.personal_best_pef ||
     profile?.clinical_status?.personal_best_pef ||
-    500;
+    null;
 
   const sortedAsc = useMemo(() => getSortedHistoryAsc(history), [history]);
 
@@ -98,11 +98,11 @@ export default function PatientHistoryView({
 
   const chartScaleMax = useMemo(() => {
     const maxPoint = chartItems.reduce((acc, item) => Math.max(acc, Number(item.pef_value) || 0), 0);
-    return Math.max(personalBest, maxPoint, 100);
+    return Math.max(personalBest || 0, maxPoint, 100);
   }, [chartItems, personalBest]);
 
-  const greenCutoff = Math.round(personalBest * 0.8);
-  const refLineBottomPx = 17 + Math.round((greenCutoff / chartScaleMax) * 122);
+  const greenCutoff = personalBest ? Math.round(personalBest * 0.8) : null;
+  const refLineBottomPx = greenCutoff ? 17 + Math.round((greenCutoff / chartScaleMax) * 122) : null;
 
   const activePoint = useMemo(() => {
     if (chartItems.length === 0) return null;
@@ -179,7 +179,7 @@ export default function PatientHistoryView({
           )}
         </div>
 
-        <span className="pw-chart-ref-tag ui-muted ui-small">Mốc xanh ≥ 80% ({greenCutoff} L/p)</span>
+        {greenCutoff && <span className="pw-chart-ref-tag ui-muted ui-small">Mốc xanh ≥ 80% ({greenCutoff} L/p)</span>}
       </div>
 
       <section className="pw-chart-card ui-section" aria-label="Xu hướng PEF">
@@ -195,16 +195,18 @@ export default function PatientHistoryView({
         {chartItems.length > 0 ? (
           <div className="pw-chart-area">
             <div className="pw-chart-bars" role="list" aria-label="Các điểm dữ liệu PEF theo thời gian">
-              <div
-                className="pw-chart-ref-line"
-                style={{ bottom: `${refLineBottomPx}px` }}
-                aria-hidden="true"
-              />
+              {refLineBottomPx !== null && (
+                <div
+                  className="pw-chart-ref-line"
+                  style={{ bottom: `${refLineBottomPx}px` }}
+                  aria-hidden="true"
+                />
+              )}
 
               {chartItems.map((item, idx) => {
                 const val = Number(item.pef_value);
                 const pctHeight = Math.min(100, Math.max(10, Math.round((val / chartScaleMax) * 100)));
-                const pctPersonal = Math.round((val / personalBest) * 100);
+                const pctPersonal = personalBest ? Math.round((val / personalBest) * 100) : null;
                 const meta = getZoneMeta(item.action_zone, pctPersonal);
                 const key = `${getCheckinDateKeyVN(item)}-${idx}`;
                 const isActive = activePoint === item;
@@ -232,14 +234,14 @@ export default function PatientHistoryView({
             </div>
 
             {activePoint && (() => {
-              const pct = Math.round((Number(activePoint.pef_value) / personalBest) * 100);
+              const pct = personalBest ? Math.round((Number(activePoint.pef_value) / personalBest) * 100) : null;
               const meta = getZoneMeta(activePoint.action_zone, pct);
               return (
                 <div className="pw-chart-inspector">
                   <p>
                     <strong>{formatCheckinDateVN(activePoint)}</strong>
                     <span className="ui-muted">
-                      {' '}• PEF {activePoint.pef_value} L/phút ({pct}%)
+                      {' '}• PEF {activePoint.pef_value} L/phút{pct != null ? ` (${pct}%)` : ''}
                       {activePoint.spo2_value != null ? ` • SpO₂ ${activePoint.spo2_value}%` : ''}
                     </span>
                   </p>

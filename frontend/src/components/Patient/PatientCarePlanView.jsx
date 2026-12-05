@@ -32,7 +32,7 @@ export default function PatientCarePlanView({ carePlan, onCheckinToday, compactH
             <p className="ui-muted">Danh sách ghi nhớ tạm trên trình duyệt theo phác đồ xuất viện.</p>
           </div>
           <span className="ui-muted ui-num">
-            PEF mục tiêu: <strong>{carePlan.personal_best_pef || 500} L/phút</strong>
+            PEF mục tiêu: <strong>{carePlan.personal_best_pef ? `${carePlan.personal_best_pef} L/phút` : 'chưa có'}</strong>
           </span>
         </div>
       )}
