@@ -109,7 +109,10 @@ export function getSortedHistoryAsc(history = []) {
     const ta = parseCheckinTimestamp(a)?.getTime() ?? 0;
     const tb = parseCheckinTimestamp(b)?.getTime() ?? 0;
     if (ta !== tb) return ta - tb;
-    return getCheckinDateKeyVN(a).localeCompare(getCheckinDateKeyVN(b));
+    const byDate = getCheckinDateKeyVN(a).localeCompare(getCheckinDateKeyVN(b));
+    if (byDate !== 0) return byDate;
+    // Cùng ngày, không có giờ check-in: lần lưu sau đứng sau
+    return String(a.created_at || '').localeCompare(String(b.created_at || ''));
   });
 }
 

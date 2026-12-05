@@ -418,7 +418,7 @@ const mapPlan = (patientId, plan) => {
     pef_yellow_pct: nd.nguong?.pef_vang_pct ?? 80,
     status: plan.trang_thai,
     version: plan.phien_ban,
-    personal_best_pef: nd.chi_so_nen?.pef ?? 500,
+    personal_best_pef: nd.chi_so_nen?.pef ?? null, // không bịa chỉ số nền: bệnh nhân có thể chỉ theo dõi SpO2
     baseline_spo2: nd.chi_so_nen?.spo2 ?? 98,
     doctor_notes: (nd.huong_dan_khac || []).join('\n'),
     items,
@@ -451,7 +451,7 @@ export const submitCheckin = async checkin => {
   const s = checkin.symptoms || {};
   const du_lieu = {
     pef: reading(checkin.pef_value),
-    spo2: checkin.spo2_value ? reading(checkin.spo2_value) : { trang_thai: 'khong_co_thiet_bi' },
+    spo2: checkin.spo2_no_device ? { trang_thai: 'khong_co_thiet_bi' } : reading(checkin.spo2_value),
     thuc_giac_dem: reading(Boolean(s.nightWaking)),
     hoat_dong: reading(s.activityLimited ? 'han_che_mot_phan' : 'binh_thuong'),
     kho_tho: reading(s.dangerSign ? 'kho_noi_kho_di' : 'khong'),
@@ -488,6 +488,7 @@ export const getCheckinHistory = async (patientId, days = 30) => {
     id: o.ma_observation,
     patient_id: patientId,
     date: o.ngay_lich,
+    created_at: o.tao_luc, // phân thứ tự các lần check-in trong cùng ngày
     pef_value: val(o.du_lieu, 'pef'),
     spo2_value: val(o.du_lieu, 'spo2'),
     reliever_puffs: val(o.du_lieu, 'so_nhat_cat_con') ?? 0,
@@ -575,7 +576,7 @@ export const getNurseOverview = async () => {
     const taken = logs.status === 'fulfilled' ? logs.value.filter(l => l.ngay_du_kien && l.ngay_du_kien >= since).length : 0;
     return {
       ...base,
-      personal_best_pef: planV?.noi_dung?.chi_so_nen?.pef ?? 500,
+      personal_best_pef: planV?.noi_dung?.chi_so_nen?.pef ?? null,
       latest_checkin: latest && { pef_value: latest.pef_value, spo2_value: latest.spo2_value, action_zone: latest.action_zone, date: latest.date },
       adherence_rate_7d: expectedPerDay ? Math.min(100, Math.round((taken / (expectedPerDay * 7)) * 100)) : 0,
     };

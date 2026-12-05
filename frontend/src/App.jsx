@@ -27,8 +27,11 @@ export default function App({ user, onLogout }) {
   const [patientLoadError, setPatientLoadError] = useState(null);
 
   // Check-in State
-  const [pef, setPef] = useState(480);
-  const [spo2, setSpo2] = useState(98);
+  // Ô trống cho tới khi bệnh nhân nhập: không tự điền chỉ số nền (lưu nhầm thành số bệnh nhân khai)
+  const [pef, setPef] = useState(null);
+  const [spo2, setSpo2] = useState(null);
+  // Vùng do server tính cho lần lưu gần nhất; xoá khi bệnh nhân sửa lại số liệu
+  const [serverZone, setServerZone] = useState(null);
   const [symptoms, setSymptoms] = useState({
     nightWaking: false,
     relieverUsed: false,
@@ -85,10 +88,6 @@ export default function App({ user, onLogout }) {
 
       if (detail.status === 'fulfilled') {
         setPatientProfile(detail.value);
-        if (detail.value.clinical_status && isInitial) {
-          setPef(detail.value.clinical_status.personal_best_pef || 500);
-          setSpo2(detail.value.clinical_status.baseline_spo2 || 98);
-        }
       }
 
       if (plan.status === 'fulfilled') {
@@ -123,15 +122,22 @@ export default function App({ user, onLogout }) {
   }, [selectedPatientId]);
 
   // Calculate Action Zone
-  const personalBest = carePlan?.personal_best_pef || patientProfile?.clinical_status?.personal_best_pef || 500;
-  const pefRatio = (pef / personalBest) * 100;
+  // Bệnh nhân chưa có PEF nền (chỉ theo dõi SpO2) thì không xét PEF, giống engine phân tầng của server.
+  const personalBest = carePlan?.personal_best_pef || patientProfile?.clinical_status?.personal_best_pef || null;
+  const pefRatio = personalBest && pef ? (pef / personalBest) * 100 : null;
+  const redPct = carePlan?.pef_red_pct ?? 60;
+  const yellowPct = carePlan?.pef_yellow_pct ?? 80;
 
-  let currentZone = 'green';
-  if (pefRatio < 60 || spo2 < 92 || symptoms.dangerSign) {
-    currentZone = 'red';
-  } else if (pefRatio < 80 || spo2 < 95 || symptoms.nightWaking || symptoms.relieverUsed || symptoms.activityLimited) {
-    currentZone = 'yellow';
+  // Xem trước phía client; sau khi lưu thì hiển thị đúng kết quả server trả về.
+  let previewZone = 'green';
+  if ((pefRatio !== null && pefRatio < redPct) || (spo2 != null && spo2 < 92) || symptoms.dangerSign) {
+    previewZone = 'red';
+  } else if ((pefRatio !== null && pefRatio < yellowPct) || (spo2 != null && spo2 < 95)
+    || symptoms.nightWaking || symptoms.relieverUsed || symptoms.activityLimited) {
+    previewZone = 'yellow';
   }
+  const currentZone = serverZone || previewZone;
+  useEffect(() => { setServerZone(null); }, [pef, spo2, symptoms]);
 
   // Handle Proactive Trigger to open chat
   const handleOpenChatWithAlert = (targetZone) => {
@@ -142,13 +148,13 @@ export default function App({ user, onLogout }) {
     if (zone === 'red' || zone === 'RED_ZONE') {
       setInitialAlertMessage({
         safety_status: 'RED_ZONE',
-        text: `🚨 CẢNH BÁO CỜ ĐỎ CẤP CỨU: Chỉ số của ${name} (PEF ${pef} L/phút, SpO2 ${spo2}%) hoặc triệu chứng đang ở mức NGUY KỊCH.\n\n1. Hãy ngồi thẳng, hơi cúi người ra trước, tuyệt đối không nằm.\n2. Dùng ngay ${reliever}.\n3. Nhờ người thân gọi ngay Cấp cứu 115 hoặc đưa tới cơ sở y tế gần nhất!`
+        text: `🚨 CẢNH BÁO CỜ ĐỎ CẤP CỨU: Chỉ số của ${name} (PEF ${pef ?? 'chưa đo'}, SpO2 ${spo2 != null ? `${spo2}%` : 'chưa đo'}) hoặc triệu chứng đang ở mức NGUY KỊCH.\n\n1. Hãy ngồi thẳng, hơi cúi người ra trước, tuyệt đối không nằm.\n2. Dùng ngay ${reliever}.\n3. Nhờ người thân gọi ngay Cấp cứu 115 hoặc đưa tới cơ sở y tế gần nhất!`
       });
       setIsChatOpen(true);
     } else if (zone === 'yellow' || zone === 'YELLOW_ZONE') {
       setInitialAlertMessage({
         safety_status: 'YELLOW_ZONE',
-        text: `⚠️ CẢNH BÁO VÙNG VÀNG: Bệnh nhân ${name} đang có dấu hiệu hen bùng phát (PEF ${pef} L/phút = ${Math.round(pefRatio)}% mức tốt nhất).\n\nHãy xịt ngay ${reliever} theo phác đồ Vùng Vàng. Nghỉ ngơi và theo dõi lại nhịp thở sau 20-30 phút.`
+        text: `⚠️ CẢNH BÁO VÙNG VÀNG: Bệnh nhân ${name} đang có dấu hiệu hen bùng phát (${pef != null ? `PEF ${pef} L/phút` : `SpO₂ ${spo2 ?? '?'}%`}${pefRatio !== null ? ` = ${Math.round(pefRatio)}% mức tốt nhất` : ''}).\n\nHãy xịt ngay ${reliever} theo phác đồ Vùng Vàng. Nghỉ ngơi và theo dõi lại nhịp thở sau 20-30 phút.`
       });
       setIsChatOpen(true);
     } else {
@@ -157,12 +163,16 @@ export default function App({ user, onLogout }) {
   };
 
   // Submit check-in to PostgreSQL backend
-  const handleSubmitCheckin = async () => {
+  const handleSubmitCheckin = async ({ noSpo2Device = false } = {}) => {
+    if (pef == null && (noSpo2Device || spo2 == null)) {
+      throw new Error('Hãy nhập ít nhất một chỉ số: PEF hoặc SpO₂.');
+    }
     try {
       const res = await submitCheckin({
         patient_id: selectedPatientId,
         pef_value: pef,
-        spo2_value: spo2,
+        spo2_value: noSpo2Device ? null : spo2,
+        spo2_no_device: noSpo2Device,
         symptoms: symptoms,
         meds_taken: { controller: medsTaken },
         reliever_puffs: symptoms.relieverUsed ? 2 : 0,
@@ -171,6 +181,7 @@ export default function App({ user, onLogout }) {
 
       // Reload history
       loadPatientData(selectedPatientId);
+      if (res.action_zone) setServerZone(res.action_zone.toLowerCase());
 
       if (res.action_zone === 'RED') {
         handleOpenChatWithAlert('red');
