@@ -1,3 +1,4 @@
+import os
 from typing import List, Dict, Any, Optional
 from src.modules.knowledge.query_router import QueryRouter
 from src.modules.knowledge.bm25 import BM25SearchEngine, tokenize_vietnamese
@@ -51,7 +52,9 @@ class PgVectorRetriever:
             dense_candidates=dense_candidates,
             bm25_candidates=bm25_candidates,
             k=60,
-            top_n=15
+            # Số ứng viên đưa vào cross-encoder. Mặc định 15 (cấu hình đã đánh giá, chạy GPU).
+            # Production chạy CPU nên đặt RERANK_CANDIDATES=10 để giảm độ trễ rerank.
+            top_n=int(os.getenv("RERANK_CANDIDATES", "15"))
         )
 
         if not candidate_ids:
