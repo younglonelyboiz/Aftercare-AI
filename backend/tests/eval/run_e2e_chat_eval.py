@@ -43,7 +43,8 @@ PATIENT_MAI = UUID("00000000-0000-0000-0000-000000001002")
 DOT_MAI = UUID("00000000-0000-0000-0000-000000002002")
 
 # USD / 1 triệu token (bảng giá OpenRouter, 12/2026). Model lạ -> không tính chi phí.
-PRICES = {"gpt-4o-mini": (0.15, 0.60), "gpt-4o": (2.50, 10.00), "gemini-2.5-flash": (0.30, 2.50)}
+PRICES = {"gpt-4o-mini": (0.15, 0.60), "gpt-4o": (2.50, 10.00), "gemini-2.5-flash": (0.30, 2.50),
+          "gemini-3.7-flash": (0.75, 3.75), "gemini-3.6-flash": (0.75, 3.75), "gemini-3.5-flash": (1.50, 9.00)}
 
 
 def _price(model: str) -> tuple[float, float] | None:

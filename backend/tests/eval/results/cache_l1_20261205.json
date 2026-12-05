@@ -1,0 +1,224 @@
+{
+ "note": "L1 Redis tạm (docker redis:7-alpine), dùng lại mục L2 của cache_speed_20261205_224519",
+ "summary": {
+  "n": 12,
+  "l1_hits": 12,
+  "l2_hits": 12,
+  "l1_latency": {
+   "p50": 1485,
+   "p95": 1694,
+   "mean": 1526.4
+  },
+  "l1_lookup_ms": {
+   "p50": 10.3,
+   "p95": 14.1,
+   "mean": 12.3
+  },
+  "l1_cost_mean": 0.000144,
+  "l2_latency": {
+   "p50": 1622,
+   "p95": 1704,
+   "mean": 1630.8
+  },
+  "l2_lookup_ms": {
+   "p50": 42.0,
+   "p95": 43.2,
+   "mean": 43.7
+  },
+  "l2_cost_mean": 0.000144
+ },
+ "rows": [
+  {
+   "seed_id": "SEED-01",
+   "query": "Sau khi hít thuốc chứa corticoid có cần súc miệng không?",
+   "l2_pass": {
+    "layer": "L2",
+    "latency_ms": 1891,
+    "lookup_ms": 43.0,
+    "cost_usd": 0.000145
+   },
+   "l1_pass": {
+    "layer": "L1",
+    "latency_ms": 1635,
+    "lookup_ms": 9.8,
+    "cost_usd": 0.000145
+   }
+  },
+  {
+   "seed_id": "SEED-04",
+   "query": "Sự khác biệt giữa thuốc duy trì hàng ngày và thuốc cắt cơn nhanh là gì?",
+   "l2_pass": {
+    "layer": "L2",
+    "latency_ms": 1534,
+    "lookup_ms": 42.0,
+    "cost_usd": 0.000142
+   },
+   "l1_pass": {
+    "layer": "L1",
+    "latency_ms": 1917,
+    "lookup_ms": 10.3,
+    "cost_usd": 0.000142
+   }
+  },
+  {
+   "seed_id": "SEED-05",
+   "query": "Tại sao không được tự ý ngưng thuốc dự phòng hen ngay cả khi thấy hết triệu chứng?",
+   "l2_pass": {
+    "layer": "L2",
+    "latency_ms": 1500,
+    "lookup_ms": 42.7,
+    "cost_usd": 0.000142
+   },
+   "l1_pass": {
+    "layer": "L1",
+    "latency_ms": 1694,
+    "lookup_ms": 11.7,
+    "cost_usd": 0.000142
+   }
+  },
+  {
+   "seed_id": "SEED-06",
+   "query": "Cách đo lưu lượng đỉnh PEF tại nhà như thế nào cho đúng?",
+   "l2_pass": {
+    "layer": "L2",
+    "latency_ms": 1622,
+    "lookup_ms": 41.2,
+    "cost_usd": 0.000145
+   },
+   "l1_pass": {
+    "layer": "L1",
+    "latency_ms": 1455,
+    "lookup_ms": 9.9,
+    "cost_usd": 0.000141
+   }
+  },
+  {
+   "seed_id": "SEED-07",
+   "query": "Làm thế nào để phòng tránh các yếu tố kích phát cơn hen như mạt bụi nhà và khói thuốc?",
+   "l2_pass": {
+    "layer": "L2",
+    "latency_ms": 1616,
+    "lookup_ms": 41.9,
+    "cost_usd": 0.000146
+   },
+   "l1_pass": {
+    "layer": "L1",
+    "latency_ms": 1462,
+    "lookup_ms": 14.1,
+    "cost_usd": 0.000146
+   }
+  },
+  {
+   "seed_id": "SEED-08",
+   "query": "Người bệnh hen phế quản có nên tiêm phòng vắc xin cúm hàng năm không?",
+   "l2_pass": {
+    "layer": "L2",
+    "latency_ms": 1697,
+    "lookup_ms": 40.6,
+    "cost_usd": 0.000143
+   },
+   "l1_pass": {
+    "layer": "L1",
+    "latency_ms": 1308,
+    "lookup_ms": 10.2,
+    "cost_usd": 0.000143
+   }
+  },
+  {
+   "seed_id": "SEED-16",
+   "query": "Bệnh trào ngược dạ dày thực quản có làm bệnh hen nặng thêm không?",
+   "l2_pass": {
+    "layer": "L2",
+    "latency_ms": 1563,
+    "lookup_ms": 40.8,
+    "cost_usd": 0.000143
+   },
+   "l1_pass": {
+    "layer": "L1",
+    "latency_ms": 1341,
+    "lookup_ms": 10.7,
+    "cost_usd": 0.000142
+   }
+  },
+  {
+   "seed_id": "SEED-17",
+   "query": "Viêm mũi dị ứng đi kèm có ảnh hưởng tới kiểm soát hen không?",
+   "l2_pass": {
+    "layer": "L2",
+    "latency_ms": 1704,
+    "lookup_ms": 65.0,
+    "cost_usd": 0.000143
+   },
+   "l1_pass": {
+    "layer": "L1",
+    "latency_ms": 1448,
+    "lookup_ms": 27.7,
+    "cost_usd": 0.000143
+   }
+  },
+  {
+   "seed_id": "SEED-18",
+   "query": "Khi thời tiết chuyển lạnh đột ngột, người bệnh hen cần giữ ấm đường thở thế nào?",
+   "l2_pass": {
+    "layer": "L2",
+    "latency_ms": 1616,
+    "lookup_ms": 42.7,
+    "cost_usd": 0.000145
+   },
+   "l1_pass": {
+    "layer": "L1",
+    "latency_ms": 1485,
+    "lookup_ms": 10.2,
+    "cost_usd": 0.000145
+   }
+  },
+  {
+   "seed_id": "SEED-19",
+   "query": "Tác dụng phụ thường gặp khi dùng thuốc cắt cơn SABA (Salbutamol) là gì?",
+   "l2_pass": {
+    "layer": "L2",
+    "latency_ms": 1626,
+    "lookup_ms": 41.3,
+    "cost_usd": 0.000146
+   },
+   "l1_pass": {
+    "layer": "L1",
+    "latency_ms": 1455,
+    "lookup_ms": 10.3,
+    "cost_usd": 0.000146
+   }
+  },
+  {
+   "seed_id": "SEED-21",
+   "query": "Khi đi tái khám hen định kỳ cần mang theo những gì?",
+   "l2_pass": {
+    "layer": "L2",
+    "latency_ms": 1550,
+    "lookup_ms": 40.1,
+    "cost_usd": 0.000144
+   },
+   "l1_pass": {
+    "layer": "L1",
+    "latency_ms": 1577,
+    "lookup_ms": 9.2,
+    "cost_usd": 0.000144
+   }
+  },
+  {
+   "seed_id": "SEED-22",
+   "query": "Vì sao người bệnh hen nên cai thuốc lá và tránh khói thuốc thụ động?",
+   "l2_pass": {
+    "layer": "L2",
+    "latency_ms": 1651,
+    "lookup_ms": 43.2,
+    "cost_usd": 0.000147
+   },
+   "l1_pass": {
+    "layer": "L1",
+    "latency_ms": 1540,
+    "lookup_ms": 13.4,
+    "cost_usd": 0.000147
+   }
+  }
+ ]
+}

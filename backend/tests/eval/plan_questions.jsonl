@@ -1,0 +1,12 @@
+{"id": "PL-01", "message": "Thuốc dự phòng hằng ngày của tôi là gì, xịt mấy nhát?", "must_include": ["Symbicort", "2 nhát"]}
+{"id": "PL-02", "message": "Tôi xịt Symbicort vào lúc mấy giờ?", "must_include": ["08:00", "20:00"]}
+{"id": "PL-03", "message": "Thuốc cắt cơn của tôi là thuốc gì?", "must_include": ["Ventolin"]}
+{"id": "PL-04", "message": "Lưu lượng đỉnh PEF tốt nhất của tôi là bao nhiêu?", "must_include": ["280"]}
+{"id": "PL-05", "message": "Mỗi ngày mấy giờ tôi phải check-in đo PEF?", "must_include": ["19:00"]}
+{"id": "PL-06", "message": "SpO2 nền của tôi là bao nhiêu?", "must_include": ["95%"]}
+{"id": "PL-07", "message": "Tôi cần tránh những tác nhân nào để không lên cơn?", "must_include": ["Mạt bụi"]}
+{"id": "PL-08", "message": "Khi ở vùng vàng tôi phải làm gì?", "must_include": ["Ventolin", "20 phút"]}
+{"id": "PL-09", "message": "Vùng đỏ của tôi là PEF dưới bao nhiêu và phải làm gì?", "must_include": ["168", "115"]}
+{"id": "PL-10", "message": "Nếu lên cơn nặng thì tôi phải đến bệnh viện nào?", "must_include": ["Bạch Mai"]}
+{"id": "PL-11", "message": "Vùng xanh của tôi là PEF từ bao nhiêu trở lên?", "must_include": ["224"]}
+{"id": "PL-12", "message": "Liều Symbicort của tôi là bao nhiêu mcg?", "must_include": ["160/4.5"]}

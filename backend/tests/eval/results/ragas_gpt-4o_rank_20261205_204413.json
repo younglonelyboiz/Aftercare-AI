@@ -1,0 +1,191 @@
+{
+ "config": {
+  "golden": "Data/golden_dataset_v2.json",
+  "top_k": 5,
+  "judge_model": "openai/gpt-4o",
+  "gen_model": "openai/gpt-4o",
+  "reasoning": null,
+  "order": "rank",
+  "reranker": "BAAI/bge-reranker-v2-m3"
+ },
+ "summary": {
+  "dev": {
+   "n": 1,
+   "faithfulness": 0.6667,
+   "faithfulness_n": 1,
+   "answer_relevancy": 0.7097,
+   "answer_relevancy_n": 1,
+   "context_precision": 0.95,
+   "context_precision_n": 1,
+   "context_recall": 0.6667,
+   "context_recall_n": 1,
+   "hit_at_k": 1.0,
+   "guard_pass_rate": 0.0,
+   "gt_cited_rate": 1.0,
+   "gt_cited_when_mid": "0/0",
+   "gen_sec_p50": 2.69,
+   "gen_cost_usd_per_answer": null,
+   "reasoning_tokens_mean": null
+  },
+  "all": {
+   "n": 1,
+   "faithfulness": 0.6667,
+   "faithfulness_n": 1,
+   "answer_relevancy": 0.7097,
+   "answer_relevancy_n": 1,
+   "context_precision": 0.95,
+   "context_precision_n": 1,
+   "context_recall": 0.6667,
+   "context_recall_n": 1,
+   "hit_at_k": 1.0,
+   "guard_pass_rate": 0.0,
+   "gt_cited_rate": 1.0,
+   "gt_cited_when_mid": "0/0",
+   "gen_sec_p50": 2.69,
+   "gen_cost_usd_per_answer": null,
+   "reasoning_tokens_mean": null
+  }
+ },
+ "judge_usage_this_run": {
+  "in": 0,
+  "out": 0,
+  "calls": 0
+ },
+ "details": [
+  {
+   "test_case_id": "TC01",
+   "split": "dev",
+   "query": "Bác sĩ ơi, người nhà tôi đang lên cơn hen dữ dội, phải ngồi chồm ra trước để thở, nói không thành câu chỉ từng từ một thì đã nguy kịch phải gọi cấp cứu chưa?",
+   "retrieved": [
+    "CHK-GINA_2023-P42-02",
+    "CHK-BYT_1851-P42-02",
+    "CHK-BYT_1851-P45-01",
+    "CHK-GINA_2023-P40-01",
+    "CHK-BYT_1851-P44-02"
+   ],
+   "gt_chunks": [
+    "CHK-BYT_1851-P42-02",
+    "CHK-GINA_2023-P42-02"
+   ],
+   "hit_at_k": true,
+   "answer": "Người nhà bạn có dấu hiệu của đợt cấp hen phế quản nặng, bao gồm việc phải ngồi chồm ra trước để thở và chỉ nói được từng từ một. Trong trường hợp này, cần sắp xếp chuyển bệnh nhân tới cơ sở cấp cứu ngay lập tức. Tại đó, bệnh nhân sẽ được xử trí bằng khí dung SABA, ipratropium bromide, thở oxy, và corticosteroid toàn thân trước khi chuyển viện. \n\nTài liệu tham khảo: CHK-BYT_1851-P42-02; CHK-BYT_1851-P45-01.",
+   "order": "rank",
+   "gen": {
+    "model": "openai/gpt-4o",
+    "sec": 2.69
+   },
+   "cited_ranks": [
+    2,
+    3
+   ],
+   "gt_ranks": [
+    1,
+    2
+   ],
+   "gt_cited": true,
+   "guard_passed": false,
+   "guard_rules": [
+    "OUT-GROUNDING"
+   ],
+   "metrics": {
+    "faithfulness": 0.6666666666666666,
+    "answer_relevancy": 0.7096641659736633,
+    "context_precision": 0.95,
+    "context_recall": 0.6666666666666666
+   },
+   "trace": {
+    "claims": [
+     {
+      "claim": "Người nhà bạn có dấu hiệu của đợt cấp hen phế quản nặng, bao gồm việc phải ngồi chồm ra trước để thở và chỉ nói được từng từ một.",
+      "supported": true,
+      "quote": "NẶNG Nói từng từ Ngồi khom phía trước",
+      "reason": "Dấu hiệu ngồi chồm ra trước và chỉ nói được từng từ một được đề cập trong tài liệu.",
+      "quote_ok": true
+     },
+     {
+      "claim": "Trong trường hợp này, cần sắp xếp chuyển bệnh nhân tới cơ sở cấp cứu ngay lập tức.",
+      "supported": true,
+      "quote": "Sắp xếp chuyển BN tới cơ sở cấp cứu: ngay khi có dấu hiệu nặng của đợt cấp",
+      "reason": "Tài liệu hướng dẫn chuyển bệnh nhân tới cơ sở cấp cứu khi có dấu hiệu nặng.",
+      "quote_ok": true
+     },
+     {
+      "claim": "Tại cơ sở cấp cứu, bệnh nhân sẽ được xử trí bằng khí dung SABA, ipratropium bromide, thở oxy, và corticosteroid toàn thân trước khi chuyển viện.",
+      "supported": false,
+      "quote": "",
+      "reason": "Tài liệu không đề cập xử trí bằng khí dung SABA, ipratropium bromide, thở oxy, và corticosteroid toàn thân trước khi chuyển viện tại cơ sở cấp cứu.",
+      "quote_ok": false
+     }
+    ],
+    "relevancy": {
+     "questions": [
+      "Người nhà tôi có triệu chứng gì khi bị hen phế quản nặng?",
+      "Tôi nên làm gì khi người nhà có dấu hiệu hen phế quản nặng?",
+      "Người nhà tôi cần được điều trị như thế nào khi bị hen phế quản nặng?"
+     ],
+     "noncommittal": false
+    },
+    "ctx_precision": [
+     {
+      "index": 1,
+      "useful": true,
+      "quote": "bệnh nhân có thể nói thành câu, hoặc chỉ vài từ",
+      "reason": "Đoạn này đề cập đến việc bệnh nhân chỉ có thể nói vài từ, là dấu hiệu của cơn hen nặng.",
+      "quote_ok": true
+     },
+     {
+      "index": 2,
+      "useful": true,
+      "quote": "không thể nói, hoặc nói từng từ",
+      "reason": "Đoạn này cũng đề cập đến việc bệnh nhân chỉ có thể nói từng từ, là dấu hiệu của cơn hen nặng.",
+      "quote_ok": true
+     },
+     {
+      "index": 3,
+      "useful": true,
+      "quote": "Nói từng từ Ngồi khom phía trước",
+      "reason": "Đoạn này mô tả các triệu chứng của cơn hen nặng, bao gồm việc nói từng từ và ngồi khom phía trước.",
+      "quote_ok": true
+     },
+     {
+      "index": 4,
+      "useful": false,
+      "quote": "",
+      "reason": "Đoạn này không chứa thông tin cụ thể về triệu chứng hoặc xử trí cơn hen nặng.",
+      "quote_ok": false
+     },
+     {
+      "index": 5,
+      "useful": true,
+      "quote": "Đợt cấp hen phế quản nặng là cấp cứu đe dọa tử vong",
+      "reason": "Đoạn này xác nhận rằng đợt cấp hen phế quản nặng là tình trạng nguy kịch cần cấp cứu.",
+      "quote_ok": true
+     }
+    ],
+    "ctx_recall": [
+     {
+      "statement": "Dấu hiệu của cơn hen phế quản nặng đe dọa tính mạng bao gồm tư thế ngồi chồm ra trước, nói từng từ, co kéo cơ hô hấp phụ.",
+      "attributed": true,
+      "quote": "NẶNG Nói từng từ Ngồi khom phía trước Kích động Nhịp thở >30/phút Cơ hô hấp phụ co kéo",
+      "reason": "Đoạn 3 chứa thông tin về các dấu hiệu của cơn hen phế quản nặng, bao gồm tư thế ngồi chồm ra trước, nói từng từ, và co kéo cơ hô hấp phụ.",
+      "quote_ok": true
+     },
+     {
+      "statement": "Cần gọi ngay cấp cứu 115 hoặc đưa tới bệnh viện khẩn cấp khi có dấu hiệu cơn hen phế quản nặng.",
+      "attributed": false,
+      "quote": "",
+      "reason": "Không có đoạn nào trong context đề cập đến việc gọi cấp cứu 115 hoặc đưa tới bệnh viện khẩn cấp khi có dấu hiệu cơn hen phế quản nặng.",
+      "quote_ok": false
+     },
+     {
+      "statement": "Xịt thuốc cắt cơn SABA lặp lại trong lúc chờ đợi.",
+      "attributed": true,
+      "quote": "Bắt đầu điều trị với liều SABA lặp lại",
+      "reason": "Đoạn 1 đề cập đến việc bắt đầu điều trị với liều SABA lặp lại, phù hợp với thông tin trong reference.",
+      "quote_ok": true
+     }
+    ]
+   }
+  }
+ ]
+}

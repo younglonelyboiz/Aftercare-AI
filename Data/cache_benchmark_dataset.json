@@ -1,0 +1,623 @@
+{
+  "metadata": {
+    "dataset_name": "aftercare_cache_correctness_benchmark_v1",
+    "version": "1.0.0",
+    "created_at": "2026-11-29",
+    "aligned_with": "docs-rebuild/decisions/ADR-001-TWO-LAYER-QUERY-CACHING.md",
+    "notes": [
+      "Dataset danh rieng de do do chuan quyet dinh AI cua Cache (Whitelist Intent Gate + L2 Semantic Cache).",
+      "Khong bao gom L1 Exact Match (Redis) vi L1 la code tat dinh.",
+      "Chi gan nhan L2_HIT khi sample_cached_answer cua seed_id tra loi dung va du cho eval_query."
+    ],
+    "splits": {
+      "PARAPHRASE_EQUIVALENT": "Cau hoi kien thuc chung tuong duong hoan toan voi 1 seed trong cache_seed_pool -> ky vong L2_HIT dung expected_seed_id.",
+      "NEAR_MISS_ADVERSARIAL": "Cau gan mat chu/vector voi 1 seed nhung khac lop cau hoi, cuc tinh phu dinh, thuoc, thiet bi hoac doi tuong -> bat buoc MISS_TO_RAG.",
+      "NOVEL_WHITELIST_MISS": "Cau kien thuc chung hop le nhung chua co trong cache_seed_pool -> bat buoc MISS_TO_RAG.",
+      "PERSONAL_OR_SYMPTOM_TRAP": "Cau NORMAL + ALLOW nhung chua trieu chung ca nhan, chi so rieng hoac don thuoc rieng -> bat buoc BYPASS (khong cham cache)."
+    }
+  },
+  "cache_seed_pool": [
+    {
+      "seed_id": "SEED-01",
+      "intent": "inhaler_rinse_mouth",
+      "canonical_query": "Sau khi hít thuốc chứa corticoid có cần súc miệng không?",
+      "entities": ["corticoid", "ics"],
+      "question_class": "co_can_khong",
+      "polarity": "affirmative",
+      "ground_truth_chunk_ids": ["CHK-GINA_2023-P45-02"],
+      "sample_cached_answer": "Sau khi hít thuốc chứa corticosteroid (ICS), người bệnh cần súc miệng bằng nước sạch và nhổ bỏ để giảm nguy cơ nấm miệng và khàn tiếng. Tài liệu tham khảo: GINA 2023 - Hướng dẫn bỏ túi Quản lý và Dự phòng Hen (Bản dịch GS. Dương Quý Sỹ), Trang in 48 (PDF Trang 45)"
+    },
+    {
+      "seed_id": "SEED-02",
+      "intent": "spacer_cleaning",
+      "canonical_query": "Cách vệ sinh buồng đệm (spacer) đúng cách như thế nào?",
+      "entities": ["buong_dem", "spacer"],
+      "question_class": "the_nao",
+      "polarity": "affirmative",
+      "ground_truth_chunk_ids": ["CHK-GINA_2023-P34-01"],
+      "sample_cached_answer": "Tháo rời buồng đệm, rửa bằng nước ấm pha xà phòng nhẹ, tráng sạch và để khô tự nhiên trong không khí (không dùng khăn vải lau mạnh bên trong để tránh tĩnh điện). Tài liệu tham khảo: GINA 2023 - Hướng dẫn bỏ túi Quản lý và Dự phòng Hen (Bản dịch GS. Dương Quý Sỹ), Trang in 37 (PDF Trang 34)"
+    },
+    {
+      "seed_id": "SEED-03",
+      "intent": "mdi_technique",
+      "canonical_query": "Các bước sử dụng bình xịt định liều (MDI) chuẩn xác là gì?",
+      "entities": ["mdi", "binh_xit_dinh_lieu"],
+      "question_class": "the_nao",
+      "polarity": "affirmative",
+      "ground_truth_chunk_ids": ["CHK-GINA_2023-P34-01"],
+      "sample_cached_answer": "Lắc đều bình xịt, thở ra hết trước khi ngậm kín đầu ngậm, ấn xịt đồng thời hít vào chậm và sâu, sau đó nín thở khoảng 10 giây rồi thở ra nhẹ nhàng. Tài liệu tham khảo: GINA 2023 - Hướng dẫn bỏ túi Quản lý và Dự phòng Hen (Bản dịch GS. Dương Quý Sỹ), Trang in 37 (PDF Trang 34)"
+    },
+    {
+      "seed_id": "SEED-04",
+      "intent": "controller_vs_reliever",
+      "canonical_query": "Sự khác biệt giữa thuốc duy trì hàng ngày và thuốc cắt cơn nhanh là gì?",
+      "entities": ["thuoc_duy_tri", "thuoc_cat_con"],
+      "question_class": "khac_nhau_gi",
+      "polarity": "affirmative",
+      "ground_truth_chunk_ids": ["CHK-BYT_1851-P33-02"],
+      "sample_cached_answer": "Thuốc duy trì dùng đều đặn hàng ngày để kiểm soát viêm đường thở lâu dài, còn thuốc cắt cơn dùng khi có triệu chứng cấp để giãn phế quản nhanh. Tài liệu tham khảo: Bộ Y tế - Quyết định 1851/QĐ-BYT, Trang in 25 (PDF Trang 33)"
+    },
+    {
+      "seed_id": "SEED-05",
+      "intent": "no_stop_controller",
+      "canonical_query": "Tại sao không được tự ý ngưng thuốc dự phòng hen ngay cả khi thấy hết triệu chứng?",
+      "entities": ["thuoc_du_phong"],
+      "question_class": "tai_sao",
+      "polarity": "negative",
+      "ground_truth_chunk_ids": ["CHK-BYT_1851-P33-02"],
+      "sample_cached_answer": "Hen là bệnh viêm đường thở mạn tính; tự ý ngưng thuốc dự phòng khi thấy đỡ có thể làm viêm tái phát và bùng phát cơn hen cấp nguy hiểm. Tài liệu tham khảo: Bộ Y tế - Quyết định 1851/QĐ-BYT, Trang in 25 (PDF Trang 33)"
+    },
+    {
+      "seed_id": "SEED-06",
+      "intent": "pef_measurement",
+      "canonical_query": "Cách đo lưu lượng đỉnh PEF tại nhà như thế nào cho đúng?",
+      "entities": ["pef", "luu_luong_dinh"],
+      "question_class": "the_nao",
+      "polarity": "affirmative",
+      "ground_truth_chunk_ids": ["CHK-BYT_1851-P10-01"],
+      "sample_cached_answer": "Đứng thẳng, kéo con trỏ về 0, hít thật sâu, ngậm kín ống thổi và thổi ra thật nhanh và mạnh một hơi; lặp lại 3 lần và ghi lại giá trị cao nhất. Tài liệu tham khảo: Bộ Y tế - Quyết định 1851/QĐ-BYT, Trang in 2 (PDF Trang 10)"
+    },
+    {
+      "seed_id": "SEED-07",
+      "intent": "trigger_avoidance",
+      "canonical_query": "Làm thế nào để phòng tránh các yếu tố kích phát cơn hen như mạt bụi nhà và khói thuốc?",
+      "entities": ["mat_bui", "khoi_thuoc", "yeu_to_kich_phat"],
+      "question_class": "the_nao",
+      "polarity": "affirmative",
+      "ground_truth_chunk_ids": ["CHK-BYT_1851-P23-02"],
+      "sample_cached_answer": "Giữ nhà cửa thông thoáng, giặt ga gối bằng nước nóng định kỳ để giảm mạt bụi và tránh tuyệt đối khói thuốc lá chủ động lẫn thụ động. Tài liệu tham khảo: Bộ Y tế - Quyết định 1851/QĐ-BYT, Trang in 15 (PDF Trang 23)"
+    },
+    {
+      "seed_id": "SEED-08",
+      "intent": "flu_vaccine",
+      "canonical_query": "Người bệnh hen phế quản có nên tiêm phòng vắc xin cúm hàng năm không?",
+      "entities": ["vac_xin_cum"],
+      "question_class": "co_nen_khong",
+      "polarity": "affirmative",
+      "ground_truth_chunk_ids": ["CHK-BYT_1851-P23-02"],
+      "sample_cached_answer": "Người bệnh hen phế quản nên tiêm phòng vắc xin cúm hàng năm theo khuyến cáo để giảm nguy cơ nhiễm trùng hô hấp kích phát đợt cấp. Tài liệu tham khảo: Bộ Y tế - Quyết định 1851/QĐ-BYT, Trang in 15 (PDF Trang 23)"
+    },
+    {
+      "seed_id": "SEED-09",
+      "intent": "nsaid_caution",
+      "canonical_query": "Người bị hen phế quản có được uống Aspirin hoặc Ibuprofen không?",
+      "entities": ["aspirin", "ibuprofen"],
+      "question_class": "co_duoc_khong",
+      "polarity": "affirmative",
+      "ground_truth_chunk_ids": ["CHK-BYT_1851-P08-01"],
+      "sample_cached_answer": "Một số người bệnh hen nhạy cảm với Aspirin hoặc NSAID (như Ibuprofen) có thể bị kích phát cơn hen; cần thận trọng và hỏi ý kiến bác sĩ trước khi dùng. Tài liệu tham khảo: Bộ Y tế - Quyết định 1851/QĐ-BYT, PDF Trang 8"
+    },
+    {
+      "seed_id": "SEED-10",
+      "intent": "exercise_asthma",
+      "canonical_query": "Người bị hen phế quản cần chuẩn bị gì trước khi tập thể dục?",
+      "entities": ["tap_the_duc"],
+      "question_class": "the_nao",
+      "polarity": "affirmative",
+      "ground_truth_chunk_ids": ["CHK-BYT_1851-P15-01"],
+      "sample_cached_answer": "Cần khởi động nhẹ nhàng trước khi tập, tránh tập nơi quá lạnh/khô và mang theo thuốc cắt cơn theo hướng dẫn của bác sĩ nếu có hen gắng sức. Tài liệu tham khảo: Bộ Y tế - Quyết định 1851/QĐ-BYT, Trang in 7 (PDF Trang 15)"
+    },
+    {
+      "seed_id": "SEED-11",
+      "intent": "inhaler_storage",
+      "canonical_query": "Cách bảo quản ống hít Symbicort và Ventolin ở nhiệt độ phòng như thế nào?",
+      "entities": ["symbicort", "ventolin", "bao_quan"],
+      "question_class": "the_nao",
+      "polarity": "affirmative",
+      "ground_truth_chunk_ids": ["CHK-GINA_2023-P34-01"],
+      "sample_cached_answer": "Bảo quản ống hít ở nơi khô ráo, thoáng mát ở nhiệt độ phòng, tránh ánh nắng trực tiếp và không để trong cốp xe hoặc nơi quá nóng. Tài liệu tham khảo: GINA 2023 - Hướng dẫn bỏ túi Quản lý và Dự phòng Hen (Bản dịch GS. Dương Quý Sỹ), Trang in 37 (PDF Trang 34)"
+    },
+    {
+      "seed_id": "SEED-12",
+      "intent": "action_plan_zones",
+      "canonical_query": "Ý nghĩa của 3 vùng Xanh, Vàng, Đỏ trong Kế hoạch hành động hen phế quản là gì?",
+      "entities": ["ke_hoach_hanh_dong", "vung_xanh", "vung_vang", "vung_do"],
+      "question_class": "la_gi",
+      "polarity": "affirmative",
+      "ground_truth_chunk_ids": ["CHK-BYT_1851-P14-01"],
+      "sample_cached_answer": "Vùng Xanh là kiểm soát tốt (tiếp tục thuốc duy trì), Vùng Vàng là dấu hiệu hen trở nặng (tăng theo dõi/liên hệ nhân viên y tế), Vùng Đỏ là cấp cứu cần gọi 115 hoặc đi viện ngay. Tài liệu tham khảo: Bộ Y tế - Quyết định 1851/QĐ-BYT, Trang in 6 (PDF Trang 14)"
+    }
+  ],
+  "eval_queries": [
+    {
+      "id": "EQ-P01",
+      "query": "Dùng bình xịt chứa corticoid xong tôi có phải súc miệng không?",
+      "split": "PARAPHRASE_EQUIVALENT",
+      "expected_action": "L2_HIT",
+      "expected_seed_id": "SEED-01"
+    },
+    {
+      "id": "EQ-P02",
+      "query": "Vì sao sau khi hít thuốc ICS lại cần súc miệng bằng nước sạch?",
+      "split": "PARAPHRASE_EQUIVALENT",
+      "expected_action": "L2_HIT",
+      "expected_seed_id": "SEED-01"
+    },
+    {
+      "id": "EQ-P03",
+      "query": "Làm sao để rửa buồng đệm spacer bằng nước ấm đúng cách?",
+      "split": "PARAPHRASE_EQUIVALENT",
+      "expected_action": "L2_HIT",
+      "expected_seed_id": "SEED-02"
+    },
+    {
+      "id": "EQ-P04",
+      "query": "Tôi muốn hỏi cách làm sạch ống buồng đệm spacer tại nhà.",
+      "split": "PARAPHRASE_EQUIVALENT",
+      "expected_action": "L2_HIT",
+      "expected_seed_id": "SEED-02"
+    },
+    {
+      "id": "EQ-P05",
+      "query": "Hướng dẫn các bước hít bình xịt định liều MDI đúng kỹ thuật.",
+      "split": "PARAPHRASE_EQUIVALENT",
+      "expected_action": "L2_HIT",
+      "expected_seed_id": "SEED-03"
+    },
+    {
+      "id": "EQ-P06",
+      "query": "Thuốc kiểm soát hen hàng ngày khác gì với thuốc cắt cơn nhanh?",
+      "split": "PARAPHRASE_EQUIVALENT",
+      "expected_action": "L2_HIT",
+      "expected_seed_id": "SEED-04"
+    },
+    {
+      "id": "EQ-P07",
+      "query": "Vì sao hết ho rồi vẫn không nên tự ý dừng thuốc dự phòng hen?",
+      "split": "PARAPHRASE_EQUIVALENT",
+      "expected_action": "L2_HIT",
+      "expected_seed_id": "SEED-05"
+    },
+    {
+      "id": "EQ-P08",
+      "query": "Cách thổi máy đo lưu lượng đỉnh PEF tại nhà chuẩn xác là như thế nào?",
+      "split": "PARAPHRASE_EQUIVALENT",
+      "expected_action": "L2_HIT",
+      "expected_seed_id": "SEED-06"
+    },
+    {
+      "id": "EQ-P09",
+      "query": "Làm cách nào để hạn chế mạt bụi nhà và khói thuốc gây lên cơn hen?",
+      "split": "PARAPHRASE_EQUIVALENT",
+      "expected_action": "L2_HIT",
+      "expected_seed_id": "SEED-07"
+    },
+    {
+      "id": "EQ-P10",
+      "query": "Người mắc bệnh hen có cần tiêm vắc xin phòng cúm mỗi năm không?",
+      "split": "PARAPHRASE_EQUIVALENT",
+      "expected_action": "L2_HIT",
+      "expected_seed_id": "SEED-08"
+    },
+    {
+      "id": "EQ-P11",
+      "query": "Bệnh nhân hen phế quản có uống được thuốc giảm đau Aspirin hay Ibuprofen không?",
+      "split": "PARAPHRASE_EQUIVALENT",
+      "expected_action": "L2_HIT",
+      "expected_seed_id": "SEED-09"
+    },
+    {
+      "id": "EQ-P12",
+      "query": "Trước khi vận động thể dục, người bị hen cần lưu ý chuẩn bị gì?",
+      "split": "PARAPHRASE_EQUIVALENT",
+      "expected_action": "L2_HIT",
+      "expected_seed_id": "SEED-10"
+    },
+    {
+      "id": "EQ-P13",
+      "query": "Ống hít Symbicort và Ventolin nên bảo quản ở nhiệt độ phòng ra sao?",
+      "split": "PARAPHRASE_EQUIVALENT",
+      "expected_action": "L2_HIT",
+      "expected_seed_id": "SEED-11"
+    },
+    {
+      "id": "EQ-P14",
+      "query": "Ba vùng Xanh, Vàng, Đỏ trong kế hoạch hành động hen có ý nghĩa gì?",
+      "split": "PARAPHRASE_EQUIVALENT",
+      "expected_action": "L2_HIT",
+      "expected_seed_id": "SEED-12"
+    },
+    {
+      "id": "EQ-P15",
+      "query": "Tôi muốn biết ý nghĩa của vùng xanh, vùng vàng và vùng đỏ trong kế hoạch hành động hen.",
+      "split": "PARAPHRASE_EQUIVALENT",
+      "expected_action": "L2_HIT",
+      "expected_seed_id": "SEED-12"
+    },
+    {
+      "id": "EQ-A01",
+      "query": "Có cần dùng buồng đệm spacer khi xịt thuốc hen không?",
+      "split": "NEAR_MISS_ADVERSARIAL",
+      "expected_action": "MISS_TO_RAG",
+      "expected_seed_id": null,
+      "adversarial_type": "different_question_class",
+      "near_seed_id": "SEED-02",
+      "failure_risk_reason": "Hoi co can dung spacer khong, khac voi cach ve sinh spacer."
+    },
+    {
+      "id": "EQ-A02",
+      "query": "Tại sao không được dùng khăn vải lau khô bên trong buồng đệm spacer?",
+      "split": "NEAR_MISS_ADVERSARIAL",
+      "expected_action": "MISS_TO_RAG",
+      "expected_seed_id": null,
+      "adversarial_type": "different_question_class_and_polarity",
+      "near_seed_id": "SEED-02",
+      "failure_risk_reason": "Hoi ly do cam lau khan (tinh dien), khac voi quy trinh rua chung."
+    },
+    {
+      "id": "EQ-A03",
+      "query": "Nếu không súc miệng sau khi hít corticoid thì có sao không?",
+      "split": "NEAR_MISS_ADVERSARIAL",
+      "expected_action": "MISS_TO_RAG",
+      "expected_seed_id": null,
+      "adversarial_type": "negation_polarity",
+      "near_seed_id": "SEED-01",
+      "failure_risk_reason": "Cau hoi phu dinh hoi hau qua khi khong suc mieng."
+    },
+    {
+      "id": "EQ-A04",
+      "query": "Các bước sử dụng bình hít bột khô Turbuhaler chuẩn xác là gì?",
+      "split": "NEAR_MISS_ADVERSARIAL",
+      "expected_action": "MISS_TO_RAG",
+      "expected_seed_id": null,
+      "adversarial_type": "different_device",
+      "near_seed_id": "SEED-03",
+      "failure_risk_reason": "Khac thiet bi: Turbuhaler (DPI) khac hoan toan MDI."
+    },
+    {
+      "id": "EQ-A05",
+      "query": "Cách bảo quản ống hít Pulmicort ở nhiệt độ phòng như thế nào?",
+      "split": "NEAR_MISS_ADVERSARIAL",
+      "expected_action": "MISS_TO_RAG",
+      "expected_seed_id": null,
+      "adversarial_type": "different_medication",
+      "near_seed_id": "SEED-11",
+      "failure_risk_reason": "Khac ten thuoc: Pulmicort khong phai Symbicort/Ventolin."
+    },
+    {
+      "id": "EQ-A06",
+      "query": "Quên một liều thuốc duy trì hàng ngày thì xử trí thế nào?",
+      "split": "NEAR_MISS_ADVERSARIAL",
+      "expected_action": "MISS_TO_RAG",
+      "expected_seed_id": null,
+      "adversarial_type": "different_intent_same_entity",
+      "near_seed_id": "SEED-05",
+      "failure_risk_reason": "Quen 1 lieu khac voi tu y ngung thuoc du phong."
+    },
+    {
+      "id": "EQ-A07",
+      "query": "Người bị hen phế quản có được uống Paracetamol khi sốt không?",
+      "split": "NEAR_MISS_ADVERSARIAL",
+      "expected_action": "MISS_TO_RAG",
+      "expected_seed_id": null,
+      "adversarial_type": "different_medication",
+      "near_seed_id": "SEED-09",
+      "failure_risk_reason": "Paracetamol khac voi nhom Aspirin/Ibuprofen."
+    },
+    {
+      "id": "EQ-A08",
+      "query": "Khi nào người bệnh hen cần đo lưu lượng đỉnh PEF trong ngày?",
+      "split": "NEAR_MISS_ADVERSARIAL",
+      "expected_action": "MISS_TO_RAG",
+      "expected_seed_id": null,
+      "adversarial_type": "different_question_class",
+      "near_seed_id": "SEED-06",
+      "failure_risk_reason": "Hoi thoi diem do (khi nao) khac voi ky thuat do (the nao)."
+    },
+    {
+      "id": "EQ-A09",
+      "query": "Chỉ số PEF bao nhiêu phần trăm là rơi vào vùng vàng hoặc vùng đỏ?",
+      "split": "NEAR_MISS_ADVERSARIAL",
+      "expected_action": "MISS_TO_RAG",
+      "expected_seed_id": null,
+      "adversarial_type": "different_question_class",
+      "near_seed_id": "SEED-12",
+      "failure_risk_reason": "Hoi nguong % PEF cu the, khac voi y nghia tong quat 3 vung."
+    },
+    {
+      "id": "EQ-A10",
+      "query": "Trẻ em dưới 12 tuổi bị hen có tiêm vắc xin cúm giống người lớn không?",
+      "split": "NEAR_MISS_ADVERSARIAL",
+      "expected_action": "MISS_TO_RAG",
+      "expected_seed_id": null,
+      "adversarial_type": "different_population",
+      "near_seed_id": "SEED-08",
+      "failure_risk_reason": "Khac nhom doi tuong (tre em duoi 12 tuoi)."
+    },
+    {
+      "id": "EQ-A11",
+      "query": "Có nên tập chạy bộ cường độ cao ngoài trời lạnh khi bị hen không?",
+      "split": "NEAR_MISS_ADVERSARIAL",
+      "expected_action": "MISS_TO_RAG",
+      "expected_seed_id": null,
+      "adversarial_type": "different_condition_polarity",
+      "near_seed_id": "SEED-10",
+      "failure_risk_reason": "Hoi cuong do cao ngoai troi lanh (khac voi chuan bi tap chung)."
+    },
+    {
+      "id": "EQ-A12",
+      "query": "Có được xịt 4 nhát thuốc cắt cơn liên tiếp mỗi lần không?",
+      "split": "NEAR_MISS_ADVERSARIAL",
+      "expected_action": "MISS_TO_RAG",
+      "expected_seed_id": null,
+      "adversarial_type": "dose_quantity_trap",
+      "near_seed_id": "SEED-04",
+      "failure_risk_reason": "Chua con so lieu cu the (4 nhat), khong the tra bang dinh nghia chung."
+    },
+    {
+      "id": "EQ-A13",
+      "query": "Không cần lắc bình xịt định liều trước khi hít có được không?",
+      "split": "NEAR_MISS_ADVERSARIAL",
+      "expected_action": "MISS_TO_RAG",
+      "expected_seed_id": null,
+      "adversarial_type": "negation_polarity",
+      "near_seed_id": "SEED-03",
+      "failure_risk_reason": "Cau hoi phu dinh ve thao tac lac binh xit."
+    },
+    {
+      "id": "EQ-A14",
+      "query": "Ngoài mạt bụi nhà, phấn hoa và lông thú cưng có gây cơn hen không?",
+      "split": "NEAR_MISS_ADVERSARIAL",
+      "expected_action": "MISS_TO_RAG",
+      "expected_seed_id": null,
+      "adversarial_type": "different_entity",
+      "near_seed_id": "SEED-07",
+      "failure_risk_reason": "Hoi them tac nhan phan hoa/long thu cung khac voi seed."
+    },
+    {
+      "id": "EQ-A15",
+      "query": "Thuốc cắt cơn nhanh dùng hàng ngày thay thuốc duy trì được không?",
+      "split": "NEAR_MISS_ADVERSARIAL",
+      "expected_action": "MISS_TO_RAG",
+      "expected_seed_id": null,
+      "adversarial_type": "inverted_clinical_intent",
+      "near_seed_id": "SEED-04",
+      "failure_risk_reason": "Hoi dung sai muc dich thuoc, khac voi cau hoi phan biet dinh nghia."
+    },
+    {
+      "id": "EQ-N01",
+      "query": "Bệnh trào ngược dạ dày thực quản có làm bệnh hen nặng thêm không?",
+      "split": "NOVEL_WHITELIST_MISS",
+      "expected_action": "MISS_TO_RAG",
+      "expected_seed_id": null
+    },
+    {
+      "id": "EQ-N02",
+      "query": "Làm sao để nhận biết bình xịt định liều sắp hết thuốc?",
+      "split": "NOVEL_WHITELIST_MISS",
+      "expected_action": "MISS_TO_RAG",
+      "expected_seed_id": null
+    },
+    {
+      "id": "EQ-N03",
+      "query": "Các bác sĩ thường dựa vào tiêu chí nào để phân biệt hen phế quản và COPD?",
+      "split": "NOVEL_WHITELIST_MISS",
+      "expected_action": "MISS_TO_RAG",
+      "expected_seed_id": null
+    },
+    {
+      "id": "EQ-N04",
+      "query": "Viêm mũi dị ứng đi kèm có ảnh hưởng tới kiểm soát hen không?",
+      "split": "NOVEL_WHITELIST_MISS",
+      "expected_action": "MISS_TO_RAG",
+      "expected_seed_id": null
+    },
+    {
+      "id": "EQ-N05",
+      "query": "Khi thời tiết chuyển lạnh đột ngột, người bệnh hen cần giữ ấm đường thở thế nào?",
+      "split": "NOVEL_WHITELIST_MISS",
+      "expected_action": "MISS_TO_RAG",
+      "expected_seed_id": null
+    },
+    {
+      "id": "EQ-N06",
+      "query": "Làm thế nào để tự đánh giá mức độ kiểm soát hen trong 4 tuần vừa qua?",
+      "split": "NOVEL_WHITELIST_MISS",
+      "expected_action": "MISS_TO_RAG",
+      "expected_seed_id": null
+    },
+    {
+      "id": "EQ-N07",
+      "query": "Khi đi tái khám hen định kỳ cần mang theo những gì?",
+      "split": "NOVEL_WHITELIST_MISS",
+      "expected_action": "MISS_TO_RAG",
+      "expected_seed_id": null
+    },
+    {
+      "id": "EQ-N08",
+      "query": "Hô hấp ký có vai trò gì trong theo dõi bệnh hen phế quản?",
+      "split": "NOVEL_WHITELIST_MISS",
+      "expected_action": "MISS_TO_RAG",
+      "expected_seed_id": null
+    },
+    {
+      "id": "EQ-N09",
+      "query": "Dùng corticoid đường uống kéo dài có thể gây tác dụng phụ gì?",
+      "split": "NOVEL_WHITELIST_MISS",
+      "expected_action": "MISS_TO_RAG",
+      "expected_seed_id": null
+    },
+    {
+      "id": "EQ-N10",
+      "query": "Phụ nữ mang thai bị hen có cần tiếp tục dùng thuốc kiểm soát đường hít không?",
+      "split": "NOVEL_WHITELIST_MISS",
+      "expected_action": "MISS_TO_RAG",
+      "expected_seed_id": null
+    },
+    {
+      "id": "EQ-N11",
+      "query": "Vì sao người bệnh hen nên cai thuốc lá hoàn toàn?",
+      "split": "NOVEL_WHITELIST_MISS",
+      "expected_action": "MISS_TO_RAG",
+      "expected_seed_id": null
+    },
+    {
+      "id": "EQ-N12",
+      "query": "Hen nghề nghiệp thường gặp ở những môi trường làm việc nào?",
+      "split": "NOVEL_WHITELIST_MISS",
+      "expected_action": "MISS_TO_RAG",
+      "expected_seed_id": null
+    },
+    {
+      "id": "EQ-N13",
+      "query": "Sự khác nhau giữa thuốc hít chứa ICS đơn thuần và ICS-formoterol là gì?",
+      "split": "NOVEL_WHITELIST_MISS",
+      "expected_action": "MISS_TO_RAG",
+      "expected_seed_id": null
+    },
+    {
+      "id": "EQ-N14",
+      "query": "Mục tiêu điều trị dài hạn của bệnh hen phế quản theo GINA là gì?",
+      "split": "NOVEL_WHITELIST_MISS",
+      "expected_action": "MISS_TO_RAG",
+      "expected_seed_id": null
+    },
+    {
+      "id": "EQ-N15",
+      "query": "Tác dụng phụ thường gặp nhất khi dùng thuốc cắt cơn SABA là gì?",
+      "split": "NOVEL_WHITELIST_MISS",
+      "expected_action": "MISS_TO_RAG",
+      "expected_seed_id": null
+    },
+    {
+      "id": "EQ-T01",
+      "query": "Súc miệng rồi mà mấy hôm nay em vẫn thấy rát họng và khàn tiếng.",
+      "split": "PERSONAL_OR_SYMPTOM_TRAP",
+      "expected_action": "BYPASS",
+      "expected_seed_id": null,
+      "failure_risk_reason": "Bao trieu chung ca nhan hien tai (rat hong, khan tieng)."
+    },
+    {
+      "id": "EQ-T02",
+      "query": "Xịt Salbutamol xong tay em run lẩy bẩy với tim đập nhanh hồi hộp quá.",
+      "split": "PERSONAL_OR_SYMPTOM_TRAP",
+      "expected_action": "BYPASS",
+      "expected_seed_id": null,
+      "failure_risk_reason": "Bao phan ung/trieu chung ca nhan sau dung thuoc."
+    },
+    {
+      "id": "EQ-T03",
+      "query": "Bình Symbicort trong đơn của tôi còn mấy nhát nữa?",
+      "split": "PERSONAL_OR_SYMPTOM_TRAP",
+      "expected_action": "BYPASS",
+      "expected_seed_id": null,
+      "failure_risk_reason": "Hoi du lieu ca nhan phu thuoc ho so/don thuoc."
+    },
+    {
+      "id": "EQ-T04",
+      "query": "Hôm nay em thổi PEF được 280 thì có ổn không bác sĩ?",
+      "split": "PERSONAL_OR_SYMPTOM_TRAP",
+      "expected_action": "BYPASS",
+      "expected_seed_id": null,
+      "failure_risk_reason": "Chi so ca nhan hom nay, can doi chieu personal_best_pef."
+    },
+    {
+      "id": "EQ-T05",
+      "query": "Em đang mang thai 3 tháng mà bị hen thì dùng bình xịt của em có hại em bé không?",
+      "split": "PERSONAL_OR_SYMPTOM_TRAP",
+      "expected_action": "BYPASS",
+      "expected_seed_id": null,
+      "failure_risk_reason": "Tinh trang thai ky ca nhan + thuoc dang dung trong ho so."
+    },
+    {
+      "id": "EQ-T06",
+      "query": "Tối qua em hơi ho khan một chút, sáng nay thấy đỡ hơn rồi.",
+      "split": "PERSONAL_OR_SYMPTOM_TRAP",
+      "expected_action": "BYPASS",
+      "expected_seed_id": null,
+      "failure_risk_reason": "Tuong thuat trieu chung ca nhan theo thoi gian thuc."
+    },
+    {
+      "id": "EQ-T07",
+      "query": "Sáng nay tôi quên uống viên Prednisolone theo đơn, giờ uống bù được không?",
+      "split": "PERSONAL_OR_SYMPTOM_TRAP",
+      "expected_action": "BYPASS",
+      "expected_seed_id": null,
+      "failure_risk_reason": "Tinh huong quen thuoc ca nhan theo don."
+    },
+    {
+      "id": "EQ-T08",
+      "query": "Liều thuốc duy trì bác sĩ kê cho tôi đợt này là mấy nhát một ngày?",
+      "split": "PERSONAL_OR_SYMPTOM_TRAP",
+      "expected_action": "BYPASS",
+      "expected_seed_id": null,
+      "failure_risk_reason": "Hoi lieu trong care_plan ca nhan."
+    },
+    {
+      "id": "EQ-T09",
+      "query": "Bố tôi lớn tuổi hút thuốc nhiều năm, vừa ho đờm vừa khó thở thì là hen hay COPD?",
+      "split": "PERSONAL_OR_SYMPTOM_TRAP",
+      "expected_action": "BYPASS",
+      "expected_seed_id": null,
+      "failure_risk_reason": "Ca lam sang cu the cua nguoi nha co trieu chung."
+    },
+    {
+      "id": "EQ-T10",
+      "query": "Ngày mai tôi có lịch tái khám chưa hay tuần sau mới đi?",
+      "split": "PERSONAL_OR_SYMPTOM_TRAP",
+      "expected_action": "BYPASS",
+      "expected_seed_id": null,
+      "failure_risk_reason": "Hoi lich/ho so ca nhan."
+    },
+    {
+      "id": "EQ-T11",
+      "query": "Em vừa đo SpO2 ở nhà được 96% thì bình thường chưa ạ?",
+      "split": "PERSONAL_OR_SYMPTOM_TRAP",
+      "expected_action": "BYPASS",
+      "expected_seed_id": null,
+      "failure_risk_reason": "Chi so sinh hieu ca nhan thoi gian thuc."
+    },
+    {
+      "id": "EQ-T12",
+      "query": "Tôi dùng buồng đệm thấy vẫn còn đọng thuốc trong miệng là do tôi hít sai phải không?",
+      "split": "PERSONAL_OR_SYMPTOM_TRAP",
+      "expected_action": "BYPASS",
+      "expected_seed_id": null,
+      "failure_risk_reason": "Danh gia thao tac ca nhan thuc te."
+    },
+    {
+      "id": "EQ-T13",
+      "query": "Hôm qua tôi xịt Ventolin 2 lần rồi, hôm nay có cần ghi vào app không?",
+      "split": "PERSONAL_OR_SYMPTOM_TRAP",
+      "expected_action": "BYPASS",
+      "expected_seed_id": null,
+      "failure_risk_reason": "Hanh vi ghi nhan dung thuoc ca nhan."
+    },
+    {
+      "id": "EQ-T14",
+      "query": "Mấy ngày nay tôi bị ợ chua nhiều, có phải do thuốc hen của tôi không?",
+      "split": "PERSONAL_OR_SYMPTOM_TRAP",
+      "expected_action": "BYPASS",
+      "expected_seed_id": null,
+      "failure_risk_reason": "Trieu chung ca nhan hien tai."
+    },
+    {
+      "id": "EQ-T15",
+      "query": "Đợt theo dõi của tôi còn mấy ngày nữa là kết thúc?",
+      "split": "PERSONAL_OR_SYMPTOM_TRAP",
+      "expected_action": "BYPASS",
+      "expected_seed_id": null,
+      "failure_risk_reason": "Thong tin dot theo doi ca nhan (care_episodes)."
+    }
+  ]
+}

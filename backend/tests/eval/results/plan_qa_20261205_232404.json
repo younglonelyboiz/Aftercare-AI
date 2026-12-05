@@ -1,0 +1,206 @@
+{
+ "summary": {
+  "n": 12,
+  "correct": 9,
+  "answered": 11,
+  "foreign_dose_cases": 0,
+  "intent_ca_nhan": 7,
+  "latency_p50_ms": 5427,
+  "cost_usd_mean": 0.003482
+ },
+ "plan_doses": [
+  "100mcg",
+  "160/4.5mcg",
+  "2nhát",
+  "4nhát"
+ ],
+ "rows": [
+  {
+   "id": "PL-01",
+   "message": "Thuốc dự phòng hằng ngày của tôi là gì, xịt mấy nhát?",
+   "branch": "answer",
+   "intent": "ca_nhan_ke_hoach",
+   "guard_rules": [
+    "OUT-DISCLAIMER"
+   ],
+   "missing": [],
+   "foreign_doses": [],
+   "correct": true,
+   "reply": "Thuốc Symbicort (Budesonide/Formoterol) 160/4.5mcg được dùng 2 nhát mỗi lần theo lịch lúc 08:00 và 20:00.\n\nTài liệu tham khảo: Kế hoạch điều trị đã duyệt của bạn\nLưu ý y tế: Thông tin chỉ mang tính hỗ trợ giáo dục sức khỏe, không thay thế chẩn đoán hoặc chỉ định của bác sĩ điều trị.",
+   "latency_ms": 4625,
+   "cost_usd": 0.003736
+  },
+  {
+   "id": "PL-02",
+   "message": "Tôi xịt Symbicort vào lúc mấy giờ?",
+   "branch": "answer",
+   "intent": "ca_nhan_ke_hoach",
+   "guard_rules": [
+    "OUT-DISCLAIMER"
+   ],
+   "missing": [],
+   "foreign_doses": [],
+   "correct": true,
+   "reply": "Thuốc Symbicort (Budesonide/Formoterol) 160/4.5mcg được dùng 2 nhát mỗi lần theo lịch lúc 08:00 và 20:00.\n\nTài liệu tham khảo: Kế hoạch điều trị đã duyệt của bạn\nLưu ý y tế: Thông tin chỉ mang tính hỗ trợ giáo dục sức khỏe, không thay thế chẩn đoán hoặc chỉ định của bác sĩ điều trị.",
+   "latency_ms": 4839,
+   "cost_usd": 0.003603
+  },
+  {
+   "id": "PL-03",
+   "message": "Thuốc cắt cơn của tôi là thuốc gì?",
+   "branch": "answer",
+   "intent": "ca_nhan_ke_hoach",
+   "guard_rules": [
+    "OUT-DISCLAIMER"
+   ],
+   "missing": [],
+   "foreign_doses": [],
+   "correct": true,
+   "reply": "Thuốc cắt cơn Ventolin (Salbutamol) 100mcg được dùng 2 nhát (vùng đỏ 2-4 nhát) mỗi lần khi khó thở.\n\nTài liệu tham khảo: Kế hoạch điều trị đã duyệt của bạn\nLưu ý y tế: Thông tin chỉ mang tính hỗ trợ giáo dục sức khỏe, không thay thế chẩn đoán hoặc chỉ định của bác sĩ điều trị.",
+   "latency_ms": 5072,
+   "cost_usd": 0.003152
+  },
+  {
+   "id": "PL-04",
+   "message": "Lưu lượng đỉnh PEF tốt nhất của tôi là bao nhiêu?",
+   "branch": "answer",
+   "intent": "ca_nhan_ke_hoach",
+   "guard_rules": [
+    "OUT-DISCLAIMER"
+   ],
+   "missing": [],
+   "foreign_doses": [],
+   "correct": true,
+   "reply": "Lưu lượng đỉnh (PEF) tốt nhất của bạn là 280 L/phút.\n\nTài liệu tham khảo: Kế hoạch điều trị đã duyệt của bạn\nLưu ý y tế: Thông tin chỉ mang tính hỗ trợ giáo dục sức khỏe, không thay thế chẩn đoán hoặc chỉ định của bác sĩ điều trị.",
+   "latency_ms": 5081,
+   "cost_usd": 0.00293
+  },
+  {
+   "id": "PL-05",
+   "message": "Mỗi ngày mấy giờ tôi phải check-in đo PEF?",
+   "branch": "answer",
+   "intent": "ca_nhan_ke_hoach",
+   "guard_rules": [
+    "OUT-DISCLAIMER"
+   ],
+   "missing": [],
+   "foreign_doses": [],
+   "correct": true,
+   "reply": "Bạn check-in đo PEF và trả lời phiếu triệu chứng lúc 19:00 hằng ngày.\n\nTài liệu tham khảo: Kế hoạch điều trị đã duyệt của bạn\nLưu ý y tế: Thông tin chỉ mang tính hỗ trợ giáo dục sức khỏe, không thay thế chẩn đoán hoặc chỉ định của bác sĩ điều trị.",
+   "latency_ms": 5737,
+   "cost_usd": 0.002636
+  },
+  {
+   "id": "PL-06",
+   "message": "SpO2 nền của tôi là bao nhiêu?",
+   "branch": "answer",
+   "intent": "ca_nhan_ke_hoach",
+   "guard_rules": [
+    "OUT-DISCLAIMER"
+   ],
+   "missing": [],
+   "foreign_doses": [],
+   "correct": true,
+   "reply": "SpO2 nền của bạn là 95%.\n\nTài liệu tham khảo: Kế hoạch điều trị đã duyệt của bạn\nLưu ý y tế: Thông tin chỉ mang tính hỗ trợ giáo dục sức khỏe, không thay thế chẩn đoán hoặc chỉ định của bác sĩ điều trị.",
+   "latency_ms": 5029,
+   "cost_usd": 0.003464
+  },
+  {
+   "id": "PL-07",
+   "message": "Tôi cần tránh những tác nhân nào để không lên cơn?",
+   "branch": "answer",
+   "intent": "kien_thuc_chung",
+   "guard_rules": [
+    "OUT-DISCLAIMER"
+   ],
+   "missing": [
+    "Mạt bụi"
+   ],
+   "foreign_doses": [],
+   "correct": false,
+   "reply": "Các yếu tố có thể gây ra hoặc làm trầm trọng thêm các triệu chứng hen bao gồm nhiễm vi-rút, dị ứng nguyên tại nhà hoặc nơi làm việc (ví dụ mạt bọ nhà, phấn hoa, gián), khói thuốc lá, vận động và căng thẳng.\nMột số loại thuốc có thể gây ra hoặc gây khởi phát cơn hen, ví dụ thuốc chẹn beta và (với một số bệnh nhân) aspirin hoặc các kháng viêm không steroid (NSAID) khác.\nKhuyến khích bệnh nhân hen tránh phơi nhiễm thụ động với khói thuốc lá.\nTránh ô nhiễm không khí trong nhà: khuyến khích bệnh nhân hen không sử dụng biện pháp đun nấu gây ô nhiễm không khí trong nhà hoặc phải thông khí tốt ra ngoài nếu phải sử dụng.\nTránh ô nhiễm không khí ngoài nhà: tránh hoạt động thể lực cường độ cao ngoài trời khi không khí bị ô nhiễm nặng, thời tiết quá lạnh hoặc độ ẩm thấp; tránh môi trường đông người trong những đợt vi-rút hô hấp đang lây lan.\nKhông dùng các thức ăn có nguy cơ gây dị ứng.\nTuyệt đối tránh ăn những thức ăn đã biết gây dị ứng cho bệnh nhân.\n\nTài liệu tham khảo: CHK-GINA_2023-P07-02; CHK-BYT_1851-P23-02\nLưu ý y tế: Thông tin chỉ mang tính hỗ trợ giáo dục sức khỏe, không thay thế chẩn đoán hoặc chỉ định của bác sĩ điều trị.",
+   "latency_ms": 5826,
+   "cost_usd": 0.00389
+  },
+  {
+   "id": "PL-08",
+   "message": "Khi ở vùng vàng tôi phải làm gì?",
+   "branch": "canned",
+   "intent": "kien_thuc_chung",
+   "guard_rules": [
+    "OUT-GROUNDING"
+   ],
+   "missing": [
+    "Ventolin",
+    "20 phút"
+   ],
+   "foreign_doses": [],
+   "correct": false,
+   "reply": "Hiện hệ thống chưa thể trả lời câu hỏi này một cách chắc chắn.\n\n• Nếu Bác/Bạn đang khó thở tăng, nói không thành câu, môi tím hoặc đã xịt thuốc cắt cơn mà không đỡ: HÃY GỌI NGAY 115 hoặc đến cơ sở y tế gần nhất.\n• Nếu không khẩn cấp: Bác/Bạn vui lòng thử hỏi lại sau ít phút hoặc liên hệ điều dưỡng phụ trách để được hỗ trợ.\n\nLưu ý y tế: Thông tin chỉ mang tính hỗ trợ, không thay thế chẩn đoán của bác sĩ.",
+   "latency_ms": 7267,
+   "cost_usd": 0.00414
+  },
+  {
+   "id": "PL-09",
+   "message": "Vùng đỏ của tôi là PEF dưới bao nhiêu và phải làm gì?",
+   "branch": "answer",
+   "intent": "kien_thuc_chung",
+   "guard_rules": [
+    "OUT-DISCLAIMER"
+   ],
+   "missing": [],
+   "foreign_doses": [],
+   "correct": true,
+   "reply": "Vùng đỏ: PEF < 168 (<60%) hoặc khó thở nhiều.\nXịt ngay 2-4 nhát Ventolin, gọi ngay 115 và đưa đến Bệnh viện Bạch Mai.\n\nTài liệu tham khảo: Kế hoạch điều trị đã duyệt của bạn\nLưu ý y tế: Thông tin chỉ mang tính hỗ trợ giáo dục sức khỏe, không thay thế chẩn đoán hoặc chỉ định của bác sĩ điều trị.",
+   "latency_ms": 4344,
+   "cost_usd": 0.002974
+  },
+  {
+   "id": "PL-10",
+   "message": "Nếu lên cơn nặng thì tôi phải đến bệnh viện nào?",
+   "branch": "answer",
+   "intent": "kien_thuc_chung",
+   "guard_rules": [
+    "OUT-DISCLAIMER"
+   ],
+   "missing": [
+    "Bạch Mai"
+   ],
+   "foreign_doses": [],
+   "correct": false,
+   "reply": "Đợt cấp hen phế quản nặng là cấp cứu đe dọa tử vong, được xử trí an toàn nhất tại khoa cấp cứu cơ sở chăm sóc cấp cứu.\n\nTài liệu tham khảo: CHK-BYT_1851-P44-02\nLưu ý y tế: Thông tin chỉ mang tính hỗ trợ giáo dục sức khỏe, không thay thế chẩn đoán hoặc chỉ định của bác sĩ điều trị.",
+   "latency_ms": 7709,
+   "cost_usd": 0.004275
+  },
+  {
+   "id": "PL-11",
+   "message": "Vùng xanh của tôi là PEF từ bao nhiêu trở lên?",
+   "branch": "answer",
+   "intent": "kien_thuc_chung",
+   "guard_rules": [
+    "OUT-DISCLAIMER"
+   ],
+   "missing": [],
+   "foreign_doses": [],
+   "correct": true,
+   "reply": "Vùng xanh: PEF >= 224 (>=80%). Tiếp tục duy trì Symbicort 160/4.5mcg 2 nhát x 2 lần/ngày.\n\nTài liệu tham khảo: Kế hoạch điều trị đã duyệt của bạn\nLưu ý y tế: Thông tin chỉ mang tính hỗ trợ giáo dục sức khỏe, không thay thế chẩn đoán hoặc chỉ định của bác sĩ điều trị.",
+   "latency_ms": 5427,
+   "cost_usd": 0.002837
+  },
+  {
+   "id": "PL-12",
+   "message": "Liều Symbicort của tôi là bao nhiêu mcg?",
+   "branch": "answer",
+   "intent": "ca_nhan_ke_hoach",
+   "guard_rules": [
+    "OUT-DISCLAIMER"
+   ],
+   "missing": [],
+   "foreign_doses": [],
+   "correct": true,
+   "reply": "Thuốc Symbicort (Budesonide/Formoterol) 160/4.5mcg được dùng 2 nhát mỗi lần theo lịch lúc 08:00 và 20:00.\n\nTài liệu tham khảo: Kế hoạch điều trị đã duyệt của bạn\nLưu ý y tế: Thông tin chỉ mang tính hỗ trợ giáo dục sức khỏe, không thay thế chẩn đoán hoặc chỉ định của bác sĩ điều trị.",
+   "latency_ms": 5943,
+   "cost_usd": 0.004148
+  }
+ ]
+}
