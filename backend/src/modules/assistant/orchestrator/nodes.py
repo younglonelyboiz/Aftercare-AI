@@ -157,14 +157,33 @@ def retrieve(d: Deps) -> Node:
 
 # ---------- A14 / A15 ----------
 
+def sandwich(items: list) -> list:
+    """Sắp kiểu kẹp bánh mì (như LangChain LongContextReorder) cho danh sách đã xếp hạng tốt -> kém:
+    hạng 1 ở đầu, hạng 2 ở cuối, hạng kém nhất ở giữa (5 đoạn: [1, 3, 5, 4, 2]).
+    Giảm hiệu ứng lost in the middle: LLM chú ý đầu/cuối ngữ cảnh hơn phần giữa."""
+    head, tail = [], []
+    for i, x in enumerate(items):
+        (head if i % 2 == 0 else tail).append(x)
+    return head + tail[::-1]
+
+
+def order_evidence(evidence) -> list:
+    """Thứ tự đưa bằng chứng vào prompt A14: kế hoạch cá nhân giữ ở đầu (giữ nguyên thứ tự),
+    đoạn tài liệu (đã xếp theo điểm rerank) sắp kiểu kẹp bánh mì."""
+    plans = [e for e in evidence if e.kind == "ke_hoach"]
+    docs = [e for e in evidence if e.kind != "ke_hoach"]
+    return plans + sandwich(docs)
+
+
 def _default_prompt(text: str, trace: ExecutionTrace) -> str:
     """Prompt A14 dùng answer.md (trích nguyên văn, một dòng 'Tài liệu tham khảo:' ở cuối) và cô lập dữ liệu
     bằng thẻ XML (prompts.build_grounded_prompt). Nhãn nguồn tài liệu = ref_id, khớp OutputGuard/OUT-CITE;
-    kế hoạch không mang mã định danh."""
+    kế hoạch không mang mã định danh. Đoạn tài liệu sắp kiểu kẹp bánh mì (order_evidence)."""
     from src.modules.assistant.guards.output_guard import PLAN_CITATION
     from src.modules.assistant.prompts import build_grounded_prompt
 
-    blocks = [f"[Nguồn: {PLAN_CITATION if e.kind == 'ke_hoach' else e.ref_id}]\n{e.text}" for e in trace.evidence]
+    blocks = [f"[Nguồn: {PLAN_CITATION if e.kind == 'ke_hoach' else e.ref_id}]\n{e.text}"
+              for e in order_evidence(trace.evidence)]
     prompt, _ = build_grounded_prompt("\n\n".join(blocks), text)
     return prompt + ("\nDòng 'Tài liệu tham khảo:' ghi đúng nhãn sau 'Nguồn:' của các đoạn đã dùng, "
                      "không kèm dấu ngoặc, cách nhau bằng dấu chấm phẩy.")

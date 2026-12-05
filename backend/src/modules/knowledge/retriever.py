@@ -10,7 +10,7 @@ class PgVectorRetriever:
     1. Router: Xác định phân kho câu hỏi (Kho 1 Cấp cứu vs Kho 2 Chăm sóc tại nhà).
     2. Candidate Retrieval: Tìm kiếm song song Dense (PgVector) + Sparse (BM25).
     3. Fusion: Hợp nhất danh sách ứng viên bằng Reciprocal Rank Fusion (RRF).
-    4. Reranking: Chấm điểm lại bằng Cross-Encoder (BAAI/bge-reranker-base).
+    4. Reranking: Chấm điểm lại bằng Cross-Encoder (BAAI/bge-reranker-v2-m3).
     """
 
     def __init__(self):
