@@ -42,3 +42,24 @@ def test_reminders_created_idempotent_and_dispatched(session):
     reminder.run(session, now=at + timedelta(minutes=1))    # đã tới giờ -> phát
     session.commit()
     assert session.scalar(text("select count(*) from notifications where trang_thai='DA_GUI'")) >= 1
+
+
+def test_medication_reminder_carries_slot_and_ack_logs_dose(session, ctx_mai):
+    """Bấm "Đã thực hiện" ở nhắc thuốc ghi một lần dùng thuốc (để điều dưỡng thấy tuân thủ), không trùng."""
+    from src.modules.notifications import service as notifications_service
+    from src.modules.observation import service as obs_service
+    from src.modules.observation.schemas import MedicationTickIn
+    from tests.integration.conftest import DOT_MAI
+
+    at = datetime.combine(datetime.now(TZ).date(), datetime.strptime("08:00", "%H:%M").time(), tzinfo=TZ)
+    reminder.run(session, now=at - timedelta(minutes=5))
+    reminder.run(session, now=at + timedelta(minutes=1))
+    session.commit()
+    mine = [n for n in notifications_service.list_mine(ctx_mai, session=session) if n["loai"] == "nhac_thuoc"]
+    assert mine, "Mai phải có nhắc thuốc lúc 08:00"
+    slot = mine[0]["thuoc"]
+    assert slot["gio_du_kien"] == "08:00" and slot["ngay_du_kien"] == at.date().isoformat()
+    a = obs_service.tick_medication(ctx_mai, DOT_MAI, MedicationTickIn(**slot), session)
+    b = obs_service.tick_medication(ctx_mai, DOT_MAI, MedicationTickIn(**slot), session)
+    assert a["id"] == b["id"]
+    assert len(obs_service.list_medication_logs(ctx_mai, DOT_MAI, session=session)) == 1

@@ -62,6 +62,13 @@ Cập nhật: 05/12/2026 · nhánh `feat/rebuild-backend-src`
 - [x] Khung `CaseChat` trong ngăn chi tiết điều dưỡng và màn quyết định của bác sĩ (tải lại mỗi 15 giây)
 - [x] Thêm bước nhắn tin vào `demo-live`; chạy trên hệ thống thật: pass (46 giây)
 
+## 6. Demo
+
+- [x] Kịch bản demo `docs-rebuild/DEMO_SCRIPT.md` (7 màn: xanh → vàng → đỏ → điều dưỡng → bác sĩ), có nguồn tham khảo
+- [x] Bấm "Đã thực hiện" ở nhắc thuốc giờ ghi lần dùng thuốc (`medication_logs`); trước đây chỉ đánh dấu đã đọc, nên tuân thủ luôn 0%
+- [x] Bảng duyệt 12 ca `UNSURE`: `tests/eval/holdout/REVIEW_UNSURE.md`: đã chốt, đổi 3 nhãn (HP-007, HP-060, HP-093); số liệu policy holdout không đổi
+- [x] Liều thuốc seed đã duyệt (An, Long): hết `TODO(review)`
+
 ## Còn chờ
 
 - [x] Commit `258dc05` (backend) + `a21ee7a` (frontend); phần tải tri thức / đồng hồ demo của phiên khác để nguyên chưa commit

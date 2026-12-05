@@ -441,6 +441,9 @@ export const getCheckinHistory = async (patientId, days = 30) => {
 // -------------------------------------------------------------
 // NHẮC NHỞ (map từ notifications: nhac_thuoc / nhac_theo_doi)
 // -------------------------------------------------------------
+// Nhắc thuốc -> liều cần ghi vào nhật ký dùng thuốc khi bệnh nhân bấm "Đã thực hiện".
+const reminderSlots = new Map();
+
 export const getActiveReminders = async patientId => {
   if (session.rawRole !== 'benh_nhan') return [];
   const rows = await get('/notifications', { params: { chi_chua_doc: true, limit: 50 } });
@@ -449,6 +452,7 @@ export const getActiveReminders = async patientId => {
     .filter(n => (n.loai === 'nhac_thuoc' || n.loai === 'nhac_theo_doi') && new Date(n.du_kien_gui).getTime() <= now)
     .map(n => {
       const overdue = now - new Date(n.du_kien_gui).getTime() > 30 * 60 * 1000;
+      if (n.thuoc && n.ma_dot) reminderSlots.set(n.ma, { ma_dot: n.ma_dot, ...n.thuoc });
       return {
         id: n.ma,
         patient_id: patientId,
@@ -463,7 +467,17 @@ export const getActiveReminders = async patientId => {
 };
 
 export const actOnReminder = async (reminderId, action) => {
-  if (action === 'ACKNOWLEDGE') return post(`/notifications/${reminderId}/read`);
+  if (action === 'ACKNOWLEDGE') {
+    // Ghi lần dùng thuốc trước (idempotent theo liều), rồi mới tắt nhắc: điều dưỡng thấy được tuân thủ.
+    const slot = reminderSlots.get(reminderId);
+    if (slot) {
+      const { ma_dot, ...tick } = slot;
+      await post(`/episodes/${ma_dot}/medications`, tick);
+    }
+    const r = await post(`/notifications/${reminderId}/read`);
+    reminderSlots.delete(reminderId);
+    return r;
+  }
   // TODO(backend): chưa có endpoint hoãn nhắc nhở (SNOOZE)
   return {};
 };
