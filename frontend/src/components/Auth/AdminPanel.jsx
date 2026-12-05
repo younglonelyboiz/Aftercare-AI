@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
+import DemoClock from '../Common/DemoClock';
+import AdminKnowledge from './AdminKnowledge';
 import { createUser, errorMessage, getUsers, updateUser } from '../../services/api';
 
 // Quản trị viên chỉ quản lý tài khoản (tạo, khóa/mở khóa, gắn hồ sơ bệnh nhân).
-// Không xem dữ liệu lâm sàng. Tài khoản bệnh nhân mới thường do bác sĩ cấp lúc xuất viện.
+// Không xem dữ liệu lâm sàng. Tab "Tài liệu tri thức": tải PDF phác đồ, quản lý phiên bản, ẩn/hiện. Tài khoản bệnh nhân mới thường do bác sĩ cấp lúc xuất viện.
 const roleLabels = {
   admin: 'Quản trị viên',
   nurse: 'Điều dưỡng',
@@ -47,6 +49,7 @@ export default function AdminPanel({ user, patients }) {
   const [users, setUsers] = useState([]);
   const [notice, setNotice] = useState(null);
   const [busy, setBusy] = useState(false);
+  const [tab, setTab] = useState('accounts');
   const freePatients = patients.filter(p => !p.has_account);
   const [form, setForm] = useState({ username: '', full_name: '', password: '', role: 'patient', patient_id: '' });
 
@@ -89,10 +92,21 @@ export default function AdminPanel({ user, patients }) {
 
   return (
     <main className="ui-page admin-panel">
-      <h2 className="ui-page-title">Quản lý tài khoản</h2>
+      <h2 className="ui-page-title">{tab === 'accounts' ? 'Quản lý tài khoản' : 'Tài liệu tri thức'}</h2>
       <p className="ui-page-lead">
-        Quản trị viên tạo tài khoản, gắn hồ sơ bệnh nhân và khóa hoặc mở khóa truy cập. Không xem dữ liệu lâm sàng.
+        {tab === 'accounts'
+          ? 'Quản trị viên tạo tài khoản, gắn hồ sơ bệnh nhân và khóa hoặc mở khóa truy cập. Không xem dữ liệu lâm sàng.'
+          : 'Tải PDF phác đồ để chatbot dùng làm nguồn trích dẫn, quản lý phiên bản và ẩn/hiện tài liệu.'}
       </p>
+      <div className="ui-tabs" role="tablist" aria-label="Khu vực quản trị">
+        {[['accounts', 'Tài khoản'], ['knowledge', 'Tài liệu tri thức']].map(([id, label]) => (
+          <button key={id} type="button" role="tab" className="ui-tab" aria-selected={tab === id} onClick={() => setTab(id)}>
+            {label}
+          </button>
+        ))}
+      </div>
+
+      {tab === 'knowledge' ? <AdminKnowledge /> : (<>
       <section className="ui-section" aria-label="Quản lý tài khoản">
         <div className="ui-section-head">
           <h3 className="ui-section-title">Cấp tài khoản mới</h3>
@@ -165,6 +179,9 @@ export default function AdminPanel({ user, patients }) {
           </table>
         </div>
       </section>
+      </>)}
+
+      <DemoClock />
     </main>
   );
 }

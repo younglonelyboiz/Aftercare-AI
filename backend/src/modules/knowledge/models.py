@@ -31,6 +31,8 @@ class KnowledgeDocument(Base):
         CheckConstraint(
             "trang_thai IN ('NHAP','DA_DUYET','THU_HOI','HET_HIEU_LUC')", name="ck_knowledge_documents_trang_thai"
         ),
+        CheckConstraint("trang_thai_xu_ly IN ('DANG_XU_LY','XONG','LOI')",
+                        name="ck_knowledge_documents_trang_thai_xu_ly"),
     )
     ma: Mapped[uuid.UUID] = pk()
     khoa_tai_lieu: Mapped[str] = mapped_column(String, nullable=False)
@@ -42,10 +44,16 @@ class KnowledgeDocument(Base):
     nguoi_duyet: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.ma"))
     duyet_luc: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     tao_luc: Mapped[datetime] = created()
+    # Tài liệu admin tải lên (0002): tên hiển thị = document_name của chunk; tiến trình PDF -> vector.
+    ten_tai_lieu: Mapped[str | None] = mapped_column(Text)
+    ten_file: Mapped[str | None] = mapped_column(Text)
+    trang_thai_xu_ly: Mapped[str] = mapped_column(String, nullable=False, server_default=text("'XONG'"))
+    loi_xu_ly: Mapped[str | None] = mapped_column(Text)
+    so_chunk: Mapped[int | None] = mapped_column(Integer)
 
 
 class MedicalKnowledgeChunk(Base):
-    """Bảng cũ (ingestion RAG), giữ nguyên; module chỉ đọc."""
+    """Bảng cũ (ingestion RAG), giữ nguyên schema. Ghi chỉ qua luồng admin tải PDF (repository.insert_chunks)."""
 
     __tablename__ = "medical_knowledge_chunks"
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
@@ -57,6 +65,12 @@ class MedicalKnowledgeChunk(Base):
     safety_tier: Mapped[str | None] = mapped_column(String(64))
     section_title: Mapped[str | None] = mapped_column(Text)
     citation: Mapped[str | None] = mapped_column(Text)
+    page_index: Mapped[int | None] = mapped_column(Integer)
+    pdf_page: Mapped[int | None] = mapped_column(Integer)
+    printed_page: Mapped[int | None] = mapped_column(Integer)
+    document_tag: Mapped[str | None] = mapped_column(String(50))
+    has_table: Mapped[bool | None] = mapped_column(Boolean)
+    char_count: Mapped[int | None] = mapped_column(Integer)
     # thuộc tính Python `meta` vì `metadata` bị DeclarativeBase giữ chỗ
     meta: Mapped[dict[str, Any] | None] = mapped_column("metadata", JSONB)
 

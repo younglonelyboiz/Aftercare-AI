@@ -107,3 +107,9 @@ BAO_CAO_TUAN/
 .agents/
 skills-lock.json
 /src/
+
+# Cache benchmark raw traces (heavy per-query dumps; keep summary reports & locks)
+benchmarks/cache/results/*/*/traces.jsonl
+
+# PDF tài liệu admin tải lên (knowledge upload)
+backend/storage/

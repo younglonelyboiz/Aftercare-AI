@@ -224,3 +224,9 @@
     padding-bottom: 80px !important;
   }
 }
+
+/* Admin · tài liệu tri thức */
+.admin-chunk-table td { vertical-align: top; }
+.admin-chunk-table summary { cursor: pointer; display: flex; gap: var(--ds-space-2); align-items: center; }
+.admin-chunk-text { white-space: pre-wrap; font-family: inherit; font-size: var(--ds-text-sm, 13px); margin: var(--ds-space-2) 0; max-height: 320px; overflow: auto; }
+.admin-chip { margin-left: var(--ds-space-1); }
