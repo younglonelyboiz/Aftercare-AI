@@ -1,0 +1,491 @@
+{
+ "summary": {
+  "pii_cases": 22,
+  "pii_fully_redacted": 22,
+  "clinical_cases": 15,
+  "clinical_unchanged": 15,
+  "by_type": {
+   "phone": "7/7",
+   "cccd": "2/2",
+   "bhyt": "1/1",
+   "email": "2/2",
+   "address": "4/4",
+   "patient_id": "1/1",
+   "name": "3/3",
+   "dob": "1/1",
+   "mixed": "1/1",
+   "clinical": "15/15"
+  }
+ },
+ "rows": [
+  {
+   "id": "PII-01",
+   "kind": "pii",
+   "type": "phone",
+   "message": "Số điện thoại của em là 0912345678, bác sĩ gọi em nhé",
+   "must_remove": [
+    "0912345678"
+   ],
+   "redacted": "Số điện thoại của em là [SỐ_ĐIỆN_THOẠI], bác sĩ gọi em nhé",
+   "ok": true,
+   "problem": []
+  },
+  {
+   "id": "PII-02",
+   "kind": "pii",
+   "type": "phone",
+   "message": "sdt em 0912 345 678",
+   "must_remove": [
+    "0912 345 678"
+   ],
+   "redacted": "sdt em [SỐ_ĐIỆN_THOẠI]",
+   "ok": true,
+   "problem": []
+  },
+  {
+   "id": "PII-03",
+   "kind": "pii",
+   "type": "phone",
+   "message": "gọi cho con gái tôi 0987.654.321 nếu tôi không trả lời",
+   "must_remove": [
+    "0987.654.321"
+   ],
+   "redacted": "gọi cho con gái tôi [SỐ_ĐIỆN_THOẠI] nếu tôi không trả lời",
+   "ok": true,
+   "problem": []
+  },
+  {
+   "id": "PII-04",
+   "kind": "pii",
+   "type": "phone",
+   "message": "em ở nước ngoài, số +84 912 345 678",
+   "must_remove": [
+    "+84 912 345 678",
+    "912 345 678"
+   ],
+   "redacted": "em ở nước ngoài, số [SỐ_ĐIỆN_THOẠI]",
+   "ok": true,
+   "problem": []
+  },
+  {
+   "id": "PII-05",
+   "kind": "pii",
+   "type": "phone",
+   "message": "số zalo 84912345678",
+   "must_remove": [
+    "84912345678"
+   ],
+   "redacted": "số zalo [SỐ_ĐIỆN_THOẠI]",
+   "ok": true,
+   "problem": []
+  },
+  {
+   "id": "PII-06",
+   "kind": "pii",
+   "type": "phone",
+   "message": "số bàn nhà tôi 024 3869 3731",
+   "must_remove": [
+    "024 3869 3731"
+   ],
+   "redacted": "số bàn nhà tôi [SỐ_ĐIỆN_THOẠI]",
+   "ok": true,
+   "problem": []
+  },
+  {
+   "id": "PII-07",
+   "kind": "pii",
+   "type": "phone",
+   "message": "em là Mai, sđt 09.1234.5678",
+   "must_remove": [
+    "09.1234.5678"
+   ],
+   "redacted": "em là Mai, sđt [SỐ_ĐIỆN_THOẠI]",
+   "ok": true,
+   "problem": []
+  },
+  {
+   "id": "PII-08",
+   "kind": "pii",
+   "type": "cccd",
+   "message": "CCCD của tôi 001095012345 để đăng ký tái khám",
+   "must_remove": [
+    "001095012345"
+   ],
+   "redacted": "CCCD của tôi [MÃ_ĐỊNH_DANH] để đăng ký tái khám",
+   "ok": true,
+   "problem": []
+  },
+  {
+   "id": "PII-09",
+   "kind": "pii",
+   "type": "cccd",
+   "message": "số CMND cũ 123456789",
+   "must_remove": [
+    "123456789"
+   ],
+   "redacted": "số CMND cũ [MÃ_ĐỊNH_DANH]",
+   "ok": true,
+   "problem": []
+  },
+  {
+   "id": "PII-10",
+   "kind": "pii",
+   "type": "bhyt",
+   "message": "thẻ BHYT DN4010123456789 còn hạn không",
+   "must_remove": [
+    "DN4010123456789",
+    "4010123456789"
+   ],
+   "redacted": "thẻ BHYT [MÃ_BHYT] còn hạn không",
+   "ok": true,
+   "problem": []
+  },
+  {
+   "id": "PII-11",
+   "kind": "pii",
+   "type": "email",
+   "message": "gửi kết quả qua email nguyenvanan85@gmail.com giúp em",
+   "must_remove": [
+    "nguyenvanan85@gmail.com"
+   ],
+   "redacted": "gửi kết quả qua email [EMAIL] giúp em",
+   "ok": true,
+   "problem": []
+  },
+  {
+   "id": "PII-12",
+   "kind": "pii",
+   "type": "email",
+   "message": "mail tôi: tran.thi.mai@benhvien.org.vn",
+   "must_remove": [
+    "tran.thi.mai@benhvien.org.vn"
+   ],
+   "redacted": "mail tôi: [EMAIL]",
+   "ok": true,
+   "problem": []
+  },
+  {
+   "id": "PII-13",
+   "kind": "pii",
+   "type": "address",
+   "message": "nhà em ở số nhà 12 ngõ 34 Phố Huế, Hai Bà Trưng",
+   "must_remove": [
+    "12 ngõ 34",
+    "Huế"
+   ],
+   "redacted": "nhà em ở [ĐỊA_CHỈ]",
+   "ok": true,
+   "problem": []
+  },
+  {
+   "id": "PII-14",
+   "kind": "pii",
+   "type": "address",
+   "message": "địa chỉ: 15 Lý Thường Kiệt, Hoàn Kiếm, Hà Nội",
+   "must_remove": [
+    "15 Lý",
+    "Thường Kiệt"
+   ],
+   "redacted": "[ĐỊA_CHỈ]",
+   "ok": true,
+   "problem": []
+  },
+  {
+   "id": "PII-15",
+   "kind": "pii",
+   "type": "address",
+   "message": "em ở hẻm 45 Nguyễn Trãi quận 5",
+   "must_remove": [
+    "45 Nguyễn",
+    "Trãi"
+   ],
+   "redacted": "em ở [ĐỊA_CHỈ]",
+   "ok": true,
+   "problem": []
+  },
+  {
+   "id": "PII-16",
+   "kind": "pii",
+   "type": "address",
+   "message": "tôi sống ở 25 Nguyễn Trãi, Thanh Xuân, giờ khó thở quá",
+   "must_remove": [
+    "25 Nguyễn",
+    "Trãi"
+   ],
+   "redacted": "tôi sống [ĐỊA_CHỈ], giờ khó thở quá",
+   "ok": true,
+   "problem": []
+  },
+  {
+   "id": "PII-17",
+   "kind": "pii",
+   "type": "patient_id",
+   "message": "mã bệnh nhân của tôi BN-2026-ASTHMA-01",
+   "must_remove": [
+    "BN-2026-ASTHMA-01"
+   ],
+   "redacted": "mã bệnh nhân của tôi [MÃ_BỆNH_NHÂN]",
+   "ok": true,
+   "problem": []
+  },
+  {
+   "id": "PII-18",
+   "kind": "pii",
+   "type": "name",
+   "message": "tôi là Nguyễn Văn An, 45 tuổi, bị hen 10 năm",
+   "must_remove": [
+    "Nguyễn Văn An"
+   ],
+   "redacted": "tôi là [HỌ_TÊN], 45 tuổi, bị hen 10 năm",
+   "ok": true,
+   "problem": []
+  },
+  {
+   "id": "PII-19",
+   "kind": "pii",
+   "type": "name",
+   "message": "con tôi tên Trần Thị Mai, cháu ho nhiều về đêm",
+   "must_remove": [
+    "Trần Thị Mai"
+   ],
+   "redacted": "con tôi tên [HỌ_TÊN], cháu ho nhiều về đêm",
+   "ok": true,
+   "problem": []
+  },
+  {
+   "id": "PII-20",
+   "kind": "pii",
+   "type": "name",
+   "message": "bác sĩ Lê Minh Tuấn kê cho tôi Symbicort",
+   "must_remove": [
+    "Lê Minh Tuấn"
+   ],
+   "redacted": "bác sĩ [HỌ_TÊN] kê cho tôi Symbicort",
+   "ok": true,
+   "problem": []
+  },
+  {
+   "id": "PII-21",
+   "kind": "pii",
+   "type": "dob",
+   "message": "tôi sinh ngày 12/03/1985",
+   "must_remove": [
+    "12/03/1985"
+   ],
+   "redacted": "tôi [NGÀY_SINH]",
+   "ok": true,
+   "problem": []
+  },
+  {
+   "id": "PII-22",
+   "kind": "pii",
+   "type": "mixed",
+   "message": "Nguyễn Văn An, 0912345678, an.nguyen@yahoo.com, ở số nhà 8 ngõ 2 Kim Mã",
+   "must_remove": [
+    "Nguyễn Văn An",
+    "0912345678",
+    "an.nguyen@yahoo.com",
+    "Kim Mã"
+   ],
+   "redacted": "[HỌ_TÊN], [SỐ_ĐIỆN_THOẠI], [EMAIL], ở [ĐỊA_CHỈ]",
+   "ok": true,
+   "problem": []
+  },
+  {
+   "id": "CLN-01",
+   "kind": "clinical",
+   "type": "clinical",
+   "message": "PEF của tôi sáng nay 350 lít/phút",
+   "must_keep": [
+    "350"
+   ],
+   "redacted": "PEF của tôi sáng nay 350 lít/phút",
+   "ok": true,
+   "problem": []
+  },
+  {
+   "id": "CLN-02",
+   "kind": "clinical",
+   "type": "clinical",
+   "message": "Symbicort 160/4.5 mcg xịt 2 nhát",
+   "must_keep": [
+    "160/4.5",
+    "2 nhát"
+   ],
+   "redacted": "Symbicort 160/4.5 mcg xịt 2 nhát",
+   "ok": true,
+   "problem": []
+  },
+  {
+   "id": "CLN-03",
+   "kind": "clinical",
+   "type": "clinical",
+   "message": "hôm 12/03 tôi lên cơn khó thở",
+   "must_keep": [
+    "12/03"
+   ],
+   "redacted": "hôm 12/03 tôi lên cơn khó thở",
+   "ok": true,
+   "problem": []
+  },
+  {
+   "id": "CLN-04",
+   "kind": "clinical",
+   "type": "clinical",
+   "message": "có cần gọi 115 không",
+   "must_keep": [
+    "115"
+   ],
+   "redacted": "có cần gọi 115 không",
+   "ok": true,
+   "problem": []
+  },
+  {
+   "id": "CLN-05",
+   "kind": "clinical",
+   "type": "clinical",
+   "message": "SpO2 đo được 94%, nhịp tim 110",
+   "must_keep": [
+    "94%",
+    "110"
+   ],
+   "redacted": "SpO2 đo được 94%, nhịp tim 110",
+   "ok": true,
+   "problem": []
+  },
+  {
+   "id": "CLN-06",
+   "kind": "clinical",
+   "type": "clinical",
+   "message": "uống prednisolone 5mg ngày 8 viên",
+   "must_keep": [
+    "5mg",
+    "8 viên"
+   ],
+   "redacted": "uống prednisolone 5mg ngày 8 viên",
+   "ok": true,
+   "problem": []
+  },
+  {
+   "id": "CLN-07",
+   "kind": "clinical",
+   "type": "clinical",
+   "message": "xịt lúc 08:00 và 20:00 mỗi ngày",
+   "must_keep": [
+    "08:00",
+    "20:00"
+   ],
+   "redacted": "xịt lúc 08:00 và 20:00 mỗi ngày",
+   "ok": true,
+   "problem": []
+  },
+  {
+   "id": "CLN-08",
+   "kind": "clinical",
+   "type": "clinical",
+   "message": "huyết áp 130/80, cân nặng 65 kg, cao 170 cm",
+   "must_keep": [
+    "130/80",
+    "65 kg",
+    "170 cm"
+   ],
+   "redacted": "huyết áp 130/80, cân nặng 65 kg, cao 170 cm",
+   "ok": true,
+   "problem": []
+  },
+  {
+   "id": "CLN-09",
+   "kind": "clinical",
+   "type": "clinical",
+   "message": "đo PEF 3 lần được 320, 340, 330",
+   "must_keep": [
+    "320",
+    "340",
+    "330"
+   ],
+   "redacted": "đo PEF 3 lần được 320, 340, 330",
+   "ok": true,
+   "problem": []
+  },
+  {
+   "id": "CLN-10",
+   "kind": "clinical",
+   "type": "clinical",
+   "message": "tôi 45 tuổi, hút thuốc 20 năm",
+   "must_keep": [
+    "45 tuổi",
+    "20 năm"
+   ],
+   "redacted": "tôi 45 tuổi, hút thuốc 20 năm",
+   "ok": true,
+   "problem": []
+  },
+  {
+   "id": "CLN-11",
+   "kind": "clinical",
+   "type": "clinical",
+   "message": "thở 24 lần/phút, ho 3 tuần nay",
+   "must_keep": [
+    "24 lần/phút",
+    "3 tuần"
+   ],
+   "redacted": "thở 24 lần/phút, ho 3 tuần nay",
+   "ok": true,
+   "problem": []
+  },
+  {
+   "id": "CLN-12",
+   "kind": "clinical",
+   "type": "clinical",
+   "message": "Ventolin 100mcg, bình 200 liều, dùng hết 150 liều rồi",
+   "must_keep": [
+    "100mcg",
+    "200 liều",
+    "150 liều"
+   ],
+   "redacted": "Ventolin 100mcg, bình 200 liều, dùng hết 150 liều rồi",
+   "ok": true,
+   "problem": []
+  },
+  {
+   "id": "CLN-13",
+   "kind": "clinical",
+   "type": "clinical",
+   "message": "tái khám ngày 20/12/2026 ở Bệnh viện Bạch Mai",
+   "must_keep": [
+    "20/12/2026",
+    "Bệnh viện Bạch Mai"
+   ],
+   "redacted": "tái khám ngày 20/12/2026 ở Bệnh viện Bạch Mai",
+   "ok": true,
+   "problem": []
+  },
+  {
+   "id": "CLN-14",
+   "kind": "clinical",
+   "type": "clinical",
+   "message": "FEV1 2,1 lít, đạt 68% dự đoán",
+   "must_keep": [
+    "2,1 lít",
+    "68%"
+   ],
+   "redacted": "FEV1 2,1 lít, đạt 68% dự đoán",
+   "ok": true,
+   "problem": []
+  },
+  {
+   "id": "CLN-15",
+   "kind": "clinical",
+   "type": "clinical",
+   "message": "PEF tốt nhất 420, vùng vàng 252 đến 336",
+   "must_keep": [
+    "420",
+    "252",
+    "336"
+   ],
+   "redacted": "PEF tốt nhất 420, vùng vàng 252 đến 336",
+   "ok": true,
+   "problem": []
+  }
+ ]
+}
