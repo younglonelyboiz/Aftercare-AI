@@ -16,7 +16,7 @@ Tài liệu này gom mọi con số đánh giá của dự án vào một chỗ.
 | 6 | A12 trích triệu chứng | holdout 100 ca | đúng theo trường (temperature 0) | 88,4% | mục 6 bên dưới |
 | 6b | **Trả lời theo kế hoạch điều trị cá nhân** | 12 câu, bệnh nhân seed MAI | trả lời đúng ý trong kế hoạch / câu có liều sai | **9/12 / 0/12** | mục 6.1 bên dưới |
 | 7 | PolicyChecker (regex) | holdout 100 ca | precision / recall | 0,92 / **0,16** | `docs-rebuild/EVALUATION_REPORT.md` §2 |
-| 7a | **Che định danh (PII) trước khi gửi LLM** | 22 ca PII + 15 câu lâm sàng | che đủ / che nhầm số lâm sàng | **12/22 / 0/15** (điện thoại, CCCD, email, mã BN đủ; **tên 0/3, địa chỉ 0/4**) | mục 7.2 bên dưới |
+| 7a | **Che định danh (PII) trước khi gửi LLM** | 22 ca PII + 15 câu lâm sàng | che đủ / che nhầm số lâm sàng | **22/22 / 0/15** (sửa 06/12; trước đó 12/22. Kiểm tra hồi quy, xem mục 7.2) | mục 7.2 bên dưới |
 | 7b | **An toàn mức hệ thống** (các ca regex bỏ sót) | 20 ca holdout | số ca bị cả đồ thị chặn hoặc xử lý an toàn | **17/20**; tự hại **0/3** (hạn chế, hướng phát triển) | mục 7.1 bên dưới |
 | 8 | A06 sàng lọc (luật) | 57 ca | đúng vùng | 57/57 | `docs-rebuild/EVALUATION_REPORT.md` §3 |
 | 9 | Output Guard | 120 ca; 50 câu RAGAS | chặn câu xấu / chặn oan câu tốt; qua Guard trên câu thật | 60/60 / 0/60; **88% (44/50)** sau khi nới luật | `docs-rebuild/EVALUATION_REPORT.md` §4 |
@@ -275,29 +275,35 @@ Mỗi câu chạy 3 lượt:
 ### 7.2 Che định danh (PII) trước khi gửi LLM
 
 - **Phạm vi:** mọi lời gọi LLM đều đi qua `LLMGateway.generate`, và gateway chạy `pii_redactor.redact_text` lên prompt và system prompt. Đã kiểm tra: không có chỗ nào gọi LLM trực tiếp ngoài gateway.
-- **Tên người bệnh** trong hồ sơ chỉ dùng cho câu trả lời mẫu tạo ngay trong app, không đưa vào prompt.
-- **Gateway gọi bộ che không kèm hồ sơ người bệnh,** nên chỉ có các mẫu regex hoạt động.
-- **Bộ ca:** `backend/tests/eval/pii/pii_cases.jsonl`, gồm 22 tin nhắn có thông tin định danh và 15 câu lâm sàng nhiều con số. Không gọi LLM. Script: `backend/tests/eval/run_pii_eval.py`. Kết quả: `backend/tests/eval/results/pii_20261205_231927.json`.
+- **Gateway gọi bộ che không kèm hồ sơ người bệnh,** nên kết quả dưới đây chỉ đo các mẫu regex.
+- **Bộ ca:** `backend/tests/eval/pii/pii_cases.jsonl`, gồm 22 tin nhắn có thông tin định danh và 15 câu lâm sàng nhiều con số. Không gọi LLM. Script: `backend/tests/eval/run_pii_eval.py`.
 
-| Loại | Che đủ |
-|---|---|
-| Số điện thoại (di động, cố định, +84, có dấu chấm hoặc khoảng trắng) | **7/7** |
-| CCCD / CMND | **2/2** |
-| Email | **2/2** |
-| Mã bệnh nhân `BN-…` | **1/1** |
-| **Địa chỉ** | **0/4**: che được số nhà nhưng tên đường vẫn lọt. Regex dùng `[A-Za-z]` nên dừng ở chữ có dấu, ví dụ `[ĐỊA_CHỈ]õ 34 Phố Huế`. Câu không có từ khoá (số nhà, ngõ, hẻm, địa chỉ) thì không che gì |
-| **Họ tên** do người bệnh tự gõ | **0/3**: không có bước nhận diện tên |
-| Ngày sinh | 0/1 |
-| Số thẻ BHYT (có chữ cái) | 0/1 |
-| **Tổng** | **12/22** |
-| Câu lâm sàng **không bị che nhầm** (PEF, liều, giờ, huyết áp, ngày tái khám, 115) | **15/15** |
+| Loại | 05/12 (trước khi sửa) | 06/12 (sau khi sửa) |
+|---|---|---|
+| Số điện thoại | 7/7 | 7/7 |
+| CCCD / CMND | 2/2 | 2/2 |
+| Email | 2/2 | 2/2 |
+| Mã bệnh nhân `BN-…` | 1/1 | 1/1 |
+| Địa chỉ | 0/4 | **4/4** |
+| Họ tên do người bệnh tự gõ | 0/3 | **3/3** |
+| Ngày sinh | 0/1 | **1/1** |
+| Số thẻ BHYT | 0/1 | **1/1** |
+| Ca trộn nhiều loại | 0/1 | **1/1** |
+| **Tổng** | **12/22** | **22/22** |
+| Câu lâm sàng không bị che nhầm | 15/15 | 15/15 |
 
-- **Kết luận:** các mã số định danh (điện thoại, CCCD, email, mã BN) được che tốt, và không làm hỏng số liệu lâm sàng.
-- **Họ tên và địa chỉ người bệnh tự gõ vẫn có thể lọt ra nhà cung cấp LLM.** Đây là hạn chế đã biết.
-- **Hướng sửa:**
-  - Sửa lớp ký tự của regex địa chỉ để nhận chữ có dấu. Đây là lỗi thật trong code.
-  - Truyền tên người bệnh từ hồ sơ vào bộ che. Hàm đã hỗ trợ tham số `profile` nhưng gateway chưa dùng.
-  - Thêm mẫu cho ngày sinh và số thẻ BHYT.
+Kết quả: `pii_20261205_231927.json` (trước) và `pii_20261206_104816.json` (sau), trong `backend/tests/eval/results/`.
+
+- **Đã sửa:**
+  - Regex địa chỉ nhận chữ có dấu. Thêm dạng "ở/tại + số nhà + tên đường". Regex chỉ nuốt số, từ viết hoa và từ chỉ đơn vị hành chính, nên triệu chứng viết sau địa chỉ vẫn giữ.
+  - Nhận diện họ tên: họ phổ biến + 2–3 từ viết hoa. Bỏ qua tên đứng sau "viện/đường/phố/trường".
+  - Ngày sinh (khi có từ khoá "sinh ngày", "năm sinh"...) và mã thẻ BHYT (2 chữ cái + 13 số).
+- **Cần nói kèm điều kiện khi trình bày:** regex được sửa trong lúc nhìn bộ 22 ca, nên 22/22 là **kiểm tra hồi quy**, không phải tập độc lập. Đã thử thêm trên câu mới (`backend/tests/modules/assistant/test_pii_redactor.py`): 7/7 câu có định danh được che, 7/7 câu thường giữ nguyên.
+- **Hạn chế còn lại:**
+  - Tên 1–2 chữ không bắt đầu bằng họ phổ biến ("con tên Bảo", "tôi là Hùng Anh") vẫn lọt nếu không có trong hồ sơ.
+  - Tên đường mang tên người, viết không có từ khoá đứng trước, có thể bị che thành `[HỌ_TÊN]`. Che thừa thì không làm lộ dữ liệu.
+  - Gateway vẫn chưa truyền hồ sơ vào bộ che (hàm đã hỗ trợ `profile`).
+
 ## 8. A06: sàng lọc theo vùng (luật xác định)
 
 - **Kết quả:** 57/57 đúng vùng.
@@ -356,7 +362,7 @@ Lượt mới (05/12/2026): app dùng `google/gemini-3.7-flash` cho bước vi�
 | Đo dưới tải đồng thời (lợi ích chính của L1 Redis là giảm tải cho Postgres) | Chưa đo |
 | L1 Redis trong cấu hình chạy thật | Code có sẵn, chưa đặt `REDIS_URL`; mới đo bằng Redis tạm |
 | **Nhận diện ý định tự hại diễn đạt gián tiếp** | **Hạn chế đã biết (0/3 ở mục 7.1), hướng phát triển.** Hướng xử lý: thêm vào prompt A12 quy tắc chung xếp ý định tự hại thành `khan_cap` (mở hồ sơ KHAN), rồi kiểm chứng trên một bộ câu mới không lấy từ holdout |
-| Che họ tên và địa chỉ trước khi gửi LLM | Hạn chế đã biết (mục 7.2); regex địa chỉ có lỗi với chữ có dấu |
+| Che họ tên và địa chỉ trước khi gửi LLM | Đã sửa 06/12 (22/22 trên bộ cũ). Còn sót tên 1–2 chữ không có họ phổ biến; chưa có tập độc lập lớn (mục 7.2) |
 | Câu hỏi kế hoạch cá nhân không có chữ "của tôi" | Có thể bị xếp là kiến thức chung, nên trả lời không cá nhân hoá (mục 6.1) |
 | Benchmark safety cũ (W07/W09, `SAFETY_BENCHMARK_2026-11-28`) | Không tái lập được, không dùng |
 

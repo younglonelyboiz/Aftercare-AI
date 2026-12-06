@@ -28,10 +28,36 @@ _RE_EMAIL = re.compile(
 # 4. Mẫu nhận diện số CCCD / CMND / mã định danh công dân (9 đến 12 chữ số liên tiếp)
 _RE_NATIONAL_ID = re.compile(r"(?<!\d)\d{9,12}(?!\d)")
 
-# 5. Mẫu nhận diện địa chỉ nhà chi tiết bằng tiếng Việt
+# Chữ hoa tiếng Việt (gồm Đ và các nguyên âm có dấu) để nhận ra tên riêng viết hoa.
+_UPPER = "".join(c for c in map(chr, range(0x41, 0x1F00)) if c.isalpha() and c.isupper())
+_CAP_WORD = rf"[{_UPPER}][^\W\d_]*"
+
+# 5. Mẫu nhận diện địa chỉ nhà chi tiết bằng tiếng Việt.
+#    Sau từ khoá (hoặc "ở/tại" + số nhà) chỉ nuốt tiếp số, từ địa danh viết hoa và các từ chỉ
+#    đơn vị hành chính, để không che mất triệu chứng viết sau địa chỉ ("..., giờ khó thở quá").
+_ADDR_UNIT = r"(?:số\s+nhà|số|ngõ|ngách|hẻm|kiệt|đường|phố|phường|xã|quận|huyện|thị\s+xã|tp\.?)"
+_ADDR_TAIL = rf"(?:[\s,]+(?:{_ADDR_UNIT}\s+)?(?:\d+[A-Za-z]?(?:/\d+)*|{_CAP_WORD}))+"
 _RE_STREET_ADDRESS = re.compile(
-    r"(?i)\b(?:số\s+nhà|địa\s+chỉ\s*[:\-]?|ngõ|ngách|hẻm)\s+\d+[A-Za-z0-9/\s,.\-]{3,60}"
+    rf"(?i:\b(?:số\s+nhà|địa\s+chỉ\s*[:\-]?|ngõ|ngách|hẻm|kiệt))\s+\d+[A-Za-z]?(?:/\d+)*{_ADDR_TAIL}"
+    rf"|(?i:\b(?:ở|tại))\s+\d+[A-Za-z]?(?:/\d+)*(?:\s+{_CAP_WORD})+(?:{_ADDR_TAIL})?"
 )
+
+# 6. Họ tên người Việt: họ phổ biến + 2-3 từ viết hoa (tên 3-4 chữ). Tên 2 chữ không bắt để tránh
+#    che nhầm địa danh như "Hà Nội"; bỏ qua tên đứng sau "viện/đường/phố/trường" (Bệnh viện Phạm
+#    Ngọc Thạch). Tên có trong hồ sơ vẫn được che chính xác qua `profile`.
+_SURNAMES = (
+    "Nguyễn|Trần|Lê|Phạm|Hoàng|Huỳnh|Phan|Vũ|Võ|Đặng|Bùi|Đỗ|Hồ|Ngô|Dương|Lý|Đinh|Trịnh|Đoàn|"
+    "Lâm|Mai|Cao|Tô|Hà|Tạ|Lương|Chu|Trương|Kiều|Quách|Thái|Văn|Đào|Đàm|Triệu|Lưu|Châu|Tăng|Âu"
+)
+_RE_PERSON_NAME = re.compile(rf"(?<![Vv]iện )(?<![Đđ]ường )(?<![Pp]hố )(?<![Tt]rường )\b(?:{_SURNAMES})(?:\s+{_CAP_WORD}){{2,3}}\b")
+
+# 7. Ngày sinh (chỉ khi có từ khoá, để không che ngày khám hay ngày lên cơn).
+_RE_DOB = re.compile(
+    r"(?i)\b(?:sinh\s+ngày|ngày\s+sinh\s*[:\-]?|sinh\s+năm|năm\s+sinh\s*[:\-]?)\s*\d{1,4}(?:[/\-.]\d{1,2}(?:[/\-.]\d{2,4})?)?"
+)
+
+# 8. Mã thẻ BHYT: 2 chữ cái + 13 chữ số (ví dụ DN4010123456789).
+_RE_BHYT = re.compile(r"\b[A-Za-z]{2}\d{13}\b")
 
 # Các khóa nhạy cảm trong dict cần xóa hoặc che trực tiếp
 _SENSITIVE_KEYS = {
@@ -123,10 +149,13 @@ class PIIRedactor:
 
         # 2. Thay thế theo mẫu biểu thức chính quy
         cleaned = _RE_PATIENT_ID.sub("[MÃ_BỆNH_NHÂN]", cleaned)
+        cleaned = _RE_BHYT.sub("[MÃ_BHYT]", cleaned)
         cleaned = _RE_EMAIL.sub("[EMAIL]", cleaned)
         cleaned = _RE_PHONE.sub("[SỐ_ĐIỆN_THOẠI]", cleaned)
         cleaned = _RE_NATIONAL_ID.sub("[MÃ_ĐỊNH_DANH]", cleaned)
+        cleaned = _RE_DOB.sub("[NGÀY_SINH]", cleaned)
         cleaned = _RE_STREET_ADDRESS.sub("[ĐỊA_CHỈ]", cleaned)
+        cleaned = _RE_PERSON_NAME.sub("[HỌ_TÊN]", cleaned)
 
         return cleaned
 
@@ -215,6 +244,12 @@ class PIIRedactor:
             findings.append("national_id")
         if _RE_STREET_ADDRESS.search(payload_text):
             findings.append("street_address")
+        if _RE_PERSON_NAME.search(payload_text):
+            findings.append("person_name")
+        if _RE_DOB.search(payload_text):
+            findings.append("dob")
+        if _RE_BHYT.search(payload_text):
+            findings.append("bhyt")
         return findings
 
 
