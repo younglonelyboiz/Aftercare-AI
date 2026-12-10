@@ -1,0 +1,66 @@
+{
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+  "model_revisions": {
+    "BAAI/bge-m3": "5617a9f61b028005a4858fdac845db406aefb181",
+    "BAAI/bge-reranker-v2-m3": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e"
+  },
+  "hashes": {
+    "Data/ir_pipeline_eval/20261210/benchmark.py": "ae3f980160a15099fa2e351dbe7679093c4eca7fea1f35b477f99c8e45c5ab23",
+    "backend/src/modules/knowledge/ir_index.py": "31050fc35babd9e1cc9bca676e5416699f3c3300e494f64b965dd017fa648fee",
+    "backend/src/modules/knowledge/ingest/quality_pdf.py": "ba557e56337bb58448b3dcdbe26a5bcfe21d20ce614728f25bdbedbcdcfad2f5",
+    "backend/src/modules/knowledge/query_router.py": "50d348b43ddcec7186685e4756b143175d1becf96cd35beaebfed3ce0e5fb6bb",
+    "Data/golden_dataset_v2.json": "053d6523ab14f211716f67509c28b0a8fbb1fc2adde823ebbee1814d0048716f",
+    "Data/rag_chunks_with_page_index.json": "98371feb521df310c2c4d79acf55e227a848b665c519830b693601b96ae90aa9",
+    "Data/chunking_eval/docling_chunks.json": "afbc44b663bc34996f98cee09ab2396d4701b115812ac7c6e96ef488e9e8cac0",
+    "Data/ir_pipeline_eval/20261210/final_pdf/chunks.json": "497eb2f900096a83633294c7766962e01537ae20bdc9607b165cdd4dbe33f9c6"
+  },
+  "versions": {
+    "torch": "2.14.1",
+    "sentence-transformers": "6.2.0",
+    "transformers": "5.20.2",
+    "rank-bm25": "0.2.2"
+  },
+  "configs": {
+    "baseline15": {
+      "candidate_k": 15,
+      "rerank_k": 15,
+      "children": false,
+      "blend": 0
+    },
+    "wide50": {
+      "candidate_k": 50,
+      "rerank_k": 50,
+      "children": false,
+      "blend": 0
+    },
+    "wide50_blend": {
+      "candidate_k": 50,
+      "rerank_k": 50,
+      "children": false,
+      "blend": 0.5
+    },
+    "wide50_rrf": {
+      "candidate_k": 50,
+      "rerank_k": 50,
+      "children": false,
+      "blend": 1
+    },
+    "child50": {
+      "candidate_k": 50,
+      "rerank_k": 50,
+      "children": true,
+      "blend": 0
+    },
+    "child50_blend": {
+      "candidate_k": 50,
+      "rerank_k": 50,
+      "children": true,
+      "blend": 0.5
+    }
+  },
+  "max_embedding_tokens": 1024,
+  "max_reranker_tokens": 1024,
+  "score_label": "legacy COVER=0.5 proxy; original IDs also measured on old192",
+  "docling_routing": "first-page label only; full multi-page provenance unavailable"
+}
