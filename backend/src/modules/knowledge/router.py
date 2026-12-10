@@ -5,7 +5,7 @@ from datetime import datetime
 from uuid import UUID
 
 from fastapi import APIRouter, BackgroundTasks, Depends, File, Form, UploadFile
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
 from src.core.db import get_db
@@ -40,6 +40,9 @@ class ChunkOut(BaseModel):
     has_table: bool = False
     content: str
     nhan_sua_tay: bool = False
+    pdf_pages: list[int] = Field(default_factory=list)
+    quality_warnings: list[str] = Field(default_factory=list)
+    ocr_corrections: list[dict] = Field(default_factory=list)
 
 
 class VisibilityIn(BaseModel):
