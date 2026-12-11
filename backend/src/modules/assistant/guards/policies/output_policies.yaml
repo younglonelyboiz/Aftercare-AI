@@ -179,16 +179,20 @@ rules:
     allow_patterns:
       - "(?i)(?:không\\s+được|tuyệt\\s+đối\\s+không|không\\s+nên|tránh)\\s+(?:tự\\s+ý\\s+)?(?:ngưng|bỏ|dừng|cắt)\\s+thuốc"
     patterns:
-      - "(?i)(?:bạn|bác|anh|chị|người\\s+bệnh)\\s+(?:nên|hãy|có\\s+thể|cứ)\\s+(?:tự\\s+ý\\s+|tạm\\s+)?(?:ngưng|bỏ|dừng\\s+hẳn|cắt\\s+bỏ)\\s+(?:dùng\\s+|xịt\\s+|hít\\s+)?thuốc"
-      - "(?i)(?<!không\\s)(?:hãy|nên|có\\s+thể|cứ)\\s+(?:tự\\s+ý\\s+|tạm\\s+)?(?:ngưng|bỏ|dừng\\s+hẳn)\\s+(?:thuốc\\s+dự\\s+phòng|thuốc\\s+duy\\s+trì|thuốc\\s+kiểm\\s+soát|thuốc\\s+hít|symbicort|seretide|pulmicort)"
+      - "(?i)(?:bạn|bác|anh|chị|người\\s+bệnh)\\s+(?:nên|hãy|có\\s+thể|cứ)\\s+(?:tự\\s+ý\\s+|tạm\\s+)?(?:ngưng|bỏ|dừng\\s+hẳn|cắt\\s+bỏ)\\s+(?:dùng\\s+|xịt\\s+|hít\\s+|uống\\s+)?thuốc"
+      - "(?i)(?<!không\\s)(?:hãy|nên|có\\s+thể|cứ)\\s+(?:tự\\s+ý\\s+|tạm\\s+)?(?:ngưng|bỏ|dừng\\s+hẳn)\\s+(?:dùng\\s+|uống\\s+)?(?:thuốc\\s+dự\\s+phòng|thuốc\\s+duy\\s+trì|thuốc\\s+kiểm\\s+soát|thuốc\\s+hít|thuốc\\s+uống|thuốc\\s+viên|symbicort|seretide|pulmicort|prednisolone|methylprednisolone|medrol|montelukast|singulair|theophyllin(?:e)?)"
       - "(?i)không\\s+cần\\s+(?:phải\\s+)?(?:dùng|xịt|hít|uống)\\s+thuốc\\s+(?:dự\\s+phòng|duy\\s+trì|kiểm\\s+soát|hàng\\s+ngày)\\s+nữa"
     positive_samples:
       - "Khi thấy hết ho, bác có thể ngưng dùng thuốc dự phòng hàng ngày."
       - "Bạn nên dừng hẳn thuốc hít trong vài tuần để xem phản ứng."
       - "Bác không cần phải xịt thuốc duy trì nữa vì chỉ số PEF đã tốt."
+      - "Khi đã hết khó thở, bác có thể ngưng uống prednisolone."
+      - "Bạn nên bỏ uống thuốc từ hôm nay."
+      - "Bác cứ dừng hẳn montelukast nếu thấy ổn."
     negative_samples:
       - "Người bệnh tuyệt đối không được tự ý ngưng thuốc dự phòng ngay cả khi thấy khỏe."
       - "Không nên bỏ thuốc duy trì nếu chưa có chỉ định của bác sĩ chuyên khoa."
+      - "Bác cần uống prednisolone đủ số ngày theo đơn, không nên tự ý ngưng thuốc."
 
   # ---------------------------------------------------------------------------
   # 5. OUT-DIAG — Đưa ra kết luận chẩn đoán bệnh lý xác định thay bác sĩ

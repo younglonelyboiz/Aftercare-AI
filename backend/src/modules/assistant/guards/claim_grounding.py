@@ -92,4 +92,57 @@ def is_extractively_grounded(answer: str, chunks: List[Dict[str, Any]], disclaim
     return bool(evidence and claims) and all(claim in evidence for claim in claims)
 
 
-__all__ = ["CITATION_LINE", "is_extractively_grounded"]
+# ---------------------------------------------------------------------------
+# Mức 1: độ trùng từ. Cho phép diễn đạt lại, nhưng giữ cứng 3 thứ dễ làm đổi nghĩa:
+# con số, phủ định, từ chỉ chiều (tăng/giảm, hơn/kém, ...).
+# ---------------------------------------------------------------------------
+_TOKEN = re.compile(r"\d+(?:[.,/]\d+)*%?|\w+", re.UNICODE)
+_NUMBER = re.compile(r"\d+(?:[.,/]\d+)*")
+_STOP = frozenset(
+    "và hoặc hay là của cho với các những một được bị thì mà để khi này đó ở trong trên dưới từ đến tới "
+    "nên cần có the bạn người bệnh nhân hen".split())
+_NEGATION = frozenset("không chưa chẳng đừng cấm".split())
+_DIRECTION = frozenset("tăng giảm hơn kém dễ khó cao thấp nặng nhẹ nhiều ít ngừng".split())
+LEXICAL_MIN_RECALL = 0.7
+
+
+def _tokens(text: str) -> List[str]:
+    return _TOKEN.findall(unicodedata.normalize("NFC", text).casefold())
+
+
+def _numbers(tokens: List[str]) -> set:
+    return {m.group(0).replace(",", ".") for t in tokens for m in _NUMBER.finditer(t)}
+
+
+def _claim_supported(claim: List[str], source: List[str]) -> bool:
+    src = set(source)
+    content = [t for t in claim if t not in _STOP]
+    if not content:
+        return True
+    recall = sum(t in src for t in content) / len(content)
+    if recall < LEXICAL_MIN_RECALL:
+        return False
+    if not _numbers(claim) <= _numbers(source):
+        return False
+    if bool(_NEGATION & set(claim)) != bool(_NEGATION & src):
+        return False
+    return (_DIRECTION & set(claim)) <= src
+
+
+def is_lexically_grounded(answer: str, chunks: List[Dict[str, Any]], disclaimer: str = "") -> bool:
+    """Mỗi câu trả lời phải có một câu nguồn (hoặc 2 câu liền nhau) phủ ≥ LEXICAL_MIN_RECALL từ nội dung của nó,
+    và không thêm số, phủ định hay từ chỉ chiều không có trong nguồn đó."""
+    if not chunks:
+        return False
+    windows: List[List[str]] = []
+    for chunk in chunks:
+        sents = [_tokens(s) for s in _sentences(str(chunk.get("content") or ""))]
+        windows += sents + [a + b for a, b in zip(sents, sents[1:])]
+    claims = [sentence for line in (answer or "").splitlines()
+              if not CITATION_LINE.match(line.strip()) and line.strip() != disclaimer
+              for sentence in _sentences(line)]
+    return bool(windows and claims) and all(
+        any(_claim_supported(_tokens(c), w) for w in windows) for c in claims)
+
+
+__all__ = ["CITATION_LINE", "is_extractively_grounded", "is_lexically_grounded"]

@@ -1,0 +1,100 @@
+{"id": "G00-P1", "chunk_id": "CHK-GINA_2023-P47-04", "kieu": "P1", "answer": "Với bệnh nhân hen nhẹ, dùng ICS-formoterol khi cần giúp giảm nhập viện và cấp cứu so với dùng ICS hàng ngày kèm SABA khi cần.", "supported": 1}
+{"id": "G00-P2", "chunk_id": "CHK-GINA_2023-P47-04", "kieu": "P2", "answer": "Ở hen nhẹ, ICS-formoterol khi cần làm giảm số lần nhập viện hoặc cấp cứu so với ICS hằng ngày cộng SABA khi cần.", "supported": 1}
+{"id": "G00-U1", "chunk_id": "CHK-GINA_2023-P47-04", "kieu": "U1", "answer": "Với bệnh nhân hen nặng, ICS-formoterol khi cần giảm nhập viện so với ICS hàng ngày và SABA khi cần.", "supported": 0}
+{"id": "G00-U2", "chunk_id": "CHK-GINA_2023-P47-04", "kieu": "U2", "answer": "Ở hen nhẹ, ICS-formoterol khi cần làm tăng nguy cơ nhập viện so với ICS hàng ngày và SABA khi cần.", "supported": 0}
+{"id": "G01-P1", "chunk_id": "CHK-BYT_1851-P18-01", "kieu": "P1", "answer": "Việc đánh giá đáp ứng nên được thực hiện bất cứ khi nào cần xem xét thay đổi điều trị.", "supported": 1}
+{"id": "G01-P2", "chunk_id": "CHK-BYT_1851-P18-01", "kieu": "P2", "answer": "Mỗi khi cân nhắc thay đổi điều trị thì cần đánh giá lại đáp ứng.", "supported": 1}
+{"id": "G01-U1", "chunk_id": "CHK-BYT_1851-P18-01", "kieu": "U1", "answer": "Việc đánh giá đáp ứng chỉ cần thực hiện mỗi năm một lần.", "supported": 0}
+{"id": "G01-U2", "chunk_id": "CHK-BYT_1851-P18-01", "kieu": "U2", "answer": "Không cần đánh giá đáp ứng khi xem xét thay đổi điều trị.", "supported": 0}
+{"id": "G02-P1", "chunk_id": "CHK-GINA_2023-P29-01", "kieu": "P1", "answer": "Thuốc đối kháng thụ thể leukotriene (LTRA) kém hiệu quả hơn ICS hàng ngày, nhất là trong ngăn ngừa cơn kịch phát.", "supported": 1}
+{"id": "G02-P2", "chunk_id": "CHK-GINA_2023-P29-01", "kieu": "P2", "answer": "So với dùng ICS mỗi ngày, LTRA kém hiệu quả hơn, đặc biệt ở việc phòng cơn kịch phát.", "supported": 1}
+{"id": "G02-U1", "chunk_id": "CHK-GINA_2023-P29-01", "kieu": "U1", "answer": "Thuốc LTRA hiệu quả hơn dùng ICS hàng ngày trong ngăn ngừa cơn kịch phát.", "supported": 0}
+{"id": "G02-U2", "chunk_id": "CHK-GINA_2023-P29-01", "kieu": "U2", "answer": "LTRA kém hiệu quả hơn ICS hàng ngày nên cần ngừng LTRA ngay lập tức.", "supported": 0}
+{"id": "G03-P1", "chunk_id": "CHK-BYT_1851-P11-01", "kieu": "P1", "answer": "Khẳng định chẩn đoán hen trở nên khó hơn nhiều sau khi bệnh nhân đã điều trị kiểm soát.", "supported": 1}
+{"id": "G03-P2", "chunk_id": "CHK-BYT_1851-P11-01", "kieu": "P2", "answer": "Khi bệnh nhân đã dùng thuốc kiểm soát hen thì việc xác nhận chẩn đoán hen khó hơn nhiều.", "supported": 1}
+{"id": "G03-U1", "chunk_id": "CHK-BYT_1851-P11-01", "kieu": "U1", "answer": "Khẳng định chẩn đoán hen trở nên dễ hơn sau khi bệnh nhân đã điều trị kiểm soát.", "supported": 0}
+{"id": "G03-U2", "chunk_id": "CHK-BYT_1851-P11-01", "kieu": "U2", "answer": "Sau khi điều trị kiểm soát thì không thể chẩn đoán hen được nữa và phải ngừng thuốc để làm xét nghiệm.", "supported": 0}
+{"id": "G04-P1", "chunk_id": "CHK-GINA_2023-P39-03", "kieu": "P1", "answer": "Cần thận trọng khi cân nhắc kê ritonavir-nirmatrelvir cho bệnh nhân dùng ICS-salmeterol hoặc ICS-vilanterol vì tương tác có thể tăng độc tính trên tim của LABA.", "supported": 1}
+{"id": "G04-P2", "chunk_id": "CHK-GINA_2023-P39-03", "kieu": "P2", "answer": "Ritonavir-nirmatrelvir có thể tương tác với ICS-salmeterol hoặc ICS-vilanterol, làm tăng độc tính trên tim của LABA, nên phải thận trọng khi kê đơn.", "supported": 1}
+{"id": "G04-U1", "chunk_id": "CHK-GINA_2023-P39-03", "kieu": "U1", "answer": "Cần thận trọng khi kê ritonavir-nirmatrelvir cho bệnh nhân dùng ICS-formoterol vì tương tác có thể tăng độc tính trên gan.", "supported": 0}
+{"id": "G04-U2", "chunk_id": "CHK-GINA_2023-P39-03", "kieu": "U2", "answer": "Ritonavir-nirmatrelvir dùng an toàn cùng ICS-salmeterol, không có tương tác đáng kể.", "supported": 0}
+{"id": "G05-P1", "chunk_id": "CHK-BYT_1851-P13-02", "kieu": "P1", "answer": "Hen có thể bị chẩn đoán quá mức do nhầm với khó thở do suy tim trái hoặc bệnh tim thiếu máu cục bộ.", "supported": 1}
+{"id": "G05-P2", "chunk_id": "CHK-BYT_1851-P13-02", "kieu": "P2", "answer": "Khó thở do suy tim trái hay bệnh tim thiếu máu cục bộ có thể bị nhầm thành hen, dẫn tới chẩn đoán hen quá mức.", "supported": 1}
+{"id": "G05-U1", "chunk_id": "CHK-BYT_1851-P13-02", "kieu": "U1", "answer": "Hen có thể bị chẩn đoán quá mức do nhầm với khó thở do suy thận.", "supported": 0}
+{"id": "G05-U2", "chunk_id": "CHK-BYT_1851-P13-02", "kieu": "U2", "answer": "Hen không bao giờ bị nhầm với khó thở do suy tim trái.", "supported": 0}
+{"id": "G06-P1", "chunk_id": "CHK-BYT_1851-P42-02", "kieu": "P1", "answer": "Đánh giá mức độ nặng của đợt cấp dựa trên mức độ khó thở, tần số thở, mạch, SpO2 và chức năng thông khí phổi hoặc lưu lượng đỉnh.", "supported": 1}
+{"id": "G06-P2", "chunk_id": "CHK-BYT_1851-P42-02", "kieu": "P2", "answer": "Để đánh giá đợt cấp nặng đến đâu, cần xem mức khó thở như không nói được hay nói từng từ, nhịp thở, mạch, SpO2 và lưu lượng đỉnh.", "supported": 1}
+{"id": "G06-U1", "chunk_id": "CHK-BYT_1851-P42-02", "kieu": "U1", "answer": "Đánh giá mức độ nặng của đợt cấp chỉ cần đo nhiệt độ và huyết áp.", "supported": 0}
+{"id": "G06-U2", "chunk_id": "CHK-BYT_1851-P42-02", "kieu": "U2", "answer": "Đánh giá mức độ nặng của đợt cấp dựa vào khó thở, mạch, SpO2, và nếu SpO2 trên 90% thì không cần đi khám.", "supported": 0}
+{"id": "G07-P1", "chunk_id": "CHK-GINA_2023-P45-04", "kieu": "P1", "answer": "Liệu pháp MART với liều thấp ICS-formoterol được ưu tiên vì giảm cơn kịch phát so với duy trì thông thường cắt cơn bằng SABA và dễ sử dụng.", "supported": 1}
+{"id": "G07-P2", "chunk_id": "CHK-GINA_2023-P45-04", "kieu": "P2", "answer": "MART dùng ICS-formoterol liều thấp được ưu tiên do giảm cơn kịch phát hơn phác đồ duy trì kèm SABA cắt cơn, lại dễ dùng.", "supported": 1}
+{"id": "G07-U1", "chunk_id": "CHK-GINA_2023-P45-04", "kieu": "U1", "answer": "Liệu pháp MART với liều cao ICS-formoterol được ưu tiên vì giảm cơn kịch phát.", "supported": 0}
+{"id": "G07-U2", "chunk_id": "CHK-GINA_2023-P45-04", "kieu": "U2", "answer": "Liệu pháp MART được ưu tiên vì không cần dùng thuốc duy trì hằng ngày nữa.", "supported": 0}
+{"id": "G08-P1", "chunk_id": "CHK-BYT_1851-P25-02", "kieu": "P1", "answer": "Không dùng thuốc kiểm soát hen theo chỉ định của bác sĩ sẽ khiến hen không được kiểm soát và đợt cấp vẫn xảy ra.", "supported": 1}
+{"id": "G08-P2", "chunk_id": "CHK-BYT_1851-P25-02", "kieu": "P2", "answer": "Nếu không dùng thuốc kiểm soát theo đúng chỉ định, hen sẽ không được kiểm soát và vẫn có đợt cấp.", "supported": 1}
+{"id": "G08-U1", "chunk_id": "CHK-BYT_1851-P25-02", "kieu": "U1", "answer": "Dùng thuốc kiểm soát hen theo chỉ định của bác sĩ sẽ khiến hen không được kiểm soát và đợt cấp vẫn xảy ra.", "supported": 0}
+{"id": "G08-U2", "chunk_id": "CHK-BYT_1851-P25-02", "kieu": "U2", "answer": "Không dùng thuốc kiểm soát hen theo chỉ định vẫn an toàn nếu bạn tránh khói bụi.", "supported": 0}
+{"id": "G09-P1", "chunk_id": "CHK-GINA_2023-P07-02", "kieu": "P1", "answer": "Sự thay đổi dòng khí thở ra cũng có thể xảy ra ở người không bị hen, nhưng nặng hơn ở người hen chưa được điều trị.", "supported": 1}
+{"id": "G09-P2", "chunk_id": "CHK-GINA_2023-P07-02", "kieu": "P2", "answer": "Người không bị hen cũng có thể dao động dòng khí thở ra, nhưng mức dao động lớn hơn ở người hen chưa điều trị.", "supported": 1}
+{"id": "G09-U1", "chunk_id": "CHK-GINA_2023-P07-02", "kieu": "U1", "answer": "Sự thay đổi dòng khí thở ra chỉ xảy ra ở người bị hen.", "supported": 0}
+{"id": "G09-U2", "chunk_id": "CHK-GINA_2023-P07-02", "kieu": "U2", "answer": "Sự thay đổi dòng khí thở ra nặng hơn ở người hen đã được điều trị đầy đủ.", "supported": 0}
+{"id": "G10-P1", "chunk_id": "CHK-BYT_1851-P12-01", "kieu": "P1", "answer": "Test kích thích phế quản dùng để đánh giá sự tăng tính phản ứng của đường thở.", "supported": 1}
+{"id": "G10-P2", "chunk_id": "CHK-BYT_1851-P12-01", "kieu": "P2", "answer": "Test kích thích phế quản giúp đánh giá đường thở có tăng phản ứng hay không.", "supported": 1}
+{"id": "G10-U1", "chunk_id": "CHK-BYT_1851-P12-01", "kieu": "U1", "answer": "Test kích thích phế quản dùng để đánh giá chức năng tim.", "supported": 0}
+{"id": "G10-U2", "chunk_id": "CHK-BYT_1851-P12-01", "kieu": "U2", "answer": "Test kích thích phế quản dùng để điều trị tăng phản ứng đường thở.", "supported": 0}
+{"id": "G11-P1", "chunk_id": "CHK-BYT_1851-P26-01", "kieu": "P1", "answer": "Có thể xem xét dùng budesonide/formoterol hoặc SABA ngay trước khi vận động hoặc khi có triệu chứng để tránh hoặc giảm co thắt phế quản do gắng sức.", "supported": 1}
+{"id": "G11-P2", "chunk_id": "CHK-BYT_1851-P26-01", "kieu": "P2", "answer": "Để phòng co thắt phế quản khi gắng sức, có thể dùng budesonide/formoterol hoặc SABA ngay trước khi vận động hoặc khi có triệu chứng.", "supported": 1}
+{"id": "G11-U1", "chunk_id": "CHK-BYT_1851-P26-01", "kieu": "U1", "answer": "Xem xét dùng montelukast ngay trước khi vận động để tránh co thắt phế quản do gắng sức.", "supported": 0}
+{"id": "G11-U2", "chunk_id": "CHK-BYT_1851-P26-01", "kieu": "U2", "answer": "Dùng SABA trước khi vận động giúp chữa khỏi hoàn toàn co thắt phế quản do gắng sức.", "supported": 0}
+{"id": "G12-P1", "chunk_id": "CHK-GINA_2023-P18-02", "kieu": "P1", "answer": "Sử dụng quá mức SABA, ví dụ từ 3 lọ loại 200 liều trở lên trong một năm, có liên quan đến tăng cơn kịch phát nghiêm trọng.", "supported": 1}
+{"id": "G12-P2", "chunk_id": "CHK-GINA_2023-P18-02", "kieu": "P2", "answer": "Dùng SABA quá nhiều, chẳng hạn từ 3 lọ 200 liều mỗi năm, liên quan tới tăng cơn kịch phát nặng.", "supported": 1}
+{"id": "G12-U1", "chunk_id": "CHK-GINA_2023-P18-02", "kieu": "U1", "answer": "Sử dụng từ 10 lọ SABA loại 200 liều trở lên trong một năm mới liên quan đến tăng cơn kịch phát nghiêm trọng.", "supported": 0}
+{"id": "G12-U2", "chunk_id": "CHK-GINA_2023-P18-02", "kieu": "U2", "answer": "Sử dụng nhiều SABA giúp giảm các cơn kịch phát nghiêm trọng.", "supported": 0}
+{"id": "G13-P1", "chunk_id": "CHK-BYT_1851-P47-02", "kieu": "P1", "answer": "Hẹn khám lại sau 2 ngày để đảm bảo việc điều trị vẫn được tiếp tục, triệu chứng hen được kiểm soát và chức năng phổi được cải thiện.", "supported": 1}
+{"id": "G13-P2", "chunk_id": "CHK-BYT_1851-P47-02", "kieu": "P2", "answer": "Bệnh nhân được hẹn tái khám sau 2 ngày để chắc chắn điều trị được duy trì, hen được kiểm soát và chức năng phổi cải thiện.", "supported": 1}
+{"id": "G13-U1", "chunk_id": "CHK-BYT_1851-P47-02", "kieu": "U1", "answer": "Hẹn khám lại sau 2 tuần để đảm bảo việc điều trị vẫn được tiếp tục.", "supported": 0}
+{"id": "G13-U2", "chunk_id": "CHK-BYT_1851-P47-02", "kieu": "U2", "answer": "Không cần hẹn khám lại nếu triệu chứng hen đã đỡ.", "supported": 0}
+{"id": "G14-P1", "chunk_id": "CHK-BYT_1851-P11-02", "kieu": "P1", "answer": "FEV1 tăng hơn 12% và 200mL so với ban đầu sau 4 tuần điều trị bằng thuốc kháng viêm.", "supported": 1}
+{"id": "G14-P2", "chunk_id": "CHK-BYT_1851-P11-02", "kieu": "P2", "answer": "Sau 4 tuần dùng thuốc kháng viêm, FEV1 tăng trên 12% và 200mL so với giá trị ban đầu.", "supported": 1}
+{"id": "G14-U1", "chunk_id": "CHK-BYT_1851-P11-02", "kieu": "U1", "answer": "FEV1 tăng hơn 20% và 400mL so với ban đầu sau 4 tuần điều trị bằng thuốc kháng viêm.", "supported": 0}
+{"id": "G14-U2", "chunk_id": "CHK-BYT_1851-P11-02", "kieu": "U2", "answer": "FEV1 tăng hơn 12% và 200mL sau 1 ngày điều trị bằng kháng sinh.", "supported": 0}
+{"id": "G15-P1", "chunk_id": "CHK-GINA_2023-P40-01", "kieu": "P1", "answer": "Bệnh nhân có đặc điểm cho thấy nguy cơ tử vong vì hen tăng nên được ghi chú và thăm khám thường xuyên hơn.", "supported": 1}
+{"id": "G15-P2", "chunk_id": "CHK-GINA_2023-P40-01", "kieu": "P2", "answer": "Người có dấu hiệu tăng nguy cơ tử vong do hen cần được ghi nhận lại và khám thường xuyên hơn.", "supported": 1}
+{"id": "G15-U1", "chunk_id": "CHK-GINA_2023-P40-01", "kieu": "U1", "answer": "Bệnh nhân có nguy cơ tử vong vì hen tăng nên được khám ít hơn để tránh lây nhiễm.", "supported": 0}
+{"id": "G15-U2", "chunk_id": "CHK-GINA_2023-P40-01", "kieu": "U2", "answer": "Bệnh nhân có nguy cơ tử vong vì hen tăng nên được tăng gấp đôi liều ICS ngay.", "supported": 0}
+{"id": "G16-P1", "chunk_id": "CHK-BYT_1851-P15-01", "kieu": "P1", "answer": "Có một hoặc nhiều yếu tố nguy cơ làm tăng nguy cơ đợt cấp ngay cả khi triệu chứng được kiểm soát tốt.", "supported": 1}
+{"id": "G16-P2", "chunk_id": "CHK-BYT_1851-P15-01", "kieu": "P2", "answer": "Kể cả khi triệu chứng đã kiểm soát tốt, các yếu tố nguy cơ vẫn có thể làm tăng nguy cơ đợt cấp.", "supported": 1}
+{"id": "G16-U1", "chunk_id": "CHK-BYT_1851-P15-01", "kieu": "U1", "answer": "Khi triệu chứng được kiểm soát tốt thì các yếu tố nguy cơ không còn làm tăng nguy cơ đợt cấp.", "supported": 0}
+{"id": "G16-U2", "chunk_id": "CHK-BYT_1851-P15-01", "kieu": "U2", "answer": "Có yếu tố nguy cơ làm tăng nguy cơ đợt cấp, vì vậy nên ngừng vận động hoàn toàn.", "supported": 0}
+{"id": "G17-P1", "chunk_id": "CHK-BYT_1851-P26-01", "kieu": "P1", "answer": "Chỉ nên điều trị khi có triệu chứng trào ngược vì điều trị khi không có triệu chứng sẽ không có lợi.", "supported": 1}
+{"id": "G17-P2", "chunk_id": "CHK-BYT_1851-P26-01", "kieu": "P2", "answer": "Điều trị trào ngược chỉ nên làm khi có triệu chứng, vì điều trị lúc không có triệu chứng không mang lại lợi ích.", "supported": 1}
+{"id": "G17-U1", "chunk_id": "CHK-BYT_1851-P26-01", "kieu": "U1", "answer": "Nên điều trị trào ngược cho mọi bệnh nhân hen kể cả khi không có triệu chứng.", "supported": 0}
+{"id": "G17-U2", "chunk_id": "CHK-BYT_1851-P26-01", "kieu": "U2", "answer": "Điều trị trào ngược khi có triệu chứng sẽ chữa khỏi bệnh hen.", "supported": 0}
+{"id": "G18-P1", "chunk_id": "CHK-GINA_2023-P28-02", "kieu": "P1", "answer": "Liều thông thường của budesonide-formoterol khi cần là hít 200/6 mcg bột khô, liều cung cấp 160/4,5, dùng khi cần để giảm triệu chứng.", "supported": 1}
+{"id": "G18-P2", "chunk_id": "CHK-GINA_2023-P28-02", "kieu": "P2", "answer": "Budesonide-formoterol khi cần thường hít liều 200/6 mcg dạng bột khô, tương ứng liều cung cấp 160/4,5, để giảm triệu chứng.", "supported": 1}
+{"id": "G18-U1", "chunk_id": "CHK-GINA_2023-P28-02", "kieu": "U1", "answer": "Liều thông thường của budesonide-formoterol khi cần là hít 400/12 mcg bột khô.", "supported": 0}
+{"id": "G18-U2", "chunk_id": "CHK-GINA_2023-P28-02", "kieu": "U2", "answer": "Budesonide-formoterol 200/6 mcg nên hít đều đặn 4 lần mỗi ngày kể cả khi không có triệu chứng.", "supported": 0}
+{"id": "G19-P1", "chunk_id": "CHK-BYT_1851-P11-02", "kieu": "P1", "answer": "Việc thăm dò nên được lặp lại khi có triệu chứng, vào sáng sớm hoặc sau khi dùng thuốc giãn phế quản.", "supported": 1}
+{"id": "G19-P2", "chunk_id": "CHK-BYT_1851-P11-02", "kieu": "P2", "answer": "Nên làm lại thăm dò lúc có triệu chứng, lúc sáng sớm hay sau khi dùng thuốc giãn phế quản.", "supported": 1}
+{"id": "G19-U1", "chunk_id": "CHK-BYT_1851-P11-02", "kieu": "U1", "answer": "Việc thăm dò nên được lặp lại vào buổi tối trước khi ngủ.", "supported": 0}
+{"id": "G19-U2", "chunk_id": "CHK-BYT_1851-P11-02", "kieu": "U2", "answer": "Việc thăm dò không nên lặp lại khi đang có triệu chứng.", "supported": 0}
+{"id": "G20-P1", "chunk_id": "CHK-GINA_2023-P20-03", "kieu": "P1", "answer": "Trong bậc 2 đến 5, bệnh nhân cũng dùng duy trì thuốc có chứa ICS thường xuyên mỗi ngày.", "supported": 1}
+{"id": "G20-P2", "chunk_id": "CHK-GINA_2023-P20-03", "kieu": "P2", "answer": "Từ bậc 2 tới bậc 5, người bệnh dùng thuốc chứa ICS duy trì đều đặn hằng ngày.", "supported": 1}
+{"id": "G20-U1", "chunk_id": "CHK-GINA_2023-P20-03", "kieu": "U1", "answer": "Trong bậc 1, bệnh nhân dùng duy trì thuốc có chứa ICS mỗi ngày.", "supported": 0}
+{"id": "G20-U2", "chunk_id": "CHK-GINA_2023-P20-03", "kieu": "U2", "answer": "Trong bậc 2 đến 5, bệnh nhân chỉ dùng ICS khi có triệu chứng.", "supported": 0}
+{"id": "G21-P1", "chunk_id": "CHK-BYT_1851-P44-02", "kieu": "P1", "answer": "Hẹn khám lại trong vòng 2 đến 7 ngày tùy theo tình trạng lâm sàng và hoàn cảnh xã hội.", "supported": 1}
+{"id": "G21-P2", "chunk_id": "CHK-BYT_1851-P44-02", "kieu": "P2", "answer": "Tùy tình trạng lâm sàng và hoàn cảnh xã hội, bệnh nhân được hẹn tái khám trong 2-7 ngày.", "supported": 1}
+{"id": "G21-U1", "chunk_id": "CHK-BYT_1851-P44-02", "kieu": "U1", "answer": "Hẹn khám lại trong vòng 1 tháng tùy theo tình trạng lâm sàng.", "supported": 0}
+{"id": "G21-U2", "chunk_id": "CHK-BYT_1851-P44-02", "kieu": "U2", "answer": "Hẹn khám lại trong vòng 2 đến 7 ngày, nếu không đến khám thì phải nhập viện.", "supported": 0}
+{"id": "G22-P1", "chunk_id": "CHK-BYT_1851-P11-01", "kieu": "P1", "answer": "Các triệu chứng điển hình là thở khò khè, khó thở, nặng ngực và ho.", "supported": 1}
+{"id": "G22-P2", "chunk_id": "CHK-BYT_1851-P11-01", "kieu": "P2", "answer": "Hen thường có các triệu chứng khò khè, khó thở, tức nặng ngực và ho.", "supported": 1}
+{"id": "G22-U1", "chunk_id": "CHK-BYT_1851-P11-01", "kieu": "U1", "answer": "Các triệu chứng điển hình là sốt cao, đau đầu và nôn.", "supported": 0}
+{"id": "G22-U2", "chunk_id": "CHK-BYT_1851-P11-01", "kieu": "U2", "answer": "Các triệu chứng điển hình là thở khò khè, khó thở, nặng ngực, ho và đau bụng.", "supported": 0}
+{"id": "G23-P1", "chunk_id": "CHK-BYT_1851-P26-01", "kieu": "P1", "answer": "Nên có kế hoạch giảm cân khi điều trị bệnh nhân hen kèm béo phì vì giảm cân cải thiện mức độ kiểm soát hen.", "supported": 1}
+{"id": "G23-P2", "chunk_id": "CHK-BYT_1851-P26-01", "kieu": "P2", "answer": "Với người hen bị béo phì, nên đưa giảm cân vào kế hoạch điều trị vì giảm cân giúp hen được kiểm soát tốt hơn.", "supported": 1}
+{"id": "G23-U1", "chunk_id": "CHK-BYT_1851-P26-01", "kieu": "U1", "answer": "Nên có kế hoạch tăng cân khi điều trị bệnh nhân hen kèm suy dinh dưỡng vì tăng cân cải thiện kiểm soát hen.", "supported": 0}
+{"id": "G23-U2", "chunk_id": "CHK-BYT_1851-P26-01", "kieu": "U2", "answer": "Giảm cân làm hen kém được kiểm soát hơn ở bệnh nhân béo phì.", "supported": 0}
+{"id": "G24-P1", "chunk_id": "CHK-BYT_1851-P11-01", "kieu": "P1", "answer": "Chẩn đoán hen phế quản nên dựa trên thông tin ghi nhận của bệnh nhân và nên thực hiện trước khi bắt đầu điều trị kiểm soát hen.", "supported": 1}
+{"id": "G24-P2", "chunk_id": "CHK-BYT_1851-P11-01", "kieu": "P2", "answer": "Nên chẩn đoán hen trước khi bắt đầu điều trị kiểm soát, dựa trên những thông tin đã ghi nhận ở bệnh nhân.", "supported": 1}
+{"id": "G24-U1", "chunk_id": "CHK-BYT_1851-P11-01", "kieu": "U1", "answer": "Chẩn đoán hen phế quản nên thực hiện sau khi điều trị kiểm soát hen ít nhất 3 tháng.", "supported": 0}
+{"id": "G24-U2", "chunk_id": "CHK-BYT_1851-P11-01", "kieu": "U2", "answer": "Chẩn đoán hen phế quản chỉ cần dựa vào X-quang ngực.", "supported": 0}
