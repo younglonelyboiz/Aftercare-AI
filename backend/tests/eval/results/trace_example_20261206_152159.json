@@ -1,0 +1,77 @@
+{
+ "full": {
+  "query": "Sự khác biệt giữa thuốc duy trì hàng ngày và thuốc cắt cơn nhanh là gì?",
+  "branch": "canned",
+  "nodes": [
+   "l1_lookup",
+   "classify_input",
+   "canned_reply",
+   "finalize"
+  ],
+  "cache_layer": null,
+  "lookup_ms": null,
+  "latency_ms": 1966,
+  "llm_calls": 1,
+  "cost_usd": 0.001342,
+  "calls": [
+   {
+    "model": "gemini-3.6-flash",
+    "in": 810,
+    "out": 196
+   }
+  ]
+ },
+ "l1": {
+  "query": "Sự khác biệt giữa thuốc duy trì hàng ngày và thuốc cắt cơn nhanh là gì?",
+  "branch": "canned",
+  "nodes": [
+   "l1_lookup",
+   "classify_input",
+   "canned_reply",
+   "finalize"
+  ],
+  "cache_layer": null,
+  "lookup_ms": null,
+  "latency_ms": 1963,
+  "llm_calls": 1,
+  "cost_usd": 0.001342,
+  "calls": [
+   {
+    "model": "gemini-3.6-flash",
+    "in": 810,
+    "out": 196
+   }
+  ]
+ },
+ "l2": {
+  "query": "Thuốc kiểm soát hen hàng ngày khác gì với thuốc cắt cơn nhanh?",
+  "branch": "canned",
+  "nodes": [
+   "l1_lookup",
+   "classify_input",
+   "query_cache_lookup",
+   "retrieve",
+   "generate_answer",
+   "output_guard",
+   "canned_reply",
+   "finalize"
+  ],
+  "cache_layer": null,
+  "lookup_ms": null,
+  "latency_ms": 42036,
+  "llm_calls": 2,
+  "cost_usd": 0.008068,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "in": 807,
+    "out": 43
+   },
+   {
+    "model": "gemini-3.6-flash",
+    "in": 3528,
+    "out": 1020
+   }
+  ]
+ }
+}

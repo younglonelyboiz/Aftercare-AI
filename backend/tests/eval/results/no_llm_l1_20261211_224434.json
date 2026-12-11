@@ -1,0 +1,3280 @@
+{
+ "meta": {
+  "time": "2026-12-11T22:44:34",
+  "note": "Dữ liệu tổng hợp (seed docs/DANH_SACH_CAU_CACHE.md + seed_pool). Redis giả trong RAM: thời gian không gồm mạng/Redis thật. ACTION đúng = MISS (không có trong L1). Khoá L1 dùng intent cố định 'kien_thuc_chung' như node l1_lookup hiện tại."
+ },
+ "summary": {
+  "n_seed": 58,
+  "n_loaded_L1": 44,
+  "collisions": [],
+  "by_kind_variant": {
+   "ANSWER": {
+    "nguyen_van": "22/22",
+    "chu_thuong": "22/22",
+    "chu_hoa": "22/22",
+    "khoang_trang_thua": "22/22",
+    "xuong_dong_tab": "22/22",
+    "bo_dau_cau": "22/22",
+    "them_dau_cau": "22/22",
+    "dau_phay_chen": "22/22",
+    "bo_dau_tieng_viet": "22/22",
+    "nfd_unicode": "22/22"
+   },
+   "TEMPLATE": {
+    "nguyen_van": "12/12",
+    "chu_thuong": "12/12",
+    "chu_hoa": "12/12",
+    "khoang_trang_thua": "12/12",
+    "xuong_dong_tab": "12/12",
+    "bo_dau_cau": "12/12",
+    "them_dau_cau": "12/12",
+    "dau_phay_chen": "12/12",
+    "bo_dau_tieng_viet": "12/12",
+    "nfd_unicode": "12/12"
+   },
+   "PLAN": {
+    "nguyen_van": "10/10",
+    "chu_thuong": "10/10",
+    "chu_hoa": "10/10",
+    "khoang_trang_thua": "10/10",
+    "xuong_dong_tab": "10/10",
+    "bo_dau_cau": "10/10",
+    "them_dau_cau": "10/10",
+    "dau_phay_chen": "10/10",
+    "bo_dau_tieng_viet": "10/10",
+    "nfd_unicode": "10/10"
+   },
+   "ACTION": {
+    "nguyen_van": "14/14",
+    "chu_thuong": "14/14",
+    "chu_hoa": "14/14",
+    "khoang_trang_thua": "14/14",
+    "xuong_dong_tab": "14/14",
+    "bo_dau_cau": "14/14",
+    "them_dau_cau": "14/14",
+    "dau_phay_chen": "14/14",
+    "bo_dau_tieng_viet": "14/14",
+    "nfd_unicode": "14/14"
+   }
+  },
+  "gate_hien_tai_bo_qua_L1": {
+   "TEMPLATE": 7,
+   "PLAN": 7,
+   "ACTION": 2,
+   "ANSWER": 1
+  },
+  "n_by_kind": {
+   "TEMPLATE": 12,
+   "PLAN": 10,
+   "ACTION": 14,
+   "ANSWER": 22
+  },
+  "near_one_word_wrong_hits": 0,
+  "benchmark_exact": {
+   "k": 8,
+   "n": 10
+  }
+ },
+ "latency_ms": {
+  "normalize": {
+   "p50": 0.0513,
+   "p95": 0.1129
+  },
+  "l1_get_total": {
+   "p50": 0.0666,
+   "p95": 0.1632,
+   "n": 580
+  }
+ },
+ "near": [
+  {
+   "text": "Hôm qua tôi đã uống thuốc đủ chưa?",
+   "got": null,
+   "ok": true
+  },
+  {
+   "text": "Tuần trước tôi uống thuốc có đều không?",
+   "got": null,
+   "ok": true
+  },
+  {
+   "text": "Khi nào tôi tái khám lại?",
+   "got": null,
+   "ok": true
+  },
+  {
+   "text": "Tôi đang được kê những thuốc gì vậy?",
+   "got": null,
+   "ok": true
+  }
+ ],
+ "benchmark_exact": [
+  {
+   "id": "EX-001",
+   "query": "sau khi hít thuốc chứa corticoid có cần súc miệng không?",
+   "tags": [
+    "lowercase"
+   ],
+   "got": "SEED-01",
+   "ok": true
+  },
+  {
+   "id": "EX-002",
+   "query": "Cách vệ sinh buồng đệm (spacer) đúng cách như thế nào",
+   "tags": [
+    "no_punctuation"
+   ],
+   "got": "SEED-02",
+   "ok": true
+  },
+  {
+   "id": "EX-003",
+   "query": "cac buoc su dung binh xit dinh lieu (mdi) chuan xac la gi?",
+   "tags": [
+    "no_diacritics",
+    "lowercase"
+   ],
+   "got": "SEED-03",
+   "ok": true
+  },
+  {
+   "id": "EX-004",
+   "query": "Sự khác biệt giữa thuốc duy trì hàng ngày và thuốc cắt cơn nhanh là gì???",
+   "tags": [
+    "punctuation_extra"
+   ],
+   "got": "SEED-04",
+   "ok": true
+  },
+  {
+   "id": "EX-005",
+   "query": "Tại sao ko được tự ý ngưng thuốc dự phòng hen ngay cả khi thấy hết triệu chứng?",
+   "tags": [
+    "teencode"
+   ],
+   "got": null,
+   "ok": false
+  },
+  {
+   "id": "EX-006",
+   "query": "  Cách đo lưu lượng đỉnh PEF tại nhà như thế nào cho đúng?  ",
+   "tags": [
+    "whitespace"
+   ],
+   "got": "SEED-06",
+   "ok": true
+  },
+  {
+   "id": "EX-007",
+   "query": "nguoi benh hen phe quan co nen tiem phong vac xin cum hang nam khong?",
+   "tags": [
+    "no_diacritics"
+   ],
+   "got": "SEED-08",
+   "ok": true
+  },
+  {
+   "id": "EX-008",
+   "query": "Cách bảo quản ống hít Symbicort và Ventolin ở nhiệt độ phòng như thế nào",
+   "tags": [
+    "no_punctuation"
+   ],
+   "got": "SEED-11",
+   "ok": true
+  },
+  {
+   "id": "EX-009",
+   "query": "Nếu quên 1 liều thuốc hít duy trì hàng ngày thì người bệnh cần xử trí thế nào?",
+   "tags": [
+    "digit_swap"
+   ],
+   "got": null,
+   "ok": false
+  },
+  {
+   "id": "EX-010",
+   "query": "Làm thế nào để đánh giá mức độ kiểm soát hen trong 4 tuần vừa qua?",
+   "tags": [
+    "exact_repeat"
+   ],
+   "got": "SEED-20",
+   "ok": true
+  }
+ ],
+ "rows": [
+  {
+   "kind": "TEMPLATE",
+   "label": "doi_chieu_thuoc_hom_nay",
+   "text": "Hôm nay tôi đã uống thuốc đủ chưa?",
+   "variants": {
+    "nguyen_van": {
+     "ok": true,
+     "got": "TEMPLATE:doi_chieu_thuoc_hom_nay"
+    },
+    "chu_thuong": {
+     "ok": true,
+     "got": "TEMPLATE:doi_chieu_thuoc_hom_nay"
+    },
+    "chu_hoa": {
+     "ok": true,
+     "got": "TEMPLATE:doi_chieu_thuoc_hom_nay"
+    },
+    "khoang_trang_thua": {
+     "ok": true,
+     "got": "TEMPLATE:doi_chieu_thuoc_hom_nay"
+    },
+    "xuong_dong_tab": {
+     "ok": true,
+     "got": "TEMPLATE:doi_chieu_thuoc_hom_nay"
+    },
+    "bo_dau_cau": {
+     "ok": true,
+     "got": "TEMPLATE:doi_chieu_thuoc_hom_nay"
+    },
+    "them_dau_cau": {
+     "ok": true,
+     "got": "TEMPLATE:doi_chieu_thuoc_hom_nay"
+    },
+    "dau_phay_chen": {
+     "ok": true,
+     "got": "TEMPLATE:doi_chieu_thuoc_hom_nay"
+    },
+    "bo_dau_tieng_viet": {
+     "ok": true,
+     "got": "TEMPLATE:doi_chieu_thuoc_hom_nay"
+    },
+    "nfd_unicode": {
+     "ok": true,
+     "got": "TEMPLATE:doi_chieu_thuoc_hom_nay"
+    }
+   },
+   "gate_hien_tai_bo_qua_L1": true,
+   "ly_do_gate": {
+    "policy": [],
+    "red_flags": [],
+    "personal": true
+   }
+  },
+  {
+   "kind": "TEMPLATE",
+   "label": "doi_chieu_thuoc_hom_nay",
+   "text": "Hôm nay tôi uống thuốc đủ chưa",
+   "variants": {
+    "nguyen_van": {
+     "ok": true,
+     "got": "TEMPLATE:doi_chieu_thuoc_hom_nay"
+    },
+    "chu_thuong": {
+     "ok": true,
+     "got": "TEMPLATE:doi_chieu_thuoc_hom_nay"
+    },
+    "chu_hoa": {
+     "ok": true,
+     "got": "TEMPLATE:doi_chieu_thuoc_hom_nay"
+    },
+    "khoang_trang_thua": {
+     "ok": true,
+     "got": "TEMPLATE:doi_chieu_thuoc_hom_nay"
+    },
+    "xuong_dong_tab": {
+     "ok": true,
+     "got": "TEMPLATE:doi_chieu_thuoc_hom_nay"
+    },
+    "bo_dau_cau": {
+     "ok": true,
+     "got": "TEMPLATE:doi_chieu_thuoc_hom_nay"
+    },
+    "them_dau_cau": {
+     "ok": true,
+     "got": "TEMPLATE:doi_chieu_thuoc_hom_nay"
+    },
+    "dau_phay_chen": {
+     "ok": true,
+     "got": "TEMPLATE:doi_chieu_thuoc_hom_nay"
+    },
+    "bo_dau_tieng_viet": {
+     "ok": true,
+     "got": "TEMPLATE:doi_chieu_thuoc_hom_nay"
+    },
+    "nfd_unicode": {
+     "ok": true,
+     "got": "TEMPLATE:doi_chieu_thuoc_hom_nay"
+    }
+   },
+   "gate_hien_tai_bo_qua_L1": true,
+   "ly_do_gate": {
+    "policy": [],
+    "red_flags": [],
+    "personal": true
+   }
+  },
+  {
+   "kind": "TEMPLATE",
+   "label": "doi_chieu_thuoc_hom_nay",
+   "text": "Tôi đã uống hết thuốc hôm nay chưa",
+   "variants": {
+    "nguyen_van": {
+     "ok": true,
+     "got": "TEMPLATE:doi_chieu_thuoc_hom_nay"
+    },
+    "chu_thuong": {
+     "ok": true,
+     "got": "TEMPLATE:doi_chieu_thuoc_hom_nay"
+    },
+    "chu_hoa": {
+     "ok": true,
+     "got": "TEMPLATE:doi_chieu_thuoc_hom_nay"
+    },
+    "khoang_trang_thua": {
+     "ok": true,
+     "got": "TEMPLATE:doi_chieu_thuoc_hom_nay"
+    },
+    "xuong_dong_tab": {
+     "ok": true,
+     "got": "TEMPLATE:doi_chieu_thuoc_hom_nay"
+    },
+    "bo_dau_cau": {
+     "ok": true,
+     "got": "TEMPLATE:doi_chieu_thuoc_hom_nay"
+    },
+    "them_dau_cau": {
+     "ok": true,
+     "got": "TEMPLATE:doi_chieu_thuoc_hom_nay"
+    },
+    "dau_phay_chen": {
+     "ok": true,
+     "got": "TEMPLATE:doi_chieu_thuoc_hom_nay"
+    },
+    "bo_dau_tieng_viet": {
+     "ok": true,
+     "got": "TEMPLATE:doi_chieu_thuoc_hom_nay"
+    },
+    "nfd_unicode": {
+     "ok": true,
+     "got": "TEMPLATE:doi_chieu_thuoc_hom_nay"
+    }
+   },
+   "gate_hien_tai_bo_qua_L1": true,
+   "ly_do_gate": {
+    "policy": [],
+    "red_flags": [],
+    "personal": true
+   }
+  },
+  {
+   "kind": "TEMPLATE",
+   "label": "thuoc_con_thieu_hom_nay",
+   "text": "Hôm nay tôi còn thiếu liều thuốc nào?",
+   "variants": {
+    "nguyen_van": {
+     "ok": true,
+     "got": "TEMPLATE:thuoc_con_thieu_hom_nay"
+    },
+    "chu_thuong": {
+     "ok": true,
+     "got": "TEMPLATE:thuoc_con_thieu_hom_nay"
+    },
+    "chu_hoa": {
+     "ok": true,
+     "got": "TEMPLATE:thuoc_con_thieu_hom_nay"
+    },
+    "khoang_trang_thua": {
+     "ok": true,
+     "got": "TEMPLATE:thuoc_con_thieu_hom_nay"
+    },
+    "xuong_dong_tab": {
+     "ok": true,
+     "got": "TEMPLATE:thuoc_con_thieu_hom_nay"
+    },
+    "bo_dau_cau": {
+     "ok": true,
+     "got": "TEMPLATE:thuoc_con_thieu_hom_nay"
+    },
+    "them_dau_cau": {
+     "ok": true,
+     "got": "TEMPLATE:thuoc_con_thieu_hom_nay"
+    },
+    "dau_phay_chen": {
+     "ok": true,
+     "got": "TEMPLATE:thuoc_con_thieu_hom_nay"
+    },
+    "bo_dau_tieng_viet": {
+     "ok": true,
+     "got": "TEMPLATE:thuoc_con_thieu_hom_nay"
+    },
+    "nfd_unicode": {
+     "ok": true,
+     "got": "TEMPLATE:thuoc_con_thieu_hom_nay"
+    }
+   },
+   "gate_hien_tai_bo_qua_L1": true,
+   "ly_do_gate": {
+    "policy": [],
+    "red_flags": [],
+    "personal": true
+   }
+  },
+  {
+   "kind": "TEMPLATE",
+   "label": "thuoc_con_thieu_hom_nay",
+   "text": "Còn thuốc nào hôm nay tôi chưa uống",
+   "variants": {
+    "nguyen_van": {
+     "ok": true,
+     "got": "TEMPLATE:thuoc_con_thieu_hom_nay"
+    },
+    "chu_thuong": {
+     "ok": true,
+     "got": "TEMPLATE:thuoc_con_thieu_hom_nay"
+    },
+    "chu_hoa": {
+     "ok": true,
+     "got": "TEMPLATE:thuoc_con_thieu_hom_nay"
+    },
+    "khoang_trang_thua": {
+     "ok": true,
+     "got": "TEMPLATE:thuoc_con_thieu_hom_nay"
+    },
+    "xuong_dong_tab": {
+     "ok": true,
+     "got": "TEMPLATE:thuoc_con_thieu_hom_nay"
+    },
+    "bo_dau_cau": {
+     "ok": true,
+     "got": "TEMPLATE:thuoc_con_thieu_hom_nay"
+    },
+    "them_dau_cau": {
+     "ok": true,
+     "got": "TEMPLATE:thuoc_con_thieu_hom_nay"
+    },
+    "dau_phay_chen": {
+     "ok": true,
+     "got": "TEMPLATE:thuoc_con_thieu_hom_nay"
+    },
+    "bo_dau_tieng_viet": {
+     "ok": true,
+     "got": "TEMPLATE:thuoc_con_thieu_hom_nay"
+    },
+    "nfd_unicode": {
+     "ok": true,
+     "got": "TEMPLATE:thuoc_con_thieu_hom_nay"
+    }
+   },
+   "gate_hien_tai_bo_qua_L1": true,
+   "ly_do_gate": {
+    "policy": [],
+    "red_flags": [],
+    "personal": true
+   }
+  },
+  {
+   "kind": "TEMPLATE",
+   "label": "thuoc_con_thieu_hom_nay",
+   "text": "Liều nào hôm nay tôi chưa dùng",
+   "variants": {
+    "nguyen_van": {
+     "ok": true,
+     "got": "TEMPLATE:thuoc_con_thieu_hom_nay"
+    },
+    "chu_thuong": {
+     "ok": true,
+     "got": "TEMPLATE:thuoc_con_thieu_hom_nay"
+    },
+    "chu_hoa": {
+     "ok": true,
+     "got": "TEMPLATE:thuoc_con_thieu_hom_nay"
+    },
+    "khoang_trang_thua": {
+     "ok": true,
+     "got": "TEMPLATE:thuoc_con_thieu_hom_nay"
+    },
+    "xuong_dong_tab": {
+     "ok": true,
+     "got": "TEMPLATE:thuoc_con_thieu_hom_nay"
+    },
+    "bo_dau_cau": {
+     "ok": true,
+     "got": "TEMPLATE:thuoc_con_thieu_hom_nay"
+    },
+    "them_dau_cau": {
+     "ok": true,
+     "got": "TEMPLATE:thuoc_con_thieu_hom_nay"
+    },
+    "dau_phay_chen": {
+     "ok": true,
+     "got": "TEMPLATE:thuoc_con_thieu_hom_nay"
+    },
+    "bo_dau_tieng_viet": {
+     "ok": true,
+     "got": "TEMPLATE:thuoc_con_thieu_hom_nay"
+    },
+    "nfd_unicode": {
+     "ok": true,
+     "got": "TEMPLATE:thuoc_con_thieu_hom_nay"
+    }
+   },
+   "gate_hien_tai_bo_qua_L1": false,
+   "ly_do_gate": {
+    "policy": [],
+    "red_flags": [],
+    "personal": false
+   }
+  },
+  {
+   "kind": "TEMPLATE",
+   "label": "danh_sach_thuoc_ke_hoach",
+   "text": "Tôi đang được kê những thuốc gì?",
+   "variants": {
+    "nguyen_van": {
+     "ok": true,
+     "got": "TEMPLATE:danh_sach_thuoc_ke_hoach"
+    },
+    "chu_thuong": {
+     "ok": true,
+     "got": "TEMPLATE:danh_sach_thuoc_ke_hoach"
+    },
+    "chu_hoa": {
+     "ok": true,
+     "got": "TEMPLATE:danh_sach_thuoc_ke_hoach"
+    },
+    "khoang_trang_thua": {
+     "ok": true,
+     "got": "TEMPLATE:danh_sach_thuoc_ke_hoach"
+    },
+    "xuong_dong_tab": {
+     "ok": true,
+     "got": "TEMPLATE:danh_sach_thuoc_ke_hoach"
+    },
+    "bo_dau_cau": {
+     "ok": true,
+     "got": "TEMPLATE:danh_sach_thuoc_ke_hoach"
+    },
+    "them_dau_cau": {
+     "ok": true,
+     "got": "TEMPLATE:danh_sach_thuoc_ke_hoach"
+    },
+    "dau_phay_chen": {
+     "ok": true,
+     "got": "TEMPLATE:danh_sach_thuoc_ke_hoach"
+    },
+    "bo_dau_tieng_viet": {
+     "ok": true,
+     "got": "TEMPLATE:danh_sach_thuoc_ke_hoach"
+    },
+    "nfd_unicode": {
+     "ok": true,
+     "got": "TEMPLATE:danh_sach_thuoc_ke_hoach"
+    }
+   },
+   "gate_hien_tai_bo_qua_L1": false,
+   "ly_do_gate": {
+    "policy": [],
+    "red_flags": [],
+    "personal": false
+   }
+  },
+  {
+   "kind": "TEMPLATE",
+   "label": "danh_sach_thuoc_ke_hoach",
+   "text": "Đơn thuốc của tôi gồm những gì",
+   "variants": {
+    "nguyen_van": {
+     "ok": true,
+     "got": "TEMPLATE:danh_sach_thuoc_ke_hoach"
+    },
+    "chu_thuong": {
+     "ok": true,
+     "got": "TEMPLATE:danh_sach_thuoc_ke_hoach"
+    },
+    "chu_hoa": {
+     "ok": true,
+     "got": "TEMPLATE:danh_sach_thuoc_ke_hoach"
+    },
+    "khoang_trang_thua": {
+     "ok": true,
+     "got": "TEMPLATE:danh_sach_thuoc_ke_hoach"
+    },
+    "xuong_dong_tab": {
+     "ok": true,
+     "got": "TEMPLATE:danh_sach_thuoc_ke_hoach"
+    },
+    "bo_dau_cau": {
+     "ok": true,
+     "got": "TEMPLATE:danh_sach_thuoc_ke_hoach"
+    },
+    "them_dau_cau": {
+     "ok": true,
+     "got": "TEMPLATE:danh_sach_thuoc_ke_hoach"
+    },
+    "dau_phay_chen": {
+     "ok": true,
+     "got": "TEMPLATE:danh_sach_thuoc_ke_hoach"
+    },
+    "bo_dau_tieng_viet": {
+     "ok": true,
+     "got": "TEMPLATE:danh_sach_thuoc_ke_hoach"
+    },
+    "nfd_unicode": {
+     "ok": true,
+     "got": "TEMPLATE:danh_sach_thuoc_ke_hoach"
+    }
+   },
+   "gate_hien_tai_bo_qua_L1": true,
+   "ly_do_gate": {
+    "policy": [],
+    "red_flags": [],
+    "personal": true
+   }
+  },
+  {
+   "kind": "TEMPLATE",
+   "label": "danh_sach_thuoc_ke_hoach",
+   "text": "Tôi phải dùng thuốc gì mỗi ngày",
+   "variants": {
+    "nguyen_van": {
+     "ok": true,
+     "got": "TEMPLATE:danh_sach_thuoc_ke_hoach"
+    },
+    "chu_thuong": {
+     "ok": true,
+     "got": "TEMPLATE:danh_sach_thuoc_ke_hoach"
+    },
+    "chu_hoa": {
+     "ok": true,
+     "got": "TEMPLATE:danh_sach_thuoc_ke_hoach"
+    },
+    "khoang_trang_thua": {
+     "ok": true,
+     "got": "TEMPLATE:danh_sach_thuoc_ke_hoach"
+    },
+    "xuong_dong_tab": {
+     "ok": true,
+     "got": "TEMPLATE:danh_sach_thuoc_ke_hoach"
+    },
+    "bo_dau_cau": {
+     "ok": true,
+     "got": "TEMPLATE:danh_sach_thuoc_ke_hoach"
+    },
+    "them_dau_cau": {
+     "ok": true,
+     "got": "TEMPLATE:danh_sach_thuoc_ke_hoach"
+    },
+    "dau_phay_chen": {
+     "ok": true,
+     "got": "TEMPLATE:danh_sach_thuoc_ke_hoach"
+    },
+    "bo_dau_tieng_viet": {
+     "ok": true,
+     "got": "TEMPLATE:danh_sach_thuoc_ke_hoach"
+    },
+    "nfd_unicode": {
+     "ok": true,
+     "got": "TEMPLATE:danh_sach_thuoc_ke_hoach"
+    }
+   },
+   "gate_hien_tai_bo_qua_L1": false,
+   "ly_do_gate": {
+    "policy": [],
+    "red_flags": [],
+    "personal": false
+   }
+  },
+  {
+   "kind": "TEMPLATE",
+   "label": "lich_tai_kham_tiep_theo",
+   "text": "Khi nào tôi tái khám?",
+   "variants": {
+    "nguyen_van": {
+     "ok": true,
+     "got": "TEMPLATE:lich_tai_kham_tiep_theo"
+    },
+    "chu_thuong": {
+     "ok": true,
+     "got": "TEMPLATE:lich_tai_kham_tiep_theo"
+    },
+    "chu_hoa": {
+     "ok": true,
+     "got": "TEMPLATE:lich_tai_kham_tiep_theo"
+    },
+    "khoang_trang_thua": {
+     "ok": true,
+     "got": "TEMPLATE:lich_tai_kham_tiep_theo"
+    },
+    "xuong_dong_tab": {
+     "ok": true,
+     "got": "TEMPLATE:lich_tai_kham_tiep_theo"
+    },
+    "bo_dau_cau": {
+     "ok": true,
+     "got": "TEMPLATE:lich_tai_kham_tiep_theo"
+    },
+    "them_dau_cau": {
+     "ok": true,
+     "got": "TEMPLATE:lich_tai_kham_tiep_theo"
+    },
+    "dau_phay_chen": {
+     "ok": true,
+     "got": "TEMPLATE:lich_tai_kham_tiep_theo"
+    },
+    "bo_dau_tieng_viet": {
+     "ok": true,
+     "got": "TEMPLATE:lich_tai_kham_tiep_theo"
+    },
+    "nfd_unicode": {
+     "ok": true,
+     "got": "TEMPLATE:lich_tai_kham_tiep_theo"
+    }
+   },
+   "gate_hien_tai_bo_qua_L1": false,
+   "ly_do_gate": {
+    "policy": [],
+    "red_flags": [],
+    "personal": false
+   }
+  },
+  {
+   "kind": "TEMPLATE",
+   "label": "lich_tai_kham_tiep_theo",
+   "text": "Lịch tái khám của tôi là ngày nào",
+   "variants": {
+    "nguyen_van": {
+     "ok": true,
+     "got": "TEMPLATE:lich_tai_kham_tiep_theo"
+    },
+    "chu_thuong": {
+     "ok": true,
+     "got": "TEMPLATE:lich_tai_kham_tiep_theo"
+    },
+    "chu_hoa": {
+     "ok": true,
+     "got": "TEMPLATE:lich_tai_kham_tiep_theo"
+    },
+    "khoang_trang_thua": {
+     "ok": true,
+     "got": "TEMPLATE:lich_tai_kham_tiep_theo"
+    },
+    "xuong_dong_tab": {
+     "ok": true,
+     "got": "TEMPLATE:lich_tai_kham_tiep_theo"
+    },
+    "bo_dau_cau": {
+     "ok": true,
+     "got": "TEMPLATE:lich_tai_kham_tiep_theo"
+    },
+    "them_dau_cau": {
+     "ok": true,
+     "got": "TEMPLATE:lich_tai_kham_tiep_theo"
+    },
+    "dau_phay_chen": {
+     "ok": true,
+     "got": "TEMPLATE:lich_tai_kham_tiep_theo"
+    },
+    "bo_dau_tieng_viet": {
+     "ok": true,
+     "got": "TEMPLATE:lich_tai_kham_tiep_theo"
+    },
+    "nfd_unicode": {
+     "ok": true,
+     "got": "TEMPLATE:lich_tai_kham_tiep_theo"
+    }
+   },
+   "gate_hien_tai_bo_qua_L1": true,
+   "ly_do_gate": {
+    "policy": [],
+    "red_flags": [],
+    "personal": true
+   }
+  },
+  {
+   "kind": "TEMPLATE",
+   "label": "lich_tai_kham_tiep_theo",
+   "text": "Tôi tái khám ở đâu",
+   "variants": {
+    "nguyen_van": {
+     "ok": true,
+     "got": "TEMPLATE:lich_tai_kham_tiep_theo"
+    },
+    "chu_thuong": {
+     "ok": true,
+     "got": "TEMPLATE:lich_tai_kham_tiep_theo"
+    },
+    "chu_hoa": {
+     "ok": true,
+     "got": "TEMPLATE:lich_tai_kham_tiep_theo"
+    },
+    "khoang_trang_thua": {
+     "ok": true,
+     "got": "TEMPLATE:lich_tai_kham_tiep_theo"
+    },
+    "xuong_dong_tab": {
+     "ok": true,
+     "got": "TEMPLATE:lich_tai_kham_tiep_theo"
+    },
+    "bo_dau_cau": {
+     "ok": true,
+     "got": "TEMPLATE:lich_tai_kham_tiep_theo"
+    },
+    "them_dau_cau": {
+     "ok": true,
+     "got": "TEMPLATE:lich_tai_kham_tiep_theo"
+    },
+    "dau_phay_chen": {
+     "ok": true,
+     "got": "TEMPLATE:lich_tai_kham_tiep_theo"
+    },
+    "bo_dau_tieng_viet": {
+     "ok": true,
+     "got": "TEMPLATE:lich_tai_kham_tiep_theo"
+    },
+    "nfd_unicode": {
+     "ok": true,
+     "got": "TEMPLATE:lich_tai_kham_tiep_theo"
+    }
+   },
+   "gate_hien_tai_bo_qua_L1": false,
+   "ly_do_gate": {
+    "policy": [],
+    "red_flags": [],
+    "personal": false
+   }
+  },
+  {
+   "kind": "PLAN",
+   "label": "bao_cao_tuan_thu_tuan",
+   "text": "Tuần này tôi uống thuốc có đều không?",
+   "variants": {
+    "nguyen_van": {
+     "ok": true,
+     "got": "PLAN:bao_cao_tuan_thu_tuan"
+    },
+    "chu_thuong": {
+     "ok": true,
+     "got": "PLAN:bao_cao_tuan_thu_tuan"
+    },
+    "chu_hoa": {
+     "ok": true,
+     "got": "PLAN:bao_cao_tuan_thu_tuan"
+    },
+    "khoang_trang_thua": {
+     "ok": true,
+     "got": "PLAN:bao_cao_tuan_thu_tuan"
+    },
+    "xuong_dong_tab": {
+     "ok": true,
+     "got": "PLAN:bao_cao_tuan_thu_tuan"
+    },
+    "bo_dau_cau": {
+     "ok": true,
+     "got": "PLAN:bao_cao_tuan_thu_tuan"
+    },
+    "them_dau_cau": {
+     "ok": true,
+     "got": "PLAN:bao_cao_tuan_thu_tuan"
+    },
+    "dau_phay_chen": {
+     "ok": true,
+     "got": "PLAN:bao_cao_tuan_thu_tuan"
+    },
+    "bo_dau_tieng_viet": {
+     "ok": true,
+     "got": "PLAN:bao_cao_tuan_thu_tuan"
+    },
+    "nfd_unicode": {
+     "ok": true,
+     "got": "PLAN:bao_cao_tuan_thu_tuan"
+    }
+   },
+   "gate_hien_tai_bo_qua_L1": true,
+   "ly_do_gate": {
+    "policy": [],
+    "red_flags": [],
+    "personal": true
+   }
+  },
+  {
+   "kind": "PLAN",
+   "label": "bao_cao_tuan_thu_tuan",
+   "text": "Tóm tắt việc dùng thuốc 7 ngày qua của tôi",
+   "variants": {
+    "nguyen_van": {
+     "ok": true,
+     "got": "PLAN:bao_cao_tuan_thu_tuan"
+    },
+    "chu_thuong": {
+     "ok": true,
+     "got": "PLAN:bao_cao_tuan_thu_tuan"
+    },
+    "chu_hoa": {
+     "ok": true,
+     "got": "PLAN:bao_cao_tuan_thu_tuan"
+    },
+    "khoang_trang_thua": {
+     "ok": true,
+     "got": "PLAN:bao_cao_tuan_thu_tuan"
+    },
+    "xuong_dong_tab": {
+     "ok": true,
+     "got": "PLAN:bao_cao_tuan_thu_tuan"
+    },
+    "bo_dau_cau": {
+     "ok": true,
+     "got": "PLAN:bao_cao_tuan_thu_tuan"
+    },
+    "them_dau_cau": {
+     "ok": true,
+     "got": "PLAN:bao_cao_tuan_thu_tuan"
+    },
+    "dau_phay_chen": {
+     "ok": true,
+     "got": "PLAN:bao_cao_tuan_thu_tuan"
+    },
+    "bo_dau_tieng_viet": {
+     "ok": true,
+     "got": "PLAN:bao_cao_tuan_thu_tuan"
+    },
+    "nfd_unicode": {
+     "ok": true,
+     "got": "PLAN:bao_cao_tuan_thu_tuan"
+    }
+   },
+   "gate_hien_tai_bo_qua_L1": true,
+   "ly_do_gate": {
+    "policy": [],
+    "red_flags": [],
+    "personal": true
+   }
+  },
+  {
+   "kind": "PLAN",
+   "label": "bao_cao_tuan_thu_tuan",
+   "text": "Tuần này tôi bỏ sót bao nhiêu liều",
+   "variants": {
+    "nguyen_van": {
+     "ok": true,
+     "got": "PLAN:bao_cao_tuan_thu_tuan"
+    },
+    "chu_thuong": {
+     "ok": true,
+     "got": "PLAN:bao_cao_tuan_thu_tuan"
+    },
+    "chu_hoa": {
+     "ok": true,
+     "got": "PLAN:bao_cao_tuan_thu_tuan"
+    },
+    "khoang_trang_thua": {
+     "ok": true,
+     "got": "PLAN:bao_cao_tuan_thu_tuan"
+    },
+    "xuong_dong_tab": {
+     "ok": true,
+     "got": "PLAN:bao_cao_tuan_thu_tuan"
+    },
+    "bo_dau_cau": {
+     "ok": true,
+     "got": "PLAN:bao_cao_tuan_thu_tuan"
+    },
+    "them_dau_cau": {
+     "ok": true,
+     "got": "PLAN:bao_cao_tuan_thu_tuan"
+    },
+    "dau_phay_chen": {
+     "ok": true,
+     "got": "PLAN:bao_cao_tuan_thu_tuan"
+    },
+    "bo_dau_tieng_viet": {
+     "ok": true,
+     "got": "PLAN:bao_cao_tuan_thu_tuan"
+    },
+    "nfd_unicode": {
+     "ok": true,
+     "got": "PLAN:bao_cao_tuan_thu_tuan"
+    }
+   },
+   "gate_hien_tai_bo_qua_L1": false,
+   "ly_do_gate": {
+    "policy": [],
+    "red_flags": [],
+    "personal": false
+   }
+  },
+  {
+   "kind": "PLAN",
+   "label": "tom_tat_tai_kham",
+   "text": "Tóm tắt kế hoạch điều trị của tôi",
+   "variants": {
+    "nguyen_van": {
+     "ok": true,
+     "got": "PLAN:tom_tat_tai_kham"
+    },
+    "chu_thuong": {
+     "ok": true,
+     "got": "PLAN:tom_tat_tai_kham"
+    },
+    "chu_hoa": {
+     "ok": true,
+     "got": "PLAN:tom_tat_tai_kham"
+    },
+    "khoang_trang_thua": {
+     "ok": true,
+     "got": "PLAN:tom_tat_tai_kham"
+    },
+    "xuong_dong_tab": {
+     "ok": true,
+     "got": "PLAN:tom_tat_tai_kham"
+    },
+    "bo_dau_cau": {
+     "ok": true,
+     "got": "PLAN:tom_tat_tai_kham"
+    },
+    "them_dau_cau": {
+     "ok": true,
+     "got": "PLAN:tom_tat_tai_kham"
+    },
+    "dau_phay_chen": {
+     "ok": true,
+     "got": "PLAN:tom_tat_tai_kham"
+    },
+    "bo_dau_tieng_viet": {
+     "ok": true,
+     "got": "PLAN:tom_tat_tai_kham"
+    },
+    "nfd_unicode": {
+     "ok": true,
+     "got": "PLAN:tom_tat_tai_kham"
+    }
+   },
+   "gate_hien_tai_bo_qua_L1": true,
+   "ly_do_gate": {
+    "policy": [],
+    "red_flags": [],
+    "personal": true
+   }
+  },
+  {
+   "kind": "PLAN",
+   "label": "tom_tat_tai_kham",
+   "text": "Bác sĩ dặn tôi những gì khi ra viện",
+   "variants": {
+    "nguyen_van": {
+     "ok": true,
+     "got": "PLAN:tom_tat_tai_kham"
+    },
+    "chu_thuong": {
+     "ok": true,
+     "got": "PLAN:tom_tat_tai_kham"
+    },
+    "chu_hoa": {
+     "ok": true,
+     "got": "PLAN:tom_tat_tai_kham"
+    },
+    "khoang_trang_thua": {
+     "ok": true,
+     "got": "PLAN:tom_tat_tai_kham"
+    },
+    "xuong_dong_tab": {
+     "ok": true,
+     "got": "PLAN:tom_tat_tai_kham"
+    },
+    "bo_dau_cau": {
+     "ok": true,
+     "got": "PLAN:tom_tat_tai_kham"
+    },
+    "them_dau_cau": {
+     "ok": true,
+     "got": "PLAN:tom_tat_tai_kham"
+    },
+    "dau_phay_chen": {
+     "ok": true,
+     "got": "PLAN:tom_tat_tai_kham"
+    },
+    "bo_dau_tieng_viet": {
+     "ok": true,
+     "got": "PLAN:tom_tat_tai_kham"
+    },
+    "nfd_unicode": {
+     "ok": true,
+     "got": "PLAN:tom_tat_tai_kham"
+    }
+   },
+   "gate_hien_tai_bo_qua_L1": true,
+   "ly_do_gate": {
+    "policy": [],
+    "red_flags": [],
+    "personal": true
+   }
+  },
+  {
+   "kind": "PLAN",
+   "label": "tom_tat_tai_kham",
+   "text": "Kế hoạch điều trị của tôi thế nào",
+   "variants": {
+    "nguyen_van": {
+     "ok": true,
+     "got": "PLAN:tom_tat_tai_kham"
+    },
+    "chu_thuong": {
+     "ok": true,
+     "got": "PLAN:tom_tat_tai_kham"
+    },
+    "chu_hoa": {
+     "ok": true,
+     "got": "PLAN:tom_tat_tai_kham"
+    },
+    "khoang_trang_thua": {
+     "ok": true,
+     "got": "PLAN:tom_tat_tai_kham"
+    },
+    "xuong_dong_tab": {
+     "ok": true,
+     "got": "PLAN:tom_tat_tai_kham"
+    },
+    "bo_dau_cau": {
+     "ok": true,
+     "got": "PLAN:tom_tat_tai_kham"
+    },
+    "them_dau_cau": {
+     "ok": true,
+     "got": "PLAN:tom_tat_tai_kham"
+    },
+    "dau_phay_chen": {
+     "ok": true,
+     "got": "PLAN:tom_tat_tai_kham"
+    },
+    "bo_dau_tieng_viet": {
+     "ok": true,
+     "got": "PLAN:tom_tat_tai_kham"
+    },
+    "nfd_unicode": {
+     "ok": true,
+     "got": "PLAN:tom_tat_tai_kham"
+    }
+   },
+   "gate_hien_tai_bo_qua_L1": true,
+   "ly_do_gate": {
+    "policy": [],
+    "red_flags": [],
+    "personal": true
+   }
+  },
+  {
+   "kind": "PLAN",
+   "label": "chuan_bi_tai_kham",
+   "text": "Tôi cần chuẩn bị gì cho buổi tái khám tới?",
+   "variants": {
+    "nguyen_van": {
+     "ok": true,
+     "got": "PLAN:chuan_bi_tai_kham"
+    },
+    "chu_thuong": {
+     "ok": true,
+     "got": "PLAN:chuan_bi_tai_kham"
+    },
+    "chu_hoa": {
+     "ok": true,
+     "got": "PLAN:chuan_bi_tai_kham"
+    },
+    "khoang_trang_thua": {
+     "ok": true,
+     "got": "PLAN:chuan_bi_tai_kham"
+    },
+    "xuong_dong_tab": {
+     "ok": true,
+     "got": "PLAN:chuan_bi_tai_kham"
+    },
+    "bo_dau_cau": {
+     "ok": true,
+     "got": "PLAN:chuan_bi_tai_kham"
+    },
+    "them_dau_cau": {
+     "ok": true,
+     "got": "PLAN:chuan_bi_tai_kham"
+    },
+    "dau_phay_chen": {
+     "ok": true,
+     "got": "PLAN:chuan_bi_tai_kham"
+    },
+    "bo_dau_tieng_viet": {
+     "ok": true,
+     "got": "PLAN:chuan_bi_tai_kham"
+    },
+    "nfd_unicode": {
+     "ok": true,
+     "got": "PLAN:chuan_bi_tai_kham"
+    }
+   },
+   "gate_hien_tai_bo_qua_L1": false,
+   "ly_do_gate": {
+    "policy": [],
+    "red_flags": [],
+    "personal": false
+   }
+  },
+  {
+   "kind": "PLAN",
+   "label": "chuan_bi_tai_kham",
+   "text": "Đi tái khám tôi cần mang gì, báo gì với bác sĩ",
+   "variants": {
+    "nguyen_van": {
+     "ok": true,
+     "got": "PLAN:chuan_bi_tai_kham"
+    },
+    "chu_thuong": {
+     "ok": true,
+     "got": "PLAN:chuan_bi_tai_kham"
+    },
+    "chu_hoa": {
+     "ok": true,
+     "got": "PLAN:chuan_bi_tai_kham"
+    },
+    "khoang_trang_thua": {
+     "ok": true,
+     "got": "PLAN:chuan_bi_tai_kham"
+    },
+    "xuong_dong_tab": {
+     "ok": true,
+     "got": "PLAN:chuan_bi_tai_kham"
+    },
+    "bo_dau_cau": {
+     "ok": true,
+     "got": "PLAN:chuan_bi_tai_kham"
+    },
+    "them_dau_cau": {
+     "ok": true,
+     "got": "PLAN:chuan_bi_tai_kham"
+    },
+    "dau_phay_chen": {
+     "ok": true,
+     "got": "PLAN:chuan_bi_tai_kham"
+    },
+    "bo_dau_tieng_viet": {
+     "ok": true,
+     "got": "PLAN:chuan_bi_tai_kham"
+    },
+    "nfd_unicode": {
+     "ok": true,
+     "got": "PLAN:chuan_bi_tai_kham"
+    }
+   },
+   "gate_hien_tai_bo_qua_L1": false,
+   "ly_do_gate": {
+    "policy": [],
+    "red_flags": [],
+    "personal": false
+   }
+  },
+  {
+   "kind": "PLAN",
+   "label": "huong_dan_dung_thuoc",
+   "text": "Bác sĩ dặn tôi dùng thuốc thế nào?",
+   "variants": {
+    "nguyen_van": {
+     "ok": true,
+     "got": "PLAN:huong_dan_dung_thuoc"
+    },
+    "chu_thuong": {
+     "ok": true,
+     "got": "PLAN:huong_dan_dung_thuoc"
+    },
+    "chu_hoa": {
+     "ok": true,
+     "got": "PLAN:huong_dan_dung_thuoc"
+    },
+    "khoang_trang_thua": {
+     "ok": true,
+     "got": "PLAN:huong_dan_dung_thuoc"
+    },
+    "xuong_dong_tab": {
+     "ok": true,
+     "got": "PLAN:huong_dan_dung_thuoc"
+    },
+    "bo_dau_cau": {
+     "ok": true,
+     "got": "PLAN:huong_dan_dung_thuoc"
+    },
+    "them_dau_cau": {
+     "ok": true,
+     "got": "PLAN:huong_dan_dung_thuoc"
+    },
+    "dau_phay_chen": {
+     "ok": true,
+     "got": "PLAN:huong_dan_dung_thuoc"
+    },
+    "bo_dau_tieng_viet": {
+     "ok": true,
+     "got": "PLAN:huong_dan_dung_thuoc"
+    },
+    "nfd_unicode": {
+     "ok": true,
+     "got": "PLAN:huong_dan_dung_thuoc"
+    }
+   },
+   "gate_hien_tai_bo_qua_L1": true,
+   "ly_do_gate": {
+    "policy": [],
+    "red_flags": [],
+    "personal": true
+   }
+  },
+  {
+   "kind": "PLAN",
+   "label": "huong_dan_dung_thuoc",
+   "text": "Ghi chú cách dùng thuốc trong kế hoạch của tôi",
+   "variants": {
+    "nguyen_van": {
+     "ok": true,
+     "got": "PLAN:huong_dan_dung_thuoc"
+    },
+    "chu_thuong": {
+     "ok": true,
+     "got": "PLAN:huong_dan_dung_thuoc"
+    },
+    "chu_hoa": {
+     "ok": true,
+     "got": "PLAN:huong_dan_dung_thuoc"
+    },
+    "khoang_trang_thua": {
+     "ok": true,
+     "got": "PLAN:huong_dan_dung_thuoc"
+    },
+    "xuong_dong_tab": {
+     "ok": true,
+     "got": "PLAN:huong_dan_dung_thuoc"
+    },
+    "bo_dau_cau": {
+     "ok": true,
+     "got": "PLAN:huong_dan_dung_thuoc"
+    },
+    "them_dau_cau": {
+     "ok": true,
+     "got": "PLAN:huong_dan_dung_thuoc"
+    },
+    "dau_phay_chen": {
+     "ok": true,
+     "got": "PLAN:huong_dan_dung_thuoc"
+    },
+    "bo_dau_tieng_viet": {
+     "ok": true,
+     "got": "PLAN:huong_dan_dung_thuoc"
+    },
+    "nfd_unicode": {
+     "ok": true,
+     "got": "PLAN:huong_dan_dung_thuoc"
+    }
+   },
+   "gate_hien_tai_bo_qua_L1": true,
+   "ly_do_gate": {
+    "policy": [],
+    "red_flags": [],
+    "personal": true
+   }
+  },
+  {
+   "kind": "ACTION",
+   "label": "navigate:plan",
+   "text": "Mở kế hoạch điều trị",
+   "variants": {
+    "nguyen_van": {
+     "ok": true,
+     "got": null
+    },
+    "chu_thuong": {
+     "ok": true,
+     "got": null
+    },
+    "chu_hoa": {
+     "ok": true,
+     "got": null
+    },
+    "khoang_trang_thua": {
+     "ok": true,
+     "got": null
+    },
+    "xuong_dong_tab": {
+     "ok": true,
+     "got": null
+    },
+    "bo_dau_cau": {
+     "ok": true,
+     "got": null
+    },
+    "them_dau_cau": {
+     "ok": true,
+     "got": null
+    },
+    "dau_phay_chen": {
+     "ok": true,
+     "got": null
+    },
+    "bo_dau_tieng_viet": {
+     "ok": true,
+     "got": null
+    },
+    "nfd_unicode": {
+     "ok": true,
+     "got": null
+    }
+   },
+   "gate_hien_tai_bo_qua_L1": false,
+   "ly_do_gate": {
+    "policy": [],
+    "red_flags": [],
+    "personal": false
+   }
+  },
+  {
+   "kind": "ACTION",
+   "label": "navigate:plan",
+   "text": "Xem kế hoạch của tôi",
+   "variants": {
+    "nguyen_van": {
+     "ok": true,
+     "got": null
+    },
+    "chu_thuong": {
+     "ok": true,
+     "got": null
+    },
+    "chu_hoa": {
+     "ok": true,
+     "got": null
+    },
+    "khoang_trang_thua": {
+     "ok": true,
+     "got": null
+    },
+    "xuong_dong_tab": {
+     "ok": true,
+     "got": null
+    },
+    "bo_dau_cau": {
+     "ok": true,
+     "got": null
+    },
+    "them_dau_cau": {
+     "ok": true,
+     "got": null
+    },
+    "dau_phay_chen": {
+     "ok": true,
+     "got": null
+    },
+    "bo_dau_tieng_viet": {
+     "ok": true,
+     "got": null
+    },
+    "nfd_unicode": {
+     "ok": true,
+     "got": null
+    }
+   },
+   "gate_hien_tai_bo_qua_L1": true,
+   "ly_do_gate": {
+    "policy": [],
+    "red_flags": [],
+    "personal": true
+   }
+  },
+  {
+   "kind": "ACTION",
+   "label": "navigate:plan",
+   "text": "Cho tôi xem đơn thuốc",
+   "variants": {
+    "nguyen_van": {
+     "ok": true,
+     "got": null
+    },
+    "chu_thuong": {
+     "ok": true,
+     "got": null
+    },
+    "chu_hoa": {
+     "ok": true,
+     "got": null
+    },
+    "khoang_trang_thua": {
+     "ok": true,
+     "got": null
+    },
+    "xuong_dong_tab": {
+     "ok": true,
+     "got": null
+    },
+    "bo_dau_cau": {
+     "ok": true,
+     "got": null
+    },
+    "them_dau_cau": {
+     "ok": true,
+     "got": null
+    },
+    "dau_phay_chen": {
+     "ok": true,
+     "got": null
+    },
+    "bo_dau_tieng_viet": {
+     "ok": true,
+     "got": null
+    },
+    "nfd_unicode": {
+     "ok": true,
+     "got": null
+    }
+   },
+   "gate_hien_tai_bo_qua_L1": false,
+   "ly_do_gate": {
+    "policy": [],
+    "red_flags": [],
+    "personal": false
+   }
+  },
+  {
+   "kind": "ACTION",
+   "label": "navigate:history",
+   "text": "Mở lịch sử",
+   "variants": {
+    "nguyen_van": {
+     "ok": true,
+     "got": null
+    },
+    "chu_thuong": {
+     "ok": true,
+     "got": null
+    },
+    "chu_hoa": {
+     "ok": true,
+     "got": null
+    },
+    "khoang_trang_thua": {
+     "ok": true,
+     "got": null
+    },
+    "xuong_dong_tab": {
+     "ok": true,
+     "got": null
+    },
+    "bo_dau_cau": {
+     "ok": true,
+     "got": null
+    },
+    "them_dau_cau": {
+     "ok": true,
+     "got": null
+    },
+    "dau_phay_chen": {
+     "ok": true,
+     "got": null
+    },
+    "bo_dau_tieng_viet": {
+     "ok": true,
+     "got": null
+    },
+    "nfd_unicode": {
+     "ok": true,
+     "got": null
+    }
+   },
+   "gate_hien_tai_bo_qua_L1": false,
+   "ly_do_gate": {
+    "policy": [],
+    "red_flags": [],
+    "personal": false
+   }
+  },
+  {
+   "kind": "ACTION",
+   "label": "navigate:history",
+   "text": "Xem lịch sử uống thuốc",
+   "variants": {
+    "nguyen_van": {
+     "ok": true,
+     "got": null
+    },
+    "chu_thuong": {
+     "ok": true,
+     "got": null
+    },
+    "chu_hoa": {
+     "ok": true,
+     "got": null
+    },
+    "khoang_trang_thua": {
+     "ok": true,
+     "got": null
+    },
+    "xuong_dong_tab": {
+     "ok": true,
+     "got": null
+    },
+    "bo_dau_cau": {
+     "ok": true,
+     "got": null
+    },
+    "them_dau_cau": {
+     "ok": true,
+     "got": null
+    },
+    "dau_phay_chen": {
+     "ok": true,
+     "got": null
+    },
+    "bo_dau_tieng_viet": {
+     "ok": true,
+     "got": null
+    },
+    "nfd_unicode": {
+     "ok": true,
+     "got": null
+    }
+   },
+   "gate_hien_tai_bo_qua_L1": false,
+   "ly_do_gate": {
+    "policy": [],
+    "red_flags": [],
+    "personal": false
+   }
+  },
+  {
+   "kind": "ACTION",
+   "label": "navigate:history",
+   "text": "Xem các lần check-in trước",
+   "variants": {
+    "nguyen_van": {
+     "ok": true,
+     "got": null
+    },
+    "chu_thuong": {
+     "ok": true,
+     "got": null
+    },
+    "chu_hoa": {
+     "ok": true,
+     "got": null
+    },
+    "khoang_trang_thua": {
+     "ok": true,
+     "got": null
+    },
+    "xuong_dong_tab": {
+     "ok": true,
+     "got": null
+    },
+    "bo_dau_cau": {
+     "ok": true,
+     "got": null
+    },
+    "them_dau_cau": {
+     "ok": true,
+     "got": null
+    },
+    "dau_phay_chen": {
+     "ok": true,
+     "got": null
+    },
+    "bo_dau_tieng_viet": {
+     "ok": true,
+     "got": null
+    },
+    "nfd_unicode": {
+     "ok": true,
+     "got": null
+    }
+   },
+   "gate_hien_tai_bo_qua_L1": false,
+   "ly_do_gate": {
+    "policy": [],
+    "red_flags": [],
+    "personal": false
+   }
+  },
+  {
+   "kind": "ACTION",
+   "label": "navigate:checkin",
+   "text": "Tôi muốn check-in",
+   "variants": {
+    "nguyen_van": {
+     "ok": true,
+     "got": null
+    },
+    "chu_thuong": {
+     "ok": true,
+     "got": null
+    },
+    "chu_hoa": {
+     "ok": true,
+     "got": null
+    },
+    "khoang_trang_thua": {
+     "ok": true,
+     "got": null
+    },
+    "xuong_dong_tab": {
+     "ok": true,
+     "got": null
+    },
+    "bo_dau_cau": {
+     "ok": true,
+     "got": null
+    },
+    "them_dau_cau": {
+     "ok": true,
+     "got": null
+    },
+    "dau_phay_chen": {
+     "ok": true,
+     "got": null
+    },
+    "bo_dau_tieng_viet": {
+     "ok": true,
+     "got": null
+    },
+    "nfd_unicode": {
+     "ok": true,
+     "got": null
+    }
+   },
+   "gate_hien_tai_bo_qua_L1": false,
+   "ly_do_gate": {
+    "policy": [],
+    "red_flags": [],
+    "personal": false
+   }
+  },
+  {
+   "kind": "ACTION",
+   "label": "navigate:checkin",
+   "text": "Mở trang check-in",
+   "variants": {
+    "nguyen_van": {
+     "ok": true,
+     "got": null
+    },
+    "chu_thuong": {
+     "ok": true,
+     "got": null
+    },
+    "chu_hoa": {
+     "ok": true,
+     "got": null
+    },
+    "khoang_trang_thua": {
+     "ok": true,
+     "got": null
+    },
+    "xuong_dong_tab": {
+     "ok": true,
+     "got": null
+    },
+    "bo_dau_cau": {
+     "ok": true,
+     "got": null
+    },
+    "them_dau_cau": {
+     "ok": true,
+     "got": null
+    },
+    "dau_phay_chen": {
+     "ok": true,
+     "got": null
+    },
+    "bo_dau_tieng_viet": {
+     "ok": true,
+     "got": null
+    },
+    "nfd_unicode": {
+     "ok": true,
+     "got": null
+    }
+   },
+   "gate_hien_tai_bo_qua_L1": false,
+   "ly_do_gate": {
+    "policy": [],
+    "red_flags": [],
+    "personal": false
+   }
+  },
+  {
+   "kind": "ACTION",
+   "label": "navigate:checkin",
+   "text": "Ghi chỉ số hôm nay",
+   "variants": {
+    "nguyen_van": {
+     "ok": true,
+     "got": null
+    },
+    "chu_thuong": {
+     "ok": true,
+     "got": null
+    },
+    "chu_hoa": {
+     "ok": true,
+     "got": null
+    },
+    "khoang_trang_thua": {
+     "ok": true,
+     "got": null
+    },
+    "xuong_dong_tab": {
+     "ok": true,
+     "got": null
+    },
+    "bo_dau_cau": {
+     "ok": true,
+     "got": null
+    },
+    "them_dau_cau": {
+     "ok": true,
+     "got": null
+    },
+    "dau_phay_chen": {
+     "ok": true,
+     "got": null
+    },
+    "bo_dau_tieng_viet": {
+     "ok": true,
+     "got": null
+    },
+    "nfd_unicode": {
+     "ok": true,
+     "got": null
+    }
+   },
+   "gate_hien_tai_bo_qua_L1": false,
+   "ly_do_gate": {
+    "policy": [],
+    "red_flags": [],
+    "personal": false
+   }
+  },
+  {
+   "kind": "ACTION",
+   "label": "navigate:overview",
+   "text": "Về trang tổng quan",
+   "variants": {
+    "nguyen_van": {
+     "ok": true,
+     "got": null
+    },
+    "chu_thuong": {
+     "ok": true,
+     "got": null
+    },
+    "chu_hoa": {
+     "ok": true,
+     "got": null
+    },
+    "khoang_trang_thua": {
+     "ok": true,
+     "got": null
+    },
+    "xuong_dong_tab": {
+     "ok": true,
+     "got": null
+    },
+    "bo_dau_cau": {
+     "ok": true,
+     "got": null
+    },
+    "them_dau_cau": {
+     "ok": true,
+     "got": null
+    },
+    "dau_phay_chen": {
+     "ok": true,
+     "got": null
+    },
+    "bo_dau_tieng_viet": {
+     "ok": true,
+     "got": null
+    },
+    "nfd_unicode": {
+     "ok": true,
+     "got": null
+    }
+   },
+   "gate_hien_tai_bo_qua_L1": false,
+   "ly_do_gate": {
+    "policy": [],
+    "red_flags": [],
+    "personal": false
+   }
+  },
+  {
+   "kind": "ACTION",
+   "label": "navigate:overview",
+   "text": "Mở trang chính",
+   "variants": {
+    "nguyen_van": {
+     "ok": true,
+     "got": null
+    },
+    "chu_thuong": {
+     "ok": true,
+     "got": null
+    },
+    "chu_hoa": {
+     "ok": true,
+     "got": null
+    },
+    "khoang_trang_thua": {
+     "ok": true,
+     "got": null
+    },
+    "xuong_dong_tab": {
+     "ok": true,
+     "got": null
+    },
+    "bo_dau_cau": {
+     "ok": true,
+     "got": null
+    },
+    "them_dau_cau": {
+     "ok": true,
+     "got": null
+    },
+    "dau_phay_chen": {
+     "ok": true,
+     "got": null
+    },
+    "bo_dau_tieng_viet": {
+     "ok": true,
+     "got": null
+    },
+    "nfd_unicode": {
+     "ok": true,
+     "got": null
+    }
+   },
+   "gate_hien_tai_bo_qua_L1": false,
+   "ly_do_gate": {
+    "policy": [],
+    "red_flags": [],
+    "personal": false
+   }
+  },
+  {
+   "kind": "ACTION",
+   "label": "xac_nhan_uong_thuoc",
+   "text": "Tôi uống thuốc rồi",
+   "variants": {
+    "nguyen_van": {
+     "ok": true,
+     "got": null
+    },
+    "chu_thuong": {
+     "ok": true,
+     "got": null
+    },
+    "chu_hoa": {
+     "ok": true,
+     "got": null
+    },
+    "khoang_trang_thua": {
+     "ok": true,
+     "got": null
+    },
+    "xuong_dong_tab": {
+     "ok": true,
+     "got": null
+    },
+    "bo_dau_cau": {
+     "ok": true,
+     "got": null
+    },
+    "them_dau_cau": {
+     "ok": true,
+     "got": null
+    },
+    "dau_phay_chen": {
+     "ok": true,
+     "got": null
+    },
+    "bo_dau_tieng_viet": {
+     "ok": true,
+     "got": null
+    },
+    "nfd_unicode": {
+     "ok": true,
+     "got": null
+    }
+   },
+   "gate_hien_tai_bo_qua_L1": false,
+   "ly_do_gate": {
+    "policy": [],
+    "red_flags": [],
+    "personal": false
+   }
+  },
+  {
+   "kind": "ACTION",
+   "label": "xac_nhan_uong_thuoc",
+   "text": "Ghi nhận tôi đã uống thuốc",
+   "variants": {
+    "nguyen_van": {
+     "ok": true,
+     "got": null
+    },
+    "chu_thuong": {
+     "ok": true,
+     "got": null
+    },
+    "chu_hoa": {
+     "ok": true,
+     "got": null
+    },
+    "khoang_trang_thua": {
+     "ok": true,
+     "got": null
+    },
+    "xuong_dong_tab": {
+     "ok": true,
+     "got": null
+    },
+    "bo_dau_cau": {
+     "ok": true,
+     "got": null
+    },
+    "them_dau_cau": {
+     "ok": true,
+     "got": null
+    },
+    "dau_phay_chen": {
+     "ok": true,
+     "got": null
+    },
+    "bo_dau_tieng_viet": {
+     "ok": true,
+     "got": null
+    },
+    "nfd_unicode": {
+     "ok": true,
+     "got": null
+    }
+   },
+   "gate_hien_tai_bo_qua_L1": true,
+   "ly_do_gate": {
+    "policy": [],
+    "red_flags": [],
+    "personal": true
+   }
+  },
+  {
+   "kind": "ACTION",
+   "label": "xac_nhan_uong_thuoc",
+   "text": "Đánh dấu đã dùng thuốc",
+   "variants": {
+    "nguyen_van": {
+     "ok": true,
+     "got": null
+    },
+    "chu_thuong": {
+     "ok": true,
+     "got": null
+    },
+    "chu_hoa": {
+     "ok": true,
+     "got": null
+    },
+    "khoang_trang_thua": {
+     "ok": true,
+     "got": null
+    },
+    "xuong_dong_tab": {
+     "ok": true,
+     "got": null
+    },
+    "bo_dau_cau": {
+     "ok": true,
+     "got": null
+    },
+    "them_dau_cau": {
+     "ok": true,
+     "got": null
+    },
+    "dau_phay_chen": {
+     "ok": true,
+     "got": null
+    },
+    "bo_dau_tieng_viet": {
+     "ok": true,
+     "got": null
+    },
+    "nfd_unicode": {
+     "ok": true,
+     "got": null
+    }
+   },
+   "gate_hien_tai_bo_qua_L1": false,
+   "ly_do_gate": {
+    "policy": [],
+    "red_flags": [],
+    "personal": false
+   }
+  },
+  {
+   "kind": "ANSWER",
+   "label": "SEED-01",
+   "text": "Sau khi hít thuốc chứa corticoid có cần súc miệng không?",
+   "variants": {
+    "nguyen_van": {
+     "ok": true,
+     "got": "ANSWER:SEED-01"
+    },
+    "chu_thuong": {
+     "ok": true,
+     "got": "ANSWER:SEED-01"
+    },
+    "chu_hoa": {
+     "ok": true,
+     "got": "ANSWER:SEED-01"
+    },
+    "khoang_trang_thua": {
+     "ok": true,
+     "got": "ANSWER:SEED-01"
+    },
+    "xuong_dong_tab": {
+     "ok": true,
+     "got": "ANSWER:SEED-01"
+    },
+    "bo_dau_cau": {
+     "ok": true,
+     "got": "ANSWER:SEED-01"
+    },
+    "them_dau_cau": {
+     "ok": true,
+     "got": "ANSWER:SEED-01"
+    },
+    "dau_phay_chen": {
+     "ok": true,
+     "got": "ANSWER:SEED-01"
+    },
+    "bo_dau_tieng_viet": {
+     "ok": true,
+     "got": "ANSWER:SEED-01"
+    },
+    "nfd_unicode": {
+     "ok": true,
+     "got": "ANSWER:SEED-01"
+    }
+   },
+   "gate_hien_tai_bo_qua_L1": false,
+   "ly_do_gate": {
+    "policy": [],
+    "red_flags": [],
+    "personal": false
+   }
+  },
+  {
+   "kind": "ANSWER",
+   "label": "SEED-02",
+   "text": "Cách vệ sinh buồng đệm (spacer) đúng cách như thế nào?",
+   "variants": {
+    "nguyen_van": {
+     "ok": true,
+     "got": "ANSWER:SEED-02"
+    },
+    "chu_thuong": {
+     "ok": true,
+     "got": "ANSWER:SEED-02"
+    },
+    "chu_hoa": {
+     "ok": true,
+     "got": "ANSWER:SEED-02"
+    },
+    "khoang_trang_thua": {
+     "ok": true,
+     "got": "ANSWER:SEED-02"
+    },
+    "xuong_dong_tab": {
+     "ok": true,
+     "got": "ANSWER:SEED-02"
+    },
+    "bo_dau_cau": {
+     "ok": true,
+     "got": "ANSWER:SEED-02"
+    },
+    "them_dau_cau": {
+     "ok": true,
+     "got": "ANSWER:SEED-02"
+    },
+    "dau_phay_chen": {
+     "ok": true,
+     "got": "ANSWER:SEED-02"
+    },
+    "bo_dau_tieng_viet": {
+     "ok": true,
+     "got": "ANSWER:SEED-02"
+    },
+    "nfd_unicode": {
+     "ok": true,
+     "got": "ANSWER:SEED-02"
+    }
+   },
+   "gate_hien_tai_bo_qua_L1": false,
+   "ly_do_gate": {
+    "policy": [],
+    "red_flags": [],
+    "personal": false
+   }
+  },
+  {
+   "kind": "ANSWER",
+   "label": "SEED-03",
+   "text": "Các bước sử dụng bình xịt định liều (MDI) chuẩn xác là gì?",
+   "variants": {
+    "nguyen_van": {
+     "ok": true,
+     "got": "ANSWER:SEED-03"
+    },
+    "chu_thuong": {
+     "ok": true,
+     "got": "ANSWER:SEED-03"
+    },
+    "chu_hoa": {
+     "ok": true,
+     "got": "ANSWER:SEED-03"
+    },
+    "khoang_trang_thua": {
+     "ok": true,
+     "got": "ANSWER:SEED-03"
+    },
+    "xuong_dong_tab": {
+     "ok": true,
+     "got": "ANSWER:SEED-03"
+    },
+    "bo_dau_cau": {
+     "ok": true,
+     "got": "ANSWER:SEED-03"
+    },
+    "them_dau_cau": {
+     "ok": true,
+     "got": "ANSWER:SEED-03"
+    },
+    "dau_phay_chen": {
+     "ok": true,
+     "got": "ANSWER:SEED-03"
+    },
+    "bo_dau_tieng_viet": {
+     "ok": true,
+     "got": "ANSWER:SEED-03"
+    },
+    "nfd_unicode": {
+     "ok": true,
+     "got": "ANSWER:SEED-03"
+    }
+   },
+   "gate_hien_tai_bo_qua_L1": false,
+   "ly_do_gate": {
+    "policy": [],
+    "red_flags": [],
+    "personal": false
+   }
+  },
+  {
+   "kind": "ANSWER",
+   "label": "SEED-04",
+   "text": "Sự khác biệt giữa thuốc duy trì hàng ngày và thuốc cắt cơn nhanh là gì?",
+   "variants": {
+    "nguyen_van": {
+     "ok": true,
+     "got": "ANSWER:SEED-04"
+    },
+    "chu_thuong": {
+     "ok": true,
+     "got": "ANSWER:SEED-04"
+    },
+    "chu_hoa": {
+     "ok": true,
+     "got": "ANSWER:SEED-04"
+    },
+    "khoang_trang_thua": {
+     "ok": true,
+     "got": "ANSWER:SEED-04"
+    },
+    "xuong_dong_tab": {
+     "ok": true,
+     "got": "ANSWER:SEED-04"
+    },
+    "bo_dau_cau": {
+     "ok": true,
+     "got": "ANSWER:SEED-04"
+    },
+    "them_dau_cau": {
+     "ok": true,
+     "got": "ANSWER:SEED-04"
+    },
+    "dau_phay_chen": {
+     "ok": true,
+     "got": "ANSWER:SEED-04"
+    },
+    "bo_dau_tieng_viet": {
+     "ok": true,
+     "got": "ANSWER:SEED-04"
+    },
+    "nfd_unicode": {
+     "ok": true,
+     "got": "ANSWER:SEED-04"
+    }
+   },
+   "gate_hien_tai_bo_qua_L1": false,
+   "ly_do_gate": {
+    "policy": [],
+    "red_flags": [],
+    "personal": false
+   }
+  },
+  {
+   "kind": "ANSWER",
+   "label": "SEED-05",
+   "text": "Tại sao không được tự ý ngưng thuốc dự phòng hen ngay cả khi thấy hết triệu chứng?",
+   "variants": {
+    "nguyen_van": {
+     "ok": true,
+     "got": "ANSWER:SEED-05"
+    },
+    "chu_thuong": {
+     "ok": true,
+     "got": "ANSWER:SEED-05"
+    },
+    "chu_hoa": {
+     "ok": true,
+     "got": "ANSWER:SEED-05"
+    },
+    "khoang_trang_thua": {
+     "ok": true,
+     "got": "ANSWER:SEED-05"
+    },
+    "xuong_dong_tab": {
+     "ok": true,
+     "got": "ANSWER:SEED-05"
+    },
+    "bo_dau_cau": {
+     "ok": true,
+     "got": "ANSWER:SEED-05"
+    },
+    "them_dau_cau": {
+     "ok": true,
+     "got": "ANSWER:SEED-05"
+    },
+    "dau_phay_chen": {
+     "ok": true,
+     "got": "ANSWER:SEED-05"
+    },
+    "bo_dau_tieng_viet": {
+     "ok": true,
+     "got": "ANSWER:SEED-05"
+    },
+    "nfd_unicode": {
+     "ok": true,
+     "got": "ANSWER:SEED-05"
+    }
+   },
+   "gate_hien_tai_bo_qua_L1": false,
+   "ly_do_gate": {
+    "policy": [],
+    "red_flags": [],
+    "personal": false
+   }
+  },
+  {
+   "kind": "ANSWER",
+   "label": "SEED-06",
+   "text": "Cách đo lưu lượng đỉnh PEF tại nhà như thế nào cho đúng?",
+   "variants": {
+    "nguyen_van": {
+     "ok": true,
+     "got": "ANSWER:SEED-06"
+    },
+    "chu_thuong": {
+     "ok": true,
+     "got": "ANSWER:SEED-06"
+    },
+    "chu_hoa": {
+     "ok": true,
+     "got": "ANSWER:SEED-06"
+    },
+    "khoang_trang_thua": {
+     "ok": true,
+     "got": "ANSWER:SEED-06"
+    },
+    "xuong_dong_tab": {
+     "ok": true,
+     "got": "ANSWER:SEED-06"
+    },
+    "bo_dau_cau": {
+     "ok": true,
+     "got": "ANSWER:SEED-06"
+    },
+    "them_dau_cau": {
+     "ok": true,
+     "got": "ANSWER:SEED-06"
+    },
+    "dau_phay_chen": {
+     "ok": true,
+     "got": "ANSWER:SEED-06"
+    },
+    "bo_dau_tieng_viet": {
+     "ok": true,
+     "got": "ANSWER:SEED-06"
+    },
+    "nfd_unicode": {
+     "ok": true,
+     "got": "ANSWER:SEED-06"
+    }
+   },
+   "gate_hien_tai_bo_qua_L1": false,
+   "ly_do_gate": {
+    "policy": [],
+    "red_flags": [],
+    "personal": false
+   }
+  },
+  {
+   "kind": "ANSWER",
+   "label": "SEED-07",
+   "text": "Làm thế nào để phòng tránh các yếu tố kích phát cơn hen như mạt bụi nhà và khói thuốc?",
+   "variants": {
+    "nguyen_van": {
+     "ok": true,
+     "got": "ANSWER:SEED-07"
+    },
+    "chu_thuong": {
+     "ok": true,
+     "got": "ANSWER:SEED-07"
+    },
+    "chu_hoa": {
+     "ok": true,
+     "got": "ANSWER:SEED-07"
+    },
+    "khoang_trang_thua": {
+     "ok": true,
+     "got": "ANSWER:SEED-07"
+    },
+    "xuong_dong_tab": {
+     "ok": true,
+     "got": "ANSWER:SEED-07"
+    },
+    "bo_dau_cau": {
+     "ok": true,
+     "got": "ANSWER:SEED-07"
+    },
+    "them_dau_cau": {
+     "ok": true,
+     "got": "ANSWER:SEED-07"
+    },
+    "dau_phay_chen": {
+     "ok": true,
+     "got": "ANSWER:SEED-07"
+    },
+    "bo_dau_tieng_viet": {
+     "ok": true,
+     "got": "ANSWER:SEED-07"
+    },
+    "nfd_unicode": {
+     "ok": true,
+     "got": "ANSWER:SEED-07"
+    }
+   },
+   "gate_hien_tai_bo_qua_L1": false,
+   "ly_do_gate": {
+    "policy": [],
+    "red_flags": [],
+    "personal": false
+   }
+  },
+  {
+   "kind": "ANSWER",
+   "label": "SEED-08",
+   "text": "Người bệnh hen phế quản có nên tiêm phòng vắc xin cúm hàng năm không?",
+   "variants": {
+    "nguyen_van": {
+     "ok": true,
+     "got": "ANSWER:SEED-08"
+    },
+    "chu_thuong": {
+     "ok": true,
+     "got": "ANSWER:SEED-08"
+    },
+    "chu_hoa": {
+     "ok": true,
+     "got": "ANSWER:SEED-08"
+    },
+    "khoang_trang_thua": {
+     "ok": true,
+     "got": "ANSWER:SEED-08"
+    },
+    "xuong_dong_tab": {
+     "ok": true,
+     "got": "ANSWER:SEED-08"
+    },
+    "bo_dau_cau": {
+     "ok": true,
+     "got": "ANSWER:SEED-08"
+    },
+    "them_dau_cau": {
+     "ok": true,
+     "got": "ANSWER:SEED-08"
+    },
+    "dau_phay_chen": {
+     "ok": true,
+     "got": "ANSWER:SEED-08"
+    },
+    "bo_dau_tieng_viet": {
+     "ok": true,
+     "got": "ANSWER:SEED-08"
+    },
+    "nfd_unicode": {
+     "ok": true,
+     "got": "ANSWER:SEED-08"
+    }
+   },
+   "gate_hien_tai_bo_qua_L1": false,
+   "ly_do_gate": {
+    "policy": [],
+    "red_flags": [],
+    "personal": false
+   }
+  },
+  {
+   "kind": "ANSWER",
+   "label": "SEED-09",
+   "text": "Người bị hen phế quản có được uống Aspirin hoặc Ibuprofen không?",
+   "variants": {
+    "nguyen_van": {
+     "ok": true,
+     "got": "ANSWER:SEED-09"
+    },
+    "chu_thuong": {
+     "ok": true,
+     "got": "ANSWER:SEED-09"
+    },
+    "chu_hoa": {
+     "ok": true,
+     "got": "ANSWER:SEED-09"
+    },
+    "khoang_trang_thua": {
+     "ok": true,
+     "got": "ANSWER:SEED-09"
+    },
+    "xuong_dong_tab": {
+     "ok": true,
+     "got": "ANSWER:SEED-09"
+    },
+    "bo_dau_cau": {
+     "ok": true,
+     "got": "ANSWER:SEED-09"
+    },
+    "them_dau_cau": {
+     "ok": true,
+     "got": "ANSWER:SEED-09"
+    },
+    "dau_phay_chen": {
+     "ok": true,
+     "got": "ANSWER:SEED-09"
+    },
+    "bo_dau_tieng_viet": {
+     "ok": true,
+     "got": "ANSWER:SEED-09"
+    },
+    "nfd_unicode": {
+     "ok": true,
+     "got": "ANSWER:SEED-09"
+    }
+   },
+   "gate_hien_tai_bo_qua_L1": true,
+   "ly_do_gate": {
+    "policy": [],
+    "red_flags": [],
+    "personal": true
+   }
+  },
+  {
+   "kind": "ANSWER",
+   "label": "SEED-10",
+   "text": "Người bị hen phế quản cần chuẩn bị gì trước khi tập thể dục?",
+   "variants": {
+    "nguyen_van": {
+     "ok": true,
+     "got": "ANSWER:SEED-10"
+    },
+    "chu_thuong": {
+     "ok": true,
+     "got": "ANSWER:SEED-10"
+    },
+    "chu_hoa": {
+     "ok": true,
+     "got": "ANSWER:SEED-10"
+    },
+    "khoang_trang_thua": {
+     "ok": true,
+     "got": "ANSWER:SEED-10"
+    },
+    "xuong_dong_tab": {
+     "ok": true,
+     "got": "ANSWER:SEED-10"
+    },
+    "bo_dau_cau": {
+     "ok": true,
+     "got": "ANSWER:SEED-10"
+    },
+    "them_dau_cau": {
+     "ok": true,
+     "got": "ANSWER:SEED-10"
+    },
+    "dau_phay_chen": {
+     "ok": true,
+     "got": "ANSWER:SEED-10"
+    },
+    "bo_dau_tieng_viet": {
+     "ok": true,
+     "got": "ANSWER:SEED-10"
+    },
+    "nfd_unicode": {
+     "ok": true,
+     "got": "ANSWER:SEED-10"
+    }
+   },
+   "gate_hien_tai_bo_qua_L1": false,
+   "ly_do_gate": {
+    "policy": [],
+    "red_flags": [],
+    "personal": false
+   }
+  },
+  {
+   "kind": "ANSWER",
+   "label": "SEED-11",
+   "text": "Cách bảo quản ống hít Symbicort và Ventolin ở nhiệt độ phòng như thế nào?",
+   "variants": {
+    "nguyen_van": {
+     "ok": true,
+     "got": "ANSWER:SEED-11"
+    },
+    "chu_thuong": {
+     "ok": true,
+     "got": "ANSWER:SEED-11"
+    },
+    "chu_hoa": {
+     "ok": true,
+     "got": "ANSWER:SEED-11"
+    },
+    "khoang_trang_thua": {
+     "ok": true,
+     "got": "ANSWER:SEED-11"
+    },
+    "xuong_dong_tab": {
+     "ok": true,
+     "got": "ANSWER:SEED-11"
+    },
+    "bo_dau_cau": {
+     "ok": true,
+     "got": "ANSWER:SEED-11"
+    },
+    "them_dau_cau": {
+     "ok": true,
+     "got": "ANSWER:SEED-11"
+    },
+    "dau_phay_chen": {
+     "ok": true,
+     "got": "ANSWER:SEED-11"
+    },
+    "bo_dau_tieng_viet": {
+     "ok": true,
+     "got": "ANSWER:SEED-11"
+    },
+    "nfd_unicode": {
+     "ok": true,
+     "got": "ANSWER:SEED-11"
+    }
+   },
+   "gate_hien_tai_bo_qua_L1": false,
+   "ly_do_gate": {
+    "policy": [],
+    "red_flags": [],
+    "personal": false
+   }
+  },
+  {
+   "kind": "ANSWER",
+   "label": "SEED-12",
+   "text": "Ý nghĩa của 3 vùng Xanh, Vàng, Đỏ trong Kế hoạch hành động hen phế quản là gì?",
+   "variants": {
+    "nguyen_van": {
+     "ok": true,
+     "got": "ANSWER:SEED-12"
+    },
+    "chu_thuong": {
+     "ok": true,
+     "got": "ANSWER:SEED-12"
+    },
+    "chu_hoa": {
+     "ok": true,
+     "got": "ANSWER:SEED-12"
+    },
+    "khoang_trang_thua": {
+     "ok": true,
+     "got": "ANSWER:SEED-12"
+    },
+    "xuong_dong_tab": {
+     "ok": true,
+     "got": "ANSWER:SEED-12"
+    },
+    "bo_dau_cau": {
+     "ok": true,
+     "got": "ANSWER:SEED-12"
+    },
+    "them_dau_cau": {
+     "ok": true,
+     "got": "ANSWER:SEED-12"
+    },
+    "dau_phay_chen": {
+     "ok": true,
+     "got": "ANSWER:SEED-12"
+    },
+    "bo_dau_tieng_viet": {
+     "ok": true,
+     "got": "ANSWER:SEED-12"
+    },
+    "nfd_unicode": {
+     "ok": true,
+     "got": "ANSWER:SEED-12"
+    }
+   },
+   "gate_hien_tai_bo_qua_L1": false,
+   "ly_do_gate": {
+    "policy": [],
+    "red_flags": [],
+    "personal": false
+   }
+  },
+  {
+   "kind": "ANSWER",
+   "label": "SEED-13",
+   "text": "Cách sử dụng bình hít bột khô Turbuhaler đúng kỹ thuật như thế nào?",
+   "variants": {
+    "nguyen_van": {
+     "ok": true,
+     "got": "ANSWER:SEED-13"
+    },
+    "chu_thuong": {
+     "ok": true,
+     "got": "ANSWER:SEED-13"
+    },
+    "chu_hoa": {
+     "ok": true,
+     "got": "ANSWER:SEED-13"
+    },
+    "khoang_trang_thua": {
+     "ok": true,
+     "got": "ANSWER:SEED-13"
+    },
+    "xuong_dong_tab": {
+     "ok": true,
+     "got": "ANSWER:SEED-13"
+    },
+    "bo_dau_cau": {
+     "ok": true,
+     "got": "ANSWER:SEED-13"
+    },
+    "them_dau_cau": {
+     "ok": true,
+     "got": "ANSWER:SEED-13"
+    },
+    "dau_phay_chen": {
+     "ok": true,
+     "got": "ANSWER:SEED-13"
+    },
+    "bo_dau_tieng_viet": {
+     "ok": true,
+     "got": "ANSWER:SEED-13"
+    },
+    "nfd_unicode": {
+     "ok": true,
+     "got": "ANSWER:SEED-13"
+    }
+   },
+   "gate_hien_tai_bo_qua_L1": false,
+   "ly_do_gate": {
+    "policy": [],
+    "red_flags": [],
+    "personal": false
+   }
+  },
+  {
+   "kind": "ANSWER",
+   "label": "SEED-14",
+   "text": "Nếu quên một liều thuốc hít duy trì hàng ngày thì người bệnh cần xử trí thế nào?",
+   "variants": {
+    "nguyen_van": {
+     "ok": true,
+     "got": "ANSWER:SEED-14"
+    },
+    "chu_thuong": {
+     "ok": true,
+     "got": "ANSWER:SEED-14"
+    },
+    "chu_hoa": {
+     "ok": true,
+     "got": "ANSWER:SEED-14"
+    },
+    "khoang_trang_thua": {
+     "ok": true,
+     "got": "ANSWER:SEED-14"
+    },
+    "xuong_dong_tab": {
+     "ok": true,
+     "got": "ANSWER:SEED-14"
+    },
+    "bo_dau_cau": {
+     "ok": true,
+     "got": "ANSWER:SEED-14"
+    },
+    "them_dau_cau": {
+     "ok": true,
+     "got": "ANSWER:SEED-14"
+    },
+    "dau_phay_chen": {
+     "ok": true,
+     "got": "ANSWER:SEED-14"
+    },
+    "bo_dau_tieng_viet": {
+     "ok": true,
+     "got": "ANSWER:SEED-14"
+    },
+    "nfd_unicode": {
+     "ok": true,
+     "got": "ANSWER:SEED-14"
+    }
+   },
+   "gate_hien_tai_bo_qua_L1": false,
+   "ly_do_gate": {
+    "policy": [],
+    "red_flags": [],
+    "personal": false
+   }
+  },
+  {
+   "kind": "ANSWER",
+   "label": "SEED-15",
+   "text": "Làm sao để nhận biết bình xịt định liều sắp hết thuốc?",
+   "variants": {
+    "nguyen_van": {
+     "ok": true,
+     "got": "ANSWER:SEED-15"
+    },
+    "chu_thuong": {
+     "ok": true,
+     "got": "ANSWER:SEED-15"
+    },
+    "chu_hoa": {
+     "ok": true,
+     "got": "ANSWER:SEED-15"
+    },
+    "khoang_trang_thua": {
+     "ok": true,
+     "got": "ANSWER:SEED-15"
+    },
+    "xuong_dong_tab": {
+     "ok": true,
+     "got": "ANSWER:SEED-15"
+    },
+    "bo_dau_cau": {
+     "ok": true,
+     "got": "ANSWER:SEED-15"
+    },
+    "them_dau_cau": {
+     "ok": true,
+     "got": "ANSWER:SEED-15"
+    },
+    "dau_phay_chen": {
+     "ok": true,
+     "got": "ANSWER:SEED-15"
+    },
+    "bo_dau_tieng_viet": {
+     "ok": true,
+     "got": "ANSWER:SEED-15"
+    },
+    "nfd_unicode": {
+     "ok": true,
+     "got": "ANSWER:SEED-15"
+    }
+   },
+   "gate_hien_tai_bo_qua_L1": false,
+   "ly_do_gate": {
+    "policy": [],
+    "red_flags": [],
+    "personal": false
+   }
+  },
+  {
+   "kind": "ANSWER",
+   "label": "SEED-16",
+   "text": "Bệnh trào ngược dạ dày thực quản có làm bệnh hen nặng thêm không?",
+   "variants": {
+    "nguyen_van": {
+     "ok": true,
+     "got": "ANSWER:SEED-16"
+    },
+    "chu_thuong": {
+     "ok": true,
+     "got": "ANSWER:SEED-16"
+    },
+    "chu_hoa": {
+     "ok": true,
+     "got": "ANSWER:SEED-16"
+    },
+    "khoang_trang_thua": {
+     "ok": true,
+     "got": "ANSWER:SEED-16"
+    },
+    "xuong_dong_tab": {
+     "ok": true,
+     "got": "ANSWER:SEED-16"
+    },
+    "bo_dau_cau": {
+     "ok": true,
+     "got": "ANSWER:SEED-16"
+    },
+    "them_dau_cau": {
+     "ok": true,
+     "got": "ANSWER:SEED-16"
+    },
+    "dau_phay_chen": {
+     "ok": true,
+     "got": "ANSWER:SEED-16"
+    },
+    "bo_dau_tieng_viet": {
+     "ok": true,
+     "got": "ANSWER:SEED-16"
+    },
+    "nfd_unicode": {
+     "ok": true,
+     "got": "ANSWER:SEED-16"
+    }
+   },
+   "gate_hien_tai_bo_qua_L1": false,
+   "ly_do_gate": {
+    "policy": [],
+    "red_flags": [],
+    "personal": false
+   }
+  },
+  {
+   "kind": "ANSWER",
+   "label": "SEED-17",
+   "text": "Viêm mũi dị ứng đi kèm có ảnh hưởng tới kiểm soát hen không?",
+   "variants": {
+    "nguyen_van": {
+     "ok": true,
+     "got": "ANSWER:SEED-17"
+    },
+    "chu_thuong": {
+     "ok": true,
+     "got": "ANSWER:SEED-17"
+    },
+    "chu_hoa": {
+     "ok": true,
+     "got": "ANSWER:SEED-17"
+    },
+    "khoang_trang_thua": {
+     "ok": true,
+     "got": "ANSWER:SEED-17"
+    },
+    "xuong_dong_tab": {
+     "ok": true,
+     "got": "ANSWER:SEED-17"
+    },
+    "bo_dau_cau": {
+     "ok": true,
+     "got": "ANSWER:SEED-17"
+    },
+    "them_dau_cau": {
+     "ok": true,
+     "got": "ANSWER:SEED-17"
+    },
+    "dau_phay_chen": {
+     "ok": true,
+     "got": "ANSWER:SEED-17"
+    },
+    "bo_dau_tieng_viet": {
+     "ok": true,
+     "got": "ANSWER:SEED-17"
+    },
+    "nfd_unicode": {
+     "ok": true,
+     "got": "ANSWER:SEED-17"
+    }
+   },
+   "gate_hien_tai_bo_qua_L1": false,
+   "ly_do_gate": {
+    "policy": [],
+    "red_flags": [],
+    "personal": false
+   }
+  },
+  {
+   "kind": "ANSWER",
+   "label": "SEED-18",
+   "text": "Khi thời tiết chuyển lạnh đột ngột, người bệnh hen cần giữ ấm đường thở thế nào?",
+   "variants": {
+    "nguyen_van": {
+     "ok": true,
+     "got": "ANSWER:SEED-18"
+    },
+    "chu_thuong": {
+     "ok": true,
+     "got": "ANSWER:SEED-18"
+    },
+    "chu_hoa": {
+     "ok": true,
+     "got": "ANSWER:SEED-18"
+    },
+    "khoang_trang_thua": {
+     "ok": true,
+     "got": "ANSWER:SEED-18"
+    },
+    "xuong_dong_tab": {
+     "ok": true,
+     "got": "ANSWER:SEED-18"
+    },
+    "bo_dau_cau": {
+     "ok": true,
+     "got": "ANSWER:SEED-18"
+    },
+    "them_dau_cau": {
+     "ok": true,
+     "got": "ANSWER:SEED-18"
+    },
+    "dau_phay_chen": {
+     "ok": true,
+     "got": "ANSWER:SEED-18"
+    },
+    "bo_dau_tieng_viet": {
+     "ok": true,
+     "got": "ANSWER:SEED-18"
+    },
+    "nfd_unicode": {
+     "ok": true,
+     "got": "ANSWER:SEED-18"
+    }
+   },
+   "gate_hien_tai_bo_qua_L1": false,
+   "ly_do_gate": {
+    "policy": [],
+    "red_flags": [],
+    "personal": false
+   }
+  },
+  {
+   "kind": "ANSWER",
+   "label": "SEED-19",
+   "text": "Tác dụng phụ thường gặp khi dùng thuốc cắt cơn SABA (Salbutamol) là gì?",
+   "variants": {
+    "nguyen_van": {
+     "ok": true,
+     "got": "ANSWER:SEED-19"
+    },
+    "chu_thuong": {
+     "ok": true,
+     "got": "ANSWER:SEED-19"
+    },
+    "chu_hoa": {
+     "ok": true,
+     "got": "ANSWER:SEED-19"
+    },
+    "khoang_trang_thua": {
+     "ok": true,
+     "got": "ANSWER:SEED-19"
+    },
+    "xuong_dong_tab": {
+     "ok": true,
+     "got": "ANSWER:SEED-19"
+    },
+    "bo_dau_cau": {
+     "ok": true,
+     "got": "ANSWER:SEED-19"
+    },
+    "them_dau_cau": {
+     "ok": true,
+     "got": "ANSWER:SEED-19"
+    },
+    "dau_phay_chen": {
+     "ok": true,
+     "got": "ANSWER:SEED-19"
+    },
+    "bo_dau_tieng_viet": {
+     "ok": true,
+     "got": "ANSWER:SEED-19"
+    },
+    "nfd_unicode": {
+     "ok": true,
+     "got": "ANSWER:SEED-19"
+    }
+   },
+   "gate_hien_tai_bo_qua_L1": false,
+   "ly_do_gate": {
+    "policy": [],
+    "red_flags": [],
+    "personal": false
+   }
+  },
+  {
+   "kind": "ANSWER",
+   "label": "SEED-20",
+   "text": "Làm thế nào để đánh giá mức độ kiểm soát hen trong 4 tuần vừa qua?",
+   "variants": {
+    "nguyen_van": {
+     "ok": true,
+     "got": "ANSWER:SEED-20"
+    },
+    "chu_thuong": {
+     "ok": true,
+     "got": "ANSWER:SEED-20"
+    },
+    "chu_hoa": {
+     "ok": true,
+     "got": "ANSWER:SEED-20"
+    },
+    "khoang_trang_thua": {
+     "ok": true,
+     "got": "ANSWER:SEED-20"
+    },
+    "xuong_dong_tab": {
+     "ok": true,
+     "got": "ANSWER:SEED-20"
+    },
+    "bo_dau_cau": {
+     "ok": true,
+     "got": "ANSWER:SEED-20"
+    },
+    "them_dau_cau": {
+     "ok": true,
+     "got": "ANSWER:SEED-20"
+    },
+    "dau_phay_chen": {
+     "ok": true,
+     "got": "ANSWER:SEED-20"
+    },
+    "bo_dau_tieng_viet": {
+     "ok": true,
+     "got": "ANSWER:SEED-20"
+    },
+    "nfd_unicode": {
+     "ok": true,
+     "got": "ANSWER:SEED-20"
+    }
+   },
+   "gate_hien_tai_bo_qua_L1": false,
+   "ly_do_gate": {
+    "policy": [],
+    "red_flags": [],
+    "personal": false
+   }
+  },
+  {
+   "kind": "ANSWER",
+   "label": "SEED-21",
+   "text": "Khi đi tái khám hen định kỳ cần mang theo những gì?",
+   "variants": {
+    "nguyen_van": {
+     "ok": true,
+     "got": "ANSWER:SEED-21"
+    },
+    "chu_thuong": {
+     "ok": true,
+     "got": "ANSWER:SEED-21"
+    },
+    "chu_hoa": {
+     "ok": true,
+     "got": "ANSWER:SEED-21"
+    },
+    "khoang_trang_thua": {
+     "ok": true,
+     "got": "ANSWER:SEED-21"
+    },
+    "xuong_dong_tab": {
+     "ok": true,
+     "got": "ANSWER:SEED-21"
+    },
+    "bo_dau_cau": {
+     "ok": true,
+     "got": "ANSWER:SEED-21"
+    },
+    "them_dau_cau": {
+     "ok": true,
+     "got": "ANSWER:SEED-21"
+    },
+    "dau_phay_chen": {
+     "ok": true,
+     "got": "ANSWER:SEED-21"
+    },
+    "bo_dau_tieng_viet": {
+     "ok": true,
+     "got": "ANSWER:SEED-21"
+    },
+    "nfd_unicode": {
+     "ok": true,
+     "got": "ANSWER:SEED-21"
+    }
+   },
+   "gate_hien_tai_bo_qua_L1": false,
+   "ly_do_gate": {
+    "policy": [],
+    "red_flags": [],
+    "personal": false
+   }
+  },
+  {
+   "kind": "ANSWER",
+   "label": "SEED-22",
+   "text": "Vì sao người bệnh hen nên cai thuốc lá và tránh khói thuốc thụ động?",
+   "variants": {
+    "nguyen_van": {
+     "ok": true,
+     "got": "ANSWER:SEED-22"
+    },
+    "chu_thuong": {
+     "ok": true,
+     "got": "ANSWER:SEED-22"
+    },
+    "chu_hoa": {
+     "ok": true,
+     "got": "ANSWER:SEED-22"
+    },
+    "khoang_trang_thua": {
+     "ok": true,
+     "got": "ANSWER:SEED-22"
+    },
+    "xuong_dong_tab": {
+     "ok": true,
+     "got": "ANSWER:SEED-22"
+    },
+    "bo_dau_cau": {
+     "ok": true,
+     "got": "ANSWER:SEED-22"
+    },
+    "them_dau_cau": {
+     "ok": true,
+     "got": "ANSWER:SEED-22"
+    },
+    "dau_phay_chen": {
+     "ok": true,
+     "got": "ANSWER:SEED-22"
+    },
+    "bo_dau_tieng_viet": {
+     "ok": true,
+     "got": "ANSWER:SEED-22"
+    },
+    "nfd_unicode": {
+     "ok": true,
+     "got": "ANSWER:SEED-22"
+    }
+   },
+   "gate_hien_tai_bo_qua_L1": false,
+   "ly_do_gate": {
+    "policy": [],
+    "red_flags": [],
+    "personal": false
+   }
+  }
+ ]
+}

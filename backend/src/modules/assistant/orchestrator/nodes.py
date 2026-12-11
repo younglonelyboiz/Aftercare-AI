@@ -1,35 +1,82 @@
-"""Các node của đồ thị chat (C4-CODE mục 3). Mỗi node là hàm thuần nhận state, trả phần state cập nhật.
+"""Các node của đồ thị chat (docs/SO_DO_AGENT_FAQ_CACHE.md). Mỗi node là hàm thuần nhận state, trả phần state cập nhật.
 
 Node nào chưa hoàn thiện thì gọi component khung (trả MISS / rỗng), không chặn luồng.
 Bất biến:
 - khan_cap và policy BLOCK không chạm cache hay LLM.
+- L2 chỉ chạy sau classify và chỉ so entry đúng loại với intent (kiến thức chung -> ANSWER; cá nhân -> seed
+  TEMPLATE / PLAN / ACTION): câu cá nhân không nhận answer chung, câu kiến thức không kích hoạt thao tác.
 - generate_answer chỉ đạt tới sau retrieve thành công.
-- Mọi nhánh hội tụ về finalize (ghi cache nếu Output Guard đạt, dựng ChatReply, lưu chat_messages).
+- TEMPLATE / ACTION không gọi LLM, agent không ghi DB (thẻ thao tác do bệnh nhân bấm, frontend gọi REST API).
+- Mọi nhánh hội tụ về finalize (dựng ChatReply, lưu chat_messages). finalize KHÔNG ghi cache.
 - canned_reply là node duy nhất trả thông điệp đã duyệt (khẩn / chính sách / fallback).
 """
 from __future__ import annotations
 
+import re
+
 import time
 from typing import Any, Callable
 
+from src.modules.assistant.executors.navigate import NAVIGATE_TABS
 from src.modules.assistant.orchestrator.state import ChatState, Deps
 from src.modules.assistant.planning.tool_selection import select_tools
 from src.modules.assistant.schemas import (
-    CacheLayerUsed, ChatReply, Citation, ExecutionTrace, Intent, IntentResult, PlanCacheStatus, SafetyStatus,
+    CacheLayerUsed, ChatReply, Citation, Evidence, ExecutionPlan, ExecutionTrace, Generation, Intent, IntentResult,
+    PlanCacheStatus, SafetyStatus, ToolResult,
 )
 from src.modules.assistant.tools.base import ToolPermissionError
 from src.modules.assistant.tools.registry import UnknownToolError
-from src.modules.cache.schemas import CacheEntry
-from src.modules.cache.service import normalize
+from src.modules.cache.seeds import ANSWER_KINDS, PERSONAL_KINDS, SeedEntry
 
 Node = Callable[[ChatState], dict[str, Any]]
+
+# Whitelist thao tác bấm thẳng từ nút (action_type): trùng các mã ACTION của executors.
+ACTIONS = frozenset({*NAVIGATE_TABS, "xac_nhan_uong_thuoc"})
+TAB_LABELS = {"plan": "Kế hoạch điều trị", "history": "Lịch sử", "checkin": "Check-in", "overview": "Tổng quan"}
+NO_DOSE_TEXT = "Hiện không có liều thuốc nào hôm nay đang chờ bạn xác nhận."
 
 
 def _events(state: ChatState, **ev: Any) -> list[dict[str, Any]]:
     return [*state.get("events", []), ev]
 
 
+def _personal_intent() -> IntentResult:
+    """Intent gán cho lượt vào phần B không qua classify (L1 TEMPLATE / PLAN, nút thao tác)."""
+    return IntentResult(intent=Intent.CA_NHAN_KE_HOACH, personal_ref=True)
+
+
+def _seed_hit(seed: SeedEntry, layer: CacheLayerUsed) -> dict:
+    """Cập nhật state khi trúng seed: ANSWER trả ngay câu đã duyệt; loại khác chuyển sang phần B."""
+    if seed.kind == "ANSWER":
+        return {"seed": seed, "cache_layer": layer, "response_text": seed.answer,
+                "citations": tuple(Citation(**c) for c in seed.citations)}
+    return {"seed": seed, "cache_layer": layer}
+
+
 # ---------- A12 ----------
+
+def l1_lookup(d: Deps) -> Node:
+    """① L1: khớp nguyên văn câu seed (0 LLM), đứng đầu và không qua guard: câu seed đã duyệt sạch, khớp 1-1 nên
+    câu có cờ đỏ không thể khớp. ANSWER -> trả câu đã duyệt; TEMPLATE / PLAN -> phần B. ACTION không có trong L1.
+
+    Nút thao tác gửi thẳng `action_type` (ChatTurn.action, trong whitelist) -> phần B, không qua classify.
+    Riêng trường hợp này vẫn soát cờ đỏ / policy cục bộ trên text đi kèm: có tín hiệu thì bỏ action, đi classify."""
+    def node(s: ChatState) -> dict:
+        turn = s["turn"]
+        action = getattr(turn, "action", None)
+        if action in ACTIONS:
+            hits, flags, _ = d.input_guard.local_signals(turn.text)
+            if not (hits or flags):
+                seed = (d.seed_cache.find(action, "ACTION") if d.seed_cache else None) \
+                    or SeedEntry("ACTION", action, turn.text)
+                return {"intent_result": _personal_intent(), "seed": seed, "cache_layer": CacheLayerUsed.BO_QUA}
+        seed = d.seed_cache.exact(turn.text) if d.seed_cache is not None else None
+        if seed is None:
+            return {}
+        ir = IntentResult(intent=Intent.KIEN_THUC_CHUNG) if seed.kind == "ANSWER" else _personal_intent()
+        return {"intent_result": ir, **_seed_hit(seed, CacheLayerUsed.L1)}
+    return node
+
 
 def classify_input(d: Deps) -> Node:
     def node(s: ChatState) -> dict:
@@ -113,20 +160,198 @@ def symptom_intake(d: Deps) -> Node:
     return node
 
 
-# ---------- A16 ----------
+# ---------- A16: L2 theo intent ----------
+
+# Seed gắn với một mốc thời gian cố định (hôm nay / tuần này). Câu hỏi nêu mốc khác ("hôm qua", "tuần trước") vẫn có
+# cosine 0.92-0.97 với seed (đo: docs/BAO_CAO_EVAL_NO_LLM_20261211.md), không ngưỡng nào chặn được -> kiểm tất định:
+# có mốc thời gian không thuộc mốc của seed thì bỏ HIT, để planner tự chọn tool với đúng ngày.
+_TIME_MARKER = re.compile(
+    r"\b(hom qua|hom kia|bua qua|bua kia|hom truoc|bua truoc|tuan truoc|tuan roi|tuan nay|thang truoc|thang roi"
+    r"|thang nay|ngay mai|\d+ ngay (?:truoc|qua)|\d{1,2}/\d{1,2})\b")
+_SEED_TIME_ALLOWED: dict[str, frozenset[str]] = {
+    "doi_chieu_thuoc_hom_nay": frozenset(),
+    "thuoc_con_thieu_hom_nay": frozenset(),
+    "xac_nhan_uong_thuoc": frozenset(),
+    "bao_cao_tuan_thu_tuan": frozenset({"tuan nay", "7 ngay qua"}),
+}
+
+
+def time_shifted(text: str, code: str) -> bool:
+    """True nếu câu nêu mốc thời gian khác mốc cố định của seed `code` (seed không gắn mốc -> luôn False)."""
+    allowed = _SEED_TIME_ALLOWED.get(code)
+    if allowed is None:
+        return False
+    from src.modules.cache.service import normalize
+    found = {m.group(1) for m in _TIME_MARKER.finditer(normalize(text, "seed").text)}
+    return bool(found - allowed)
+
 
 def query_cache_lookup(d: Deps) -> Node:
+    """③ L2 (cosine >= CACHE_L2_THRESHOLD) sau classify, lọc loại entry theo intent:
+    kiến thức chung -> chỉ ANSWER; cá nhân -> chỉ seed TEMPLATE / PLAN / ACTION."""
     def node(s: ChatState) -> dict:
-        q = normalize(s["turn"].text, s["intent_result"].intent.value, d.versions)
-        if not d.query_cache.enabled:
-            return {"query": q, "cache_hit": None, "cache_layer": CacheLayerUsed.BO_QUA}
-        hit = d.query_cache.lookup(q)
-        if hit is None:
-            return {"query": q, "cache_hit": None, "cache_layer": CacheLayerUsed.MISS}
-        c = hit.candidate
-        return {"query": q, "cache_hit": hit, "cache_layer": CacheLayerUsed(c.layer),
-                "response_text": c.response,
-                "citations": tuple(Citation(**x) for x in c.citations)}
+        if d.seed_cache is None or not d.seed_cache.enabled:
+            return {"seed": None, "cache_layer": CacheLayerUsed.BO_QUA}  # cache tắt -> luồng cũ (retrieve)
+        ir = s["intent_result"]
+        kinds = PERSONAL_KINDS if ir.intent == Intent.CA_NHAN_KE_HOACH else ANSWER_KINDS
+        found = d.seed_cache.semantic(s["turn"].text, kinds)
+        if found is None:
+            return {"seed": None, "cache_layer": CacheLayerUsed.MISS}
+        seed, _score = found
+        if time_shifted(s["turn"].text, seed.code):
+            return {"seed": None, "cache_layer": CacheLayerUsed.MISS}
+        return _seed_hit(seed, CacheLayerUsed.L2)
+    return node
+
+
+# ---------- phần B: TEMPLATE / ACTION (executors, 0 LLM, không ghi DB) ----------
+
+def _action_card(code: str, data: dict, ctx) -> tuple[str, dict]:
+    """Thẻ thao tác có cấu trúc. Agent không gọi API: frontend gọi khi bệnh nhân bấm, kèm idempotency_key."""
+    if code in NAVIGATE_TABS:
+        tab = data["tab"]
+        label = TAB_LABELS.get(tab, tab)
+        return f"Bấm nút bên dưới để mở trang {label}.", {"type": "navigate", "code": code, "tab": tab,
+                                                           "label": f"Mở {label}"}
+    items = list(data.get("items") or [])
+    card = {"type": "xac_nhan_uong_thuoc", "code": code, "ngay": data.get("ngay"), "items": items,
+            "method": "POST", "endpoint": f"/episodes/{ctx.ma_dot}/medications", "label": "Xác nhận đã dùng"}
+    return "", card
+
+
+def run_task(d: Deps) -> Node:
+    """Chạy executor theo mã task (registry.execute). TEMPLATE -> output_guard với require_grounding=False;
+    ACTION -> thẻ thao tác. Thiếu đợt / kế hoạch, tool lỗi, mã lạ -> fallback_reason (canned_reply)."""
+    def node(s: ChatState) -> dict:
+        seed, ctx = s["seed"], s["ctx"]
+        if ctx.ma_dot is None:
+            return {"fallback_reason": "EXECUTOR:no_episode"}
+        try:
+            r = d.run_task(seed.code, ctx, ctx.ma_dot, d.clock())
+        except Exception as e:  # executor đã tự bắt lỗi; đây chỉ là lưới an toàn
+            return {"fallback_reason": f"EXECUTOR:{type(e).__name__}"}
+        if not r.ok:
+            return {"fallback_reason": f"EXECUTOR:{r.fallback_reason}",
+                    **({"events": _events(s, loai="TU_CHOI_QUYEN", detail=seed.code)}
+                       if r.fallback_reason == "permission" else {})}
+        if r.kind == "ACTION":
+            text, card = _action_card(seed.code, r.data, ctx)
+            if card["type"] == "xac_nhan_uong_thuoc" and not card["items"]:
+                text = NO_DOSE_TEXT
+            return {"response_text": text or r.text, "action_card": card, "citations": (),
+                    "safety_status": SafetyStatus.DUOC_PHEP}
+        # TEMPLATE: đưa văn bản điền mẫu qua output_guard (bỏ OUT-GROUNDING; OUT-LEAK, OUT-DOSE-LEAK, OUT-MED-ALLOW,
+        # OUT-CITE, OUT-DISCLAIMER vẫn áp dụng). Tool không có Evidence (vd. chỉ đọc đợt) -> dùng chính dữ liệu
+        # của đợt làm nguồn để Guard có ngữ cảnh đối chiếu tên thuốc / liều.
+        evidence = tuple(r.evidence) or (Evidence("ke_hoach", f"du_lieu:{seed.code}", r.text, ""),)
+        trace = ExecutionTrace(ExecutionPlan(steps=(), source="RULE"), (ToolResult(seed.code, ok=True,
+                                                                                  evidence=evidence),))
+        return {"trace": trace, "generation": Generation(text=r.text, model="template"),
+                "require_grounding": False}
+    return node
+
+
+# ---------- PLAN + câu cá nhân ngoài danh sách: tool chỉ-đọc -> LLM soạn câu -> output_guard đầy đủ ----------
+
+# Allowlist chỉ-đọc cho phần B và planner: không tool ghi, không action, không search_knowledge.
+READ_ONLY_TOOLS = ("get_active_plan", "get_medication_logs", "get_episode_info")
+# PLAN seed: tool cố định theo docs/DANH_SACH_CAU_CACHE.md (không cần planner LLM).
+PLAN_TOOLS = {
+    "bao_cao_tuan_thu_tuan": ("get_active_plan", "get_medication_logs"),
+    "tom_tat_tai_kham": ("get_active_plan", "get_episode_info"),
+    "chuan_bi_tai_kham": ("get_episode_info", "get_medication_logs"),
+    "huong_dan_dung_thuoc": ("get_active_plan",),
+}
+
+
+def _read_only(d: Deps):
+    """Registry tool chỉ-đọc: d.planner_tools nếu có, không thì lọc từ d.registry."""
+    from src.modules.assistant.tools.registry import ToolRegistry
+    if d.planner_tools is not None:
+        reg = d.planner_tools
+    else:
+        reg = ToolRegistry([d.registry.get(n) for n in READ_ONLY_TOOLS if d.registry.has(n)])
+    return ToolRegistry([reg.get(n) for n in READ_ONLY_TOOLS if reg.has(n)])
+
+
+def _data_text(r: ToolResult) -> str:
+    """Dữ liệu tool không kèm Evidence (log thuốc, thông tin đợt) -> câu nguồn để LLM trích và Guard đối chiếu."""
+    data = r.data
+    if r.tool == "get_medication_logs" and isinstance(data, list):
+        if not data:
+            return "Không có ghi nhận dùng thuốc nào trong khoảng đã tra."
+        return "\n".join(
+            f"Thuốc {x.get('med_key')} ngày {x.get('ngay_du_kien') or ''} lúc {x.get('gio_du_kien') or ''}: "
+            + (f"đã ghi nhận dùng lúc {x['dung_thuc_te_luc']}." if x.get("dung_thuc_te_luc") else "chưa ghi nhận dùng.")
+            for x in data)
+    if r.tool == "get_episode_info" and isinstance(data, dict):
+        labels = {"trang_thai": "Trạng thái đợt", "tai_kham_luc": "Lịch tái khám", "noi_tai_kham": "Nơi tái khám",
+                  "ghi_chu_tai_kham": "Ghi chú tái khám", "ket_thuc_du_kien": "Dự kiến kết thúc theo dõi"}
+        return "\n".join(f"{v}: {data[k]}." for k, v in labels.items() if data.get(k) not in (None, ""))
+    return ""
+
+
+def plan_tools(d: Deps) -> Node:
+    """Chọn và chạy tool chỉ-đọc cho câu cá nhân cần LLM soạn câu.
+
+    - PLAN seed (L1 / L2): tool cố định theo PLAN_TOOLS.
+    - Câu cá nhân L2 MISS: agent tự chọn tool bằng Planner (LLM, tối đa 3 bước, chỉ trong allowlist chỉ-đọc;
+      ma_dot luôn lấy từ ctx). Planner lỗi / không bước hợp lệ -> rule_plan. Bước ngoài allowlist bị bỏ.
+      Trả lời (hoặc canned_reply khi lỗi) luôn kèm menu nút gợi ý.
+    Sau đó generate_answer (gateway mặc định) -> output_guard đầy đủ (giữ OUT-GROUNDING)."""
+    from src.modules.assistant.planning.executor import PlanExecutor
+    from src.modules.assistant.planning.planner import MAX_STEPS, Planner
+    from src.modules.assistant.schemas import PlanStep
+
+    def node(s: ChatState) -> dict:
+        seed, ctx, text = s.get("seed"), s["ctx"], s["turn"].text
+        reg = _read_only(d)
+        allowed = [t.name for t in reg.specs()]
+        out: dict[str, Any] = {}
+        if seed is not None and seed.kind == "PLAN" and seed.code in PLAN_TOOLS:
+            names = [n for n in PLAN_TOOLS[seed.code] if n in allowed]
+            steps = tuple(PlanStep(n, {"ma_dot": str(ctx.ma_dot)}) for n in names) if ctx.ma_dot else ()
+            plan_ = ExecutionPlan(steps=steps, source="RULE")
+            used_llm = False
+        else:
+            if d.seed_cache is not None:
+                out["suggestions"] = tuple(d.seed_cache.menu())
+            planner = d.planner or Planner(None)
+            from src.modules.assistant.executors.medication import local_now
+            plan_ = planner.plan(text, Intent.CA_NHAN_KE_HOACH, ctx, reg.specs(),
+                                 today=local_now(d.clock()).date().isoformat())
+            used_llm = bool(getattr(planner, "last_used_llm", False))
+            steps, seen = [], set()
+            for st in plan_.steps:  # lưới an toàn: bỏ bước ngoài allowlist / trùng, ép ma_dot từ ctx
+                if st.tool not in allowed or st.tool in seen or len(steps) >= MAX_STEPS:
+                    continue
+                seen.add(st.tool)
+                steps.append(PlanStep(st.tool, {**st.args, "ma_dot": str(ctx.ma_dot)} if ctx.ma_dot else dict(st.args)))
+            plan_ = ExecutionPlan(steps=tuple(steps), source=plan_.source)
+        out["planner"] = {"used_llm": used_llm, "tools": [st.tool for st in plan_.steps],
+                          "source": "PLAN_SEED" if seed is not None else "PLANNER"}
+        if ctx.ma_dot is None or not plan_.steps:
+            return {**out, "plan": plan_, "trace": None, "fallback_reason": "không có tool phù hợp"}
+        try:
+            trace = PlanExecutor(reg).execute(plan_, ctx)
+        except ToolPermissionError as e:
+            return {**out, "plan": plan_, "trace": None, "fallback_reason": "TU_CHOI_QUYEN",
+                    "events": _events(s, loai="TU_CHOI_QUYEN", detail=str(e))}
+        except Exception as e:  # tham số không hợp lệ / tool ngoài allowlist
+            return {**out, "plan": plan_, "trace": None, "fallback_reason": f"tool lỗi: {type(e).__name__}"}
+        if not trace.ok:
+            return {**out, "plan": plan_, "trace": trace, "fallback_reason": "tool lỗi"}
+        if any(r.tool == "get_active_plan" and r.data is None and not r.evidence for r in trace.results):
+            return {**out, "plan": plan_, "trace": trace, "fallback_reason": "EXECUTOR:no_plan"}
+        results = []
+        for r in trace.results:
+            if not r.evidence and (t := _data_text(r)):
+                r = ToolResult(r.tool, ok=True, data=r.data, evidence=(Evidence("ke_hoach", r.tool, t, ""),))
+            results.append(r)
+        trace = ExecutionTrace(plan=plan_, results=tuple(results))
+        if not trace.evidence:
+            return {**out, "plan": plan_, "trace": trace, "fallback_reason": "NO_EVIDENCE"}
+        return {**out, "plan": plan_, "trace": trace}
     return node
 
 
@@ -203,7 +428,9 @@ def generate_answer(d: Deps) -> Node:
 def output_guard(d: Deps) -> Node:
     def node(s: ChatState) -> dict:
         evidence = s["trace"].evidence
-        g = d.output_guard.check(s["generation"].text, evidence)
+        # TEMPLATE (0 LLM) bỏ OUT-GROUNDING; PLAN / RAG (có LLM) luôn giữ mặc định.
+        kw = {} if s.get("require_grounding", True) else {"require_grounding": False}
+        g = d.output_guard.check(s["generation"].text, evidence, **kw)
         if not g.passed:
             return {"guard": g, "fallback_reason": "OUTPUT_GUARD:" + ",".join(g.rule_ids)}
         if "OUT-RESCREEN" in g.rule_ids:
@@ -214,23 +441,6 @@ def output_guard(d: Deps) -> Node:
         return {"guard": g, "response_text": g.rewritten_text or s["generation"].text, "citations": cits,
                 "answer_ok": True}
     return node
-
-
-def _write_back(d: Deps, s: ChatState) -> None:
-    """Chỉ gọi khi Output Guard đạt. Query cache chỉ cho kien_thuc_chung chỉ dùng tài liệu (ADR-001)."""
-    ir, trace = s["intent_result"], s["trace"]
-    if (ir.intent == Intent.KIEN_THUC_CHUNG and not ir.personal_ref and s.get("query") is not None
-            and _only_documents(trace)):
-        d.query_cache.write(CacheEntry(
-            query=s["query"], response=s["response_text"],
-            citations=tuple({"ref_id": c.ref_id, "kind": c.kind, "snippet": c.snippet} for c in s["citations"]),
-            source_snapshot={"chunks": {e.ref_id: e.hash for e in trace.evidence}, **d.versions},
-        ))
-
-
-def _only_documents(trace: ExecutionTrace) -> bool:
-    """Không cache câu trả lời có dùng dữ liệu kế hoạch cá nhân (ADR-001)."""
-    return all(e.kind == "tai_lieu" for e in trace.evidence)
 
 
 def _rescreen(d: Deps) -> Node:
@@ -251,10 +461,8 @@ def _fallback(d: Deps) -> Node:
 # ---------- kết thúc ----------
 
 def finalize(d: Deps) -> Node:
-    """Ghi cache (nếu câu trả lời đã qua Output Guard), dựng ChatReply, lưu lượt chat."""
+    """Dựng ChatReply, lưu lượt chat. KHÔNG ghi cache: cache chỉ chứa nội dung seed đã duyệt."""
     def node(s: ChatState) -> dict:
-        if s.get("answer_ok") and not s.get("fallback_reason"):
-            _write_back(d, s)
         ir = s.get("intent_result")
         g = s.get("guard")
         reply = ChatReply(
@@ -270,9 +478,13 @@ def finalize(d: Deps) -> Node:
                 "classifier_degraded": bool(ir and ir.degraded),
                 "output": None if g is None else {"passed": g.passed, "rule_ids": list(g.rule_ids)},
                 "fallback_reason": s.get("fallback_reason"),
+                **({"planner": s["planner"]} if s.get("planner") else {}),
+                **({"seed": {"kind": s["seed"].kind, "code": s["seed"].code}} if s.get("seed") else {}),
             },
             safety_status=s.get("safety_status") or (ir.safety_status if ir else SafetyStatus.DUOC_PHEP),
             latency_ms=int((time.perf_counter() - s["started_at"]) * 1000),
+            suggestions=tuple(s.get("suggestions") or ()),
+            action_card=s.get("action_card") if not s.get("fallback_reason") else None,
         )
         if d.store is not None:
             try:

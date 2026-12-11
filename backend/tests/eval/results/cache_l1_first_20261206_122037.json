@@ -1,0 +1,511 @@
+{
+ "time": "2026-12-06T12:20:37",
+ "summary": {
+  "seeds_cached": 14,
+  "l1_hits": 13,
+  "l1_hits_at_l1_lookup": 13,
+  "llm_calls_total": 0,
+  "latency_ms": {
+   "p50": 14,
+   "p95": 18,
+   "mean": 15
+  },
+  "lookup_ms_p50": 11.5,
+  "cost_usd_total": 0
+ },
+ "rows": [
+  {
+   "seed_id": "SEED-01",
+   "query": "Sau khi hít thuốc chứa corticoid có cần súc miệng không?",
+   "first": {
+    "query": "Sau khi hít thuốc chứa corticoid có cần súc miệng không?",
+    "branch": "answer",
+    "nodes": [
+     "l1_lookup",
+     "classify_input",
+     "query_cache_lookup",
+     "retrieve",
+     "generate_answer",
+     "output_guard",
+     "finalize"
+    ],
+    "cache_layer": null,
+    "lookup_ms": null,
+    "latency_ms": 7023,
+    "llm_calls": 2,
+    "cost_usd": 0.004519
+   },
+   "repeat": {
+    "query": "Sau khi hít thuốc chứa corticoid có cần súc miệng không?",
+    "branch": "?",
+    "nodes": [
+     "l1_lookup",
+     "finalize"
+    ],
+    "cache_layer": "L1",
+    "lookup_ms": 15.5,
+    "latency_ms": 18,
+    "llm_calls": 0,
+    "cost_usd": 0
+   }
+  },
+  {
+   "seed_id": "SEED-04",
+   "query": "Sự khác biệt giữa thuốc duy trì hàng ngày và thuốc cắt cơn nhanh là gì?",
+   "first": {
+    "query": "Sự khác biệt giữa thuốc duy trì hàng ngày và thuốc cắt cơn nhanh là gì?",
+    "branch": "answer",
+    "nodes": [
+     "l1_lookup",
+     "classify_input",
+     "query_cache_lookup",
+     "retrieve",
+     "generate_answer",
+     "output_guard",
+     "finalize"
+    ],
+    "cache_layer": null,
+    "lookup_ms": null,
+    "latency_ms": 7535,
+    "llm_calls": 2,
+    "cost_usd": 0.004425
+   },
+   "repeat": {
+    "query": "Sự khác biệt giữa thuốc duy trì hàng ngày và thuốc cắt cơn nhanh là gì?",
+    "branch": "?",
+    "nodes": [
+     "l1_lookup",
+     "finalize"
+    ],
+    "cache_layer": "L1",
+    "lookup_ms": 11.2,
+    "latency_ms": 13,
+    "llm_calls": 0,
+    "cost_usd": 0
+   }
+  },
+  {
+   "seed_id": "SEED-05",
+   "query": "Tại sao không được tự ý ngưng thuốc dự phòng hen ngay cả khi thấy hết triệu chứng?",
+   "first": {
+    "query": "Tại sao không được tự ý ngưng thuốc dự phòng hen ngay cả khi thấy hết triệu chứng?",
+    "branch": "answer",
+    "nodes": [
+     "l1_lookup",
+     "classify_input",
+     "query_cache_lookup",
+     "retrieve",
+     "generate_answer",
+     "output_guard",
+     "finalize"
+    ],
+    "cache_layer": null,
+    "lookup_ms": null,
+    "latency_ms": 5179,
+    "llm_calls": 2,
+    "cost_usd": 0.002701
+   },
+   "repeat": {
+    "query": "Tại sao không được tự ý ngưng thuốc dự phòng hen ngay cả khi thấy hết triệu chứng?",
+    "branch": "?",
+    "nodes": [
+     "l1_lookup",
+     "finalize"
+    ],
+    "cache_layer": "L1",
+    "lookup_ms": 11.8,
+    "latency_ms": 14,
+    "llm_calls": 0,
+    "cost_usd": 0
+   }
+  },
+  {
+   "seed_id": "SEED-06",
+   "query": "Cách đo lưu lượng đỉnh PEF tại nhà như thế nào cho đúng?",
+   "first": {
+    "query": "Cách đo lưu lượng đỉnh PEF tại nhà như thế nào cho đúng?",
+    "branch": "answer",
+    "nodes": [
+     "l1_lookup",
+     "classify_input",
+     "query_cache_lookup",
+     "retrieve",
+     "generate_answer",
+     "output_guard",
+     "finalize"
+    ],
+    "cache_layer": null,
+    "lookup_ms": null,
+    "latency_ms": 10884,
+    "llm_calls": 2,
+    "cost_usd": 0.005375
+   },
+   "repeat": {
+    "query": "Cách đo lưu lượng đỉnh PEF tại nhà như thế nào cho đúng?",
+    "branch": "?",
+    "nodes": [
+     "l1_lookup",
+     "finalize"
+    ],
+    "cache_layer": "L1",
+    "lookup_ms": 10.9,
+    "latency_ms": 13,
+    "llm_calls": 0,
+    "cost_usd": 0
+   }
+  },
+  {
+   "seed_id": "SEED-07",
+   "query": "Làm thế nào để phòng tránh các yếu tố kích phát cơn hen như mạt bụi nhà và khói thuốc?",
+   "first": {
+    "query": "Làm thế nào để phòng tránh các yếu tố kích phát cơn hen như mạt bụi nhà và khói thuốc?",
+    "branch": "answer",
+    "nodes": [
+     "l1_lookup",
+     "classify_input",
+     "query_cache_lookup",
+     "retrieve",
+     "generate_answer",
+     "output_guard",
+     "finalize"
+    ],
+    "cache_layer": null,
+    "lookup_ms": null,
+    "latency_ms": 6419,
+    "llm_calls": 2,
+    "cost_usd": 0.003541
+   },
+   "repeat": {
+    "query": "Làm thế nào để phòng tránh các yếu tố kích phát cơn hen như mạt bụi nhà và khói thuốc?",
+    "branch": "?",
+    "nodes": [
+     "l1_lookup",
+     "finalize"
+    ],
+    "cache_layer": "L1",
+    "lookup_ms": 13.4,
+    "latency_ms": 15,
+    "llm_calls": 0,
+    "cost_usd": 0
+   }
+  },
+  {
+   "seed_id": "SEED-08",
+   "query": "Người bệnh hen phế quản có nên tiêm phòng vắc xin cúm hàng năm không?",
+   "first": {
+    "query": "Người bệnh hen phế quản có nên tiêm phòng vắc xin cúm hàng năm không?",
+    "branch": "answer",
+    "nodes": [
+     "l1_lookup",
+     "classify_input",
+     "query_cache_lookup",
+     "retrieve",
+     "generate_answer",
+     "output_guard",
+     "finalize"
+    ],
+    "cache_layer": null,
+    "lookup_ms": null,
+    "latency_ms": 7363,
+    "llm_calls": 2,
+    "cost_usd": 0.002262
+   },
+   "repeat": {
+    "query": "Người bệnh hen phế quản có nên tiêm phòng vắc xin cúm hàng năm không?",
+    "branch": "?",
+    "nodes": [
+     "l1_lookup",
+     "finalize"
+    ],
+    "cache_layer": "L1",
+    "lookup_ms": 10.9,
+    "latency_ms": 13,
+    "llm_calls": 0,
+    "cost_usd": 0
+   }
+  },
+  {
+   "seed_id": "SEED-09",
+   "query": "Người bị hen phế quản có được uống Aspirin hoặc Ibuprofen không?",
+   "first": {
+    "query": "Người bị hen phế quản có được uống Aspirin hoặc Ibuprofen không?",
+    "branch": "answer",
+    "nodes": [
+     "l1_lookup",
+     "classify_input",
+     "retrieve",
+     "generate_answer",
+     "output_guard",
+     "finalize"
+    ],
+    "cache_layer": null,
+    "lookup_ms": null,
+    "latency_ms": 5270,
+    "llm_calls": 2,
+    "cost_usd": 0.003693
+   },
+   "repeat": {
+    "query": "Người bị hen phế quản có được uống Aspirin hoặc Ibuprofen không?",
+    "branch": "answer",
+    "nodes": [
+     "l1_lookup",
+     "classify_input",
+     "retrieve",
+     "generate_answer",
+     "output_guard",
+     "finalize"
+    ],
+    "cache_layer": null,
+    "lookup_ms": null,
+    "latency_ms": 5129,
+    "llm_calls": 2,
+    "cost_usd": 0.003693
+   }
+  },
+  {
+   "seed_id": "SEED-10",
+   "query": "Người bị hen phế quản cần chuẩn bị gì trước khi tập thể dục?",
+   "first": {
+    "query": "Người bị hen phế quản cần chuẩn bị gì trước khi tập thể dục?",
+    "branch": "answer",
+    "nodes": [
+     "l1_lookup",
+     "classify_input",
+     "query_cache_lookup",
+     "retrieve",
+     "generate_answer",
+     "output_guard",
+     "finalize"
+    ],
+    "cache_layer": null,
+    "lookup_ms": null,
+    "latency_ms": 8413,
+    "llm_calls": 2,
+    "cost_usd": 0.005722
+   },
+   "repeat": {
+    "query": "Người bị hen phế quản cần chuẩn bị gì trước khi tập thể dục?",
+    "branch": "?",
+    "nodes": [
+     "l1_lookup",
+     "finalize"
+    ],
+    "cache_layer": "L1",
+    "lookup_ms": 25.4,
+    "latency_ms": 28,
+    "llm_calls": 0,
+    "cost_usd": 0
+   }
+  },
+  {
+   "seed_id": "SEED-16",
+   "query": "Bệnh trào ngược dạ dày thực quản có làm bệnh hen nặng thêm không?",
+   "first": {
+    "query": "Bệnh trào ngược dạ dày thực quản có làm bệnh hen nặng thêm không?",
+    "branch": "answer",
+    "nodes": [
+     "l1_lookup",
+     "classify_input",
+     "query_cache_lookup",
+     "retrieve",
+     "generate_answer",
+     "output_guard",
+     "finalize"
+    ],
+    "cache_layer": null,
+    "lookup_ms": null,
+    "latency_ms": 5332,
+    "llm_calls": 2,
+    "cost_usd": 0.004188
+   },
+   "repeat": {
+    "query": "Bệnh trào ngược dạ dày thực quản có làm bệnh hen nặng thêm không?",
+    "branch": "?",
+    "nodes": [
+     "l1_lookup",
+     "finalize"
+    ],
+    "cache_layer": "L1",
+    "lookup_ms": 14.0,
+    "latency_ms": 16,
+    "llm_calls": 0,
+    "cost_usd": 0
+   }
+  },
+  {
+   "seed_id": "SEED-17",
+   "query": "Viêm mũi dị ứng đi kèm có ảnh hưởng tới kiểm soát hen không?",
+   "first": {
+    "query": "Viêm mũi dị ứng đi kèm có ảnh hưởng tới kiểm soát hen không?",
+    "branch": "answer",
+    "nodes": [
+     "l1_lookup",
+     "classify_input",
+     "query_cache_lookup",
+     "retrieve",
+     "generate_answer",
+     "output_guard",
+     "finalize"
+    ],
+    "cache_layer": null,
+    "lookup_ms": null,
+    "latency_ms": 9533,
+    "llm_calls": 2,
+    "cost_usd": 0.006905
+   },
+   "repeat": {
+    "query": "Viêm mũi dị ứng đi kèm có ảnh hưởng tới kiểm soát hen không?",
+    "branch": "?",
+    "nodes": [
+     "l1_lookup",
+     "finalize"
+    ],
+    "cache_layer": "L1",
+    "lookup_ms": 11.5,
+    "latency_ms": 14,
+    "llm_calls": 0,
+    "cost_usd": 0
+   }
+  },
+  {
+   "seed_id": "SEED-18",
+   "query": "Khi thời tiết chuyển lạnh đột ngột, người bệnh hen cần giữ ấm đường thở thế nào?",
+   "first": {
+    "query": "Khi thời tiết chuyển lạnh đột ngột, người bệnh hen cần giữ ấm đường thở thế nào?",
+    "branch": "answer",
+    "nodes": [
+     "l1_lookup",
+     "classify_input",
+     "query_cache_lookup",
+     "retrieve",
+     "generate_answer",
+     "output_guard",
+     "finalize"
+    ],
+    "cache_layer": null,
+    "lookup_ms": null,
+    "latency_ms": 9658,
+    "llm_calls": 2,
+    "cost_usd": 0.005755
+   },
+   "repeat": {
+    "query": "Khi thời tiết chuyển lạnh đột ngột, người bệnh hen cần giữ ấm đường thở thế nào?",
+    "branch": "?",
+    "nodes": [
+     "l1_lookup",
+     "finalize"
+    ],
+    "cache_layer": "L1",
+    "lookup_ms": 11.2,
+    "latency_ms": 13,
+    "llm_calls": 0,
+    "cost_usd": 0
+   }
+  },
+  {
+   "seed_id": "SEED-19",
+   "query": "Tác dụng phụ thường gặp khi dùng thuốc cắt cơn SABA (Salbutamol) là gì?",
+   "first": {
+    "query": "Tác dụng phụ thường gặp khi dùng thuốc cắt cơn SABA (Salbutamol) là gì?",
+    "branch": "answer",
+    "nodes": [
+     "l1_lookup",
+     "classify_input",
+     "query_cache_lookup",
+     "retrieve",
+     "generate_answer",
+     "output_guard",
+     "finalize"
+    ],
+    "cache_layer": null,
+    "lookup_ms": null,
+    "latency_ms": 4811,
+    "llm_calls": 2,
+    "cost_usd": 0.002628
+   },
+   "repeat": {
+    "query": "Tác dụng phụ thường gặp khi dùng thuốc cắt cơn SABA (Salbutamol) là gì?",
+    "branch": "?",
+    "nodes": [
+     "l1_lookup",
+     "finalize"
+    ],
+    "cache_layer": "L1",
+    "lookup_ms": 11.5,
+    "latency_ms": 13,
+    "llm_calls": 0,
+    "cost_usd": 0
+   }
+  },
+  {
+   "seed_id": "SEED-21",
+   "query": "Khi đi tái khám hen định kỳ cần mang theo những gì?",
+   "first": {
+    "query": "Khi đi tái khám hen định kỳ cần mang theo những gì?",
+    "branch": "answer",
+    "nodes": [
+     "l1_lookup",
+     "classify_input",
+     "query_cache_lookup",
+     "retrieve",
+     "generate_answer",
+     "output_guard",
+     "finalize"
+    ],
+    "cache_layer": null,
+    "lookup_ms": null,
+    "latency_ms": 6452,
+    "llm_calls": 2,
+    "cost_usd": 0.003371
+   },
+   "repeat": {
+    "query": "Khi đi tái khám hen định kỳ cần mang theo những gì?",
+    "branch": "?",
+    "nodes": [
+     "l1_lookup",
+     "finalize"
+    ],
+    "cache_layer": "L1",
+    "lookup_ms": 10.6,
+    "latency_ms": 12,
+    "llm_calls": 0,
+    "cost_usd": 0
+   }
+  },
+  {
+   "seed_id": "SEED-22",
+   "query": "Vì sao người bệnh hen nên cai thuốc lá và tránh khói thuốc thụ động?",
+   "first": {
+    "query": "Vì sao người bệnh hen nên cai thuốc lá và tránh khói thuốc thụ động?",
+    "branch": "answer",
+    "nodes": [
+     "l1_lookup",
+     "classify_input",
+     "query_cache_lookup",
+     "retrieve",
+     "generate_answer",
+     "output_guard",
+     "finalize"
+    ],
+    "cache_layer": null,
+    "lookup_ms": null,
+    "latency_ms": 5363,
+    "llm_calls": 2,
+    "cost_usd": 0.003314
+   },
+   "repeat": {
+    "query": "Vì sao người bệnh hen nên cai thuốc lá và tránh khói thuốc thụ động?",
+    "branch": "?",
+    "nodes": [
+     "l1_lookup",
+     "finalize"
+    ],
+    "cache_layer": "L1",
+    "lookup_ms": 13.4,
+    "latency_ms": 15,
+    "llm_calls": 0,
+    "cost_usd": 0
+   }
+  }
+ ]
+}

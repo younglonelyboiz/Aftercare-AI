@@ -13,6 +13,7 @@ from src.modules.assistant.planning.planner import PROMPT_VERSION
 from src.modules.assistant.tools.registry import ToolRegistry, default_registry
 from src.modules.cache.l1_redis import RedisExactCache
 from src.modules.cache.l2_pgvector import PgSemanticCache
+from src.modules.cache.seeds import SeedCache
 from src.modules.cache.service import QueryCache
 
 
@@ -109,8 +110,11 @@ def _cache_output_check(output_guard: OutputGuard):
 
 def build_orchestrator(gateway=None, registry: ToolRegistry | None = None) -> ChatOrchestrator:
     from src.core.config import get_settings
+    from src.modules.assistant.executors.registry import executor_tools
     from src.modules.assistant.llm.gateway import LLMGateway
+    from src.modules.assistant.planning.planner import Planner
     from src.modules.knowledge import service as knowledge_service
+    from src.workers import demo_clock
 
     s = get_settings()
     registry = registry or default_registry()
@@ -128,5 +132,9 @@ def build_orchestrator(gateway=None, registry: ToolRegistry | None = None) -> Ch
         gateway=gateway, output_guard=output_guard, messages=ApprovedMessages(),
         versions=versions,
         symptom_intake=ServiceSymptomIntake(), case_opener=ServiceCaseOpener(), store=DbChatStore(),
+        # Seed cache L1 / L2 (chỉ nội dung seed, không ghi). Cùng cờ CACHE_ENABLED và ngưỡng CACHE_L2_THRESHOLD.
+        seed_cache=SeedCache(enabled=s.CACHE_ENABLED, threshold=s.CACHE_L2_THRESHOLD),
+        clock=demo_clock.now,  # executor nhận now từ đồng hồ demo (= giờ thật nếu chưa chỉnh)
+        planner=Planner(gateway), planner_tools=executor_tools(),  # allowlist chỉ-đọc cho câu cá nhân ngoài danh sách
     )
     return ChatOrchestrator(deps)

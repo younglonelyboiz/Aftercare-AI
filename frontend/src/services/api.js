@@ -42,6 +42,10 @@ const post = (url, body, config) => apiClient.post(url, body, config).then(data)
 
 const vnDateFmt = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Ho_Chi_Minh', year: 'numeric', month: '2-digit', day: '2-digit' });
 const vnTimeFmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', minute: '2-digit', hour12: false });
+const vnVisitFmt = new Intl.DateTimeFormat('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', minute: '2-digit',
+  day: '2-digit', month: '2-digit', year: 'numeric', hour12: false });
+// Lịch tái khám (ISO có múi giờ) -> "08:30 14/12/2026" theo giờ VN.
+export const formatVisit = iso => vnVisitFmt.format(new Date(iso)).replace(',', '');
 const todayVN = () => vnDateFmt.format(new Date());
 const nowHHMM = () => vnTimeFmt.format(new Date());
 
@@ -241,7 +245,12 @@ export const getPatientDetail = async patientId => {
       controller_med: medsOf(plan).filter(m => m.cach_dung === 'theo_lich').map(describe).join('; ') || null,
       reliever_med: medsOf(plan).filter(m => m.cach_dung === 'khi_can').map(describe).join('; ') || null,
     },
-    follow_up: { next_appointment: ep?.ket_thuc_du_kien ? ep.ket_thuc_du_kien.split('-').reverse().join('/') : null, hospital: null, doctor_in_charge: null },
+    follow_up: {
+      next_appointment: ep?.tai_kham_luc ? formatVisit(ep.tai_kham_luc) : null,
+      hospital: ep?.noi_tai_kham || null,
+      note: ep?.ghi_chu_tai_kham || null,
+      doctor_in_charge: null,
+    },
     action_plan_rules: { green_zone: guide.xanh || null, yellow_zone: guide.vang || null, red_zone: guide.do || null },
   };
 };
@@ -249,16 +258,28 @@ export const getPatientDetail = async patientId => {
 // -------------------------------------------------------------
 // CHAT (assistant)
 // -------------------------------------------------------------
-const mapCitation = c => ({
-  chunk_id: c.ref_id,
-  citation: c.ref_id,
-  document_tag: c.kind,
-  document_name: c.kind === 'ke_hoach' ? 'Kế hoạch chăm sóc cá nhân' : 'Tài liệu y khoa',
-  section_title: c.snippet || '',
-  label: c.kind === 'ke_hoach' ? 'Kế hoạch cá nhân' : 'Tài liệu y khoa',
-  snippet: c.snippet || '',
-  no_pdf: true, // TODO(backend): chưa có endpoint xem PDF tài liệu
-});
+// ref_id dạng CHK-BYT_1851-P13-01: tài liệu byt_1851, trang PDF 13.
+const CITED_DOCS = {
+  byt_1851: { name: 'Bộ Y tế - Quyết định 1851/QĐ-BYT', short: 'BYT QĐ 1851' },
+  gina_2023: { name: 'GINA 2023 - Hướng dẫn bỏ túi Quản lý và Dự phòng Hen', short: 'GINA 2023' },
+};
+const mapCitation = c => {
+  const m = /^CHK-([A-Z]+_\d+)-P(\d+)-/.exec(c.ref_id || '');
+  const tag = m ? m[1].toLowerCase() : null;
+  const doc = tag && CITED_DOCS[tag];
+  if (c.kind === 'ke_hoach' || !doc) {
+    const plan = c.kind === 'ke_hoach';
+    return { chunk_id: c.ref_id, citation: c.ref_id, document_tag: c.kind,
+      document_name: plan ? 'Kế hoạch chăm sóc cá nhân' : 'Tài liệu y khoa', section_title: c.snippet || '',
+      label: plan ? 'Kế hoạch cá nhân' : 'Tài liệu y khoa', snippet: c.snippet || '', no_pdf: true };
+  }
+  const page = Number(m[2]);
+  return { chunk_id: c.ref_id, citation: c.ref_id, document_tag: tag, document_name: doc.name,
+    section_title: c.snippet || '', label: `${doc.short} • Tr. ${page}`, snippet: c.snippet || '',
+    pdf_page: page, no_pdf: false };
+};
+
+export const documentViewUrl = (tag, page) => `${API_BASE_URL}/documents/view/${tag}#page=${page || 1}`;
 
 const safetyOf = (intent, status) => {
   if (intent === 'khan_cap') return 'RED_ZONE';
@@ -297,27 +318,43 @@ const mapChatReply = r => {
     is_emergency: r.intent === 'khan_cap',
     intent: r.intent,
     citations: (r.citations || []).map(mapCitation),
+    // Trường có cấu trúc (không có ở phản hồi cũ): nút gợi ý {label, text | action_type} và thẻ thao tác.
+    suggestions: r.suggestions || [],
+    action_card: r.action_card || null,
   };
 };
 
-export const sendChatMessage = async (_patientId, message, conversationId) =>
-  mapChatReply(await post('/chat', { text: message, conversation_id: conversationId || null }));
+export const sendChatMessage = async (_patientId, message, conversationId, actionType) =>
+  mapChatReply(await post('/chat', { text: message, conversation_id: conversationId || null, action_type: actionType || null }));
+
+// Chip "Câu hỏi thường gặp" (câu seed, bấm = gửi nguyên văn) và menu thao tác được hỗ trợ.
+export const getChatFaq = () => get('/chat/faq');
+
+// Bệnh nhân bấm thẻ xác nhận uống thuốc: gọi REST API sẵn có cho từng liều đã tick, kèm idempotency key
+// do executor trả (trợ lý không tự ghi). API tick đã idempotent theo liều; header dùng để truy vết.
+export const confirmMedicationDoses = async (card, items) => {
+  for (const it of items) {
+    await apiClient.post(card.endpoint, it.payload, { headers: { 'Idempotency-Key': it.idempotency_key } });
+  }
+};
 
 // Bước của đồ thị chat -> dòng trạng thái cho người bệnh (POST /chat/stream phát `step` sau mỗi node).
 const CHAT_STEP_LABELS = {
   classify_input: 'Đang tra cứu thông tin…',
   query_cache_lookup: 'Đang tìm trong tài liệu hướng dẫn…',
+  run_task: 'Đang đọc kế hoạch của bạn…',
+  plan_tools: 'Đang đọc dữ liệu kế hoạch của bạn…',
   retrieve: 'Đang soạn câu trả lời từ tài liệu…',
   generate_answer: 'Đang kiểm tra nguồn trích dẫn…',
 };
 
 // Như sendChatMessage nhưng nhận tiến trình qua SSE: onStatus(dòng trạng thái) mỗi khi một bước xong.
 // Câu trả lời chỉ về một lần ở sự kiện `final`, sau khi đã qua Output Guard.
-export const sendChatMessageStream = async (_patientId, message, conversationId, onStatus) => {
+export const sendChatMessageStream = async (_patientId, message, conversationId, onStatus, actionType) => {
   const res = await fetch(`${API_BASE_URL}/chat/stream`, {
     method: 'POST', credentials: 'include',
     headers: { 'Content-Type': 'application/json', Accept: 'text/event-stream' },
-    body: JSON.stringify({ text: message, conversation_id: conversationId || null }),
+    body: JSON.stringify({ text: message, conversation_id: conversationId || null, action_type: actionType || null }),
   });
   if (!res.ok) {
     if (res.status === 401) window.dispatchEvent(new Event('aftercare-session-expired'));
@@ -390,9 +427,13 @@ export const getDocumentPdfUrl = () => null;
 // -------------------------------------------------------------
 // KẾ HOẠCH CHĂM SÓC (care plan)
 // -------------------------------------------------------------
+// Thuốc có hiệu lực vào ngày `ngay` (YYYY-MM-DD) theo tu_ngay/den_ngay của kế hoạch.
+const medActiveOn = (m, ngay) => (!m.tu_ngay || ngay >= m.tu_ngay) && (!m.den_ngay || ngay <= m.den_ngay);
+
 const mapPlan = (patientId, plan) => {
   if (!plan) return null;
   const nd = plan.noi_dung || {};
+  const today = todayVN();
   const items = medsOf(plan).map(m => ({
     id: m.med_key,
     item_type: m.cach_dung === 'theo_lich' ? 'CONTROLLER_MED' : 'RELIEVER_MED',
@@ -400,6 +441,10 @@ const mapPlan = (patientId, plan) => {
     dosage: m.lieu,
     instructions: m.dieu_kien || '',
     schedule_times: m.gio || [],
+    start_date: m.tu_ngay || null,
+    end_date: m.den_ngay || null,
+    active_today: medActiveOn(m, today),
+    date_status: m.tu_ngay && today < m.tu_ngay ? 'chua_bat_dau' : m.den_ngay && today > m.den_ngay ? 'da_ket_thuc' : null,
   }));
   if (nd.theo_doi) {
     items.push({
@@ -458,13 +503,11 @@ export const submitCheckin = async checkin => {
     so_nhat_cat_con: reading(Number(checkin.reliever_puffs) || 0),
   };
   const ngay = todayVN();
-  let thuoc = [];
-  if (checkin.meds_taken?.controller) {
-    const plan = await getActivePlan(maDot).catch(() => null);
-    const now = nowHHMM();
-    thuoc = medsOf(plan).filter(m => m.cach_dung === 'theo_lich')
-      .flatMap(m => (m.gio || []).filter(g => g <= now).map(g => ({ med_key: m.med_key, ngay_du_kien: ngay, gio_du_kien: g })));
-  }
+  // meds_taken: 'med_key@HH:MM' = một liều theo lịch; 'med_key' = thuốc dùng khi cần (một lần dùng).
+  const thuoc = (checkin.meds_taken || []).map(k => {
+    const [med_key, gio] = k.split('@');
+    return gio ? { med_key, ngay_du_kien: ngay, gio_du_kien: gio } : { med_key };
+  });
   const r = await post(`/episodes/${maDot}/checkins`, {
     du_lieu,
     ngay_lich: ngay,
@@ -504,7 +547,7 @@ export const getCheckinHistory = async (patientId, days = 30) => {
 };
 
 // -------------------------------------------------------------
-// NHẮC NHỞ (map từ notifications: nhac_thuoc / nhac_theo_doi)
+// NHẮC NHỞ (map từ notifications: nhac_thuoc / nhac_theo_doi / nhac_tai_kham)
 // -------------------------------------------------------------
 // Đồng hồ demo (DEMO_MODE): quản trị viên đặt giờ giả cho toàn hệ thống; backend tạo nhắc theo giờ đó.
 // Trả { now, offset_giay, dang_gia, label?, created? }.
@@ -515,6 +558,12 @@ const clockNow = async () => {
   try { return Date.now() + ((await getDemoClock())?.offset_giay || 0) * 1000; } catch { return Date.now(); }
 };
 
+const REMINDER_META = {
+  nhac_thuoc: { type: 'MEDICATION', title: 'Nhắc uống thuốc' },
+  nhac_theo_doi: { type: 'PEF_MEASURE', title: 'Nhắc đo PEF và theo dõi' },
+  nhac_tai_kham: { type: 'FOLLOW_UP', title: 'Nhắc lịch tái khám' },
+};
+
 // Nhắc thuốc -> liều cần ghi vào nhật ký dùng thuốc khi bệnh nhân bấm "Đã thực hiện".
 const reminderSlots = new Map();
 
@@ -522,15 +571,16 @@ export const getActiveReminders = async patientId => {
   if (session.rawRole !== 'benh_nhan') return [];
   const [rows, now] = await Promise.all([get('/notifications', { params: { chi_chua_doc: true, limit: 50 } }), clockNow()]);
   return rows
-    .filter(n => (n.loai === 'nhac_thuoc' || n.loai === 'nhac_theo_doi') && new Date(n.du_kien_gui).getTime() <= now)
+    .filter(n => REMINDER_META[n.loai] && new Date(n.du_kien_gui).getTime() <= now)
     .map(n => {
-      const overdue = now - new Date(n.du_kien_gui).getTime() > 30 * 60 * 1000;
+      // Nhắc tái khám chỉ để biết trước, không có "quá hạn" như nhắc thuốc.
+      const overdue = n.loai !== 'nhac_tai_kham' && now - new Date(n.du_kien_gui).getTime() > 30 * 60 * 1000;
       if (n.thuoc && n.ma_dot) reminderSlots.set(n.ma, { ma_dot: n.ma_dot, ...n.thuoc });
       return {
         id: n.ma,
         patient_id: patientId,
-        reminder_type: n.loai === 'nhac_thuoc' ? 'MEDICATION' : 'PEF_MEASURE',
-        title: n.loai === 'nhac_thuoc' ? 'Nhắc uống thuốc' : 'Nhắc đo PEF và theo dõi',
+        reminder_type: REMINDER_META[n.loai].type,
+        title: REMINDER_META[n.loai].title,
         message_content: n.noi_dung,
         scheduled_time: n.du_kien_gui ? vnTimeFmt.format(new Date(n.du_kien_gui)) : null, // HH:MM giờ VN
         status: overdue ? 'OVERDUE' : 'PENDING',
@@ -571,14 +621,17 @@ export const getNurseOverview = async () => {
     const planV = plan.status === 'fulfilled' ? plan.value : null;
     const histV = hist.status === 'fulfilled' ? hist.value : [];
     const latest = [...histV].sort((a, b) => String(b.date).localeCompare(String(a.date)))[0] || null;
-    const expectedPerDay = medsOf(planV).filter(m => m.cach_dung === 'theo_lich').reduce((n, m) => n + (m.gio || []).length, 0);
-    const since = vnDateFmt.format(new Date(Date.now() - 7 * 24 * 3600 * 1000));
+    // Số liều theo lịch trong 7 ngày qua, chỉ tính ngày thuốc còn hiệu lực (tu_ngay/den_ngay).
+    const days = Array.from({ length: 7 }, (_, i) => vnDateFmt.format(new Date(Date.now() - (i + 1) * 24 * 3600 * 1000)));
+    const expected7d = medsOf(planV).filter(m => m.cach_dung === 'theo_lich')
+      .reduce((n, m) => n + (m.gio || []).length * days.filter(d => medActiveOn(m, d)).length, 0);
+    const since = days[days.length - 1];
     const taken = logs.status === 'fulfilled' ? logs.value.filter(l => l.ngay_du_kien && l.ngay_du_kien >= since).length : 0;
     return {
       ...base,
       personal_best_pef: planV?.noi_dung?.chi_so_nen?.pef ?? null,
       latest_checkin: latest && { pef_value: latest.pef_value, spo2_value: latest.spo2_value, action_zone: latest.action_zone, date: latest.date },
-      adherence_rate_7d: expectedPerDay ? Math.min(100, Math.round((taken / (expectedPerDay * 7)) * 100)) : 0,
+      adherence_rate_7d: expected7d ? Math.min(100, Math.round((taken / expected7d) * 100)) : 0,
     };
   }));
 };
@@ -689,5 +742,10 @@ export const getDoctorCases = async () => (await get('/cases')).filter(c => c.tr
 // Vòng đời đợt (UC-EP-01): chỉ bác sĩ phụ trách; hết hạn dự kiến không tự đóng.
 export const extendEpisode = (maDot, ketThucDuKien, lyDo) => post(`/episodes/${maDot}/extend`, { ket_thuc_du_kien: ketThucDuKien, ly_do: lyDo });
 export const endEpisode = (maDot, lyDo) => post(`/episodes/${maDot}/end`, { ly_do: lyDo });
+// Lịch tái khám: taiKhamLuc dạng "YYYY-MM-DDTHH:MM" (giờ VN, backend hiểu giờ không múi giờ là giờ VN).
+export const setFollowUp = (maDot, { taiKhamLuc, noiTaiKham, ghiChu, lyDo }) =>
+  apiClient.put(`/episodes/${maDot}/follow-up`, { tai_kham_luc: taiKhamLuc, noi_tai_kham: noiTaiKham || null,
+    ghi_chu: ghiChu || null, ly_do: lyDo || null }).then(data);
+export const cancelFollowUp = (maDot, lyDo) => post(`/episodes/${maDot}/follow-up/cancel`, { ly_do: lyDo });
 
 export const decideCase = (id, quyetDinh) => post(`/cases/${id}/decision`, { quyet_dinh: quyetDinh });

@@ -17,6 +17,7 @@ from src.modules.assistant.schemas import (
 )
 from src.modules.assistant.tools.registry import ToolRegistry
 from src.modules.cache.schemas import CacheCandidate
+from src.modules.cache.seeds import SeedCache, SeedEntry
 from src.modules.cache.service import QueryCache
 
 from pydantic import BaseModel
@@ -52,6 +53,9 @@ class FakeGuard(InputGuard):
     def classify_intent(self, text, ctx):
         return self._r[0], ("thuoc",)
 
+    def local_signals(self, text):
+        return self._r[1], ("kho_tho_nang",) if "tím tái" in text else (), self._personal
+
     def classify(self, text, ctx):
         from src.modules.assistant.schemas import IntentResult
         intent, hits = self._r
@@ -72,7 +76,7 @@ class CountingGateway:
 
 
 class PassGuard:
-    def check(self, answer, evidence):
+    def check(self, answer, evidence, require_grounding=True):
         from src.modules.assistant.schemas import GuardResult
         return GuardResult(passed=bool(answer.strip()) and bool(evidence))
 
@@ -122,7 +126,8 @@ class FakeActivePlan:
         return ToolResult(self.name, ok=True, evidence=(Evidence("ke_hoach", "kh1", "Symbicort 2 nhát sáng", "h"),))
 
 
-def make(intent, hits=(), *, gateway=None, search=None, qcache=None, personal=False, extra_tools=()):
+def make(intent, hits=(), *, gateway=None, search=None, qcache=None, personal=False, extra_tools=(), seeds=None,
+         **deps_kw):
     search = search or FakeSearch()
     reg = ToolRegistry([search, *extra_tools])
     d = Deps(
@@ -130,7 +135,7 @@ def make(intent, hits=(), *, gateway=None, search=None, qcache=None, personal=Fa
         query_cache=qcache or QueryCache(),
         executor=PlanExecutor(reg), registry=reg,
         gateway=gateway or CountingGateway(), output_guard=PassGuard(), messages=Msgs(),
-        case_opener=Cases(), store=Store(),
+        case_opener=Cases(), store=Store(), seed_cache=seeds, **deps_kw,
     )
     return ChatOrchestrator(d), d, search
 
@@ -181,19 +186,77 @@ def test_kien_thuc_chung_cache_tat_chay_rag_va_luu_turn():
 
 
 def test_cache_hit_bo_qua_rag_va_llm():
-    cand = CacheCandidate("e1", "L1", "Từ cache", ({"ref_id": "c1", "kind": "tai_lieu", "snippet": ""},), {})
-    qc = QueryCache([FakeLayer(cand)], enabled=True, snapshot_validator=lambda s: True, output_check=lambda c: True)
-    o, d, search = make(Intent.KIEN_THUC_CHUNG, qcache=qc)
-    r = ask(o)
-    assert r.text == "Từ cache" and r.cache_layer == CacheLayerUsed.L1
+    """Seed ANSWER trúng L1: trả câu đã duyệt, không classify / RAG / LLM."""
+    seeds = SeedCache([SeedEntry("ANSWER", "S1", "Hen có lây không?", answer="Từ cache",
+                                 citations=({"ref_id": "c1", "kind": "tai_lieu", "snippet": ""},))])
+    o, d, search = make(Intent.KIEN_THUC_CHUNG, seeds=seeds)
+    r = ask(o, "hen có lây không")
+    assert r.text == "Từ cache" and r.cache_layer == CacheLayerUsed.L1 and r.citations[0].ref_id == "c1"
     assert d.gateway.calls == 0 and search.calls == 0
 
 
-def test_cache_hit_khong_xac_minh_duoc_snapshot_la_miss():
-    cand = CacheCandidate("e1", "L2", "Cũ", (), {})
-    qc = QueryCache([FakeLayer(cand)], enabled=True, snapshot_validator=lambda s: False, output_check=lambda c: True)
-    o, d, _ = make(Intent.KIEN_THUC_CHUNG, qcache=qc)
-    r = ask(o)
+class TwoLayers:
+    """L1 trả cand1 khi có, L2 trả cand2; đếm số lần tra từng tầng."""
+    def __init__(self, cand1, cand2):
+        self.l1, self.l2 = FakeLayer(cand1), FakeLayer(cand2)
+        self.gets = [0, 0]
+        for i, layer in enumerate((self.l1, self.l2)):
+            orig = layer.get
+            layer.get = (lambda o, i: lambda q: (self.gets.__setitem__(i, self.gets[i] + 1), o(q))[1])(orig, i)
+
+    def qcache(self):
+        return QueryCache([self.l1, self.l2], enabled=True, snapshot_validator=lambda s: True,
+                          output_check=lambda c: True)
+
+
+class CountingClassify(FakeGuard):
+    calls = 0
+
+    def classify(self, text, ctx):
+        CountingClassify.calls += 1
+        return super().classify(text, ctx)
+
+
+def test_l1_hit_tra_truoc_khong_goi_phan_loai():
+    seeds = SeedCache([SeedEntry("ANSWER", "S2", "Cách vệ sinh buồng đệm?", answer="Từ L1")],
+                      embed=lambda t: (_ for _ in ()).throw(AssertionError("không được nhúng")))
+    o, d, search = make(Intent.KIEN_THUC_CHUNG, seeds=seeds)
+    d.input_guard.__class__ = CountingClassify
+    CountingClassify.calls = 0
+    r = ask(o, "cách vệ sinh buồng đệm")
+    assert r.text == "Từ L1" and r.cache_layer == CacheLayerUsed.L1 and r.intent == Intent.KIEN_THUC_CHUNG
+    assert CountingClassify.calls == 0 and search.calls == 0
+
+
+def test_l1_truot_phan_loai_roi_chi_tra_l2():
+    seeds = SeedCache([SeedEntry("ANSWER", "S2", "Cách vệ sinh buồng đệm?", answer="Từ L2")],
+                      embed=lambda t: (1.0, 0.0), answer_guard=lambda q, seed: True)
+    o, d, _ = make(Intent.KIEN_THUC_CHUNG, seeds=seeds)
+    r = ask(o, "buồng đệm rửa sao cho đúng")
+    assert r.text == "Từ L2" and r.cache_layer == CacheLayerUsed.L2 and d.gateway.calls == 0
+
+
+def test_co_do_bo_qua_l1_va_di_phan_loai():
+    cand = CacheCandidate("e1", "L1", "Từ L1", (), {})
+    t = TwoLayers(cand, None)
+    o, d, _ = make(Intent.KHAN_CAP, qcache=t.qcache())
+    r = ask(o, "môi tím tái")
+    assert r.text == "KHAN" and t.gets == [0, 0]
+
+
+def test_cau_ca_nhan_bo_qua_l1():
+    cand = CacheCandidate("e1", "L1", "Từ L1", (), {})
+    t = TwoLayers(cand, None)
+    o, d, _ = make(Intent.KIEN_THUC_CHUNG, qcache=t.qcache(), personal=True)
+    r = ask(o, "thuốc của tôi")
+    assert r.text != "Từ L1" and t.gets == [0, 0]
+
+
+def test_l2_answer_guard_lech_thi_miss_va_chay_rag():
+    seeds = SeedCache([SeedEntry("ANSWER", "S9", "Có được uống Aspirin không?", answer="Cũ")],
+                      embed=lambda t: (1.0, 0.0), answer_guard=lambda q, seed: False)
+    o, d, _ = make(Intent.KIEN_THUC_CHUNG, seeds=seeds)
+    r = ask(o, "Có được uống Ibuprofen không?")
     assert r.cache_layer == CacheLayerUsed.MISS and r.text != "Cũ"
 
 
@@ -345,7 +408,7 @@ def test_handle_stream_phat_tien_trinh_roi_moi_phat_cau_tra_loi():
     o, *_ = make(Intent.KIEN_THUC_CHUNG)
     events = list(o.handle_stream(ChatTurn(None, "hỏi"), CTX))
     nodes = [v for k, v in events if k == "node"]
-    assert nodes[0] == "classify_input" and nodes[-1] == "finalize"
+    assert nodes[:2] == ["l1_lookup", "classify_input"] and nodes[-1] == "finalize"
     assert "output_guard" in nodes and nodes.index("output_guard") < nodes.index("finalize")
     assert [k for k, _ in events][-1] == "reply" and sum(k == "reply" for k, _ in events) == 1
     assert events[-1][1].text == ask(make(Intent.KIEN_THUC_CHUNG)[0]).text

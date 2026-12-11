@@ -28,6 +28,14 @@ logger = logging.getLogger(__name__)
 class ChatIn(BaseModel):
     text: str = Field(min_length=1, max_length=2000)
     conversation_id: UUID | None = None
+    # Nút thao tác gửi thẳng action_type (text = nhãn nút). Ngoài whitelist thì bị bỏ qua, xử lý như câu thường.
+    action_type: str | None = Field(default=None, max_length=64)
+
+
+@lru_cache
+def _seed_cache():
+    from src.modules.cache.seeds import SeedCache
+    return SeedCache()  # chỉ đọc danh sách FAQ / menu, không nhúng
 
 
 @lru_cache
@@ -68,7 +76,7 @@ def chat(body: ChatIn, ctx: AuthContext = Depends(get_ctx), db: Session = Depend
     ma_hoi_thoai, forwarded = _start_turn(body, ctx, db)
     if forwarded:
         return forwarded
-    reply = _orchestrator().handle(ChatTurn(ma_hoi_thoai, body.text), ctx)  # lưu tin nhắn trong node finalize
+    reply = _orchestrator().handle(ChatTurn(ma_hoi_thoai, body.text, body.action_type), ctx)  # lưu tin nhắn trong node finalize
     return _reply_body(reply, ma_hoi_thoai)
 
 
@@ -87,7 +95,7 @@ def chat_stream(body: ChatIn, ctx: AuthContext = Depends(get_ctx), db: Session =
             yield _sse("final", forwarded)
             return
         try:
-            for kind, value in _orchestrator().handle_stream(ChatTurn(ma_hoi_thoai, body.text), ctx):
+            for kind, value in _orchestrator().handle_stream(ChatTurn(ma_hoi_thoai, body.text, body.action_type), ctx):
                 if kind == "node":
                     yield _sse("step", {"node": value})
                 else:
@@ -98,6 +106,15 @@ def chat_stream(body: ChatIn, ctx: AuthContext = Depends(get_ctx), db: Session =
 
     return StreamingResponse(events(), media_type="text/event-stream",
                              headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+
+
+@router.get("/chat/faq")
+def chat_faq(ctx: AuthContext = Depends(get_ctx)):
+    """Chip "Câu hỏi thường gặp" (câu seed ANSWER, bấm = gửi nguyên văn -> trúng L1) và menu thao tác
+    (TEMPLATE / PLAN gửi câu seed; ACTION gửi action_type)."""
+    _require_patient(ctx)
+    sc = _seed_cache()
+    return {"faq": sc.faq(), "menu": sc.menu()}
 
 
 @router.get("/conversations")
