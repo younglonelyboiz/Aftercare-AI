@@ -27,7 +27,10 @@ def run(session: Session, now: datetime | None = None, horizon_minutes: int = 15
     for ep in care_service.list_active_episodes(session):
         plan = care_service.get_active_plan_internal(session, ep["ma"])
         user = identity_service.get_user_id_of_patient(session, ep["ma_benh_nhan"])
-        if plan is None or user is None:
+        if user is None:
+            continue
+        n += _follow_up(session, ep, user, now, end)
+        if plan is None:
             continue
         nd = plan["noi_dung"]
         names = {m.get("med_key"): m.get("ten") or m.get("med_key") for m in nd.get("thuoc") or []}
@@ -50,4 +53,28 @@ def run(session: Session, now: datetime | None = None, horizon_minutes: int = 15
                     du_kien_gui=at, khoa=f"checkin:{ep['ma']}:{today}", ma_dot=ep["ma"])
                 n += 1
     notifications_service.dispatch_due(session, now)
+    return n
+
+
+_NHAN = {"3d": "còn 3 ngày", "1d": "ngày mai", "2h": "còn khoảng 2 giờ"}
+
+
+def _follow_up(session: Session, ep: dict, user, now: datetime, end: datetime) -> int:
+    """Nhắc tái khám cho các mốc (trước 3 ngày, 1 ngày, 2 giờ) rơi vào [now, end]. Khóa gắn giờ khám,
+    nên đổi lịch sinh nhắc mới; nhắc chưa gửi của lịch cũ đã bị care.service bỏ."""
+    luc = ep.get("tai_kham_luc")
+    if luc is None or luc <= now:
+        return 0
+    noi = ep.get("noi_tai_kham")
+    gio = luc.astimezone(TZ).strftime("%H:%M ngày %d/%m/%Y")
+    n = 0
+    for nhan, at in schedule.follow_up_reminders(luc):
+        if now <= at <= end:
+            noi_dung = f"Nhắc lịch tái khám ({_NHAN[nhan]}): {gio}" + (f" tại {noi}" if noi else "") + "."
+            if ep.get("ghi_chu_tai_kham"):
+                noi_dung += f" Lưu ý: {ep['ghi_chu_tai_kham']}"
+            notifications_service.create(
+                session, nguoi_nhan=user, loai="nhac_tai_kham", noi_dung=noi_dung, du_kien_gui=at,
+                khoa=f"{care_service.follow_up_key_prefix(ep['ma'])}{luc.isoformat()}:{nhan}", ma_dot=ep["ma"])
+            n += 1
     return n

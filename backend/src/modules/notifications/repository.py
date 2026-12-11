@@ -3,7 +3,7 @@ from __future__ import annotations
 from datetime import datetime
 from uuid import UUID
 
-from sqlalchemy import select, update
+from sqlalchemy import delete, select, update
 from sqlalchemy.orm import Session
 
 from src.modules.notifications.models import Notification
@@ -45,4 +45,12 @@ def cancel_pending(session: Session, *, khoa_prefix: str | None = None, ma_dot: 
     if ma_dot is not None:
         q = q.where(Notification.ma_dot == ma_dot)
     res = session.execute(q.values(trang_thai="DA_HUY").execution_options(synchronize_session=False))
+    return res.rowcount
+
+
+def delete_pending(session: Session, *, khoa_prefix: str) -> int:
+    """Xóa thông báo CHO_GUI (người nhận chưa thấy) theo tiền tố khóa chống trùng. Trả số dòng đã xóa."""
+    res = session.execute(delete(Notification).where(
+        Notification.trang_thai == "CHO_GUI",
+        Notification.khoa_chong_trung.startswith(khoa_prefix, autoescape=True)).execution_options(synchronize_session=False))
     return res.rowcount

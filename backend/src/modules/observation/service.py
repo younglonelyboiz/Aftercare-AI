@@ -15,6 +15,7 @@ from src.core.db import UnitOfWork
 from src.core.errors import Conflict, DomainError, Forbidden, NotFound
 from src.core.events import record_event
 from src.core.security import AuthContext
+from src.modules.care import schedule
 from src.modules.care import service as care_service
 from src.modules.identity import policy
 from src.modules.observation import repository as repo
@@ -143,6 +144,8 @@ def _tick(s: Session, ctx: AuthContext, ma_dot: UUID, plan: dict, tick: Medicati
     if med["cach_dung"] == "theo_lich":
         if tick.ngay_du_kien is None or tick.gio_du_kien not in med.get("gio", []):
             raise Invalid("Thuoc theo_lich can ngay_du_kien va gio_du_kien thuoc lich cua ke hoach.")
+        if (tick.med_key, tick.gio_du_kien) not in schedule.medication_slots(plan["noi_dung"], tick.ngay_du_kien):
+            raise Invalid("Ngay du kien nam ngoai thoi gian dung thuoc (tu_ngay/den_ngay) trong ke hoach.")
         khoa = f"med:{ma_dot}:{tick.med_key}:{tick.ngay_du_kien}:{tick.gio_du_kien}"
         existing = repo.find_scheduled_log(s, ma_dot, tick.med_key, tick.ngay_du_kien, tick.gio_du_kien)
         if existing is not None:               # một lần dùng chỉ một ghi nhận

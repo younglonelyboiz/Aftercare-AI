@@ -29,6 +29,21 @@ class GetActivePlanTool:
         return ToolResult(self.name, ok=True, data=plan, evidence=(ev,))
 
 
+def _vn_date(v) -> str:
+    y, m, d = str(v)[:10].split("-")
+    return f"{d}/{m}/{y}"
+
+
+def _date_range(tu, den) -> str:
+    if tu and den:
+        return f"từ ngày {_vn_date(tu)} đến hết ngày {_vn_date(den)}"
+    if den:
+        return f"đến hết ngày {_vn_date(den)}"
+    if tu:
+        return f"bắt đầu từ ngày {_vn_date(tu)}"
+    return ""
+
+
 def render_plan(nd: dict) -> str:
     """Kế hoạch -> các câu tiếng Việt hoàn chỉnh, mỗi câu một dòng.
 
@@ -45,6 +60,9 @@ def render_plan(nd: dict) -> str:
         else:
             dk = (m.get("dieu_kien") or "khi cần").rstrip(". ")
             lines.append(f"Thuốc cắt cơn {ten} được dùng{lieu_txt} {dk[0].lower() + dk[1:] if dk else 'khi cần'}.")
+        han = _date_range(m.get("tu_ngay"), m.get("den_ngay"))
+        if han:  # câu riêng, để câu liều/giờ ở trên giữ nguyên văn
+            lines.append(f"Thuốc {ten} dùng {han}.")
     nen = nd.get("chi_so_nen") or {}
     if nen.get("pef"):
         lines.append(f"Lưu lượng đỉnh (PEF) tốt nhất của bạn là {nen['pef']} L/phút.")

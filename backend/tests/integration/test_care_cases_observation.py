@@ -186,3 +186,14 @@ def test_claim_two_concurrent_sessions_one_wins(ctx_mai, nurse_ha, nurse_tuan):
         s2.close()
     with f() as s3:
         assert s3.get(CareCase, c["id"]).nguoi_xu_ly_id == nurse_ha.user_id
+
+
+def test_tick_rejected_outside_medication_dates(session, ctx_mai):
+    """Symbicort của Mai bắt đầu 15/09/2026: ghi liều trước ngày đó bị từ chối; Montelukast (thuốc uống) ghi được."""
+    from src.modules.observation.service import Invalid
+    with pytest.raises(Invalid):
+        obs_service.tick_medication(ctx_mai, DOT_MAI, MedicationTickIn(
+            med_key="symbicort", ngay_du_kien=date(2026, 9, 14), gio_du_kien="08:00"), session)
+    out = obs_service.tick_medication(ctx_mai, DOT_MAI, MedicationTickIn(
+        med_key="montelukast", ngay_du_kien=date(2026, 12, 1), gio_du_kien="21:00"), session)
+    assert out["med_key"] == "montelukast"

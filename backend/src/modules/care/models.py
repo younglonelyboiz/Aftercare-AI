@@ -43,6 +43,10 @@ class CareEpisode(Base):
     bat_dau_luc: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     ket_thuc_du_kien: Mapped[date | None] = mapped_column(Date)
     ket_thuc_luc: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    # Lịch tái khám sắp tới (một lịch mỗi đợt; đổi lịch ghi care_events DAT_LICH_TAI_KHAM)
+    tai_kham_luc: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    noi_tai_kham: Mapped[str | None] = mapped_column(Text)
+    ghi_chu_tai_kham: Mapped[str | None] = mapped_column(Text)
     tao_luc: Mapped[datetime] = created()
 
 

@@ -35,7 +35,7 @@ export default function PatientActionZoneCard({
           <div>
             <strong>Kiểm soát tốt, tiếp tục duy trì</strong>
             <p>
-              Các chỉ số PEF, SpO₂ và triệu chứng của bạn đều nằm trong vùng an toàn. Tiếp tục hít/xịt thuốc kiểm soát đúng giờ, giữ ấm cổ ngực và tránh khói bụi, dị nguyên.
+              Các chỉ số PEF, SpO₂ và triệu chứng của bạn đều nằm trong vùng an toàn. Tiếp tục dùng thuốc kiểm soát đúng giờ, giữ ấm cổ ngực và tránh khói bụi, dị nguyên.
             </p>
           </div>
         </div>

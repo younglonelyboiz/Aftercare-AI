@@ -25,7 +25,7 @@
 .doctor-med-list { display: flex; flex-direction: column; gap: var(--ds-space-2); }
 .doctor-med {
   display: grid; align-items: center; gap: var(--ds-space-2);
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1.6fr) var(--ds-control-h);
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1.4fr) minmax(0, 1.2fr) minmax(0, 1.2fr) var(--ds-control-h);
 }
 .doctor-med-head { align-items: end; }
 
@@ -52,8 +52,8 @@
 
 @media (max-width: 720px) {
   .doctor-med { grid-template-columns: 1fr var(--ds-control-h); }
-  .doctor-med > :nth-child(1), .doctor-med > :nth-child(2), .doctor-med > :nth-child(3), .doctor-med > :nth-child(4) { grid-column: 1; }
-  .doctor-med > :nth-child(5) { grid-column: 2; grid-row: 1; }
+  .doctor-med > :nth-child(-n+6) { grid-column: 1; }
+  .doctor-med > :nth-child(7) { grid-column: 2; grid-row: 1; }
   .doctor-med-head { display: none; }
   .doctor-med:not(.doctor-med-head) { padding-bottom: var(--ds-space-3); border-bottom: var(--ds-border); }
   .doctor-submit-bar .ui-btn { width: 100%; }

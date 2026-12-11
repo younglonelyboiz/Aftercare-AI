@@ -15,8 +15,9 @@ export default function PatientCheckinForm({
   setSpo2,
   symptoms = {},
   setSymptoms,
-  medsTaken = false,
-  setMedsTaken,
+  medsTicked = [],
+  setMedsTicked,
+  carePlan = null,
   currentZone = 'green',
   hasCheckedInToday = false,
   todaySavedCheckin = null,
@@ -145,8 +146,9 @@ export default function PatientCheckinForm({
       <PatientSymptomsGrid
         symptoms={symptoms}
         toggleSymptom={toggleSymptom}
-        medsTaken={medsTaken}
-        setMedsTaken={setMedsTaken}
+        carePlan={carePlan}
+        medsTicked={medsTicked}
+        setMedsTicked={setMedsTicked}
       />
 
       {/* Phân biệt bản xem trước (chưa lưu) với bản đã lưu hôm nay */}

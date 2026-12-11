@@ -30,9 +30,23 @@ const SYMPTOM_ITEMS = [
 export default function PatientSymptomsGrid({
   symptoms = {},
   toggleSymptom,
-  medsTaken = false,
-  setMedsTaken
+  carePlan = null,
+  medsTicked = [],
+  setMedsTicked
 }) {
+  // Thuốc chưa tới ngày bắt đầu hoặc đã qua ngày kết thúc thì không có liều hôm nay.
+  const items = (carePlan?.items || []).filter(it => it.active_today !== false);
+  // Mỗi liều theo lịch là một dòng (thuốc + giờ); thuốc khi cần là một dòng cho cả ngày.
+  const doses = items.flatMap(it => {
+    if (it.item_type === 'CONTROLLER_MED') {
+      return (it.schedule_times || []).map(t => ({ key: `${it.id}@${t}`, title: it.title, desc: `${it.dosage || ''} · liều ${t}` }));
+    }
+    if (it.item_type === 'RELIEVER_MED') {
+      return [{ key: it.id, title: it.title, desc: `${it.dosage || ''} · dùng khi cần, hôm nay tôi đã dùng` }];
+    }
+    return [];
+  });
+  const toggleDose = key => setMedsTicked?.(prev => (prev.includes(key) ? prev.filter(k => k !== key) : [...prev, key]));
   return (
     <section aria-label="Khối triệu chứng và tuân thủ thuốc" className="pw-symptoms ui-section">
       <div className="ui-section-head">
@@ -60,18 +74,19 @@ export default function PatientSymptomsGrid({
         ))}
       </ul>
 
-      <div className="pw-meds-check">
-        <label className="ui-choice pw-choice">
-          <input
-            type="checkbox"
-            checked={medsTaken}
-            onChange={(e) => setMedsTaken(e.target.checked)}
-          />
-          <span className="pw-row-main">
-            <strong>Tuân thủ thuốc kiểm soát duy trì</strong>
-            <span className="ui-muted">Tôi đã xịt đúng và đủ liều thuốc duy trì sáng nay.</span>
-          </span>
-        </label>
+      <div className="pw-meds-check" role="group" aria-label="Thuốc đã dùng hôm nay">
+        <h4 className="ui-section-title">Thuốc đã dùng hôm nay</h4>
+        <p className="ui-muted pw-section-lead">Tick đúng những liều bạn đã dùng. Điều dưỡng thấy từng liều, không chỉ một ô chung.</p>
+        {doses.length === 0 && <p className="ui-muted">Kế hoạch chưa có thuốc để ghi nhận.</p>}
+        {doses.map(d => (
+          <label key={d.key} className="ui-choice pw-choice">
+            <input type="checkbox" checked={medsTicked.includes(d.key)} onChange={() => toggleDose(d.key)} />
+            <span className="pw-row-main">
+              <strong>{d.title}</strong>
+              <span className="ui-muted">{d.desc}</span>
+            </span>
+          </label>
+        ))}
       </div>
     </section>
   );
