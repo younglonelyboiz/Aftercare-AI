@@ -299,7 +299,10 @@ def document_chunks(ctx: AuthContext, session, ma_tai_lieu) -> list[dict]:
     _ensure_admin(ctx)
     return [{"chunk_id": c.chunk_id, "pdf_page": c.pdf_page, "section_title": c.section_title,
              "knowledge_store": c.knowledge_store, "safety_tier": c.safety_tier, "has_table": bool(c.has_table),
-             "content": c.content, "nhan_sua_tay": bool((c.meta or {}).get("nhan_sua_tay"))}
+             "content": c.content, "nhan_sua_tay": bool((c.meta or {}).get("nhan_sua_tay")),
+             "pdf_pages": (c.meta or {}).get("pdf_pages", [c.pdf_page] if c.pdf_page else []),
+             "quality_warnings": (c.meta or {}).get("quality_warnings", []),
+             "ocr_corrections": (c.meta or {}).get("ocr_corrections", [])}
             for c in repository.document_chunks(session, ma_tai_lieu)]
 
 

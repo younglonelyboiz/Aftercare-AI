@@ -1,0 +1,50 @@
+{
+ "cover": 0.7,
+ "so_cau_hoi": 50,
+ "cu_page_aware_1200": {
+  "noi_tai": {
+   "so_chunk": 192,
+   "ky_tu_tb": 1039,
+   "trung_vi": 1004,
+   "min": 55,
+   "max": 3742,
+   "duoi_200_ky_tu": 11,
+   "ket_thuc_giua_cau": "57/192"
+  },
+  "truy_xuat": {
+   "hit@1": 0.56,
+   "hit@3": 0.72,
+   "hit@5": 0.8,
+   "mrr@5": 0.652,
+   "n_lien_quan": 1.82,
+   "ms": 505.088
+  },
+  "truy_xuat_nhan_goc_chunk_id": {
+   "hit@1": 0.56,
+   "hit@3": 0.72,
+   "hit@5": 0.8,
+   "mrr@5": 0.652,
+   "n_lien_quan": 1.8,
+   "ms": 504.861
+  }
+ },
+ "docling_hybrid_400": {
+  "noi_tai": {
+   "so_chunk": 282,
+   "ky_tu_tb": 650,
+   "trung_vi": 627,
+   "min": 62,
+   "max": 1606,
+   "duoi_200_ky_tu": 43,
+   "ket_thuc_giua_cau": "35/282"
+  },
+  "truy_xuat": {
+   "hit@1": 0.46,
+   "hit@3": 0.56,
+   "hit@5": 0.62,
+   "mrr@5": 0.512,
+   "n_lien_quan": 3.28,
+   "ms": 254.111
+  }
+ }
+}

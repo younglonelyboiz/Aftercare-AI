@@ -1,0 +1,23 @@
+{
+  "kind": "exploratory_derived_data_not_clinical_ground_truth",
+  "tokenizer_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+  "inputs": {
+    "Data/page_indexed_byt_1851.json": "e29f311e5c17b5c48ce23c8554795f9c5c2bf9455ad12f229564c809a9f563c8",
+    "Data/page_indexed_gina_2023.json": "c259082d081de525c9b4824dfcfd3aa44040eccd96a8b94c0515734f02fca7db",
+    "Data/rag_chunks_with_page_index.json": "98371feb521df310c2c4d79acf55e227a848b665c519830b693601b96ae90aa9",
+    "Data/chunking_eval/docling_chunks.json": "afbc44b663bc34996f98cee09ab2396d4701b115812ac7c6e96ef488e9e8cac0",
+    "Data/golden_dataset_v2.json": "053d6523ab14f211716f67509c28b0a8fbb1fc2adde823ebbee1814d0048716f"
+  },
+  "configurations": {
+    "400": {
+      "chunks": 347,
+      "over_budget": 12,
+      "max_tokens": 765
+    },
+    "512": {
+      "chunks": 327,
+      "over_budget": 13,
+      "max_tokens": 765
+    }
+  }
+}

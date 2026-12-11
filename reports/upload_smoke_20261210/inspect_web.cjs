@@ -1,0 +1,2 @@
+const {chromium}=require('../../frontend/node_modules/playwright');
+(async()=>{const browser=await chromium.launch({headless:true});const page=await browser.newPage({viewport:{width:1440,height:1000}});await page.goto('http://localhost:5173');await page.waitForTimeout(1500);console.log((await page.locator('body').innerText()).slice(0,5500));await page.screenshot({path:'reports/upload_smoke_20261210/login.png'});await browser.close();})();

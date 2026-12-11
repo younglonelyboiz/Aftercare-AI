@@ -1,11 +1,14 @@
 """Admin quản lý tài liệu tri thức: tải PDF (tự ra vector), phiên bản, ẩn/hiện, sửa nhãn kho."""
 from __future__ import annotations
 
+import unicodedata
 from datetime import datetime
+from pathlib import Path
 from uuid import UUID
 
-from fastapi import APIRouter, BackgroundTasks, Depends, File, Form, UploadFile
-from pydantic import BaseModel
+from fastapi import APIRouter, BackgroundTasks, Depends, File, Form, HTTPException, UploadFile
+from fastapi.responses import FileResponse
+from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
 from src.core.db import get_db
@@ -13,6 +16,14 @@ from src.core.security import AuthContext, get_ctx
 from src.modules.knowledge import service
 
 router = APIRouter(prefix="/admin/knowledge", tags=["knowledge-admin"])
+viewer_router = APIRouter(prefix="/documents", tags=["knowledge-viewer"])
+
+_DATA_DIR = Path(__file__).resolve().parents[4] / "Data"
+# PDF gốc của hai tài liệu trong kho tri thức, khoá theo document_tag của chunk.
+SOURCE_PDFS = {
+    "byt_1851": _DATA_DIR / "raw" / "Hướng-dẫn-chẩn-đoán-và-điều-trị-Hen-phế-quản-người-lớn-và-trẻ-_12-tuổi.pdf",
+    "gina_2023": _DATA_DIR / "GINA-2023-Ban-Dich-Tieng-Viet-Hen-Phe-Quan.pdf",
+}
 
 MAX_PDF_BYTES = 50 * 1024 * 1024
 
@@ -40,6 +51,9 @@ class ChunkOut(BaseModel):
     has_table: bool = False
     content: str
     nhan_sua_tay: bool = False
+    pdf_pages: list[int] = Field(default_factory=list)
+    quality_warnings: list[str] = Field(default_factory=list)
+    ocr_corrections: list[dict] = Field(default_factory=list)
 
 
 class VisibilityIn(BaseModel):
@@ -100,3 +114,25 @@ def relabel_chunk(chunk_id: str, body: RelabelIn, ctx: AuthContext = Depends(get
     db.commit()
     service.reload_corpus()
     return out
+
+
+def _resolve_pdf(path: Path) -> Path | None:
+    """Tìm file theo tên đã chuẩn hoá Unicode: tên tiếng Việt trên đĩa có thể lưu dạng NFD."""
+    if path.is_file():
+        return path
+    want = unicodedata.normalize("NFC", path.name)
+    if path.parent.is_dir():
+        for f in path.parent.iterdir():
+            if unicodedata.normalize("NFC", f.name) == want and f.is_file():
+                return f
+    return None
+
+
+@viewer_router.get("/view/{document_tag}")
+def view_document(document_tag: str, ctx: AuthContext = Depends(get_ctx)):
+    """PDF gốc của tài liệu được trích dẫn, để người dùng đối chiếu câu trả lời của trợ lý."""
+    path = _resolve_pdf(SOURCE_PDFS[document_tag]) if document_tag in SOURCE_PDFS else None
+    if path is None:
+        raise HTTPException(status_code=404, detail="Không tìm thấy tài liệu")
+    return FileResponse(path, media_type="application/pdf",
+                        headers={"Content-Disposition": f'inline; filename="{document_tag}.pdf"'})

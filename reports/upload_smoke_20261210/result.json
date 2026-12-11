@@ -1,0 +1,246 @@
+{
+  "started": "2026-12-09T19:36:39.022Z",
+  "key": "smoke_upload_1796844999022",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/knowledge/documents",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/knowledge/documents",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/knowledge/documents",
+      "status": 202
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/knowledge/documents",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/knowledge/documents",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/knowledge/documents",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/knowledge/documents",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/knowledge/documents",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/knowledge/documents",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/knowledge/documents",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/knowledge/documents",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/knowledge/documents/0675117b-5c47-408a-8c66-1635abd03bdb/chunks",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/knowledge/documents/0675117b-5c47-408a-8c66-1635abd03bdb/chunks",
+      "status": 200
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/admin/knowledge/documents/0675117b-5c47-408a-8c66-1635abd03bdb",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/knowledge/documents",
+      "status": 200
+    }
+  ],
+  "errors": [],
+  "uploadStatus": 202,
+  "document": {
+    "ma": "0675117b-5c47-408a-8c66-1635abd03bdb",
+    "khoa_tai_lieu": "smoke_upload_1796844999022",
+    "nhan_phien_ban": "smoke-v1",
+    "ten_tai_lieu": "KIỂM THỬ UPLOAD — BYT trang 15 (1 trang)",
+    "ten_file": "byt-trang-15-test-upload.pdf",
+    "trang_thai": "NHAP",
+    "trang_thai_xu_ly": "DANG_XU_LY",
+    "loi_xu_ly": null,
+    "so_chunk": 0,
+    "tao_luc": "2026-12-09T19:36:39.641210Z",
+    "duyet_luc": null
+  },
+  "processingSeconds": 21.033,
+  "completedRow": "KIỂM THỬ UPLOAD — BYT trang 15 (1 trang)\nsmoke_upload_1796844999022\tsmoke-v1\nbyt-trang-15-test-upload.pdf\n\tĐang hiện\t6\t02:36 10/12/26\tẨnXem đoạn",
+  "chunks": [
+    {
+      "chunk_id": "CHK-0675117B-P001-001",
+      "pdf_page": 1,
+      "section_title": "",
+      "knowledge_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+      "safety_tier": "STANDARD_HOMECARE",
+      "has_table": false,
+      "content": "Bảng 3. Đánh giá việc kiểm soát triệu chứng và nguy cơ tương lai",
+      "nhan_sua_tay": false,
+      "pdf_pages": [
+        1
+      ],
+      "quality_warnings": [],
+      "ocr_corrections": []
+    },
+    {
+      "chunk_id": "CHK-0675117B-P001-002",
+      "pdf_page": 1,
+      "section_title": "A. Mức độ kiểm soát triệu chứng bệnh hen",
+      "knowledge_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+      "safety_tier": "STANDARD_HOMECARE",
+      "has_table": true,
+      "content": "| 4 tuần qua, bệnh nhân có: | 4 tuần qua, bệnh nhân có: | Kiểm soát hoàn toàn | Kiểm soát một phần | Không kiểm soát |\n|----------------------------------------------------------------------------|-----------------------------------------------------------------------------------|-----------------------|----------------------|-------------------|\n| - Triệu chứng ban lần/tuần? - Bất kỳ đêm nào hen? - Cần thuốc giảm triệu - | ngày >2 thức giấc do chứng >2 Có □ Không □ Có □ Không □ Có □ Không □ Có □ Không □ | Không có | Có 1-2 | Có 3-4 |",
+      "nhan_sua_tay": false,
+      "pdf_pages": [
+        1
+      ],
+      "quality_warnings": [],
+      "ocr_corrections": []
+    },
+    {
+      "chunk_id": "CHK-0675117B-P001-003",
+      "pdf_page": 1,
+      "section_title": "B. Các yếu tố nguy cơ dẫn đến kết cục hen xấu",
+      "knowledge_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+      "safety_tier": "STANDARD_HOMECARE",
+      "has_table": false,
+      "content": "- Đánh giá các yếu tố nguy cơ lúc chẩn đoán và định kỳ, đặc biệt với các bệnh nhân thường có đợt cấp.\n- Đo FEV1 lúc bắt đầu điều trị, sau 3-6 tháng điều trị kiểm soát để ghi lại chức năng hô hấp tốt nhất, sau đó định kỳ để liên tục đánh giá nguy cơ.",
+      "nhan_sua_tay": false,
+      "pdf_pages": [
+        1
+      ],
+      "quality_warnings": [],
+      "ocr_corrections": []
+    },
+    {
+      "chunk_id": "CHK-0675117B-P001-004",
+      "pdf_page": 1,
+      "section_title": "Có triệu chứng hen không được kiểm soát là yếu tố nguy cơ quan trọng xuất hiện đợt cấp",
+      "knowledge_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+      "safety_tier": "STANDARD_HOMECARE",
+      "has_table": false,
+      "content": "Các yếu tố nguy cơ khác có thể thay đổi được (thậm chí ở những bệnh nhân có ít triệu chứng) gây đợt cấp\n- Thuốc: ICS không được chỉ định; kém tuân thủ ICS; kỹ thuật hít không đúng; sử dụng SABA nhiều (tỷ lệ tử vong tăng nếu ≥ 1 bình 200 liều/ tháng, hoặc nguy cơ nhập viện tăng nếu dùng ≥ 3 bình 200 liều/ năm)\n- Bệnh đồng mắc: béo phì, viêm mũi mạn tính, GERD, dị ứng thức ăn, lo lắng, trầm cảm, có thai;\n- Phơi nhiễm: khói thuốc; tiếp xúc với dị nguyên; ô nhiễm không khí;\n- Có các vấn đề nghiêm trọng về tâm lý hay đời sống - kinh tế\n- Chức năng phổi: FEV1 thấp, đặc biệt nếu < 60% dự đoán; biến đổi nhiều;\n- Một số xét nghiệm khác: tăng bạch cầu ái toan trong đờm/ máu, tăng FENO",
+      "nhan_sua_tay": false,
+      "pdf_pages": [
+        1
+      ],
+      "quality_warnings": [],
+      "ocr_corrections": []
+    },
+    {
+      "chunk_id": "CHK-0675117B-P001-005",
+      "pdf_page": 1,
+      "section_title": "- Yếu tố nguy cơ độc lập quan trọng khác của đợt cấp gồm:",
+      "knowledge_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+      "safety_tier": "STANDARD_HOMECARE",
+      "has_table": false,
+      "content": "- Đã được đặt nội khí quản hoặc nhập khoa điều trị tích cực do hen;\n- Có 1 hoặc nhiều đợt cấp nặng trong 12 tháng qua;\nYếu tố nguy cơ gây giới hạn luồng khí dai dẳng bao gồm: sinh non, sinh nhẹ cân và tăng cân nhiều khi mới sinh; không điều trị ICS đầy đủ; tiếp xúc với khói thuốc lá, hóa chất độc hại, phơi nhiểm nghề nghiệp; FEV1 ban đầu thấp; tăng tiết nhầy mạn tính; tăng bạch cầu ái toan trong đờm hoặc máu",
+      "nhan_sua_tay": false,
+      "pdf_pages": [
+        1
+      ],
+      "quality_warnings": [],
+      "ocr_corrections": []
+    },
+    {
+      "chunk_id": "CHK-0675117B-P001-006",
+      "pdf_page": 1,
+      "section_title": "Yếu tố nguy cơ gây tác dụng phụ của thuốc gồm:",
+      "knowledge_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+      "safety_tier": "STANDARD_HOMECARE",
+      "has_table": false,
+      "content": "- Toàn thân: dùng thường xuyên corticoid uống (OCS); ICS liều cao và/hoặc có hoạt tính mạnh trong một thời gian dài; dùng kèm thuốc ức chế P450\n- Tại chỗ: ICS liều cao và/hoặc có hoạt tính mạnh; kỹ thuật hít kém\nCó một hoặc nhiều các yếu tố nguy cơ làm tăng nguy cơ đợt cấp ngay cả khi các triệu chứng được kiểm soát tốt.",
+      "nhan_sua_tay": false,
+      "pdf_pages": [
+        1
+      ],
+      "quality_warnings": [],
+      "ocr_corrections": []
+    }
+  ],
+  "status": "passed",
+  "hiddenAfterTest": true,
+  "finished": "2026-12-09T19:37:01.186Z",
+  "database_verification": {
+    "document": {
+      "trang_thai": "THU_HOI",
+      "trang_thai_xu_ly": "XONG",
+      "so_chunk": 6,
+      "loi_xu_ly": null
+    },
+    "chunks": [
+      {
+        "chunk_id": "CHK-0675117B-P001-001",
+        "dimensions": 1024,
+        "pdf_page": 1,
+        "knowledge_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+        "extractor": null
+      },
+      {
+        "chunk_id": "CHK-0675117B-P001-002",
+        "dimensions": 1024,
+        "pdf_page": 1,
+        "knowledge_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+        "extractor": null
+      },
+      {
+        "chunk_id": "CHK-0675117B-P001-003",
+        "dimensions": 1024,
+        "pdf_page": 1,
+        "knowledge_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+        "extractor": null
+      },
+      {
+        "chunk_id": "CHK-0675117B-P001-004",
+        "dimensions": 1024,
+        "pdf_page": 1,
+        "knowledge_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+        "extractor": null
+      },
+      {
+        "chunk_id": "CHK-0675117B-P001-005",
+        "dimensions": 1024,
+        "pdf_page": 1,
+        "knowledge_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+        "extractor": null
+      },
+      {
+        "chunk_id": "CHK-0675117B-P001-006",
+        "dimensions": 1024,
+        "pdf_page": 1,
+        "knowledge_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+        "extractor": null
+      }
+    ]
+  },
+  "contains_fourth_table_question": false
+}

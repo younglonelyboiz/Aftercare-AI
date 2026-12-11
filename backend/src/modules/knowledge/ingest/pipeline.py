@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import re
 import unicodedata
+import math
 from pathlib import Path
 from typing import Callable
 from uuid import UUID
@@ -25,6 +26,10 @@ def build_rows(raw: list[RawChunk], ma_tai_lieu: UUID, khoa: str, ten_tai_lieu: 
     chunk_id = CHK-<8 ký tự đầu mã tài liệu>-P<trang>-<số thứ tự>: duy nhất giữa các phiên bản của cùng tài liệu.
     """
     vectors = embed_batch([c.content for c in raw])
+    if len(vectors)!=len(raw):
+        raise ValueError('Embedding result count does not match chunks; refusing partial ingestion.')
+    if any(len(v)!=1024 or not all(math.isfinite(float(x)) for x in v) for v in vectors):
+        raise ValueError('Embedding vectors must contain 1024 finite values.')
     prefix = f"CHK-{ma_tai_lieu.hex[:8].upper()}"
     tag = slug(khoa)
     rows = []
@@ -39,6 +44,9 @@ def build_rows(raw: list[RawChunk], ma_tai_lieu: UUID, khoa: str, ten_tai_lieu: 
             "has_table": c.has_table, "char_count": len(c.content), "citation": citation,
             "phien_ban": nhan_phien_ban, "nhan_sua_tay": False,
         }
+        for key in ('source_sha256','pdf_pages','extractor','quality_warnings','ocr_corrections'):
+            if key in c.source_meta:
+                meta[key]=c.source_meta[key]
         rows.append({
             "chunk_id": f"{prefix}-P{page:03d}-{i:03d}", "content": c.content, "embedding": vec,
             "document_name": ten_tai_lieu, "knowledge_store": lab["knowledge_store"],

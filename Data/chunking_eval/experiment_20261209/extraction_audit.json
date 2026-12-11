@@ -1,0 +1,43 @@
+{
+  "warning": "PDFium is an independent diagnostic reference, not perfect gold. Lexical coverage is not clinical correctness.",
+  "documents": {
+    "byt_1851": {
+      "pdf_pages": 48,
+      "source_bigram_types": 7998,
+      "old_bigram_coverage": 0.9427356839209803,
+      "docling_bigram_coverage": 0.905476369092273,
+      "private_use_chars_old": 36,
+      "private_use_chars_docling": 0
+    },
+    "gina_2023": {
+      "pdf_pages": 51,
+      "source_bigram_types": 9153,
+      "old_bigram_coverage": 0.9862340216322517,
+      "docling_bigram_coverage": 0.9361957828034524,
+      "private_use_chars_old": 0,
+      "private_use_chars_docling": 0
+    }
+  },
+  "confirmed_examples": [
+    {
+      "doc": "byt_1851",
+      "pdf_page": 15,
+      "phrase": "Giới hạn bất kỳ hoạt động nào do hen?",
+      "in_pdfium_page": true,
+      "in_old_corpus": false,
+      "in_docling_corpus": false,
+      "visual_check": "Confirmed against rendered byt_1851_p15.png; fourth checklist item exists in PDF."
+    },
+    {
+      "doc": "byt_1851",
+      "pdf_page": 42,
+      "visual_text": "Xác định nguyên nhân đợt cấp",
+      "extracted_fragment": "ác định nguyên nhân đợt cấp",
+      "fragment_in_pdfium": true,
+      "complete_phrase_in_pdfium": false,
+      "complete_phrase_in_old": false,
+      "complete_phrase_in_docling": false,
+      "visual_check": "Rendered byt_1851_p42.png shows the X; extracted text lacks it. Text-layer extraction issue, not a chunk boundary."
+    }
+  ]
+}

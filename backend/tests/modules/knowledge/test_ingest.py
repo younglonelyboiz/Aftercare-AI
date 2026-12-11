@@ -50,3 +50,22 @@ def test_build_rows_ids_labels_and_vectors():
     assert rows[0]["citation"] == "Bộ Y tế 1851, PDF Trang 42" and rows[0]["page_index"] == 41
     assert rows[0]["meta"]["phien_ban"] == "2026"
     assert len(rows[0]["embedding"]) == 1024 and all(len(r["chunk_id"]) <= 64 for r in rows)
+
+
+def test_build_rows_rejects_partial_or_invalid_embeddings():
+    raw=[RawChunk('Nội dung cần bảo toàn.','',1,False)]
+    args=(raw,UUID('12345678-0000-0000-0000-000000000000'),'test','test','v1')
+    with pytest.raises(ValueError,match='count'):
+        build_rows(*args,lambda texts:[])
+    with pytest.raises(ValueError,match='1024 finite'):
+        build_rows(*args,lambda texts:[[float('nan')]*1024])
+
+
+def test_build_rows_preserves_extraction_audit_without_overriding_labels():
+    raw=[RawChunk('Nội dung nguồn.','',15,True,[],
+                  {'pdf_pages':[15],'quality_warnings':['review_table'],'knowledge_store':'untrusted'})]
+    rows=build_rows(raw,UUID('12345678-0000-0000-0000-000000000000'),'test','test','v1',
+                    lambda texts:[[0.1]*1024])
+    assert rows[0]['meta']['pdf_pages']==[15]
+    assert rows[0]['meta']['quality_warnings']==['review_table']
+    assert rows[0]['knowledge_store']==KHO_2

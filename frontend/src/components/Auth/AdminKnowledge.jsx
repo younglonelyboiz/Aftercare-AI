@@ -94,7 +94,10 @@ function ChunkPreview({ doc, report, onClose }) {
                         <summary>
                           <strong>{c.section_title || 'Không tiêu đề'}</strong>
                           {c.has_table && <span className="ui-status ui-status-info admin-chip">Bảng</span>}
+                          {c.quality_warnings?.length > 0 && <span className="ui-status ui-status-info admin-chip">Cần đối chiếu PDF</span>}
                         </summary>
+                        {c.quality_warnings?.length > 0 && <p className="ui-small">Các cách đọc tài liệu có điểm khác nhau. Đối chiếu trang PDF gốc trước khi sử dụng nội dung này.</p>}
+                        {c.ocr_corrections?.length > 0 && <p className="ui-small">Chữ được bổ sung theo OCR: {c.ocr_corrections.map(x => `${x.before} → ${x.after}`).join('; ')}.</p>}
                         <pre className="admin-chunk-text">{c.content}</pre>
                       </details>
                     </td>

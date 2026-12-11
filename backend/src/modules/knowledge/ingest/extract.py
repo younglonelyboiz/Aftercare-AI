@@ -12,6 +12,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 import re
+import os
 from pathlib import Path
 
 from src.modules.knowledge.ingest.cleaner import clean_vietnamese_text
@@ -29,6 +30,7 @@ class RawChunk:
     pdf_page: int | None
     has_table: bool
     headings: list[str] = field(default_factory=list)
+    source_meta: dict = field(default_factory=dict)
 
 
 class EmptyDocument(ValueError):
@@ -78,7 +80,7 @@ def _first_page(chunk) -> int | None:
     return min(pages) if pages else None
 
 
-def extract_chunks(pdf_path: str | Path) -> list[RawChunk]:
+def _extract_docling_chunks(pdf_path: str | Path) -> list[RawChunk]:
     """Bóc PDF thành các đoạn đã làm sạch. Ném EmptyDocument nếu không có chữ (PDF scan)."""
     doc = _get_converter().convert(str(pdf_path)).document
     chunker = _get_chunker()
@@ -94,3 +96,24 @@ def extract_chunks(pdf_path: str | Path) -> list[RawChunk]:
     if not out:
         raise EmptyDocument("Không bóc được chữ nào từ PDF (có thể là PDF scan, chưa hỗ trợ OCR tiếng Việt).")
     return out
+
+
+def extract_chunks(pdf_path: str | Path) -> list[RawChunk]:
+    """Select the explicitly configured extractor; existing default is preserved."""
+    backend=os.getenv('KNOWLEDGE_PDF_EXTRACTOR','docling')
+    if backend=='docling':
+        return _extract_docling_chunks(pdf_path)
+    if backend not in ('quality_native','verified_docling'):
+        raise ValueError('KNOWLEDGE_PDF_EXTRACTOR must be docling, quality_native or verified_docling')
+    from .quality_pdf import extract_pages,chunk_pages
+    if backend=='verified_docling':
+        from .verified_docling import extract_verified
+        chunks,manifest,_=extract_verified(pdf_path,ocr=os.getenv('KNOWLEDGE_PDF_OCR','auto'))
+    else:
+        pages,manifest=extract_pages(pdf_path,ocr=os.getenv('KNOWLEDGE_PDF_OCR','auto'))
+        chunks=chunk_pages(pages)
+    return [RawChunk(c['content'],c['section_title'],c['pdf_page'],c['has_table'],[],
+                     {'source_sha256':manifest['source_sha256'],'pdf_pages':c['pdf_pages'],
+                      'extractor':c['extraction_method'],'quality_warnings':c['quality_warnings'],
+                      'ocr_corrections':c['ocr_corrections']})
+            for c in chunks]

@@ -11,9 +11,11 @@ RUN python -m venv /opt/venv
 ENV PATH="/opt/venv/bin:$PATH"
 # torch bản CPU trước (server không có GPU; bản CUDA nặng thêm vài GB)
 RUN pip install --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple torch
-COPY requirements.txt /tmp/requirements.txt
+COPY requirements.txt requirements.lock /tmp/
+# requirements.lock khoá phiên bản đã kiểm thử; bỏ torch/nvidia/cuda/triton vì đã cài torch CPU ở trên
 RUN grep -v -E '^(torch|import-linter)' /tmp/requirements.txt > /tmp/req.txt \
-    && pip install -r /tmp/req.txt
+    && grep -v -E '^(torch|nvidia-|cuda-|triton|import-linter)' /tmp/requirements.lock > /tmp/constraints.txt \
+    && pip install -r /tmp/req.txt -c /tmp/constraints.txt
 
 # ---------- Stage 2: image chạy ----------
 FROM python:3.10-slim AS runtime
