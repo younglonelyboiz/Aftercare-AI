@@ -22,6 +22,9 @@ class _FakeEmbedder:
     def embed_batch(self, texts, batch_size=4):
         return [[0.01] * 1024 for _ in texts]
 
+    def embed_text(self, text):
+        return [0.02] * 1024
+
 
 @pytest.fixture
 def client(session, monkeypatch, tmp_path):
@@ -37,6 +40,7 @@ def client(session, monkeypatch, tmp_path):
     monkeypatch.setattr(pipeline, "pdf_to_rows", fake_rows)
     monkeypatch.setattr(embedder, "BGEM3Embedder", _FakeEmbedder)
     monkeypatch.setattr(service, "STORAGE_DIR", tmp_path)
+    monkeypatch.setenv("KNOWLEDGE_D2Q", "0")   # không gọi LLM thật trong test
     monkeypatch.setattr(service, "_retriever", None)
     from src.main import app
     yield TestClient(app)
@@ -60,46 +64,123 @@ def _docs(client):
             if d["khoa_tai_lieu"] == "test upload"}
 
 
-def test_upload_becomes_visible_and_searchable(client):
+def _approve(client, d):
+    return client.post(f"/api/v1/admin/knowledge/documents/{d['ma']}/approve", headers=_h())
+
+
+def _chunks(client, d):
+    return client.get(f"/api/v1/admin/knowledge/documents/{d['ma']}/chunks", headers=_h()).json()
+
+
+def test_upload_waits_for_approval_then_searchable(client):
     from src.modules.knowledge import service
     r = _upload(client, "v1")
     assert r.status_code == 202, r.text
     assert r.json()["trang_thai_xu_ly"] == "DANG_XU_LY"
     d = _docs(client)["v1"]           # TestClient chạy background task xong trước khi trả
-    assert (d["trang_thai"], d["trang_thai_xu_ly"], d["so_chunk"]) == ("DA_DUYET", "XONG", 2)
-    chunks = client.get(f"/api/v1/admin/knowledge/documents/{d['ma']}/chunks", headers=_h()).json()
+    assert (d["trang_thai"], d["trang_thai_xu_ly"], d["so_chunk"]) == ("NHAP", "XONG", 2)
+    chunks = _chunks(client, d)
+    ids = {c["chunk_id"] for c in chunks}
     assert {c["knowledge_store"] for c in chunks} == {"KHO_1_CANH_BAO_CO_DO_CAP_CUU", "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI"}
-    assert {c["chunk_id"] for c in chunks} <= service.approved_chunk_ids()
+    assert not (ids & service.approved_chunk_ids())          # chưa duyệt: không tìm thấy
+
+    r = _approve(client, d)
+    assert r.status_code == 200 and r.json()["trang_thai"] == "DA_DUYET"
+    assert ids <= service.approved_chunk_ids()                # đã duyệt: tìm thấy
 
 
-def test_new_version_replaces_old_and_hide_show(client):
+def test_non_admin_cannot_approve(client):
+    _upload(client, "v1")
+    d = _docs(client)["v1"]
+    r = client.post(f"/api/v1/admin/knowledge/documents/{d['ma']}/approve", headers=_h(str(NURSE_HA), "dieu_duong"))
+    assert r.status_code == 403
+    assert _docs(client)["v1"]["trang_thai"] == "NHAP"
+
+
+def test_new_version_keeps_old_until_approved_and_rollback(client):
     from src.modules.knowledge import service
     _upload(client, "v1")
+    _approve(client, _docs(client)["v1"])
     _upload(client, "v2", ten="")     # bỏ trống tên: giữ tên hiển thị của bản trước
     docs = _docs(client)
-    assert docs["v1"]["trang_thai"] == "HET_HIEU_LUC" and docs["v2"]["trang_thai"] == "DA_DUYET"
+    v1_ids = {c["chunk_id"] for c in _chunks(client, docs["v1"])}
+    v2_ids = {c["chunk_id"] for c in _chunks(client, docs["v2"])}
+    assert docs["v1"]["trang_thai"] == "DA_DUYET" and docs["v2"]["trang_thai"] == "NHAP"
     assert docs["v2"]["ten_tai_lieu"] == "Tài liệu thử"
-    v1_ids = {c["chunk_id"] for c in client.get(f"/api/v1/admin/knowledge/documents/{docs['v1']['ma']}/chunks",
-                                                headers=_h()).json()}
-    assert not (v1_ids & service.approved_chunk_ids())
+    assert v1_ids <= service.approved_chunk_ids() and not (v2_ids & service.approved_chunk_ids())
 
-    r = client.patch(f"/api/v1/admin/knowledge/documents/{docs['v2']['ma']}", headers=_h(), json={"hien": False})
+    _approve(client, docs["v2"])
+    docs = _docs(client)
+    assert docs["v1"]["trang_thai"] == "HET_HIEU_LUC" and docs["v2"]["trang_thai"] == "DA_DUYET"
+    approved = service.approved_chunk_ids()
+    assert v2_ids <= approved and not (v1_ids & approved)     # không trộn hai phiên bản
+
+    r = client.post("/api/v1/admin/knowledge/rollback", headers=_h(), json={"khoa_tai_lieu": "test upload"})
+    assert r.status_code == 200 and r.json()["nhan_phien_ban"] == "v1"
+    docs = _docs(client)
+    assert docs["v1"]["trang_thai"] == "DA_DUYET" and docs["v2"]["trang_thai"] == "HET_HIEU_LUC"
+    approved = service.approved_chunk_ids()
+    assert v1_ids <= approved and not (v2_ids & approved)
+
+    r = client.patch(f"/api/v1/admin/knowledge/documents/{docs['v1']['ma']}", headers=_h(), json={"hien": False})
     assert r.json()["trang_thai"] == "THU_HOI"
-    r = client.patch(f"/api/v1/admin/knowledge/documents/{docs['v1']['ma']}", headers=_h(), json={"hien": True})
-    assert r.json()["trang_thai"] == "DA_DUYET"
+
+
+def test_failed_new_version_keeps_old_serving(client, monkeypatch):
+    from src.modules.knowledge import service
+    from src.modules.knowledge.ingest import pipeline
+    _upload(client, "v1")
+    _approve(client, _docs(client)["v1"])
+    v1_ids = {c["chunk_id"] for c in _chunks(client, _docs(client)["v1"])}
+
+    def boom(*a, **k):
+        raise ValueError("hỏng")
+    monkeypatch.setattr(pipeline, "pdf_to_rows", boom)
+    _upload(client, "v2")
+    docs = _docs(client)
+    assert docs["v2"]["trang_thai_xu_ly"] == "LOI" and docs["v1"]["trang_thai"] == "DA_DUYET"
     assert v1_ids <= service.approved_chunk_ids()
+    assert _approve(client, docs["v2"]).status_code == 422
+
+
+def test_edit_content_reembeds_and_relinks_before_approval(client, session):
+    from src.modules.knowledge import service
+    _upload(client, "v1")
+    d = _docs(client)["v1"]
+    cid = _chunks(client, d)[0]["chunk_id"]
+    new = "Nội dung đã sửa: gọi 115 ngay khi tím tái."
+    r = client.put(f"/api/v1/admin/knowledge/chunks/{cid}/content", headers=_h(), json={"content": new})
+    assert r.status_code == 200, r.text
+    chunk = next(c for c in _chunks(client, d) if c["chunk_id"] == cid)
+    assert chunk["content"] == new and chunk["noi_dung_sua_tay"]
+    assert _approve(client, d).status_code == 200               # mã băm liên kết đã cập nhật -> index hợp lệ
+    assert cid in service.approved_chunk_ids()
+    # bản đang hiện: không sửa trực tiếp
+    r = client.put(f"/api/v1/admin/knowledge/chunks/{cid}/content", headers=_h(), json={"content": "khác"})
+    assert r.status_code == 422
+
+
+def test_approve_refuses_incomplete_index(client, session):
+    _upload(client, "v1")
+    d = _docs(client)["v1"]
+    cid = _chunks(client, d)[0]["chunk_id"]
+    session.execute(text("update medical_knowledge_chunks set embedding = null where chunk_id = :c"), {"c": cid})
+    session.commit()
+    r = _approve(client, d)
+    assert r.status_code == 422 and "thiếu vector" in r.json()["detail"]
+    assert _docs(client)["v1"]["trang_thai"] == "NHAP"
 
 
 def test_relabel_and_delete(client):
     _upload(client, "v1")
     _upload(client, "v2")
+    _approve(client, _docs(client)["v2"])
     docs = _docs(client)
-    cid = client.get(f"/api/v1/admin/knowledge/documents/{docs['v2']['ma']}/chunks", headers=_h()).json()[1]["chunk_id"]
+    cid = _chunks(client, docs["v2"])[1]["chunk_id"]
     r = client.patch(f"/api/v1/admin/knowledge/chunks/{cid}", headers=_h(),
                      json={"knowledge_store": "KHO_1_CANH_BAO_CO_DO_CAP_CUU", "safety_tier": "HIGH_RISK_WARNING"})
     assert r.status_code == 200
-    chunk = next(c for c in client.get(f"/api/v1/admin/knowledge/documents/{docs['v2']['ma']}/chunks",
-                                       headers=_h()).json() if c["chunk_id"] == cid)
+    chunk = next(c for c in _chunks(client, docs["v2"]) if c["chunk_id"] == cid)
     assert chunk["nhan_sua_tay"] and chunk["safety_tier"] == "HIGH_RISK_WARNING"
 
     assert client.delete(f"/api/v1/admin/knowledge/documents/{docs['v2']['ma']}", headers=_h()).status_code == 422

@@ -1,0 +1,362 @@
+{
+  "env": {
+    "device": "cuda",
+    "dtype": "fp16",
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "cpu": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",
+    "logical_cpus": 12,
+    "torch": "2.14.1+cu126",
+    "threads": 6,
+    "sentence_transformers": "6.1.0",
+    "transformers": "5.20.1",
+    "max_seq_len": 1024,
+    "rerank_batch_size": 4,
+    "emb_rev": "5617a9f61b028005a4858fdac845db406aefb181",
+    "rr_rev": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+    "note": "warm model, no vector/rerank cache, 3 passes x 50 queries, config order reversed on odd passes"
+  },
+  "quality": {
+    "B0_baseline15": {
+      "development": {
+        "n": 30,
+        "hit@1": 0.53333,
+        "hit@3": 0.66667,
+        "hit@5": 0.76667,
+        "mrr@5": 0.61056,
+        "candidate_hit": 0.83333
+      },
+      "validation": {
+        "n": 20,
+        "hit@1": 0.7,
+        "hit@3": 0.9,
+        "hit@5": 0.95,
+        "mrr@5": 0.79583,
+        "candidate_hit": 0.95
+      },
+      "all50": {
+        "n": 50,
+        "hit@1": 0.6,
+        "hit@3": 0.76,
+        "hit@5": 0.84,
+        "mrr@5": 0.68467,
+        "candidate_hit": 0.88
+      }
+    },
+    "E4b_cc75_k15": {
+      "development": {
+        "n": 30,
+        "hit@1": 0.53333,
+        "hit@3": 0.7,
+        "hit@5": 0.83333,
+        "mrr@5": 0.63222,
+        "candidate_hit": 0.9
+      },
+      "validation": {
+        "n": 20,
+        "hit@1": 0.8,
+        "hit@3": 0.85,
+        "hit@5": 1.0,
+        "mrr@5": 0.8575,
+        "candidate_hit": 1.0
+      },
+      "all50": {
+        "n": 50,
+        "hit@1": 0.64,
+        "hit@3": 0.76,
+        "hit@5": 0.9,
+        "mrr@5": 0.72233,
+        "candidate_hit": 0.94
+      }
+    },
+    "E8_alg_k15": {
+      "development": {
+        "n": 30,
+        "hit@1": 0.53333,
+        "hit@3": 0.7,
+        "hit@5": 0.83333,
+        "mrr@5": 0.63222,
+        "candidate_hit": 0.9
+      },
+      "validation": {
+        "n": 20,
+        "hit@1": 0.8,
+        "hit@3": 0.85,
+        "hit@5": 1.0,
+        "mrr@5": 0.855,
+        "candidate_hit": 1.0
+      },
+      "all50": {
+        "n": 50,
+        "hit@1": 0.64,
+        "hit@3": 0.76,
+        "hit@5": 0.9,
+        "mrr@5": 0.72133,
+        "candidate_hit": 0.94
+      }
+    },
+    "E8_alg_k10": {
+      "development": {
+        "n": 30,
+        "hit@1": 0.46667,
+        "hit@3": 0.63333,
+        "hit@5": 0.8,
+        "mrr@5": 0.57556,
+        "candidate_hit": 0.8
+      },
+      "validation": {
+        "n": 20,
+        "hit@1": 0.8,
+        "hit@3": 0.9,
+        "hit@5": 1.0,
+        "mrr@5": 0.86667,
+        "candidate_hit": 1.0
+      },
+      "all50": {
+        "n": 50,
+        "hit@1": 0.6,
+        "hit@3": 0.74,
+        "hit@5": 0.88,
+        "mrr@5": 0.692,
+        "candidate_hit": 0.88
+      }
+    },
+    "E8_d2q_cc_k15": {
+      "development": {
+        "n": 30,
+        "hit@1": 0.53333,
+        "hit@3": 0.7,
+        "hit@5": 0.8,
+        "mrr@5": 0.62722,
+        "candidate_hit": 0.9
+      },
+      "validation": {
+        "n": 20,
+        "hit@1": 0.8,
+        "hit@3": 0.9,
+        "hit@5": 1.0,
+        "mrr@5": 0.86417,
+        "candidate_hit": 1.0
+      },
+      "all50": {
+        "n": 50,
+        "hit@1": 0.64,
+        "hit@3": 0.78,
+        "hit@5": 0.88,
+        "mrr@5": 0.722,
+        "candidate_hit": 0.94
+      }
+    },
+    "E8_d2q_cc_k10": {
+      "development": {
+        "n": 30,
+        "hit@1": 0.53333,
+        "hit@3": 0.7,
+        "hit@5": 0.83333,
+        "mrr@5": 0.62278,
+        "candidate_hit": 0.86667
+      },
+      "validation": {
+        "n": 20,
+        "hit@1": 0.8,
+        "hit@3": 0.95,
+        "hit@5": 1.0,
+        "mrr@5": 0.87083,
+        "candidate_hit": 1.0
+      },
+      "all50": {
+        "n": 50,
+        "hit@1": 0.64,
+        "hit@3": 0.8,
+        "hit@5": 0.9,
+        "mrr@5": 0.722,
+        "candidate_hit": 0.92
+      }
+    }
+  },
+  "latency": {
+    "cold_start": {
+      "embedder_load_ms": 7320.0,
+      "reranker_load_ms": 6266.4
+    },
+    "n_passes": 3,
+    "queries_per_pass": 50,
+    "configs": {
+      "B0_baseline15": {
+        "samples": 150,
+        "embed_ms": {
+          "mean": 30.69,
+          "p50": 25.53,
+          "p95": 57.88
+        },
+        "retrieve_ms": {
+          "mean": 2.61,
+          "p50": 2.43,
+          "p95": 5.06
+        },
+        "fusion_ms": {
+          "mean": 0.04,
+          "p50": 0.03,
+          "p95": 0.06
+        },
+        "rerank_ms": {
+          "mean": 673.69,
+          "p50": 684.19,
+          "p95": 851.68
+        },
+        "total_ms": {
+          "mean": 707.02,
+          "p50": 708.24,
+          "p95": 877.77
+        }
+      },
+      "E4b_cc75_k15": {
+        "samples": 150,
+        "embed_ms": {
+          "mean": 29.02,
+          "p50": 24.69,
+          "p95": 53.0
+        },
+        "retrieve_ms": {
+          "mean": 2.68,
+          "p50": 2.46,
+          "p95": 5.41
+        },
+        "fusion_ms": {
+          "mean": 0.09,
+          "p50": 0.07,
+          "p95": 0.15
+        },
+        "rerank_ms": {
+          "mean": 686.14,
+          "p50": 677.87,
+          "p95": 838.31
+        },
+        "total_ms": {
+          "mean": 717.92,
+          "p50": 716.21,
+          "p95": 887.21
+        }
+      },
+      "E8_alg_k15": {
+        "samples": 150,
+        "embed_ms": {
+          "mean": 29.79,
+          "p50": 25.08,
+          "p95": 58.35
+        },
+        "retrieve_ms": {
+          "mean": 2.75,
+          "p50": 2.52,
+          "p95": 5.47
+        },
+        "fusion_ms": {
+          "mean": 0.09,
+          "p50": 0.08,
+          "p95": 0.15
+        },
+        "rerank_ms": {
+          "mean": 685.96,
+          "p50": 688.18,
+          "p95": 837.46
+        },
+        "total_ms": {
+          "mean": 718.59,
+          "p50": 721.74,
+          "p95": 877.45
+        }
+      },
+      "E8_alg_k10": {
+        "samples": 150,
+        "embed_ms": {
+          "mean": 28.37,
+          "p50": 23.01,
+          "p95": 53.73
+        },
+        "retrieve_ms": {
+          "mean": 2.7,
+          "p50": 2.41,
+          "p95": 5.23
+        },
+        "fusion_ms": {
+          "mean": 0.1,
+          "p50": 0.08,
+          "p95": 0.16
+        },
+        "rerank_ms": {
+          "mean": 487.69,
+          "p50": 483.69,
+          "p95": 617.82
+        },
+        "total_ms": {
+          "mean": 518.85,
+          "p50": 511.74,
+          "p95": 660.22
+        }
+      },
+      "E8_d2q_cc_k15": {
+        "samples": 150,
+        "embed_ms": {
+          "mean": 29.6,
+          "p50": 24.2,
+          "p95": 53.33
+        },
+        "retrieve_ms": {
+          "mean": 2.88,
+          "p50": 2.64,
+          "p95": 5.65
+        },
+        "fusion_ms": {
+          "mean": 0.09,
+          "p50": 0.08,
+          "p95": 0.16
+        },
+        "rerank_ms": {
+          "mean": 659.77,
+          "p50": 642.69,
+          "p95": 848.08
+        },
+        "total_ms": {
+          "mean": 692.33,
+          "p50": 681.01,
+          "p95": 875.24
+        }
+      },
+      "E8_d2q_cc_k10": {
+        "samples": 150,
+        "embed_ms": {
+          "mean": 28.57,
+          "p50": 23.52,
+          "p95": 50.76
+        },
+        "retrieve_ms": {
+          "mean": 2.95,
+          "p50": 2.58,
+          "p95": 6.27
+        },
+        "fusion_ms": {
+          "mean": 0.09,
+          "p50": 0.08,
+          "p95": 0.16
+        },
+        "rerank_ms": {
+          "mean": 466.0,
+          "p50": 472.59,
+          "p95": 618.29
+        },
+        "total_ms": {
+          "mean": 497.61,
+          "p50": 499.63,
+          "p95": 662.23
+        }
+      }
+    }
+  },
+  "sacred_sha_before": {
+    "Data/embedded_rag_chunks_bge_m3.json": "738b9539e5f9cb86b5a26b0b28765528179f5c2f06425f122d3eb78eddc822ad",
+    "Data/seeds/embedded_rag_chunks_bge_m3.json": "738b9539e5f9cb86b5a26b0b28765528179f5c2f06425f122d3eb78eddc822ad"
+  },
+  "sacred_sha_after": {
+    "Data/embedded_rag_chunks_bge_m3.json": "738b9539e5f9cb86b5a26b0b28765528179f5c2f06425f122d3eb78eddc822ad",
+    "Data/seeds/embedded_rag_chunks_bge_m3.json": "738b9539e5f9cb86b5a26b0b28765528179f5c2f06425f122d3eb78eddc822ad"
+  }
+}

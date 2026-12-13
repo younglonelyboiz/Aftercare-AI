@@ -1,6 +1,7 @@
 """Cấu hình ứng dụng (pydantic-settings) và feature flags."""
 from __future__ import annotations
 
+import os
 from functools import lru_cache
 from pathlib import Path
 
@@ -80,3 +81,20 @@ class Settings(BaseSettings):
 @lru_cache
 def get_settings() -> Settings:
     return Settings()
+
+
+@lru_cache(maxsize=1)
+def _dotenv_values() -> dict[str, str]:
+    from dotenv import dotenv_values
+
+    path = Settings.model_config.get("env_file")
+    return {k: v for k, v in dotenv_values(path).items() if v} if path else {}
+
+
+def env_value(name: str, default: str = "") -> str:
+    """Biến môi trường; không có thì đọc file .env của dự án.
+
+    pydantic-settings đọc .env vào Settings nhưng không export ra os.environ, nên công tắc đọc trực tiếp
+    (IR_D2Q, RERANK_CANDIDATES, ...) sẽ bị bỏ qua khi chạy uvicorn trên máy nếu chỉ dùng os.getenv.
+    """
+    return os.environ.get(name) or _dotenv_values().get(name) or default

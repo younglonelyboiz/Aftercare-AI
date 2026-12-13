@@ -1,5 +1,6 @@
 """Cross-Encoder BAAI/bge-reranker-v2-m3 + RRF. Mô hình nạp lười ở lần rerank đầu."""
 from __future__ import annotations
+from src.core.config import env_value
 
 import os
 from typing import Any, Dict, List, Tuple
@@ -7,8 +8,8 @@ from typing import Any, Dict, List, Tuple
 
 class RerankEngine:
     def __init__(self, model_name: str | None = None, device: str | None = None):
-        self._model_name = model_name or os.getenv("RERANKER_MODEL", "BAAI/bge-reranker-v2-m3")
-        self._device_pref = device or os.getenv("RERANKER_DEVICE", "cuda")
+        self._model_name = model_name or env_value("RERANKER_MODEL", "BAAI/bge-reranker-v2-m3")
+        self._device_pref = device or env_value("RERANKER_DEVICE", "cuda")
         self._reranker = None
 
     @property
@@ -35,6 +36,34 @@ class RerankEngine:
             rrf_scores[cid] = rrf_scores.get(cid, 0.0) + (1.0 / (k + rank))
         sorted_by_rrf = sorted(rrf_scores.items(), key=lambda x: x[1], reverse=True)
         return [cid for cid, _ in sorted_by_rrf[:top_n]]
+
+    @staticmethod
+    def convex_combination_fusion(dense_scores: Dict[str, float],
+                                  bm25_scores: Dict[str, float],
+                                  alpha: float = 0.75, top_n: int = 15) -> List[str]:
+        """Hợp nhất bằng tổ hợp lồi trên điểm chuẩn hóa min-max (Bruch et al., TOIS 2023).
+
+        score = alpha * norm(dense) + (1 - alpha) * norm(bm25), chuẩn hóa trên hợp các ứng viên.
+        Hai dict nên chứa điểm của mọi ứng viên trong hợp; id thiếu điểm ở một nhánh coi như
+        điểm thấp nhất của nhánh đó. Đánh giá offline: α=0.75 tốt nhất trên dev
+        (docs/BAO_CAO_THUC_NGHIEM_E1_E8_20261211.md).
+        """
+        ids = sorted(set(dense_scores) | set(bm25_scores))
+        if not ids:
+            return []
+
+        def norm(scores: Dict[str, float]) -> Dict[str, float]:
+            vals = [scores[i] for i in ids if i in scores]
+            if not vals:
+                return {i: 0.0 for i in ids}
+            lo, hi = min(vals), max(vals)
+            span = hi - lo
+            return {i: ((scores[i] - lo) / span if span > 0 else 1.0) if i in scores else 0.0
+                    for i in ids}
+
+        dn, bn = norm(dense_scores), norm(bm25_scores)
+        fused = {i: alpha * dn[i] + (1.0 - alpha) * bn[i] for i in ids}
+        return sorted(ids, key=lambda i: (-fused[i], i))[:top_n]
 
     def rerank(self, query: str, candidate_ids: List[str],
                chunk_by_id: Dict[str, Dict[str, Any]], top_k: int = 3) -> List[Tuple[str, float]]:

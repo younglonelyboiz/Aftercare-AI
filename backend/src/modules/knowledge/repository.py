@@ -125,3 +125,27 @@ def delete_document(s: Session, ma: UUID) -> None:
         if own:
             s.execute(delete(MedicalKnowledgeChunk).where(MedicalKnowledgeChunk.chunk_id.in_(own)))
     s.execute(delete(KnowledgeDocument).where(KnowledgeDocument.ma == ma))
+
+
+def relink_chunk(s: Session, chunk_id: str, content: str) -> None:
+    """Nội dung chunk đổi (admin sửa trong bản nháp): cập nhật mã băm liên kết cho khớp."""
+    s.execute(update(KnowledgeChunkLink).where(KnowledgeChunkLink.chunk_id == chunk_id)
+              .values(ma_bam_luc_lien_ket=_sha(content)))
+
+
+def index_problems(s: Session, ma_tai_lieu: UUID) -> list[str]:
+    """Kiểm tra trước khi kích hoạt: có chunk, mọi chunk có vector và mã băm liên kết khớp nội dung."""
+    rows = s.execute(
+        select(MedicalKnowledgeChunk.chunk_id, MedicalKnowledgeChunk.content,
+               MedicalKnowledgeChunk.embedding.is_(None), KnowledgeChunkLink.ma_bam_luc_lien_ket)
+        .join(KnowledgeChunkLink, KnowledgeChunkLink.chunk_id == MedicalKnowledgeChunk.chunk_id)
+        .where(KnowledgeChunkLink.ma_tai_lieu == ma_tai_lieu)).all()
+    if not rows:
+        return ["tài liệu không có đoạn nào"]
+    out = []
+    for cid, content, no_vec, h in rows:
+        if no_vec:
+            out.append(f"{cid} thiếu vector")
+        if h != _sha(content):
+            out.append(f"{cid} mã băm không khớp nội dung")
+    return out
