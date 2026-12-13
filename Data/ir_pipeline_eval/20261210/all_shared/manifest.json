@@ -1,0 +1,22 @@
+{
+  "source_hashes": {
+    "Data/ir_pipeline_eval/20261210/final_eval/old192_chunks.json": "775f6434a0355be66c1e6daa91782627c0c940aa0dac12eedf5e5a57983ffe3b",
+    "Data/ir_pipeline_eval/20261210/final_eval/old192_index.npz": "204986b2e52dd31dfcedb7078cb8ce37100f3cd38b93e741f342670903ad2b15",
+    "Data/ir_pipeline_eval/20261210/final_eval/verified_pdf_chunks.json": "497eb2f900096a83633294c7766962e01537ae20bdc9607b165cdd4dbe33f9c6",
+    "Data/ir_pipeline_eval/20261210/final_eval/verified_pdf_index.npz": "788ae26e247c883156c9ffc9ddbb9b13086311556040616bb3e095bf26686be0",
+    "Data/golden_dataset_v2.json": "053d6523ab14f211716f67509c28b0a8fbb1fc2adde823ebbee1814d0048716f"
+  },
+  "model_revisions": {
+    "BAAI/bge-m3": "5617a9f61b028005a4858fdac845db406aefb181",
+    "BAAI/bge-reranker-v2-m3": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e"
+  },
+  "device": "cpu",
+  "script_sha256": "b694bdb7d461f7144737c376e043699f1864fb60f10f980a9ea3b1af5a227bcc",
+  "label_input": "section_title + newline + content",
+  "configs": [
+    "baseline15",
+    "child50_blend"
+  ],
+  "relevance": "legacy COVER >= 0.5; exact IDs additionally on old192",
+  "warning": "Previously examined 50 queries; no new holdout or production integration. Old rerank scores reused, missing pairs computed locally."
+}
