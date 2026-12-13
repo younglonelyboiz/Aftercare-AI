@@ -1,0 +1,165 @@
+{
+  "baseline": {
+    "hit@1": 0.6,
+    "hit@3": 0.76,
+    "hit@5": 0.84,
+    "mrr@5": 0.6846666666666666,
+    "candidate_hit": 0.88
+  },
+  "selected": {
+    "old192/all": {
+      "config": "wide50_blend",
+      "development": {
+        "hit@1": 0.43333333333333335,
+        "hit@3": 0.6666666666666666,
+        "hit@5": 0.8333333333333334,
+        "mrr@5": 0.5716666666666667,
+        "candidate_hit": 0.9333333333333333
+      },
+      "validation": {
+        "hit@1": 0.6,
+        "hit@3": 0.85,
+        "hit@5": 0.95,
+        "mrr@5": 0.7391666666666665,
+        "candidate_hit": 1.0
+      },
+      "all50": {
+        "hit@1": 0.5,
+        "hit@3": 0.74,
+        "hit@5": 0.88,
+        "mrr@5": 0.6386666666666667,
+        "candidate_hit": 0.96
+      },
+      "exact_id_all50": {
+        "hit@1": 0.5,
+        "hit@5": 0.88,
+        "mrr@5": 0.6386666666666667
+      }
+    },
+    "old192/router": {
+      "config": "child50_blend",
+      "development": {
+        "hit@1": 0.5333333333333333,
+        "hit@3": 0.7333333333333333,
+        "hit@5": 0.8666666666666667,
+        "mrr@5": 0.6538888888888889,
+        "candidate_hit": 0.9666666666666667
+      },
+      "validation": {
+        "hit@1": 0.6,
+        "hit@3": 0.95,
+        "hit@5": 1.0,
+        "mrr@5": 0.76,
+        "candidate_hit": 1.0
+      },
+      "all50": {
+        "hit@1": 0.56,
+        "hit@3": 0.82,
+        "hit@5": 0.92,
+        "mrr@5": 0.6963333333333334,
+        "candidate_hit": 0.98
+      },
+      "exact_id_all50": {
+        "hit@1": 0.56,
+        "hit@5": 0.92,
+        "mrr@5": 0.6963333333333334
+      }
+    },
+    "verified_pdf/all": {
+      "config": "wide50_blend",
+      "development": {
+        "hit@1": 0.36666666666666664,
+        "hit@3": 0.7,
+        "hit@5": 0.8,
+        "mrr@5": 0.5399999999999998,
+        "candidate_hit": 1.0
+      },
+      "validation": {
+        "hit@1": 0.5,
+        "hit@3": 0.9,
+        "hit@5": 0.95,
+        "mrr@5": 0.6875,
+        "candidate_hit": 1.0
+      },
+      "all50": {
+        "hit@1": 0.42,
+        "hit@3": 0.78,
+        "hit@5": 0.86,
+        "mrr@5": 0.599,
+        "candidate_hit": 1.0
+      }
+    },
+    "verified_pdf/router": {
+      "config": "child50_blend",
+      "development": {
+        "hit@1": 0.4666666666666667,
+        "hit@3": 0.7,
+        "hit@5": 0.8,
+        "mrr@5": 0.5955555555555555,
+        "candidate_hit": 1.0
+      },
+      "validation": {
+        "hit@1": 0.45,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr@5": 0.675,
+        "candidate_hit": 1.0
+      },
+      "all50": {
+        "hit@1": 0.46,
+        "hit@3": 0.82,
+        "hit@5": 0.88,
+        "mrr@5": 0.6273333333333333,
+        "candidate_hit": 1.0
+      }
+    }
+  },
+  "sensitivity": {
+    "old192": {
+      "0.3": {
+        "hit@1": 0.6,
+        "hit@5": 0.94,
+        "mrr@5": 0.7356666666666668
+      },
+      "0.7": {
+        "hit@1": 0.56,
+        "hit@5": 0.92,
+        "mrr@5": 0.6963333333333334
+      }
+    },
+    "verified_pdf": {
+      "0.3": {
+        "hit@1": 0.56,
+        "hit@5": 0.92,
+        "mrr@5": 0.7006666666666667
+      },
+      "0.7": {
+        "hit@1": 0.46,
+        "hit@5": 0.86,
+        "mrr@5": 0.619
+      }
+    }
+  },
+  "paired_hit5": {
+    "old192": {
+      "gained": 4,
+      "lost": 0,
+      "delta": 0.08,
+      "bootstrap95": [
+        0.02,
+        0.16
+      ],
+      "note": "descriptive only; previously examined dataset and selected configurations"
+    },
+    "verified_pdf": {
+      "gained": 4,
+      "lost": 2,
+      "delta": 0.04,
+      "bootstrap95": [
+        -0.06,
+        0.14
+      ],
+      "note": "descriptive only; previously examined dataset and selected configurations"
+    }
+  }
+}

@@ -2,6 +2,8 @@
 
 Ngày chốt: **10/12/2026**.
 
+Gói Git đã được rút gọn: chỉ giữ code/test cần thiết, tài liệu và kết quả tổng hợp cuối. Các đường dẫn đến chunk/vector, script benchmark lịch sử và trace trong tài liệu là tham chiếu artifact local, không mặc định có trong nhánh này. Xem [phạm vi gói bàn giao](../Data/ir_pipeline_eval/README_HANDOFF.md).
+
 ## 1. Mục tiêu bàn giao và quyền lựa chọn giải pháp
 
 Xây pipeline để người quản trị tải PDF lên, hệ thống đọc và chia đoạn, đề xuất kho, cho xem trước/sửa/duyệt, sau đó đưa tài liệu vào tìm kiếm RAG. Điểm kết thúc là **top 5 đoạn liên quan có nguồn trích dẫn**, chưa sinh câu trả lời bằng LLM.
@@ -226,7 +228,7 @@ Không dùng gold để sửa nội dung, chèn đáp án vào pool, tạo câu 
 - [Đánh giá ALL dùng chung hai kho](BAO_CAO_IR_ALL_SHARED_20261210.md)
 - [Hướng dẫn pipeline thử nghiệm hiện có](PIPELINE_PDF_IR.md) — có ví dụ rerank50 lịch sử, không phải cấu hình mục tiêu của bàn giao này.
 - [Kết quả baseline/config trước](../Data/ir_pipeline_eval/20261210/final_eval/comparison.json)
-- [Kết quả đối chiếu ALL](../Data/ir_pipeline_eval/20261210/all_shared/results.json)
+- [Tổng hợp đối chiếu ALL](../Data/ir_pipeline_eval/20261210/all_shared/summary.json)
 
 Hai file vector gốc cần bảo toàn:
 

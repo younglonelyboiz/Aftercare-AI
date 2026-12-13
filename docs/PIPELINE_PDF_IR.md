@@ -130,3 +130,5 @@ venv/bin/python -m pipeline.ir_search search --index Data/legacy_ir_index --conf
 
 Đây là tạo embedding/index thử nghiệm riêng; hai file embedding cũ không bị sửa.
 Số 92% là trên benchmark có router; một truy vấn CLI với kho tự chọn không đại diện toàn bộ benchmark.
+
+> Gói Git bàn giao đã lược bỏ artifact trung gian và dữ liệu sinh ra. Báo cáo này ghi nhận lần chạy lịch sử; các đường dẫn local và lệnh benchmark lịch sử có thể cần artifact ngoài nhánh. Xem [phạm vi gói bàn giao](../Data/ir_pipeline_eval/README_HANDOFF.md).
