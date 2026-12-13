@@ -8,7 +8,7 @@ from sqlalchemy.orm import Session
 from src.core.db import get_db
 from src.core.security import AuthContext, get_ctx
 from src.modules.care import service
-from src.modules.care.schemas import ChangeDoctorIn, DischargeIn, EndIn, EpisodeCreate, ExtendIn, PlanDraftIn
+from src.modules.care.schemas import ChangeDoctorIn, DischargeIn, EndIn, EpisodeCreate, ExtendIn, FollowUpIn, PlanDraftIn
 
 router = APIRouter(tags=["care"])
 
@@ -59,6 +59,22 @@ def extend_episode(ma_dot: UUID, body: ExtendIn, ctx: AuthContext = Depends(get_
 @router.post("/episodes/{ma_dot}/end")
 def end_episode(ma_dot: UUID, body: EndIn, ctx: AuthContext = Depends(get_ctx), db: Session = Depends(get_db)):
     out = service.end_episode(ctx, ma_dot, body.ly_do, db)
+    db.commit()
+    return out
+
+
+@router.put("/episodes/{ma_dot}/follow-up")
+def set_follow_up(ma_dot: UUID, body: FollowUpIn, ctx: AuthContext = Depends(get_ctx), db: Session = Depends(get_db)):
+    """Bác sĩ phụ trách đặt / đổi lịch tái khám."""
+    out = service.set_follow_up(ctx, ma_dot, body, db)
+    db.commit()
+    return out
+
+
+@router.post("/episodes/{ma_dot}/follow-up/cancel")
+def cancel_follow_up(ma_dot: UUID, body: EndIn, ctx: AuthContext = Depends(get_ctx), db: Session = Depends(get_db)):
+    """Bác sĩ phụ trách hủy lịch tái khám (cần lý do)."""
+    out = service.cancel_follow_up(ctx, ma_dot, body.ly_do, db)
     db.commit()
     return out
 

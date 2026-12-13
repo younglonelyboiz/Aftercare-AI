@@ -1,7 +1,7 @@
 """Tính lịch nhắc thuốc / check-in từ `noi_dung` (dùng chung W01, W02). Hàm thuần."""
 from __future__ import annotations
 
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from typing import Any, Mapping
 
 
@@ -36,3 +36,18 @@ def checkin_dates(noi_dung: Mapping[str, Any], start: date, end: date) -> list[d
 def checkin_time(noi_dung: Mapping[str, Any]) -> str | None:
     td = noi_dung.get("theo_doi")
     return td.get("gio") if td else None
+
+
+# Mốc nhắc tái khám: (nhãn trong khóa chống trùng, khoảng trước giờ khám)
+FOLLOW_UP_OFFSETS: tuple[tuple[str, timedelta], ...] = (
+    ("3d", timedelta(days=3)),
+    ("1d", timedelta(days=1)),
+    ("2h", timedelta(hours=2)),
+)
+
+
+def follow_up_reminders(tai_kham_luc: datetime | None) -> list[tuple[str, datetime]]:
+    """[(nhãn, thời điểm nhắc)] cho lịch tái khám, theo thứ tự thời gian. Rỗng nếu chưa có lịch."""
+    if tai_kham_luc is None:
+        return []
+    return sorted(((nhan, tai_kham_luc - d) for nhan, d in FOLLOW_UP_OFFSETS), key=lambda x: x[1])

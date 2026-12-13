@@ -43,6 +43,8 @@ class Thuoc(BaseModel):
             raise ValueError("thuoc theo_lich can it nhat mot gio")
         if self.cach_dung == "khi_can" and self.gio:
             raise ValueError("thuoc khi_can khong co gio co dinh")
+        if self.tu_ngay and self.den_ngay and self.den_ngay < self.tu_ngay:
+            raise ValueError(f"{self.ten}: ngay ket thuc phai tu ngay bat dau tro di")
         return self
 
 
@@ -135,6 +137,14 @@ class EndIn(BaseModel):
     ly_do: str
 
 
+class FollowUpIn(BaseModel):
+    """Bác sĩ phụ trách đặt / đổi lịch tái khám. Giờ không kèm múi giờ hiểu là giờ Việt Nam."""
+    tai_kham_luc: datetime
+    noi_tai_kham: str | None = Field(default=None, max_length=300)
+    ghi_chu: str | None = Field(default=None, max_length=1000)
+    ly_do: str | None = None                           # bắt buộc khi đổi lịch đã có (kiểm ở service)
+
+
 class ChangeDoctorIn(BaseModel):
     ma_bac_si: UUID
 
@@ -152,6 +162,7 @@ class DischargeIn(BaseModel):
     ma_benh_nhan: UUID | None = None
     benh_nhan_moi: NewPatientIn | None = None
     ket_thuc_du_kien: date | None = None
+    tai_kham: FollowUpIn | None = None                 # lịch tái khám hẹn trên giấy ra viện (tùy chọn)
     noi_dung: CarePlanContent
     ten_dang_nhap: str | None = Field(default=None, min_length=3, max_length=100)  # cấp tài khoản nếu chưa có
 
