@@ -106,3 +106,5 @@ Các kết luận lỗi PDF và số điểm trong báo cáo dựa trên phép t
 ## Đánh giá bổ sung: ALL dùng chung hai kho
 
 Đã đo offline phương án router tự gán kho chunk, ALL được tìm từ cả hai kho. Với `child50_blend`, Hit@5 bộ 192 giảm 92% → 88%, bộ PDF 203 giảm 88% → 86%. Chưa áp dụng thay đổi vào production. Xem [báo cáo đối chiếu đầy đủ](BAO_CAO_IR_ALL_SHARED_20261210.md), gồm baseline15, split development/validation và audit các ca giảm.
+
+> Gói Git bàn giao đã lược bỏ artifact trung gian và dữ liệu sinh ra. Báo cáo này ghi nhận lần chạy lịch sử; các đường dẫn local và lệnh benchmark lịch sử có thể cần artifact ngoài nhánh. Xem [phạm vi gói bàn giao](../Data/ir_pipeline_eval/README_HANDOFF.md).
