@@ -77,10 +77,12 @@ class LLMGateway:
         return os.environ.get(name) or _dotenv().get(name) or default
 
     def _allowed_models(self) -> set[str]:
+        from src.modules.knowledge.ingest.doc2query import model as d2q_model
+
         extra = {m.strip() for m in self._env("ALLOWED_LLM_MODELS").split(",") if m.strip()}
         return {self._env("OPENROUTER_MODEL", "openai/gpt-4o"), self.fast_model(),
                 self._env("GEMINI_MODEL", self._env("LLM_CLINICAL_MODEL", "gemini-2.5-flash")),
-                *extra}
+                d2q_model(), *extra}
 
     def fast_model(self) -> str:
         """Model nhỏ cho bước dễ (phân loại intent, trích triệu chứng: JSON ngắn). Bước viết câu trả lời

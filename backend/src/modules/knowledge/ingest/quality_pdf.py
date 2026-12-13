@@ -169,10 +169,11 @@ def extract_pages(path: str | Path, *, ocr: str = 'auto') -> tuple[list[PdfPage]
             if run_ocr:
                 try:
                     words=ocr_words(page)
-                except RuntimeError:
-                    # Không có tesseract: giữ lớp chữ gốc, báo người duyệt đối chiếu thay vì làm hỏng cả lần tải.
-                    # Trang toàn ảnh (sơ đồ) thì bỏ qua kèm cảnh báo; cả PDF không có chữ vẫn báo lỗi ở dưới.
-                    warnings.append('image_page_no_text_review' if scanned else 'ocr_unavailable_review')
+                except RuntimeError as exc:
+                    if scanned:
+                        raise ValueError(f'Trang {number} có ảnh nhưng không đọc được OCR; kiểm tra OCR tiếng Việt.') from exc
+                    # Giữ lớp chữ gốc khi chỉ bước đối chiếu OCR không khả dụng.
+                    warnings.append('ocr_unavailable_review')
             if words is not None:
                 if scanned:
                     text=' '.join(w['text'] for w in words)
@@ -189,7 +190,7 @@ def extract_pages(path: str | Path, *, ocr: str = 'auto') -> tuple[list[PdfPage]
                         warnings.append('ocr_prefix_corrections_require_review')
                         method+='__ocr_prefix_verified'
             elif scanned and not run_ocr:
-                warnings.append('image_page_no_text_review')
+                raise ValueError(f'Trang {number} có ảnh nhưng không có text; bật OCR tiếng Việt.')
             if blocks:
                 pages.append(PdfPage(number,native,blocks,warnings,corrections,method))
     if not pages:

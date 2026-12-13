@@ -1,6 +1,49 @@
+import pytest
+
 from src.modules.knowledge.ingest.quality_pdf import (
     PdfBlock, PdfPage, child_windows, chunk_pages, repair_missing_prefix, word_coverage,
 )
+
+
+@pytest.mark.parametrize('ocr', ['auto', 'off'])
+def test_mixed_pdf_rejects_unreadable_image_page(tmp_path, monkeypatch, ocr):
+    pymupdf=pytest.importorskip('pymupdf')
+    from src.modules.knowledge.ingest import quality_pdf
+    path=tmp_path/'mixed.pdf'
+    with pymupdf.open() as doc:
+        doc.new_page().insert_text((72, 72), 'Native text remains readable.')
+        page=doc.new_page()
+        pix=pymupdf.Pixmap(pymupdf.csRGB, (0, 0, 10, 10), False)
+        pix.clear_with(128)
+        page.insert_image(pymupdf.Rect(72, 72, 172, 172), pixmap=pix)
+        doc.save(path)
+    calls=[]
+
+    def unavailable(page):
+        calls.append(page.number)
+        raise RuntimeError('OCR unavailable')
+
+    monkeypatch.setattr(quality_pdf, 'ocr_words', unavailable)
+    with pytest.raises(ValueError, match='Trang 2'):
+        quality_pdf.extract_pages(path, ocr=ocr)
+    assert calls == ([1] if ocr == 'auto' else [])
+
+
+def test_native_pdf_survives_unavailable_audit_ocr(tmp_path, monkeypatch):
+    pymupdf=pytest.importorskip('pymupdf')
+    from src.modules.knowledge.ingest import quality_pdf
+    path=tmp_path/'native.pdf'
+    with pymupdf.open() as doc:
+        doc.new_page().insert_text((72, 72), 'Native text remains readable.')
+        doc.save(path)
+
+    def unavailable(page):
+        raise RuntimeError('OCR unavailable')
+
+    monkeypatch.setattr(quality_pdf, 'ocr_words', unavailable)
+    pages,_=quality_pdf.extract_pages(path, ocr='audit')
+    assert 'Native text remains readable.' in pages[0].blocks[0].text
+    assert 'ocr_unavailable_review' in pages[0].warnings
 
 
 def test_ocr_only_restores_supported_missing_prefix_and_preserves_doses():

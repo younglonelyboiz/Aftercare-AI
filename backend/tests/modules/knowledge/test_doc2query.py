@@ -8,6 +8,30 @@ from src.modules.knowledge import repository, service
 from src.modules.knowledge.ingest import doc2query as d2q
 
 
+@pytest.mark.parametrize("configured_model", [None, "google/gemini-custom"])
+def test_default_generator_routes_to_configured_d2q_model(monkeypatch, configured_model):
+    from src.core import config
+    from src.modules.assistant.llm import gateway
+
+    monkeypatch.setattr(config, "_dotenv_values", lambda: {})
+    monkeypatch.setattr(gateway, "_dotenv", lambda: {})
+    monkeypatch.delenv("KNOWLEDGE_D2Q_MODEL", raising=False)
+    monkeypatch.setenv("ALLOWED_LLM_MODELS", "")
+    monkeypatch.setenv("OPENROUTER_MODEL", "openai/gpt-4o")
+    if configured_model:
+        monkeypatch.setenv("KNOWLEDGE_D2Q_MODEL", configured_model)
+    calls = []
+
+    def invoke(self, model, *args):
+        calls.append(model)
+        return '{"questions": ["Có cần dùng thuốc không?"]}', False
+
+    monkeypatch.setattr(gateway.LLMGateway, "_invoke_openrouter", invoke)
+    d2q._default_generate()("nội dung")
+    assert calls == [configured_model or d2q.DEFAULT_MODEL]
+    assert gateway.LLMGateway().resolve_model("unconfigured/model") is None
+
+
 def test_parse_questions_handles_fences_dupes_and_garbage():
     assert d2q.parse_questions('```json\n{"questions": ["Có cần uống kháng sinh không?", "Có cần uống kháng sinh không?"]}\n```') \
         == ["Có cần uống kháng sinh không?"]
