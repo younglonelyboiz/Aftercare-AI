@@ -1,0 +1,413 @@
+{
+  "label_warning": "COVER proxy derived from old chunk IDs; not independent ground truth",
+  "docling_routing_warning": "labels inherited from first page only; multi-page provenance unavailable",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+  "versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "sentence-transformers": "6.2.0",
+    "rank-bm25": "0.2.2"
+  },
+  "model_revisions": {
+    "BAAI/bge-m3": "5617a9f61b028005a4858fdac845db406aefb181",
+    "BAAI/bge-reranker-v2-m3": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e"
+  },
+  "source_hashes": {
+    "Data/chunking_eval/experiment_20261209/evaluate.py": "43daed404bffd1cf6fa129e55a5af35005cc9e7709f633a19001b0a3fb4ab849",
+    "Data/chunking_eval/experiment_20261209/build_experiment.py": "29437699691988f4b54d3f143c09bd43586d45a4714a432c4b632acbbf097cec",
+    "Data/chunking_eval/experiment_20261209/audit_extraction.py": "212d0a1821c219b9efa8424de2edb2c2630d324f95e470fc4a90268b9846ea87",
+    "pipeline/chunker.py": "54d67ac5ac734eed8f8ba9637746ac5bf5547a7d1aa6a885857b64510f0007ae",
+    "backend/src/modules/knowledge/query_router.py": "50d348b43ddcec7186685e4756b143175d1becf96cd35beaebfed3ce0e5fb6bb",
+    "backend/src/modules/knowledge/ingest/cleaner.py": "dcc56864b3499bbe982171fe36c1d88be08537f0caabe08a9974759e41a3caf2"
+  },
+  "config": {
+    "dense_top": 15,
+    "bm25_top": 15,
+    "rrf_k": 60,
+    "rerank_candidates": 15,
+    "rerank_batch": 4,
+    "embedding_max_length": 1024,
+    "seed": 42,
+    "latency": "query encode + in-memory retrieval + rerank, warm models, no SQL/network/approval filtering"
+  },
+  "results": {
+    "old_192": {
+      "chunks": 192,
+      "characters": {
+        "mean": 1038.9166666666667,
+        "p50": 1004.5,
+        "p95": 2421.6999999999975
+      },
+      "under_200_chars": 11,
+      "modes": {
+        "all": {
+          "latency_ms": {
+            "mean": 410.71697807996316,
+            "p50": 428.53973100000076,
+            "p95": 497.79245589993474
+          },
+          "cover": {
+            "0.3": {
+              "hit@1": 0.6,
+              "hit@3": 0.76,
+              "hit@5": 0.82,
+              "mrr@5": 0.6873333333333332,
+              "relevant_in_corpus": 4.66,
+              "relevant_in_routed_pool": 4.66
+            },
+            "0.5": {
+              "hit@1": 0.56,
+              "hit@3": 0.72,
+              "hit@5": 0.8,
+              "mrr@5": 0.6523333333333332,
+              "relevant_in_corpus": 2.12,
+              "relevant_in_routed_pool": 2.12
+            },
+            "0.7": {
+              "hit@1": 0.56,
+              "hit@3": 0.72,
+              "hit@5": 0.8,
+              "mrr@5": 0.6523333333333332,
+              "relevant_in_corpus": 1.82,
+              "relevant_in_routed_pool": 1.82
+            }
+          }
+        },
+        "router": {
+          "latency_ms": {
+            "mean": 410.8264594600405,
+            "p50": 428.0549465001968,
+            "p95": 497.7500900500672
+          },
+          "cover": {
+            "0.3": {
+              "hit@1": 0.64,
+              "hit@3": 0.78,
+              "hit@5": 0.86,
+              "mrr@5": 0.7213333333333334,
+              "relevant_in_corpus": 4.66,
+              "relevant_in_routed_pool": 4.5
+            },
+            "0.5": {
+              "hit@1": 0.6,
+              "hit@3": 0.74,
+              "hit@5": 0.84,
+              "mrr@5": 0.6863333333333334,
+              "relevant_in_corpus": 2.12,
+              "relevant_in_routed_pool": 2.08
+            },
+            "0.7": {
+              "hit@1": 0.6,
+              "hit@3": 0.74,
+              "hit@5": 0.84,
+              "mrr@5": 0.6863333333333334,
+              "relevant_in_corpus": 1.82,
+              "relevant_in_routed_pool": 1.8
+            }
+          }
+        }
+      }
+    },
+    "docling_400": {
+      "chunks": 282,
+      "characters": {
+        "mean": 649.9645390070922,
+        "p50": 627.5,
+        "p95": 1267.6
+      },
+      "under_200_chars": 43,
+      "modes": {
+        "all": {
+          "latency_ms": {
+            "mean": 248.75786172002336,
+            "p50": 250.49078599977292,
+            "p95": 289.97846310026034
+          },
+          "cover": {
+            "0.3": {
+              "hit@1": 0.62,
+              "hit@3": 0.74,
+              "hit@5": 0.82,
+              "mrr@5": 0.688,
+              "relevant_in_corpus": 12.88,
+              "relevant_in_routed_pool": 12.88
+            },
+            "0.5": {
+              "hit@1": 0.5,
+              "hit@3": 0.64,
+              "hit@5": 0.72,
+              "mrr@5": 0.578,
+              "relevant_in_corpus": 4.74,
+              "relevant_in_routed_pool": 4.74
+            },
+            "0.7": {
+              "hit@1": 0.46,
+              "hit@3": 0.56,
+              "hit@5": 0.62,
+              "mrr@5": 0.513,
+              "relevant_in_corpus": 3.28,
+              "relevant_in_routed_pool": 3.28
+            }
+          }
+        },
+        "router": {
+          "latency_ms": {
+            "mean": 247.86209984002198,
+            "p50": 247.08553799973743,
+            "p95": 289.26367565013607
+          },
+          "cover": {
+            "0.3": {
+              "hit@1": 0.68,
+              "hit@3": 0.76,
+              "hit@5": 0.86,
+              "mrr@5": 0.7353333333333333,
+              "relevant_in_corpus": 12.88,
+              "relevant_in_routed_pool": 12.28
+            },
+            "0.5": {
+              "hit@1": 0.54,
+              "hit@3": 0.66,
+              "hit@5": 0.72,
+              "mrr@5": 0.603,
+              "relevant_in_corpus": 4.74,
+              "relevant_in_routed_pool": 4.56
+            },
+            "0.7": {
+              "hit@1": 0.48,
+              "hit@3": 0.58,
+              "hit@5": 0.66,
+              "mrr@5": 0.537,
+              "relevant_in_corpus": 3.28,
+              "relevant_in_routed_pool": 3.28
+            }
+          }
+        }
+      }
+    },
+    "structure_400": {
+      "chunks": 347,
+      "characters": {
+        "mean": 588.1440922190202,
+        "p50": 441.0,
+        "p95": 1506.0
+      },
+      "under_200_chars": 92,
+      "modes": {
+        "all": {
+          "latency_ms": {
+            "mean": 275.6334237399824,
+            "p50": 279.4109239998761,
+            "p95": 330.29212495025604
+          },
+          "cover": {
+            "0.3": {
+              "hit@1": 0.64,
+              "hit@3": 0.8,
+              "hit@5": 0.84,
+              "mrr@5": 0.7166666666666666,
+              "relevant_in_corpus": 25.04,
+              "relevant_in_routed_pool": 25.04
+            },
+            "0.5": {
+              "hit@1": 0.56,
+              "hit@3": 0.74,
+              "hit@5": 0.78,
+              "mrr@5": 0.6466666666666667,
+              "relevant_in_corpus": 9.2,
+              "relevant_in_routed_pool": 9.2
+            },
+            "0.7": {
+              "hit@1": 0.54,
+              "hit@3": 0.72,
+              "hit@5": 0.76,
+              "mrr@5": 0.6233333333333334,
+              "relevant_in_corpus": 5.26,
+              "relevant_in_routed_pool": 5.26
+            }
+          }
+        },
+        "router": {
+          "latency_ms": {
+            "mean": 272.7074660799735,
+            "p50": 276.07357449960546,
+            "p95": 330.11101219981356
+          },
+          "cover": {
+            "0.3": {
+              "hit@1": 0.66,
+              "hit@3": 0.84,
+              "hit@5": 0.86,
+              "mrr@5": 0.7416666666666666,
+              "relevant_in_corpus": 25.04,
+              "relevant_in_routed_pool": 22.86
+            },
+            "0.5": {
+              "hit@1": 0.58,
+              "hit@3": 0.76,
+              "hit@5": 0.78,
+              "mrr@5": 0.6616666666666667,
+              "relevant_in_corpus": 9.2,
+              "relevant_in_routed_pool": 8.48
+            },
+            "0.7": {
+              "hit@1": 0.56,
+              "hit@3": 0.74,
+              "hit@5": 0.76,
+              "mrr@5": 0.6383333333333333,
+              "relevant_in_corpus": 5.26,
+              "relevant_in_routed_pool": 5.04
+            }
+          }
+        }
+      }
+    },
+    "structure_512": {
+      "chunks": 327,
+      "characters": {
+        "mean": 613.611620795107,
+        "p50": 409.0,
+        "p95": 1817.1999999999998
+      },
+      "under_200_chars": 92,
+      "modes": {
+        "all": {
+          "latency_ms": {
+            "mean": 302.03573557999334,
+            "p50": 305.8506885004135,
+            "p95": 357.80343270007506
+          },
+          "cover": {
+            "0.3": {
+              "hit@1": 0.64,
+              "hit@3": 0.84,
+              "hit@5": 0.86,
+              "mrr@5": 0.7206666666666667,
+              "relevant_in_corpus": 24.52,
+              "relevant_in_routed_pool": 24.52
+            },
+            "0.5": {
+              "hit@1": 0.54,
+              "hit@3": 0.7,
+              "hit@5": 0.74,
+              "mrr@5": 0.619,
+              "relevant_in_corpus": 8.82,
+              "relevant_in_routed_pool": 8.82
+            },
+            "0.7": {
+              "hit@1": 0.54,
+              "hit@3": 0.7,
+              "hit@5": 0.74,
+              "mrr@5": 0.6156666666666667,
+              "relevant_in_corpus": 4.84,
+              "relevant_in_routed_pool": 4.84
+            }
+          }
+        },
+        "router": {
+          "latency_ms": {
+            "mean": 300.7419404999382,
+            "p50": 305.2869880002618,
+            "p95": 357.15143454995086
+          },
+          "cover": {
+            "0.3": {
+              "hit@1": 0.66,
+              "hit@3": 0.86,
+              "hit@5": 0.9,
+              "mrr@5": 0.7480000000000001,
+              "relevant_in_corpus": 24.52,
+              "relevant_in_routed_pool": 22.34
+            },
+            "0.5": {
+              "hit@1": 0.54,
+              "hit@3": 0.7,
+              "hit@5": 0.74,
+              "mrr@5": 0.6223333333333333,
+              "relevant_in_corpus": 8.82,
+              "relevant_in_routed_pool": 8.1
+            },
+            "0.7": {
+              "hit@1": 0.54,
+              "hit@3": 0.7,
+              "hit@5": 0.74,
+              "mrr@5": 0.6190000000000001,
+              "relevant_in_corpus": 4.84,
+              "relevant_in_routed_pool": 4.62
+            }
+          }
+        }
+      }
+    }
+  },
+  "paired_bootstrap": {
+    "docling_400/all": {
+      "metric": "COVER 0.5 Hit@5 delta",
+      "delta": -0.08,
+      "ci95": [
+        -0.2,
+        0.04
+      ],
+      "wins": 3,
+      "losses": 7
+    },
+    "structure_400/all": {
+      "metric": "COVER 0.5 Hit@5 delta",
+      "delta": -0.02,
+      "ci95": [
+        -0.14,
+        0.1
+      ],
+      "wins": 4,
+      "losses": 5
+    },
+    "structure_512/all": {
+      "metric": "COVER 0.5 Hit@5 delta",
+      "delta": -0.06,
+      "ci95": [
+        -0.16,
+        0.04
+      ],
+      "wins": 2,
+      "losses": 5
+    },
+    "docling_400/router": {
+      "metric": "COVER 0.5 Hit@5 delta",
+      "delta": -0.12,
+      "ci95": [
+        -0.24,
+        0.0
+      ],
+      "wins": 2,
+      "losses": 8
+    },
+    "structure_400/router": {
+      "metric": "COVER 0.5 Hit@5 delta",
+      "delta": -0.06,
+      "ci95": [
+        -0.18,
+        0.06
+      ],
+      "wins": 3,
+      "losses": 6
+    },
+    "structure_512/router": {
+      "metric": "COVER 0.5 Hit@5 delta",
+      "delta": -0.1,
+      "ci95": [
+        -0.2,
+        0.0
+      ],
+      "wins": 1,
+      "losses": 6
+    }
+  },
+  "input_hashes": {
+    "Data/chunking_eval/experiment_20261209/structure_400.json": "3ed4cf16b608dc7ea3c379b1d7a6cfd008791e7724c28191bb8793825cfac341",
+    "Data/chunking_eval/experiment_20261209/structure_512.json": "ff7f1f8ee51dc4819ee9287b7faa20b5a8a22b6a060612f61c1a22a84607ac72",
+    "Data/rag_chunks_with_page_index.json": "98371feb521df310c2c4d79acf55e227a848b665c519830b693601b96ae90aa9",
+    "Data/chunking_eval/docling_chunks.json": "afbc44b663bc34996f98cee09ab2396d4701b115812ac7c6e96ef488e9e8cac0",
+    "Data/golden_dataset_v2.json": "053d6523ab14f211716f67509c28b0a8fbb1fc2adde823ebbee1814d0048716f"
+  }
+}
