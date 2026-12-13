@@ -35,6 +35,8 @@ Chỉ muốn dữ liệu demo thay vì bản dump: đặt `SEED_DEMO_DATA=true` 
 ## Lưu ý
 
 - Lần gọi tìm kiếm đầu tiên tải model từ Hugging Face vào volume `hf-models` (vài phút); các lần sau dùng lại.
+- Tải PDF lên: mặc định bộ đọc `verified_docling` (Docling đọc từng trang + bộ chia theo trang của corpus 192). Đo trên PDF BYT 48 trang: **CPU khoảng 11,5 phút, GPU RTX 3050 khoảng 47 giây**. Xử lý chạy nền, bản cũ vẫn phục vụ; xong thì tài liệu ở trạng thái *Chờ duyệt*. Máy không có tesseract vẫn chạy được, trang nghi lỗi lớp chữ được gắn cảnh báo để người duyệt đối chiếu.
+- Doc2Query mặc định bật: mỗi lần tải PDF gọi LLM (`KNOWLEDGE_D2Q_MODEL`, mặc định `google/gemini-2.5-flash-lite` qua OpenRouter) sinh câu hỏi cho từng đoạn, dùng cho BM25. Cần `OPENROUTER_API_KEY` còn hạn; nếu LLM lỗi, tài liệu vẫn nhập được nhưng không có câu hỏi. Tắt bằng `KNOWLEDGE_D2Q=0` / `IR_D2Q=0`. Corpus có sẵn: chạy `python -m scripts.load_d2q_questions --apply` một lần.
 - Chạy trên CPU: đặt `RERANK_CANDIDATES=10` (đã có trong `.env.prod.example`) để giảm độ trễ rerank.
 - HTTPS: đặt Caddy hoặc nginx + Let's Encrypt trước cổng 80, rồi để `COOKIE_SECURE=true` và `CORS_ORIGINS=https://<tên miền>`.
 - Không tăng số worker uvicorn: scheduler W01–W04 sẽ chạy trùng.

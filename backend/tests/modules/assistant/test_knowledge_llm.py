@@ -18,7 +18,7 @@ def test_snapshot_rong_hoac_sai_dang_la_khong_hop_le():
 
 def test_search_chi_tra_chunk_da_duyet(monkeypatch):
     class R:
-        def retrieve(self, q, top_k=3):
+        def retrieve(self, q, top_k=3, allowed_ids=None):
             return [{"chunk_id": "c1", "content": "Nội dung"}, {"chunk_id": "c2", "content": "Chưa duyệt"}]
     monkeypatch.setattr(ks, "approved_chunk_ids", lambda session=None: {"c1"})
     ks.set_retriever(R())

@@ -34,12 +34,16 @@ def set_retriever(retriever) -> None:
 
 
 def search(query: str, ctx: AuthContext, top_k: int = 5) -> list[Evidence]:
-    """Hybrid search (retriever giữ nguyên) rồi chỉ giữ đoạn đã duyệt (A10).
+    """Hybrid search chỉ trên đoạn đã duyệt (A10).
 
-    Lấy dư 3x ứng viên để sau khi lọc vẫn còn đủ top_k.
+    Tập chunk đã duyệt được truyền vào retriever để lọc trước khi lấy ứng viên dense/BM25,
+    nên chunk chưa duyệt không chiếm chỗ trong pool rerank. Vòng lọc phía dưới giữ lại làm
+    lớp bảo vệ thứ hai (retriever giả trong test hoặc nội dung đổi giữa hai lần đọc).
     """
-    chunks = _get_retriever().retrieve(query, top_k=top_k * 3)
     approved = approved_chunk_ids()
+    if not approved:
+        return []
+    chunks = _get_retriever().retrieve(query, top_k=top_k, allowed_ids=approved)
     out: list[Evidence] = []
     for c in chunks:
         cid = str(c["chunk_id"])
@@ -145,9 +149,11 @@ def evidence_for(chunk_ids: list[str], session=None) -> list[Evidence]:
 # ---- Quản lý tài liệu (admin): tải PDF -> vector, phiên bản, ẩn/hiện ----
 #
 # Trạng thái (cột có sẵn trang_thai):
-#   NHAP          đang xử lý hoặc xử lý lỗi (trang_thai_xu_ly = DANG_XU_LY / LOI)
+#   NHAP          đang xử lý, xử lý lỗi, hoặc đã xử lý xong và CHỜ DUYỆT (trang_thai_xu_ly = XONG).
+#                 Chunk NHAP đã có vector/BM25 (staging) nhưng không bao giờ được tìm thấy.
 #   DA_DUYET      đang hiện: chatbot dùng được. Mỗi khoá tài liệu tối đa một phiên bản hiện.
-#   HET_HIEU_LUC  bị phiên bản mới hơn thay thế (tự động)
+#                 Chỉ quản trị viên kích hoạt (approve_document), sau khi kiểm tra index đầy đủ.
+#   HET_HIEU_LUC  bị phiên bản mới hơn thay thế khi duyệt; kích hoạt lại = rollback
 #   THU_HOI       admin ẩn tay
 # Mọi lần đổi trạng thái tăng phien_duyet (repository.set_status) -> cache có snapshot cũ tự MISS.
 
@@ -222,21 +228,30 @@ def create_upload(ctx: AuthContext, session, *, khoa_tai_lieu: str, nhan_phien_b
     return {**_doc_dict(d, 0), "_pages": (crit, warn)}
 
 
-def _show(session, d) -> None:
-    """Hiện một phiên bản; phiên bản đang hiện khác của cùng khoá -> HET_HIEU_LUC."""
+def _show(session, d, nguoi_duyet=None) -> None:
+    """Hiện một phiên bản; phiên bản đang hiện khác của cùng khoá -> HET_HIEU_LUC.
+
+    Kiểm tra index trước: nếu bản mới chưa đầy đủ thì báo lỗi và bản cũ vẫn phục vụ.
+    """
     from datetime import datetime, timezone
 
     from src.modules.knowledge import repository
+    problems = repository.index_problems(session, d.ma)
+    if problems:
+        raise Invalid("Chưa thể kích hoạt, index chưa đầy đủ: " + "; ".join(problems[:5]))
     for other in repository.versions_of(session, d.khoa_tai_lieu):
         if other.ma != d.ma and other.trang_thai == "DA_DUYET":
             repository.set_status(session, other.ma, "HET_HIEU_LUC")
     repository.set_status(session, d.ma, "DA_DUYET")
     d.duyet_luc = datetime.now(timezone.utc)
+    if nguoi_duyet is not None:
+        d.nguoi_duyet = nguoi_duyet
 
 
 def process_upload(ma_tai_lieu, critical_pages=frozenset(), warning_pages=frozenset(),
                    embed_batch=None, to_rows=None) -> None:
-    """Chạy nền: PDF -> chunk -> vector -> DB; xong thì tự hiện phiên bản này. Lỗi ghi vào loi_xu_ly."""
+    """Chạy nền: PDF -> chunk -> vector -> DB (staging). Xong thì ở trạng thái NHAP chờ duyệt;
+    phiên bản đang hiện của cùng khoá vẫn phục vụ. Lỗi ghi vào loi_xu_ly."""
     from src.modules.knowledge import repository
     from src.modules.knowledge.ingest import pipeline
 
@@ -251,10 +266,10 @@ def process_upload(ma_tai_lieu, critical_pages=frozenset(), warning_pages=frozen
         try:
             rows = to_rows(d.dia_chi_nguon, d.ma, d.khoa_tai_lieu, d.ten_tai_lieu or d.khoa_tai_lieu,
                            d.nhan_phien_ban, embed_batch, set(critical_pages), set(warning_pages))
+            _attach_questions(rows)
             repository.insert_chunks(s, d.ma, rows)
             d.so_chunk = len(rows)
             d.trang_thai_xu_ly, d.loi_xu_ly = "XONG", None
-            _show(s, d)
             s.commit()
         except Exception as exc:  # noqa: BLE001 - mọi lỗi đều phải hiện cho admin, không để kẹt DANG_XU_LY
             s.rollback()
@@ -263,6 +278,32 @@ def process_upload(ma_tai_lieu, critical_pages=frozenset(), warning_pages=frozen
             s.commit()
             return
     reload_corpus()
+
+
+def _attach_questions(rows: list[dict], generate=None) -> None:
+    """KNOWLEDGE_D2Q=1: sinh câu hỏi kiểu người bệnh cho từng đoạn, lưu vào metadata (không đổi nội dung)."""
+    from src.modules.knowledge.ingest import doc2query
+    if not doc2query.enabled() or not rows:
+        return
+    qs = doc2query.questions_for(rows, generate)
+    for r, q in zip(rows, qs):
+        r["meta"] = {**(r.get("meta") or {}), "d2q_questions": q, "d2q_model": doc2query.model(),
+                     "d2q_prompt_version": doc2query.PROMPT_VERSION}
+
+
+def set_chunk_questions(ctx: AuthContext, session, chunk_id: str, questions: list[str]) -> dict:
+    """Admin sửa/xoá câu hỏi Doc2Query của đoạn trong bản chưa hiện (chỉ ảnh hưởng chỉ mục BM25)."""
+    from src.modules.knowledge import repository
+    _ensure_admin(ctx)
+    c = repository.get_chunk(session, chunk_id)
+    if c is None:
+        raise NotFound("Không tìm thấy đoạn tài liệu.")
+    d = repository.document_of_chunk(session, chunk_id)
+    if d is None or d.trang_thai == "DA_DUYET":
+        raise Invalid("Chỉ sửa được câu hỏi của phiên bản chưa hiện. Hãy ẩn phiên bản trước.")
+    qs = [" ".join(q.split()) for q in questions if q and q.strip()][:10]
+    c.meta = {**(c.meta or {}), "d2q_questions": qs, "d2q_sua_tay": True}
+    return {"chunk_id": chunk_id, "d2q_questions": qs}
 
 
 def set_visibility(ctx: AuthContext, session, ma_tai_lieu, hien: bool) -> dict:
@@ -274,10 +315,57 @@ def set_visibility(ctx: AuthContext, session, ma_tai_lieu, hien: bool) -> dict:
     if d.trang_thai_xu_ly != "XONG":
         raise Invalid("Tài liệu chưa xử lý xong, chưa thể ẩn/hiện.")
     if hien:
-        _show(session, d)
+        _show(session, d, nguoi_duyet=ctx.user_id)
     elif d.trang_thai == "DA_DUYET":
         repository.set_status(session, d.ma, "THU_HOI")
     return _doc_dict(d)
+
+
+def approve_document(ctx: AuthContext, session, ma_tai_lieu) -> dict:
+    """Duyệt và kích hoạt một phiên bản (bản chờ duyệt, hoặc bản cũ để rollback)."""
+    return set_visibility(ctx, session, ma_tai_lieu, True)
+
+
+def rollback_document(ctx: AuthContext, session, khoa_tai_lieu: str) -> dict:
+    """Quay lại phiên bản được duyệt gần nhất trước bản đang hiện của khoá tài liệu."""
+    from src.modules.knowledge import repository
+    _ensure_admin(ctx)
+    olds = [v for v in repository.versions_of(session, khoa_tai_lieu)
+            if v.trang_thai == "HET_HIEU_LUC" and v.trang_thai_xu_ly == "XONG" and v.duyet_luc is not None]
+    if not olds:
+        raise Invalid("Không có phiên bản cũ để quay lại.")
+    prev = max(olds, key=lambda v: v.duyet_luc)
+    return set_visibility(ctx, session, prev.ma, True)
+
+
+def edit_chunk_content(ctx: AuthContext, session, chunk_id: str, content: str, embed_text=None) -> dict:
+    """Sửa nội dung đoạn trong bản chưa hiện (nháp / bị thay thế / đã ẩn).
+
+    Tạo lại vector và mã băm liên kết ngay; router gọi reload_corpus để BM25 dùng nội dung mới.
+    Không cho sửa bản đang hiện: sửa phải qua bản nháp rồi duyệt lại.
+    """
+    from src.modules.knowledge import repository
+    _ensure_admin(ctx)
+    content = (content or "").strip()
+    if not content:
+        raise Invalid("Nội dung đoạn không được để trống.")
+    c = repository.get_chunk(session, chunk_id)
+    if c is None:
+        raise NotFound("Không tìm thấy đoạn tài liệu.")
+    d = repository.document_of_chunk(session, chunk_id)
+    if d is None or d.trang_thai == "DA_DUYET":
+        raise Invalid("Chỉ sửa được nội dung của phiên bản chưa hiện. Hãy ẩn phiên bản trước.")
+    if content == c.content:
+        return {"chunk_id": chunk_id, "content": content}
+    if embed_text is None:
+        from src.modules.knowledge.embedder import BGEM3Embedder
+        embed_text = BGEM3Embedder().embed_text
+    old = c.content
+    c.embedding = list(embed_text(content))
+    c.content, c.char_count = content, len(content)
+    c.meta = {**(c.meta or {}), "noi_dung_sua_tay": True, "noi_dung_goc_sha256": content_hash(old)}
+    repository.relink_chunk(session, chunk_id, content)
+    return {"chunk_id": chunk_id, "content": content}
 
 
 def delete_document(ctx: AuthContext, session, ma_tai_lieu) -> None:
@@ -302,6 +390,8 @@ def document_chunks(ctx: AuthContext, session, ma_tai_lieu) -> list[dict]:
              "content": c.content, "nhan_sua_tay": bool((c.meta or {}).get("nhan_sua_tay")),
              "pdf_pages": (c.meta or {}).get("pdf_pages", [c.pdf_page] if c.pdf_page else []),
              "quality_warnings": (c.meta or {}).get("quality_warnings", []),
+             "noi_dung_sua_tay": bool((c.meta or {}).get("noi_dung_sua_tay")),
+             "d2q_questions": (c.meta or {}).get("d2q_questions", []),
              "ocr_corrections": (c.meta or {}).get("ocr_corrections", [])}
             for c in repository.document_chunks(session, ma_tai_lieu)]
 

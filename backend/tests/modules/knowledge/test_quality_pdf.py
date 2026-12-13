@@ -60,13 +60,13 @@ def test_shared_legacy_chunker_recreates_all_192_original_records():
     from pathlib import Path
     from src.modules.knowledge.ingest.page_chunker import chunk_page_indexed_records
     root=Path(__file__).resolve().parents[4]
-    pages=sum([json.loads((root/'Data'/f'page_indexed_{tag}.json').read_text())
+    pages=sum([json.loads((root/'Data'/f'page_indexed_{tag}.json').read_text(encoding='utf-8'))
                for tag in ('byt_1851','gina_2023')],[])
-    expected=json.loads((root/'Data/rag_chunks_with_page_index.json').read_text())
+    expected=json.loads((root/'Data/rag_chunks_with_page_index.json').read_text(encoding='utf-8'))
     assert chunk_page_indexed_records(pages)==expected
 
 
-def test_upload_adapter_preserves_provenance_and_is_opt_in(monkeypatch):
+def test_upload_adapter_preserves_provenance_and_defaults_to_page_chunking(monkeypatch):
     from src.modules.knowledge.ingest import extract,verified_docling
     sample={'content':'Nội dung được đọc.','section_title':'','pdf_page':15,'has_table':True,
             'pdf_pages':[15],'extraction_method':'docling_native_verified',
@@ -76,7 +76,9 @@ def test_upload_adapter_preserves_provenance_and_is_opt_in(monkeypatch):
     raw=extract.extract_chunks('unused.pdf')
     assert raw[0].source_meta['source_sha256']=='abc'
     assert raw[0].source_meta['quality_warnings']==['native_table_replacement:1']
-    monkeypatch.delenv('KNOWLEDGE_PDF_EXTRACTOR')
+    monkeypatch.delenv('KNOWLEDGE_PDF_EXTRACTOR')   # mặc định: verified_docling (chia theo trang)
+    assert extract.extract_chunks('unused.pdf')[0].source_meta['source_sha256']=='abc'
+    monkeypatch.setenv('KNOWLEDGE_PDF_EXTRACTOR','docling')   # HybridChunker vẫn chọn được
     monkeypatch.setattr(extract,'_extract_docling_chunks',lambda path:['original'])
     assert extract.extract_chunks('unused.pdf')==['original']
 
@@ -87,13 +89,13 @@ def test_real_pdf_table_preserves_fourth_checklist_item(tmp_path):
     from pathlib import Path
     from src.modules.knowledge.ingest.quality_pdf import extract_pages
     root=Path(__file__).resolve().parents[4]
-    source=pymupdf.open(next((root/'Data/raw').glob('*.pdf')))
+    source=pymupdf.open(next((root/'Data/raw').glob('H*ng-d*n*.pdf')))  # BYT 1851
     sample=pymupdf.open()
     sample.insert_pdf(source,from_page=14,to_page=14)
     path=tmp_path/'table.pdf'
     sample.save(path)
     pages,manifest=extract_pages(path,ocr='off')
-    text=' '.join(b.text for b in pages[0].blocks)
+    text=' '.join(' '.join(b.text for b in pages[0].blocks).split())  # xuống dòng trong ô bảng không tính là mất chữ
     assert 'Giới hạn bất kỳ hoạt động nào do hen?' in text
     assert manifest['source_pages']==1
 
