@@ -6,6 +6,7 @@
 !backend/alembic.ini
 !Data/seeds/**
 !requirements.txt
+!requirements.lock
 !frontend/package.json
 !frontend/package-lock.json
 !frontend/index.html
