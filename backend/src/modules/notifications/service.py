@@ -12,7 +12,7 @@ from src.core.errors import Forbidden, NotFound
 from src.core.security import AuthContext
 from src.modules.notifications import repository as repo
 
-LOAI = ("nhac_thuoc", "nhac_theo_doi", "ho_so_moi", "ket_thuc_dot", "tin_nhan_moi")
+LOAI = ("nhac_thuoc", "nhac_theo_doi", "ho_so_moi", "ket_thuc_dot", "tin_nhan_moi", "nhac_tai_kham")
 
 
 @contextmanager
@@ -89,6 +89,14 @@ def cancel_pending(session: Session, khoa_prefix: str) -> int:
     if not khoa_prefix:
         raise ValueError("khoa_prefix khong duoc rong")
     return repo.cancel_pending(session, khoa_prefix=khoa_prefix)
+
+
+def drop_pending(session: Session, khoa_prefix: str) -> int:
+    """Xóa nhắc chưa gửi theo tiền tố khóa, để khóa đó tạo lại được (dùng khi đổi lịch tái khám:
+    đổi A -> B -> A thì nhắc của A phải sinh lại). Nội bộ. Trả số thông báo đã xóa."""
+    if not khoa_prefix:
+        raise ValueError("khoa_prefix khong duoc rong")
+    return repo.delete_pending(session, khoa_prefix=khoa_prefix)
 
 
 def cancel_pending_for_episode(session: Session, ma_dot: UUID) -> int:
