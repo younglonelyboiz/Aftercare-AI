@@ -54,10 +54,13 @@ class QueryCache:
     def enabled(self) -> bool:
         return self._enabled
 
-    def lookup(self, q: NormalizedQuery) -> CacheHit | None:
+    def lookup(self, q: NormalizedQuery, *, first: int = 0, last: int | None = None) -> CacheHit | None:
+        """Tra lần lượt các tầng [first, last). L1 = tầng 0 (khớp chính xác), L2 = tầng 1 (ngữ nghĩa)."""
         if not self._enabled:
             return None
         for i, layer in enumerate(self._layers):
+            if i < first or (last is not None and i >= last):
+                continue
             try:
                 cand = layer.get(q)
             except Exception:  # lỗi hạ tầng → MISS
