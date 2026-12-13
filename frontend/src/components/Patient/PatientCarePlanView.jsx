@@ -1,5 +1,15 @@
 import React, { useState } from 'react';
 
+const vnDate = iso => iso.split('-').reverse().join('/');
+// "Từ 15/09/2026 đến hết 19/09/2026" theo ngày bắt đầu / kết thúc bác sĩ ghi cho từng thuốc.
+const dateRange = ({ start_date: tu, end_date: den }) => {
+  if (tu && den) return `Từ ${vnDate(tu)} đến hết ${vnDate(den)}`;
+  if (den) return `Dùng đến hết ${vnDate(den)}`;
+  if (tu) return `Bắt đầu từ ${vnDate(tu)}`;
+  return '';
+};
+const DATE_STATUS = { chua_bat_dau: 'Chưa tới ngày dùng', da_ket_thuc: 'Đã hết đợt dùng' };
+
 export default function PatientCarePlanView({ carePlan, onCheckinToday, compactHeader = false }) {
   const [completedItems, setCompletedItems] = useState({});
 
@@ -61,8 +71,10 @@ export default function PatientCarePlanView({ carePlan, onCheckinToday, compactH
                       {item.dosage && <span className="pw-dose">{item.dosage}</span>}
                       {item.instructions && <span className="ui-muted">{item.instructions}</span>}
                       {item.schedule_times?.length > 0 && (
-                        <span className="ui-muted ui-num">Giờ xịt: {item.schedule_times.join(', ')}</span>
+                        <span className="ui-muted ui-num">Giờ dùng: {item.schedule_times.join(', ')}</span>
                       )}
+                      {dateRange(item) && <span className="ui-muted ui-num">{dateRange(item)}</span>}
+                      {DATE_STATUS[item.date_status] && <span className="ui-status">{DATE_STATUS[item.date_status]}</span>}
                     </span>
                   </label>
                 </li>

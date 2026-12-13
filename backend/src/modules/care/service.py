@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from contextlib import contextmanager
 from datetime import date, datetime, timezone
+from zoneinfo import ZoneInfo
 from uuid import UUID
 
 from sqlalchemy.orm import Session
@@ -13,9 +14,12 @@ from src.core.events import record_event
 from src.core.security import AuthContext
 from src.modules.care import repository as repo
 from src.modules.care.models import CarePlan
-from src.modules.care.schemas import CarePlanContent, DischargeIn, EpisodeCreate, PlanOut
+from src.modules.care.schemas import CarePlanContent, DischargeIn, EpisodeCreate, FollowUpIn, PlanOut
 from src.modules.identity import policy
 from src.modules.notifications import service as notifications_service
+
+
+TZ = ZoneInfo("Asia/Ho_Chi_Minh")
 
 
 class Invalid(DomainError):
@@ -39,7 +43,8 @@ def _plan_dict(p: CarePlan) -> dict:
 
 def _info(ep) -> dict:
     return {"ma": ep.ma, "ma_benh_nhan": ep.ma_benh_nhan, "ma_bac_si_phu_trach": ep.ma_bac_si_phu_trach,
-            "trang_thai": ep.trang_thai, "bat_dau_luc": ep.bat_dau_luc, "ket_thuc_du_kien": ep.ket_thuc_du_kien}
+            "trang_thai": ep.trang_thai, "bat_dau_luc": ep.bat_dau_luc, "ket_thuc_du_kien": ep.ket_thuc_du_kien,
+            "tai_kham_luc": ep.tai_kham_luc, "noi_tai_kham": ep.noi_tai_kham, "ghi_chu_tai_kham": ep.ghi_chu_tai_kham}
 
 
 # ---- API nội bộ cho module khác (không kiểm quyền; người gọi tự kiểm bằng identity.policy) ----
@@ -170,6 +175,56 @@ def extend_episode(ctx: AuthContext, ma_dot: UUID, ket_thuc_du_kien: date, ly_do
         return _info(ep)
 
 
+def follow_up_key_prefix(ma_dot: UUID) -> str:
+    """Tiền tố khóa chống trùng của nhắc tái khám (dùng chung với worker W01)."""
+    return f"taikham:{ma_dot}:"
+
+
+def _apply_follow_up(s: Session, ep, data: FollowUpIn, nguoi_thuc_hien: UUID) -> None:
+    luc = data.tai_kham_luc if data.tai_kham_luc.tzinfo else data.tai_kham_luc.replace(tzinfo=TZ)
+    if luc <= datetime.now(timezone.utc):
+        raise Invalid("Lịch tái khám phải ở tương lai.")
+    cu = ep.tai_kham_luc
+    if cu is not None and cu != luc and not (data.ly_do or "").strip():
+        raise Invalid("Đổi lịch tái khám đã hẹn cần lý do.")
+    n = 0
+    if cu is not None and cu != luc:   # nhắc chưa gửi của lịch cũ bỏ đi; lịch sử đổi lịch nằm ở care_events
+        n = notifications_service.drop_pending(s, follow_up_key_prefix(ep.ma))
+    ep.tai_kham_luc = luc
+    ep.noi_tai_kham = (data.noi_tai_kham or "").strip() or None
+    ep.ghi_chu_tai_kham = (data.ghi_chu or "").strip() or None
+    record_event(s, "DAT_LICH_TAI_KHAM", ma_dot=ep.ma, nguoi_thuc_hien=nguoi_thuc_hien, ly_do=data.ly_do,
+                 chi_tiet={"tai_kham_luc_cu": cu.isoformat() if cu else None, "tai_kham_luc_moi": luc.isoformat(),
+                           "noi_tai_kham": ep.noi_tai_kham, "nhac_da_bo": n})
+
+
+def set_follow_up(ctx: AuthContext, ma_dot: UUID, data: FollowUpIn, session: Session | None = None) -> dict:
+    """Bác sĩ phụ trách đặt / đổi lịch tái khám của đợt. Đổi lịch thì bỏ các nhắc chưa gửi của lịch cũ;
+    W01 tự sinh nhắc mới (trước 3 ngày, 1 ngày, 2 giờ)."""
+    with _scope(session) as s:
+        ep = _attending_episode(ctx, s, ma_dot)
+        _apply_follow_up(s, ep, data, ctx.user_id)
+        s.flush()
+        return _info(ep)
+
+
+def cancel_follow_up(ctx: AuthContext, ma_dot: UUID, ly_do: str, session: Session | None = None) -> dict:
+    """Hủy lịch tái khám (bác sĩ phụ trách) + bỏ nhắc chưa gửi + care_events(HUY_LICH_TAI_KHAM)."""
+    if not ly_do.strip():
+        raise Invalid("Hủy lịch tái khám cần lý do.")
+    with _scope(session) as s:
+        ep = _attending_episode(ctx, s, ma_dot)
+        if ep.tai_kham_luc is None:
+            raise Conflict("Đợt chưa có lịch tái khám.")
+        cu = ep.tai_kham_luc
+        ep.tai_kham_luc = ep.noi_tai_kham = ep.ghi_chu_tai_kham = None
+        n = notifications_service.drop_pending(s, follow_up_key_prefix(ma_dot))
+        record_event(s, "HUY_LICH_TAI_KHAM", ma_dot=ma_dot, nguoi_thuc_hien=ctx.user_id, ly_do=ly_do,
+                     chi_tiet={"tai_kham_luc_cu": cu.isoformat(), "nhac_da_bo": n})
+        s.flush()
+        return _info(ep)
+
+
 def end_episode(ctx: AuthContext, ma_dot: UUID, ly_do: str, session: Session | None = None) -> dict:
     """Kết thúc đợt (bác sĩ phụ trách), một giao dịch: đợt -> da_ket_thuc, đóng mọi hồ sơ còn mở,
     hủy thông báo CHO_GUI, ghi care_events(KET_THUC_DOT). Không đồng nghĩa dừng thuốc."""
@@ -244,6 +299,8 @@ def discharge(ctx: AuthContext, data: DischargeIn, session: Session | None = Non
                      chi_tiet={"ly_do_bat_dau": "SAU_XUAT_VIEN", "nguon": "xuat_vien"})
         draft = draft_plan(ctx, ep.ma, plan, "Kế hoạch lúc xuất viện", session=s)
         approved = approve_plan(ctx, draft["id"], session=s)
+        if data.tai_kham is not None:
+            _apply_follow_up(s, ep, data.tai_kham, ctx.user_id)
         account = identity_service.issue_patient_account(s, ma_bn, data.ten_dang_nhap) if data.ten_dang_nhap else None
         s.flush()
         return {"ma_benh_nhan": ma_bn, "episode": _info(ep), "plan": approved, "tai_khoan": account}

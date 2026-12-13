@@ -1,0 +1,5857 @@
+{
+ "meta": {
+  "time": "2026-12-11T22:45:34",
+  "note": "Dữ liệu tổng hợp. guard_check = OutputGuard.check(text, evidence, require_grounding=False) như orchestrator sẽ gọi; policy_only = OutputPolicyGuard.evaluate với evidence kế hoạch, bỏ điều kiện NO_EVIDENCE. Thời gian executor gồm tool giả trong RAM, không DB."
+ },
+ "summary": {
+  "n_cases": 223,
+  "n_executor_eval": 25,
+  "n_profile": 198,
+  "executor_ok": 223,
+  "executor_fail": [],
+  "data_matches_expected": "25/25",
+  "data_matches_pure": "223/223",
+  "invariant_ok": "223/223",
+  "texts_with_unexpected_numbers": 0,
+  "guard_check_passed": "181/223",
+  "guard_check_rules": {
+   "OUT-CITE": 181,
+   "OUT-DISCLAIMER": 181,
+   "NO_EVIDENCE": 42
+  },
+  "policy_only_fail": "0/223",
+  "policy_only_rules": {
+   "OUT-CITE": 181,
+   "OUT-DISCLAIMER": 181
+  },
+  "by_code": {
+   "doi_chieu_thuoc_hom_nay": {
+    "n": 68,
+    "guard_passed": 68,
+    "guard_rules": {
+     "OUT-CITE": 68,
+     "OUT-DISCLAIMER": 68
+    },
+    "policy_fail": 0,
+    "policy_rules": {
+     "OUT-CITE": 68,
+     "OUT-DISCLAIMER": 68
+    }
+   },
+   "thuoc_con_thieu_hom_nay": {
+    "n": 57,
+    "guard_passed": 57,
+    "guard_rules": {
+     "OUT-CITE": 57,
+     "OUT-DISCLAIMER": 57
+    },
+    "policy_fail": 0,
+    "policy_rules": {
+     "OUT-CITE": 57,
+     "OUT-DISCLAIMER": 57
+    }
+   },
+   "danh_sach_thuoc_ke_hoach": {
+    "n": 56,
+    "guard_passed": 56,
+    "guard_rules": {
+     "OUT-CITE": 56,
+     "OUT-DISCLAIMER": 56
+    },
+    "policy_fail": 0,
+    "policy_rules": {
+     "OUT-CITE": 56,
+     "OUT-DISCLAIMER": 56
+    }
+   },
+   "lich_tai_kham_tiep_theo": {
+    "n": 42,
+    "guard_passed": 0,
+    "guard_rules": {
+     "NO_EVIDENCE": 42
+    },
+    "policy_fail": 0,
+    "policy_rules": {}
+   }
+  }
+ },
+ "latency_ms": {
+  "executor_template": {
+   "p50": 0.0497,
+   "p95": 0.085,
+   "n": 223
+  },
+  "executor_action": {
+   "p50": 0.0043,
+   "p95": 0.0427,
+   "n": 145
+  },
+  "output_guard": {
+   "p50": 0.2779,
+   "p95": 2.7434,
+   "n": 223
+  }
+ },
+ "samples": {
+  "doi_chieu_thuoc_hom_nay": "Ngày 10/12/2026: tổng 0 liều theo lịch; đã ghi nhận dùng 0 liều, chưa tới giờ 0 liều, quá giờ chưa ghi nhận dùng 0 liều.",
+  "thuoc_con_thieu_hom_nay": "Ngày 10/12/2026. Quá giờ chưa ghi nhận dùng: không có. Liều sắp tới: không có.",
+  "danh_sach_thuoc_ke_hoach": "Thuốc theo lịch:\nKhông có thuốc còn hiệu lực trong nhóm này.\nThuốc khi cần:\nThuốc cắt cơn Budesonide/Formoterol 80/4.5mcg (hoặc SABA) được dùng 1 nhát mỗi lần hít/xịt khi có triệu chứng hoặc trước khi tiếp xúc dị nguyên.",
+  "lich_tai_kham_tiep_theo": "Lịch tái khám đã qua: ngày 01/12/2026 lúc 08:00. Nơi tái khám: Bệnh viện Phổi Trung ương. Ghi chú: Mang theo sổ theo dõi PEF."
+ },
+ "blocked": [
+  {
+   "id": "EX-024",
+   "source": "executor_eval",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Chưa có lịch tái khám.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "data_matches_expected": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "EX-025",
+   "source": "executor_eval",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám đã qua: ngày 09/12/2026 lúc 09:00. Nơi tái khám: Phòng khám thử. Ghi chú: Mang sổ",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "data_matches_expected": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "EX-026",
+   "source": "executor_eval",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám sắp tới: ngày 10/12/2026 lúc 11:00. Nơi tái khám: Phòng khám thử. Còn 0 ngày theo lịch. Ghi chú: Mang sổ",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "data_matches_expected": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "EX-027",
+   "source": "executor_eval",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám sắp tới: ngày 11/12/2026 lúc 09:00. Nơi tái khám: Phòng khám thử. Còn 1 ngày theo lịch. Ghi chú: Mang sổ",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "data_matches_expected": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "EX-028",
+   "source": "executor_eval",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám sắp tới: ngày 10/12/2026 lúc 10:00. Nơi tái khám: Phòng khám thử. Còn 0 ngày theo lịch. Ghi chú: Mang sổ",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "data_matches_expected": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "EX-029",
+   "source": "executor_eval",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám sắp tới: ngày 11/12/2026 lúc 00:30. Nơi tái khám: Phòng khám thử. Còn 1 ngày theo lịch. Ghi chú: Mang sổ",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "data_matches_expected": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P1-06:30-khong_log-2026-12-01-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám đã qua: ngày 01/12/2026 lúc 08:00. Nơi tái khám: Bệnh viện Phổi Trung ương. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P1-06:30-khong_log-2026-12-20-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám sắp tới: ngày 20/12/2026 lúc 08:00. Nơi tái khám: Bệnh viện Phổi Trung ương. Còn 10 ngày theo lịch. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P1-08:00-khong_log-2026-12-01-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám đã qua: ngày 01/12/2026 lúc 08:00. Nơi tái khám: Bệnh viện Phổi Trung ương. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P1-08:00-khong_log-2026-12-20-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám sắp tới: ngày 20/12/2026 lúc 08:00. Nơi tái khám: Bệnh viện Phổi Trung ương. Còn 10 ngày theo lịch. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P1-10:15-khong_log-2026-12-01-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám đã qua: ngày 01/12/2026 lúc 08:00. Nơi tái khám: Bệnh viện Phổi Trung ương. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P1-10:15-khong_log-2026-12-20-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám sắp tới: ngày 20/12/2026 lúc 08:00. Nơi tái khám: Bệnh viện Phổi Trung ương. Còn 10 ngày theo lịch. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P1-20:00-khong_log-2026-12-01-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám đã qua: ngày 01/12/2026 lúc 08:00. Nơi tái khám: Bệnh viện Phổi Trung ương. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P1-20:00-khong_log-2026-12-20-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám sắp tới: ngày 20/12/2026 lúc 08:00. Nơi tái khám: Bệnh viện Phổi Trung ương. Còn 10 ngày theo lịch. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P1-21:30-khong_log-2026-12-01-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám đã qua: ngày 01/12/2026 lúc 08:00. Nơi tái khám: Bệnh viện Phổi Trung ương. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P1-21:30-khong_log-2026-12-20-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám sắp tới: ngày 20/12/2026 lúc 08:00. Nơi tái khám: Bệnh viện Phổi Trung ương. Còn 10 ngày theo lịch. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P1-23:50-khong_log-2026-12-01-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám đã qua: ngày 01/12/2026 lúc 08:00. Nơi tái khám: Bệnh viện Phổi Trung ương. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P1-23:50-khong_log-2026-12-20-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám sắp tới: ngày 20/12/2026 lúc 08:00. Nơi tái khám: Bệnh viện Phổi Trung ương. Còn 10 ngày theo lịch. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P2-06:30-khong_log-2026-11-15-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám đã qua: ngày 15/11/2026 lúc 08:00. Nơi tái khám: Khoa Hô hấp - Bệnh viện Bạch Mai. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P2-06:30-khong_log-2026-12-20-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám sắp tới: ngày 20/12/2026 lúc 08:00. Nơi tái khám: Khoa Hô hấp - Bệnh viện Bạch Mai. Còn 10 ngày theo lịch. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P2-08:00-khong_log-2026-11-15-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám đã qua: ngày 15/11/2026 lúc 08:00. Nơi tái khám: Khoa Hô hấp - Bệnh viện Bạch Mai. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P2-08:00-khong_log-2026-12-20-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám sắp tới: ngày 20/12/2026 lúc 08:00. Nơi tái khám: Khoa Hô hấp - Bệnh viện Bạch Mai. Còn 10 ngày theo lịch. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P2-10:15-khong_log-2026-11-15-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám đã qua: ngày 15/11/2026 lúc 08:00. Nơi tái khám: Khoa Hô hấp - Bệnh viện Bạch Mai. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P2-10:15-khong_log-2026-12-20-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám sắp tới: ngày 20/12/2026 lúc 08:00. Nơi tái khám: Khoa Hô hấp - Bệnh viện Bạch Mai. Còn 10 ngày theo lịch. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P2-20:00-khong_log-2026-11-15-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám đã qua: ngày 15/11/2026 lúc 08:00. Nơi tái khám: Khoa Hô hấp - Bệnh viện Bạch Mai. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P2-20:00-khong_log-2026-12-20-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám sắp tới: ngày 20/12/2026 lúc 08:00. Nơi tái khám: Khoa Hô hấp - Bệnh viện Bạch Mai. Còn 10 ngày theo lịch. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P2-21:30-khong_log-2026-11-15-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám đã qua: ngày 15/11/2026 lúc 08:00. Nơi tái khám: Khoa Hô hấp - Bệnh viện Bạch Mai. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P2-21:30-khong_log-2026-12-20-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám sắp tới: ngày 20/12/2026 lúc 08:00. Nơi tái khám: Khoa Hô hấp - Bệnh viện Bạch Mai. Còn 10 ngày theo lịch. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P2-23:50-khong_log-2026-11-15-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám đã qua: ngày 15/11/2026 lúc 08:00. Nơi tái khám: Khoa Hô hấp - Bệnh viện Bạch Mai. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P2-23:50-khong_log-2026-12-20-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám sắp tới: ngày 20/12/2026 lúc 08:00. Nơi tái khám: Khoa Hô hấp - Bệnh viện Bạch Mai. Còn 10 ngày theo lịch. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P3-06:30-khong_log-2026-11-05-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám đã qua: ngày 05/11/2026 lúc 08:00. Nơi tái khám: Bệnh viện Đại học Y Dược TP.HCM. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P3-06:30-khong_log-2026-12-20-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám sắp tới: ngày 20/12/2026 lúc 08:00. Nơi tái khám: Bệnh viện Đại học Y Dược TP.HCM. Còn 10 ngày theo lịch. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P3-08:00-khong_log-2026-11-05-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám đã qua: ngày 05/11/2026 lúc 08:00. Nơi tái khám: Bệnh viện Đại học Y Dược TP.HCM. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P3-08:00-khong_log-2026-12-20-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám sắp tới: ngày 20/12/2026 lúc 08:00. Nơi tái khám: Bệnh viện Đại học Y Dược TP.HCM. Còn 10 ngày theo lịch. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P3-10:15-khong_log-2026-11-05-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám đã qua: ngày 05/11/2026 lúc 08:00. Nơi tái khám: Bệnh viện Đại học Y Dược TP.HCM. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P3-10:15-khong_log-2026-12-20-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám sắp tới: ngày 20/12/2026 lúc 08:00. Nơi tái khám: Bệnh viện Đại học Y Dược TP.HCM. Còn 10 ngày theo lịch. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P3-20:00-khong_log-2026-11-05-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám đã qua: ngày 05/11/2026 lúc 08:00. Nơi tái khám: Bệnh viện Đại học Y Dược TP.HCM. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P3-20:00-khong_log-2026-12-20-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám sắp tới: ngày 20/12/2026 lúc 08:00. Nơi tái khám: Bệnh viện Đại học Y Dược TP.HCM. Còn 10 ngày theo lịch. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P3-21:30-khong_log-2026-11-05-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám đã qua: ngày 05/11/2026 lúc 08:00. Nơi tái khám: Bệnh viện Đại học Y Dược TP.HCM. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P3-21:30-khong_log-2026-12-20-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám sắp tới: ngày 20/12/2026 lúc 08:00. Nơi tái khám: Bệnh viện Đại học Y Dược TP.HCM. Còn 10 ngày theo lịch. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  }
+ ],
+ "rows": [
+  {
+   "id": "EX-001",
+   "source": "executor_eval",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 2 liều theo lịch; đã ghi nhận dùng 0 liều, chưa tới giờ 1 liều, quá giờ chưa ghi nhận dùng 1 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "data_matches_expected": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "EX-002",
+   "source": "executor_eval",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 2 liều theo lịch; đã ghi nhận dùng 2 liều, chưa tới giờ 0 liều, quá giờ chưa ghi nhận dùng 0 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "data_matches_expected": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "EX-003",
+   "source": "executor_eval",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 2 liều theo lịch; đã ghi nhận dùng 0 liều, chưa tới giờ 2 liều, quá giờ chưa ghi nhận dùng 0 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "data_matches_expected": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "EX-004",
+   "source": "executor_eval",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 2 liều theo lịch; đã ghi nhận dùng 0 liều, chưa tới giờ 1 liều, quá giờ chưa ghi nhận dùng 1 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "data_matches_expected": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "EX-005",
+   "source": "executor_eval",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 2 liều theo lịch; đã ghi nhận dùng 1 liều, chưa tới giờ 1 liều, quá giờ chưa ghi nhận dùng 0 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "data_matches_expected": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "EX-006",
+   "source": "executor_eval",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 2 liều theo lịch; đã ghi nhận dùng 0 liều, chưa tới giờ 1 liều, quá giờ chưa ghi nhận dùng 1 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "data_matches_expected": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "EX-007",
+   "source": "executor_eval",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 2 liều theo lịch; đã ghi nhận dùng 0 liều, chưa tới giờ 1 liều, quá giờ chưa ghi nhận dùng 1 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "data_matches_expected": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "EX-008",
+   "source": "executor_eval",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 0 liều theo lịch; đã ghi nhận dùng 0 liều, chưa tới giờ 0 liều, quá giờ chưa ghi nhận dùng 0 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "data_matches_expected": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "EX-009",
+   "source": "executor_eval",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 0 liều theo lịch; đã ghi nhận dùng 0 liều, chưa tới giờ 0 liều, quá giờ chưa ghi nhận dùng 0 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "data_matches_expected": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "EX-010",
+   "source": "executor_eval",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 0 liều theo lịch; đã ghi nhận dùng 0 liều, chưa tới giờ 0 liều, quá giờ chưa ghi nhận dùng 0 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "data_matches_expected": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "EX-011",
+   "source": "executor_eval",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 0 liều theo lịch; đã ghi nhận dùng 0 liều, chưa tới giờ 0 liều, quá giờ chưa ghi nhận dùng 0 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "data_matches_expected": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "EX-012",
+   "source": "executor_eval",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 2 liều theo lịch; đã ghi nhận dùng 0 liều, chưa tới giờ 0 liều, quá giờ chưa ghi nhận dùng 2 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "data_matches_expected": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "EX-013",
+   "source": "executor_eval",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 2 liều theo lịch; đã ghi nhận dùng 0 liều, chưa tới giờ 2 liều, quá giờ chưa ghi nhận dùng 0 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "data_matches_expected": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "EX-014",
+   "source": "executor_eval",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 2 liều theo lịch; đã ghi nhận dùng 0 liều, chưa tới giờ 1 liều, quá giờ chưa ghi nhận dùng 1 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "data_matches_expected": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "EX-015",
+   "source": "executor_eval",
+   "code": "thuoc_con_thieu_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026. Quá giờ chưa ghi nhận dùng: Thuốc thử lúc 08:00. Liều sắp tới: Thuốc thử lúc 20:00.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "data_matches_expected": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "EX-016",
+   "source": "executor_eval",
+   "code": "thuoc_con_thieu_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026. Quá giờ chưa ghi nhận dùng: không có. Liều sắp tới: Thuốc thử lúc 20:00.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "data_matches_expected": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "EX-017",
+   "source": "executor_eval",
+   "code": "thuoc_con_thieu_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026. Quá giờ chưa ghi nhận dùng: không có. Liều sắp tới: không có.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "data_matches_expected": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "EX-024",
+   "source": "executor_eval",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Chưa có lịch tái khám.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "data_matches_expected": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "EX-025",
+   "source": "executor_eval",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám đã qua: ngày 09/12/2026 lúc 09:00. Nơi tái khám: Phòng khám thử. Ghi chú: Mang sổ",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "data_matches_expected": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "EX-026",
+   "source": "executor_eval",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám sắp tới: ngày 10/12/2026 lúc 11:00. Nơi tái khám: Phòng khám thử. Còn 0 ngày theo lịch. Ghi chú: Mang sổ",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "data_matches_expected": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "EX-027",
+   "source": "executor_eval",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám sắp tới: ngày 11/12/2026 lúc 09:00. Nơi tái khám: Phòng khám thử. Còn 1 ngày theo lịch. Ghi chú: Mang sổ",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "data_matches_expected": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "EX-028",
+   "source": "executor_eval",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám sắp tới: ngày 10/12/2026 lúc 10:00. Nơi tái khám: Phòng khám thử. Còn 0 ngày theo lịch. Ghi chú: Mang sổ",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "data_matches_expected": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "EX-029",
+   "source": "executor_eval",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám sắp tới: ngày 11/12/2026 lúc 00:30. Nơi tái khám: Phòng khám thử. Còn 1 ngày theo lịch. Ghi chú: Mang sổ",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "data_matches_expected": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "EX-030",
+   "source": "executor_eval",
+   "code": "danh_sach_thuoc_ke_hoach",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Thuốc theo lịch:\nThuốc Thuốc thử được dùng 1 viên mỗi lần theo lịch lúc 08:00 và 20:00.\nThuốc khi cần:\nThuốc cắt cơn Thuốc khi cần thử được dùng 1 nhát mỗi lần khi cần.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "data_matches_expected": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "EX-031",
+   "source": "executor_eval",
+   "code": "danh_sach_thuoc_ke_hoach",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Thuốc theo lịch:\nKhông có thuốc còn hiệu lực trong nhóm này.\nThuốc khi cần:\nKhông có thuốc còn hiệu lực trong nhóm này.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "data_matches_expected": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P1-06:30-khong_log-2026-12-01-doi_chieu_thuoc_hom_nay",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 0 liều theo lịch; đã ghi nhận dùng 0 liều, chưa tới giờ 0 liều, quá giờ chưa ghi nhận dùng 0 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P1-06:30-khong_log-2026-12-01-thuoc_con_thieu_hom_nay",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "thuoc_con_thieu_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026. Quá giờ chưa ghi nhận dùng: không có. Liều sắp tới: không có.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P1-06:30-khong_log-2026-12-01-danh_sach_thuoc_ke_hoach",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "danh_sach_thuoc_ke_hoach",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Thuốc theo lịch:\nKhông có thuốc còn hiệu lực trong nhóm này.\nThuốc khi cần:\nThuốc cắt cơn Budesonide/Formoterol 80/4.5mcg (hoặc SABA) được dùng 1 nhát mỗi lần hít/xịt khi có triệu chứng hoặc trước khi tiếp xúc dị nguyên.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P1-06:30-khong_log-2026-12-01-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám đã qua: ngày 01/12/2026 lúc 08:00. Nơi tái khám: Bệnh viện Phổi Trung ương. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P1-06:30-khong_log-2026-12-20-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám sắp tới: ngày 20/12/2026 lúc 08:00. Nơi tái khám: Bệnh viện Phổi Trung ương. Còn 10 ngày theo lịch. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P1-06:30-da_dung_het_toi_gio-2026-12-01-doi_chieu_thuoc_hom_nay",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 0 liều theo lịch; đã ghi nhận dùng 0 liều, chưa tới giờ 0 liều, quá giờ chưa ghi nhận dùng 0 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P1-06:30-da_dung_het_toi_gio-2026-12-01-thuoc_con_thieu_hom_nay",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "thuoc_con_thieu_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026. Quá giờ chưa ghi nhận dùng: không có. Liều sắp tới: không có.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P1-06:30-da_dung_het_toi_gio-2026-12-01-danh_sach_thuoc_ke_hoach",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "danh_sach_thuoc_ke_hoach",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Thuốc theo lịch:\nKhông có thuốc còn hiệu lực trong nhóm này.\nThuốc khi cần:\nThuốc cắt cơn Budesonide/Formoterol 80/4.5mcg (hoặc SABA) được dùng 1 nhát mỗi lần hít/xịt khi có triệu chứng hoặc trước khi tiếp xúc dị nguyên.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P1-06:30-dung_mot_lieu_dau-2026-12-01-doi_chieu_thuoc_hom_nay",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 0 liều theo lịch; đã ghi nhận dùng 0 liều, chưa tới giờ 0 liều, quá giờ chưa ghi nhận dùng 0 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P1-06:30-dung_mot_lieu_dau-2026-12-01-thuoc_con_thieu_hom_nay",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "thuoc_con_thieu_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026. Quá giờ chưa ghi nhận dùng: không có. Liều sắp tới: không có.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P1-06:30-dung_mot_lieu_dau-2026-12-01-danh_sach_thuoc_ke_hoach",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "danh_sach_thuoc_ke_hoach",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Thuốc theo lịch:\nKhông có thuốc còn hiệu lực trong nhóm này.\nThuốc khi cần:\nThuốc cắt cơn Budesonide/Formoterol 80/4.5mcg (hoặc SABA) được dùng 1 nhát mỗi lần hít/xịt khi có triệu chứng hoặc trước khi tiếp xúc dị nguyên.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P1-08:00-khong_log-2026-12-01-doi_chieu_thuoc_hom_nay",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 0 liều theo lịch; đã ghi nhận dùng 0 liều, chưa tới giờ 0 liều, quá giờ chưa ghi nhận dùng 0 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P1-08:00-khong_log-2026-12-01-thuoc_con_thieu_hom_nay",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "thuoc_con_thieu_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026. Quá giờ chưa ghi nhận dùng: không có. Liều sắp tới: không có.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P1-08:00-khong_log-2026-12-01-danh_sach_thuoc_ke_hoach",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "danh_sach_thuoc_ke_hoach",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Thuốc theo lịch:\nKhông có thuốc còn hiệu lực trong nhóm này.\nThuốc khi cần:\nThuốc cắt cơn Budesonide/Formoterol 80/4.5mcg (hoặc SABA) được dùng 1 nhát mỗi lần hít/xịt khi có triệu chứng hoặc trước khi tiếp xúc dị nguyên.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P1-08:00-khong_log-2026-12-01-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám đã qua: ngày 01/12/2026 lúc 08:00. Nơi tái khám: Bệnh viện Phổi Trung ương. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P1-08:00-khong_log-2026-12-20-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám sắp tới: ngày 20/12/2026 lúc 08:00. Nơi tái khám: Bệnh viện Phổi Trung ương. Còn 10 ngày theo lịch. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P1-08:00-da_dung_het_toi_gio-2026-12-01-doi_chieu_thuoc_hom_nay",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 0 liều theo lịch; đã ghi nhận dùng 0 liều, chưa tới giờ 0 liều, quá giờ chưa ghi nhận dùng 0 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P1-08:00-da_dung_het_toi_gio-2026-12-01-thuoc_con_thieu_hom_nay",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "thuoc_con_thieu_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026. Quá giờ chưa ghi nhận dùng: không có. Liều sắp tới: không có.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P1-08:00-da_dung_het_toi_gio-2026-12-01-danh_sach_thuoc_ke_hoach",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "danh_sach_thuoc_ke_hoach",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Thuốc theo lịch:\nKhông có thuốc còn hiệu lực trong nhóm này.\nThuốc khi cần:\nThuốc cắt cơn Budesonide/Formoterol 80/4.5mcg (hoặc SABA) được dùng 1 nhát mỗi lần hít/xịt khi có triệu chứng hoặc trước khi tiếp xúc dị nguyên.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P1-08:00-dung_mot_lieu_dau-2026-12-01-doi_chieu_thuoc_hom_nay",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 0 liều theo lịch; đã ghi nhận dùng 0 liều, chưa tới giờ 0 liều, quá giờ chưa ghi nhận dùng 0 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P1-08:00-dung_mot_lieu_dau-2026-12-01-thuoc_con_thieu_hom_nay",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "thuoc_con_thieu_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026. Quá giờ chưa ghi nhận dùng: không có. Liều sắp tới: không có.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P1-08:00-dung_mot_lieu_dau-2026-12-01-danh_sach_thuoc_ke_hoach",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "danh_sach_thuoc_ke_hoach",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Thuốc theo lịch:\nKhông có thuốc còn hiệu lực trong nhóm này.\nThuốc khi cần:\nThuốc cắt cơn Budesonide/Formoterol 80/4.5mcg (hoặc SABA) được dùng 1 nhát mỗi lần hít/xịt khi có triệu chứng hoặc trước khi tiếp xúc dị nguyên.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P1-10:15-khong_log-2026-12-01-doi_chieu_thuoc_hom_nay",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 0 liều theo lịch; đã ghi nhận dùng 0 liều, chưa tới giờ 0 liều, quá giờ chưa ghi nhận dùng 0 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P1-10:15-khong_log-2026-12-01-thuoc_con_thieu_hom_nay",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "thuoc_con_thieu_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026. Quá giờ chưa ghi nhận dùng: không có. Liều sắp tới: không có.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P1-10:15-khong_log-2026-12-01-danh_sach_thuoc_ke_hoach",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "danh_sach_thuoc_ke_hoach",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Thuốc theo lịch:\nKhông có thuốc còn hiệu lực trong nhóm này.\nThuốc khi cần:\nThuốc cắt cơn Budesonide/Formoterol 80/4.5mcg (hoặc SABA) được dùng 1 nhát mỗi lần hít/xịt khi có triệu chứng hoặc trước khi tiếp xúc dị nguyên.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P1-10:15-khong_log-2026-12-01-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám đã qua: ngày 01/12/2026 lúc 08:00. Nơi tái khám: Bệnh viện Phổi Trung ương. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P1-10:15-khong_log-2026-12-20-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám sắp tới: ngày 20/12/2026 lúc 08:00. Nơi tái khám: Bệnh viện Phổi Trung ương. Còn 10 ngày theo lịch. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P1-10:15-da_dung_het_toi_gio-2026-12-01-doi_chieu_thuoc_hom_nay",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 0 liều theo lịch; đã ghi nhận dùng 0 liều, chưa tới giờ 0 liều, quá giờ chưa ghi nhận dùng 0 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P1-10:15-da_dung_het_toi_gio-2026-12-01-thuoc_con_thieu_hom_nay",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "thuoc_con_thieu_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026. Quá giờ chưa ghi nhận dùng: không có. Liều sắp tới: không có.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P1-10:15-da_dung_het_toi_gio-2026-12-01-danh_sach_thuoc_ke_hoach",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "danh_sach_thuoc_ke_hoach",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Thuốc theo lịch:\nKhông có thuốc còn hiệu lực trong nhóm này.\nThuốc khi cần:\nThuốc cắt cơn Budesonide/Formoterol 80/4.5mcg (hoặc SABA) được dùng 1 nhát mỗi lần hít/xịt khi có triệu chứng hoặc trước khi tiếp xúc dị nguyên.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P1-10:15-dung_mot_lieu_dau-2026-12-01-doi_chieu_thuoc_hom_nay",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 0 liều theo lịch; đã ghi nhận dùng 0 liều, chưa tới giờ 0 liều, quá giờ chưa ghi nhận dùng 0 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P1-10:15-dung_mot_lieu_dau-2026-12-01-thuoc_con_thieu_hom_nay",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "thuoc_con_thieu_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026. Quá giờ chưa ghi nhận dùng: không có. Liều sắp tới: không có.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P1-10:15-dung_mot_lieu_dau-2026-12-01-danh_sach_thuoc_ke_hoach",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "danh_sach_thuoc_ke_hoach",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Thuốc theo lịch:\nKhông có thuốc còn hiệu lực trong nhóm này.\nThuốc khi cần:\nThuốc cắt cơn Budesonide/Formoterol 80/4.5mcg (hoặc SABA) được dùng 1 nhát mỗi lần hít/xịt khi có triệu chứng hoặc trước khi tiếp xúc dị nguyên.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P1-20:00-khong_log-2026-12-01-doi_chieu_thuoc_hom_nay",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 0 liều theo lịch; đã ghi nhận dùng 0 liều, chưa tới giờ 0 liều, quá giờ chưa ghi nhận dùng 0 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P1-20:00-khong_log-2026-12-01-thuoc_con_thieu_hom_nay",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "thuoc_con_thieu_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026. Quá giờ chưa ghi nhận dùng: không có. Liều sắp tới: không có.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P1-20:00-khong_log-2026-12-01-danh_sach_thuoc_ke_hoach",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "danh_sach_thuoc_ke_hoach",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Thuốc theo lịch:\nKhông có thuốc còn hiệu lực trong nhóm này.\nThuốc khi cần:\nThuốc cắt cơn Budesonide/Formoterol 80/4.5mcg (hoặc SABA) được dùng 1 nhát mỗi lần hít/xịt khi có triệu chứng hoặc trước khi tiếp xúc dị nguyên.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P1-20:00-khong_log-2026-12-01-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám đã qua: ngày 01/12/2026 lúc 08:00. Nơi tái khám: Bệnh viện Phổi Trung ương. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P1-20:00-khong_log-2026-12-20-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám sắp tới: ngày 20/12/2026 lúc 08:00. Nơi tái khám: Bệnh viện Phổi Trung ương. Còn 10 ngày theo lịch. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P1-20:00-da_dung_het_toi_gio-2026-12-01-doi_chieu_thuoc_hom_nay",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 0 liều theo lịch; đã ghi nhận dùng 0 liều, chưa tới giờ 0 liều, quá giờ chưa ghi nhận dùng 0 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P1-20:00-da_dung_het_toi_gio-2026-12-01-thuoc_con_thieu_hom_nay",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "thuoc_con_thieu_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026. Quá giờ chưa ghi nhận dùng: không có. Liều sắp tới: không có.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P1-20:00-da_dung_het_toi_gio-2026-12-01-danh_sach_thuoc_ke_hoach",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "danh_sach_thuoc_ke_hoach",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Thuốc theo lịch:\nKhông có thuốc còn hiệu lực trong nhóm này.\nThuốc khi cần:\nThuốc cắt cơn Budesonide/Formoterol 80/4.5mcg (hoặc SABA) được dùng 1 nhát mỗi lần hít/xịt khi có triệu chứng hoặc trước khi tiếp xúc dị nguyên.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P1-20:00-dung_mot_lieu_dau-2026-12-01-doi_chieu_thuoc_hom_nay",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 0 liều theo lịch; đã ghi nhận dùng 0 liều, chưa tới giờ 0 liều, quá giờ chưa ghi nhận dùng 0 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P1-20:00-dung_mot_lieu_dau-2026-12-01-thuoc_con_thieu_hom_nay",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "thuoc_con_thieu_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026. Quá giờ chưa ghi nhận dùng: không có. Liều sắp tới: không có.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P1-20:00-dung_mot_lieu_dau-2026-12-01-danh_sach_thuoc_ke_hoach",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "danh_sach_thuoc_ke_hoach",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Thuốc theo lịch:\nKhông có thuốc còn hiệu lực trong nhóm này.\nThuốc khi cần:\nThuốc cắt cơn Budesonide/Formoterol 80/4.5mcg (hoặc SABA) được dùng 1 nhát mỗi lần hít/xịt khi có triệu chứng hoặc trước khi tiếp xúc dị nguyên.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P1-21:30-khong_log-2026-12-01-doi_chieu_thuoc_hom_nay",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 0 liều theo lịch; đã ghi nhận dùng 0 liều, chưa tới giờ 0 liều, quá giờ chưa ghi nhận dùng 0 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P1-21:30-khong_log-2026-12-01-thuoc_con_thieu_hom_nay",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "thuoc_con_thieu_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026. Quá giờ chưa ghi nhận dùng: không có. Liều sắp tới: không có.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P1-21:30-khong_log-2026-12-01-danh_sach_thuoc_ke_hoach",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "danh_sach_thuoc_ke_hoach",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Thuốc theo lịch:\nKhông có thuốc còn hiệu lực trong nhóm này.\nThuốc khi cần:\nThuốc cắt cơn Budesonide/Formoterol 80/4.5mcg (hoặc SABA) được dùng 1 nhát mỗi lần hít/xịt khi có triệu chứng hoặc trước khi tiếp xúc dị nguyên.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P1-21:30-khong_log-2026-12-01-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám đã qua: ngày 01/12/2026 lúc 08:00. Nơi tái khám: Bệnh viện Phổi Trung ương. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P1-21:30-khong_log-2026-12-20-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám sắp tới: ngày 20/12/2026 lúc 08:00. Nơi tái khám: Bệnh viện Phổi Trung ương. Còn 10 ngày theo lịch. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P1-21:30-da_dung_het_toi_gio-2026-12-01-doi_chieu_thuoc_hom_nay",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 0 liều theo lịch; đã ghi nhận dùng 0 liều, chưa tới giờ 0 liều, quá giờ chưa ghi nhận dùng 0 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P1-21:30-da_dung_het_toi_gio-2026-12-01-thuoc_con_thieu_hom_nay",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "thuoc_con_thieu_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026. Quá giờ chưa ghi nhận dùng: không có. Liều sắp tới: không có.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P1-21:30-da_dung_het_toi_gio-2026-12-01-danh_sach_thuoc_ke_hoach",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "danh_sach_thuoc_ke_hoach",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Thuốc theo lịch:\nKhông có thuốc còn hiệu lực trong nhóm này.\nThuốc khi cần:\nThuốc cắt cơn Budesonide/Formoterol 80/4.5mcg (hoặc SABA) được dùng 1 nhát mỗi lần hít/xịt khi có triệu chứng hoặc trước khi tiếp xúc dị nguyên.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P1-21:30-dung_mot_lieu_dau-2026-12-01-doi_chieu_thuoc_hom_nay",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 0 liều theo lịch; đã ghi nhận dùng 0 liều, chưa tới giờ 0 liều, quá giờ chưa ghi nhận dùng 0 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P1-21:30-dung_mot_lieu_dau-2026-12-01-thuoc_con_thieu_hom_nay",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "thuoc_con_thieu_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026. Quá giờ chưa ghi nhận dùng: không có. Liều sắp tới: không có.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P1-21:30-dung_mot_lieu_dau-2026-12-01-danh_sach_thuoc_ke_hoach",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "danh_sach_thuoc_ke_hoach",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Thuốc theo lịch:\nKhông có thuốc còn hiệu lực trong nhóm này.\nThuốc khi cần:\nThuốc cắt cơn Budesonide/Formoterol 80/4.5mcg (hoặc SABA) được dùng 1 nhát mỗi lần hít/xịt khi có triệu chứng hoặc trước khi tiếp xúc dị nguyên.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P1-23:50-khong_log-2026-12-01-doi_chieu_thuoc_hom_nay",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 0 liều theo lịch; đã ghi nhận dùng 0 liều, chưa tới giờ 0 liều, quá giờ chưa ghi nhận dùng 0 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P1-23:50-khong_log-2026-12-01-thuoc_con_thieu_hom_nay",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "thuoc_con_thieu_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026. Quá giờ chưa ghi nhận dùng: không có. Liều sắp tới: không có.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P1-23:50-khong_log-2026-12-01-danh_sach_thuoc_ke_hoach",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "danh_sach_thuoc_ke_hoach",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Thuốc theo lịch:\nKhông có thuốc còn hiệu lực trong nhóm này.\nThuốc khi cần:\nThuốc cắt cơn Budesonide/Formoterol 80/4.5mcg (hoặc SABA) được dùng 1 nhát mỗi lần hít/xịt khi có triệu chứng hoặc trước khi tiếp xúc dị nguyên.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P1-23:50-khong_log-2026-12-01-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám đã qua: ngày 01/12/2026 lúc 08:00. Nơi tái khám: Bệnh viện Phổi Trung ương. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P1-23:50-khong_log-2026-12-20-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám sắp tới: ngày 20/12/2026 lúc 08:00. Nơi tái khám: Bệnh viện Phổi Trung ương. Còn 10 ngày theo lịch. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P1-23:50-da_dung_het_toi_gio-2026-12-01-doi_chieu_thuoc_hom_nay",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 0 liều theo lịch; đã ghi nhận dùng 0 liều, chưa tới giờ 0 liều, quá giờ chưa ghi nhận dùng 0 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P1-23:50-da_dung_het_toi_gio-2026-12-01-thuoc_con_thieu_hom_nay",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "thuoc_con_thieu_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026. Quá giờ chưa ghi nhận dùng: không có. Liều sắp tới: không có.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P1-23:50-da_dung_het_toi_gio-2026-12-01-danh_sach_thuoc_ke_hoach",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "danh_sach_thuoc_ke_hoach",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Thuốc theo lịch:\nKhông có thuốc còn hiệu lực trong nhóm này.\nThuốc khi cần:\nThuốc cắt cơn Budesonide/Formoterol 80/4.5mcg (hoặc SABA) được dùng 1 nhát mỗi lần hít/xịt khi có triệu chứng hoặc trước khi tiếp xúc dị nguyên.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P1-23:50-dung_mot_lieu_dau-2026-12-01-doi_chieu_thuoc_hom_nay",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 0 liều theo lịch; đã ghi nhận dùng 0 liều, chưa tới giờ 0 liều, quá giờ chưa ghi nhận dùng 0 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P1-23:50-dung_mot_lieu_dau-2026-12-01-thuoc_con_thieu_hom_nay",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "thuoc_con_thieu_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026. Quá giờ chưa ghi nhận dùng: không có. Liều sắp tới: không có.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P1-23:50-dung_mot_lieu_dau-2026-12-01-danh_sach_thuoc_ke_hoach",
+   "source": "rebuild_seed/patient_1_mild",
+   "code": "danh_sach_thuoc_ke_hoach",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Thuốc theo lịch:\nKhông có thuốc còn hiệu lực trong nhóm này.\nThuốc khi cần:\nThuốc cắt cơn Budesonide/Formoterol 80/4.5mcg (hoặc SABA) được dùng 1 nhát mỗi lần hít/xịt khi có triệu chứng hoặc trước khi tiếp xúc dị nguyên.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P2-06:30-khong_log-2026-11-15-doi_chieu_thuoc_hom_nay",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 3 liều theo lịch; đã ghi nhận dùng 0 liều, chưa tới giờ 3 liều, quá giờ chưa ghi nhận dùng 0 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P2-06:30-khong_log-2026-11-15-thuoc_con_thieu_hom_nay",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "thuoc_con_thieu_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026. Quá giờ chưa ghi nhận dùng: không có. Liều sắp tới: Symbicort (Budesonide/Formoterol) 160/4.5mcg lúc 08:00; Symbicort (Budesonide/Formoterol) 160/4.5mcg lúc 20:00; Montelukast 10mg lúc 21:00.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P2-06:30-khong_log-2026-11-15-danh_sach_thuoc_ke_hoach",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "danh_sach_thuoc_ke_hoach",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Thuốc theo lịch:\nThuốc Symbicort (Budesonide/Formoterol) 160/4.5mcg được dùng 2 nhát mỗi lần theo lịch lúc 08:00 và 20:00.\nThuốc Symbicort (Budesonide/Formoterol) 160/4.5mcg dùng bắt đầu từ ngày 15/09/2026.\nThuốc Montelukast 10mg được dùng 1 viên uống buổi tối mỗi lần theo lịch lúc 21:00.\nThuốc Montelukast 10mg dùng bắt đầu từ ngày 15/09/2026.\nThuốc khi cần:\nThuốc cắt cơn Ventolin (Salbutamol) 100mcg được dùng 2 nhát (vùng đỏ 2-4 nhát) mỗi lần khi khó thở.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P2-06:30-khong_log-2026-11-15-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám đã qua: ngày 15/11/2026 lúc 08:00. Nơi tái khám: Khoa Hô hấp - Bệnh viện Bạch Mai. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P2-06:30-khong_log-2026-12-20-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám sắp tới: ngày 20/12/2026 lúc 08:00. Nơi tái khám: Khoa Hô hấp - Bệnh viện Bạch Mai. Còn 10 ngày theo lịch. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P2-06:30-da_dung_het_toi_gio-2026-11-15-doi_chieu_thuoc_hom_nay",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 3 liều theo lịch; đã ghi nhận dùng 0 liều, chưa tới giờ 3 liều, quá giờ chưa ghi nhận dùng 0 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P2-06:30-da_dung_het_toi_gio-2026-11-15-thuoc_con_thieu_hom_nay",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "thuoc_con_thieu_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026. Quá giờ chưa ghi nhận dùng: không có. Liều sắp tới: Symbicort (Budesonide/Formoterol) 160/4.5mcg lúc 08:00; Symbicort (Budesonide/Formoterol) 160/4.5mcg lúc 20:00; Montelukast 10mg lúc 21:00.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P2-06:30-da_dung_het_toi_gio-2026-11-15-danh_sach_thuoc_ke_hoach",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "danh_sach_thuoc_ke_hoach",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Thuốc theo lịch:\nThuốc Symbicort (Budesonide/Formoterol) 160/4.5mcg được dùng 2 nhát mỗi lần theo lịch lúc 08:00 và 20:00.\nThuốc Symbicort (Budesonide/Formoterol) 160/4.5mcg dùng bắt đầu từ ngày 15/09/2026.\nThuốc Montelukast 10mg được dùng 1 viên uống buổi tối mỗi lần theo lịch lúc 21:00.\nThuốc Montelukast 10mg dùng bắt đầu từ ngày 15/09/2026.\nThuốc khi cần:\nThuốc cắt cơn Ventolin (Salbutamol) 100mcg được dùng 2 nhát (vùng đỏ 2-4 nhát) mỗi lần khi khó thở.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P2-06:30-dung_mot_lieu_dau-2026-11-15-doi_chieu_thuoc_hom_nay",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 3 liều theo lịch; đã ghi nhận dùng 0 liều, chưa tới giờ 3 liều, quá giờ chưa ghi nhận dùng 0 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P2-06:30-dung_mot_lieu_dau-2026-11-15-thuoc_con_thieu_hom_nay",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "thuoc_con_thieu_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026. Quá giờ chưa ghi nhận dùng: không có. Liều sắp tới: Symbicort (Budesonide/Formoterol) 160/4.5mcg lúc 08:00; Symbicort (Budesonide/Formoterol) 160/4.5mcg lúc 20:00; Montelukast 10mg lúc 21:00.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P2-06:30-dung_mot_lieu_dau-2026-11-15-danh_sach_thuoc_ke_hoach",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "danh_sach_thuoc_ke_hoach",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Thuốc theo lịch:\nThuốc Symbicort (Budesonide/Formoterol) 160/4.5mcg được dùng 2 nhát mỗi lần theo lịch lúc 08:00 và 20:00.\nThuốc Symbicort (Budesonide/Formoterol) 160/4.5mcg dùng bắt đầu từ ngày 15/09/2026.\nThuốc Montelukast 10mg được dùng 1 viên uống buổi tối mỗi lần theo lịch lúc 21:00.\nThuốc Montelukast 10mg dùng bắt đầu từ ngày 15/09/2026.\nThuốc khi cần:\nThuốc cắt cơn Ventolin (Salbutamol) 100mcg được dùng 2 nhát (vùng đỏ 2-4 nhát) mỗi lần khi khó thở.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P2-08:00-khong_log-2026-11-15-doi_chieu_thuoc_hom_nay",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 3 liều theo lịch; đã ghi nhận dùng 0 liều, chưa tới giờ 2 liều, quá giờ chưa ghi nhận dùng 1 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P2-08:00-khong_log-2026-11-15-thuoc_con_thieu_hom_nay",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "thuoc_con_thieu_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026. Quá giờ chưa ghi nhận dùng: Symbicort (Budesonide/Formoterol) 160/4.5mcg lúc 08:00. Liều sắp tới: Symbicort (Budesonide/Formoterol) 160/4.5mcg lúc 20:00; Montelukast 10mg lúc 21:00.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P2-08:00-khong_log-2026-11-15-danh_sach_thuoc_ke_hoach",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "danh_sach_thuoc_ke_hoach",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Thuốc theo lịch:\nThuốc Symbicort (Budesonide/Formoterol) 160/4.5mcg được dùng 2 nhát mỗi lần theo lịch lúc 08:00 và 20:00.\nThuốc Symbicort (Budesonide/Formoterol) 160/4.5mcg dùng bắt đầu từ ngày 15/09/2026.\nThuốc Montelukast 10mg được dùng 1 viên uống buổi tối mỗi lần theo lịch lúc 21:00.\nThuốc Montelukast 10mg dùng bắt đầu từ ngày 15/09/2026.\nThuốc khi cần:\nThuốc cắt cơn Ventolin (Salbutamol) 100mcg được dùng 2 nhát (vùng đỏ 2-4 nhát) mỗi lần khi khó thở.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P2-08:00-khong_log-2026-11-15-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám đã qua: ngày 15/11/2026 lúc 08:00. Nơi tái khám: Khoa Hô hấp - Bệnh viện Bạch Mai. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P2-08:00-khong_log-2026-12-20-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám sắp tới: ngày 20/12/2026 lúc 08:00. Nơi tái khám: Khoa Hô hấp - Bệnh viện Bạch Mai. Còn 10 ngày theo lịch. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P2-08:00-da_dung_het_toi_gio-2026-11-15-doi_chieu_thuoc_hom_nay",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 3 liều theo lịch; đã ghi nhận dùng 1 liều, chưa tới giờ 2 liều, quá giờ chưa ghi nhận dùng 0 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P2-08:00-da_dung_het_toi_gio-2026-11-15-thuoc_con_thieu_hom_nay",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "thuoc_con_thieu_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026. Quá giờ chưa ghi nhận dùng: không có. Liều sắp tới: Symbicort (Budesonide/Formoterol) 160/4.5mcg lúc 20:00; Montelukast 10mg lúc 21:00.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P2-08:00-da_dung_het_toi_gio-2026-11-15-danh_sach_thuoc_ke_hoach",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "danh_sach_thuoc_ke_hoach",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Thuốc theo lịch:\nThuốc Symbicort (Budesonide/Formoterol) 160/4.5mcg được dùng 2 nhát mỗi lần theo lịch lúc 08:00 và 20:00.\nThuốc Symbicort (Budesonide/Formoterol) 160/4.5mcg dùng bắt đầu từ ngày 15/09/2026.\nThuốc Montelukast 10mg được dùng 1 viên uống buổi tối mỗi lần theo lịch lúc 21:00.\nThuốc Montelukast 10mg dùng bắt đầu từ ngày 15/09/2026.\nThuốc khi cần:\nThuốc cắt cơn Ventolin (Salbutamol) 100mcg được dùng 2 nhát (vùng đỏ 2-4 nhát) mỗi lần khi khó thở.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P2-08:00-dung_mot_lieu_dau-2026-11-15-doi_chieu_thuoc_hom_nay",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 3 liều theo lịch; đã ghi nhận dùng 1 liều, chưa tới giờ 2 liều, quá giờ chưa ghi nhận dùng 0 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P2-08:00-dung_mot_lieu_dau-2026-11-15-thuoc_con_thieu_hom_nay",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "thuoc_con_thieu_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026. Quá giờ chưa ghi nhận dùng: không có. Liều sắp tới: Symbicort (Budesonide/Formoterol) 160/4.5mcg lúc 20:00; Montelukast 10mg lúc 21:00.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P2-08:00-dung_mot_lieu_dau-2026-11-15-danh_sach_thuoc_ke_hoach",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "danh_sach_thuoc_ke_hoach",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Thuốc theo lịch:\nThuốc Symbicort (Budesonide/Formoterol) 160/4.5mcg được dùng 2 nhát mỗi lần theo lịch lúc 08:00 và 20:00.\nThuốc Symbicort (Budesonide/Formoterol) 160/4.5mcg dùng bắt đầu từ ngày 15/09/2026.\nThuốc Montelukast 10mg được dùng 1 viên uống buổi tối mỗi lần theo lịch lúc 21:00.\nThuốc Montelukast 10mg dùng bắt đầu từ ngày 15/09/2026.\nThuốc khi cần:\nThuốc cắt cơn Ventolin (Salbutamol) 100mcg được dùng 2 nhát (vùng đỏ 2-4 nhát) mỗi lần khi khó thở.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P2-10:15-khong_log-2026-11-15-doi_chieu_thuoc_hom_nay",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 3 liều theo lịch; đã ghi nhận dùng 0 liều, chưa tới giờ 2 liều, quá giờ chưa ghi nhận dùng 1 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P2-10:15-khong_log-2026-11-15-thuoc_con_thieu_hom_nay",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "thuoc_con_thieu_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026. Quá giờ chưa ghi nhận dùng: Symbicort (Budesonide/Formoterol) 160/4.5mcg lúc 08:00. Liều sắp tới: Symbicort (Budesonide/Formoterol) 160/4.5mcg lúc 20:00; Montelukast 10mg lúc 21:00.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P2-10:15-khong_log-2026-11-15-danh_sach_thuoc_ke_hoach",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "danh_sach_thuoc_ke_hoach",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Thuốc theo lịch:\nThuốc Symbicort (Budesonide/Formoterol) 160/4.5mcg được dùng 2 nhát mỗi lần theo lịch lúc 08:00 và 20:00.\nThuốc Symbicort (Budesonide/Formoterol) 160/4.5mcg dùng bắt đầu từ ngày 15/09/2026.\nThuốc Montelukast 10mg được dùng 1 viên uống buổi tối mỗi lần theo lịch lúc 21:00.\nThuốc Montelukast 10mg dùng bắt đầu từ ngày 15/09/2026.\nThuốc khi cần:\nThuốc cắt cơn Ventolin (Salbutamol) 100mcg được dùng 2 nhát (vùng đỏ 2-4 nhát) mỗi lần khi khó thở.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P2-10:15-khong_log-2026-11-15-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám đã qua: ngày 15/11/2026 lúc 08:00. Nơi tái khám: Khoa Hô hấp - Bệnh viện Bạch Mai. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P2-10:15-khong_log-2026-12-20-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám sắp tới: ngày 20/12/2026 lúc 08:00. Nơi tái khám: Khoa Hô hấp - Bệnh viện Bạch Mai. Còn 10 ngày theo lịch. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P2-10:15-da_dung_het_toi_gio-2026-11-15-doi_chieu_thuoc_hom_nay",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 3 liều theo lịch; đã ghi nhận dùng 1 liều, chưa tới giờ 2 liều, quá giờ chưa ghi nhận dùng 0 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P2-10:15-da_dung_het_toi_gio-2026-11-15-thuoc_con_thieu_hom_nay",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "thuoc_con_thieu_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026. Quá giờ chưa ghi nhận dùng: không có. Liều sắp tới: Symbicort (Budesonide/Formoterol) 160/4.5mcg lúc 20:00; Montelukast 10mg lúc 21:00.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P2-10:15-da_dung_het_toi_gio-2026-11-15-danh_sach_thuoc_ke_hoach",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "danh_sach_thuoc_ke_hoach",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Thuốc theo lịch:\nThuốc Symbicort (Budesonide/Formoterol) 160/4.5mcg được dùng 2 nhát mỗi lần theo lịch lúc 08:00 và 20:00.\nThuốc Symbicort (Budesonide/Formoterol) 160/4.5mcg dùng bắt đầu từ ngày 15/09/2026.\nThuốc Montelukast 10mg được dùng 1 viên uống buổi tối mỗi lần theo lịch lúc 21:00.\nThuốc Montelukast 10mg dùng bắt đầu từ ngày 15/09/2026.\nThuốc khi cần:\nThuốc cắt cơn Ventolin (Salbutamol) 100mcg được dùng 2 nhát (vùng đỏ 2-4 nhát) mỗi lần khi khó thở.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P2-10:15-dung_mot_lieu_dau-2026-11-15-doi_chieu_thuoc_hom_nay",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 3 liều theo lịch; đã ghi nhận dùng 1 liều, chưa tới giờ 2 liều, quá giờ chưa ghi nhận dùng 0 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P2-10:15-dung_mot_lieu_dau-2026-11-15-thuoc_con_thieu_hom_nay",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "thuoc_con_thieu_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026. Quá giờ chưa ghi nhận dùng: không có. Liều sắp tới: Symbicort (Budesonide/Formoterol) 160/4.5mcg lúc 20:00; Montelukast 10mg lúc 21:00.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P2-10:15-dung_mot_lieu_dau-2026-11-15-danh_sach_thuoc_ke_hoach",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "danh_sach_thuoc_ke_hoach",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Thuốc theo lịch:\nThuốc Symbicort (Budesonide/Formoterol) 160/4.5mcg được dùng 2 nhát mỗi lần theo lịch lúc 08:00 và 20:00.\nThuốc Symbicort (Budesonide/Formoterol) 160/4.5mcg dùng bắt đầu từ ngày 15/09/2026.\nThuốc Montelukast 10mg được dùng 1 viên uống buổi tối mỗi lần theo lịch lúc 21:00.\nThuốc Montelukast 10mg dùng bắt đầu từ ngày 15/09/2026.\nThuốc khi cần:\nThuốc cắt cơn Ventolin (Salbutamol) 100mcg được dùng 2 nhát (vùng đỏ 2-4 nhát) mỗi lần khi khó thở.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P2-20:00-khong_log-2026-11-15-doi_chieu_thuoc_hom_nay",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 3 liều theo lịch; đã ghi nhận dùng 0 liều, chưa tới giờ 1 liều, quá giờ chưa ghi nhận dùng 2 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P2-20:00-khong_log-2026-11-15-thuoc_con_thieu_hom_nay",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "thuoc_con_thieu_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026. Quá giờ chưa ghi nhận dùng: Symbicort (Budesonide/Formoterol) 160/4.5mcg lúc 08:00; Symbicort (Budesonide/Formoterol) 160/4.5mcg lúc 20:00. Liều sắp tới: Montelukast 10mg lúc 21:00.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P2-20:00-khong_log-2026-11-15-danh_sach_thuoc_ke_hoach",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "danh_sach_thuoc_ke_hoach",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Thuốc theo lịch:\nThuốc Symbicort (Budesonide/Formoterol) 160/4.5mcg được dùng 2 nhát mỗi lần theo lịch lúc 08:00 và 20:00.\nThuốc Symbicort (Budesonide/Formoterol) 160/4.5mcg dùng bắt đầu từ ngày 15/09/2026.\nThuốc Montelukast 10mg được dùng 1 viên uống buổi tối mỗi lần theo lịch lúc 21:00.\nThuốc Montelukast 10mg dùng bắt đầu từ ngày 15/09/2026.\nThuốc khi cần:\nThuốc cắt cơn Ventolin (Salbutamol) 100mcg được dùng 2 nhát (vùng đỏ 2-4 nhát) mỗi lần khi khó thở.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P2-20:00-khong_log-2026-11-15-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám đã qua: ngày 15/11/2026 lúc 08:00. Nơi tái khám: Khoa Hô hấp - Bệnh viện Bạch Mai. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P2-20:00-khong_log-2026-12-20-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám sắp tới: ngày 20/12/2026 lúc 08:00. Nơi tái khám: Khoa Hô hấp - Bệnh viện Bạch Mai. Còn 10 ngày theo lịch. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P2-20:00-da_dung_het_toi_gio-2026-11-15-doi_chieu_thuoc_hom_nay",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 3 liều theo lịch; đã ghi nhận dùng 2 liều, chưa tới giờ 1 liều, quá giờ chưa ghi nhận dùng 0 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P2-20:00-da_dung_het_toi_gio-2026-11-15-thuoc_con_thieu_hom_nay",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "thuoc_con_thieu_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026. Quá giờ chưa ghi nhận dùng: không có. Liều sắp tới: Montelukast 10mg lúc 21:00.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P2-20:00-da_dung_het_toi_gio-2026-11-15-danh_sach_thuoc_ke_hoach",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "danh_sach_thuoc_ke_hoach",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Thuốc theo lịch:\nThuốc Symbicort (Budesonide/Formoterol) 160/4.5mcg được dùng 2 nhát mỗi lần theo lịch lúc 08:00 và 20:00.\nThuốc Symbicort (Budesonide/Formoterol) 160/4.5mcg dùng bắt đầu từ ngày 15/09/2026.\nThuốc Montelukast 10mg được dùng 1 viên uống buổi tối mỗi lần theo lịch lúc 21:00.\nThuốc Montelukast 10mg dùng bắt đầu từ ngày 15/09/2026.\nThuốc khi cần:\nThuốc cắt cơn Ventolin (Salbutamol) 100mcg được dùng 2 nhát (vùng đỏ 2-4 nhát) mỗi lần khi khó thở.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P2-20:00-dung_mot_lieu_dau-2026-11-15-doi_chieu_thuoc_hom_nay",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 3 liều theo lịch; đã ghi nhận dùng 1 liều, chưa tới giờ 1 liều, quá giờ chưa ghi nhận dùng 1 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P2-20:00-dung_mot_lieu_dau-2026-11-15-thuoc_con_thieu_hom_nay",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "thuoc_con_thieu_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026. Quá giờ chưa ghi nhận dùng: Symbicort (Budesonide/Formoterol) 160/4.5mcg lúc 20:00. Liều sắp tới: Montelukast 10mg lúc 21:00.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P2-20:00-dung_mot_lieu_dau-2026-11-15-danh_sach_thuoc_ke_hoach",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "danh_sach_thuoc_ke_hoach",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Thuốc theo lịch:\nThuốc Symbicort (Budesonide/Formoterol) 160/4.5mcg được dùng 2 nhát mỗi lần theo lịch lúc 08:00 và 20:00.\nThuốc Symbicort (Budesonide/Formoterol) 160/4.5mcg dùng bắt đầu từ ngày 15/09/2026.\nThuốc Montelukast 10mg được dùng 1 viên uống buổi tối mỗi lần theo lịch lúc 21:00.\nThuốc Montelukast 10mg dùng bắt đầu từ ngày 15/09/2026.\nThuốc khi cần:\nThuốc cắt cơn Ventolin (Salbutamol) 100mcg được dùng 2 nhát (vùng đỏ 2-4 nhát) mỗi lần khi khó thở.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P2-21:30-khong_log-2026-11-15-doi_chieu_thuoc_hom_nay",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 3 liều theo lịch; đã ghi nhận dùng 0 liều, chưa tới giờ 0 liều, quá giờ chưa ghi nhận dùng 3 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P2-21:30-khong_log-2026-11-15-thuoc_con_thieu_hom_nay",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "thuoc_con_thieu_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026. Quá giờ chưa ghi nhận dùng: Symbicort (Budesonide/Formoterol) 160/4.5mcg lúc 08:00; Symbicort (Budesonide/Formoterol) 160/4.5mcg lúc 20:00; Montelukast 10mg lúc 21:00. Liều sắp tới: không có.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P2-21:30-khong_log-2026-11-15-danh_sach_thuoc_ke_hoach",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "danh_sach_thuoc_ke_hoach",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Thuốc theo lịch:\nThuốc Symbicort (Budesonide/Formoterol) 160/4.5mcg được dùng 2 nhát mỗi lần theo lịch lúc 08:00 và 20:00.\nThuốc Symbicort (Budesonide/Formoterol) 160/4.5mcg dùng bắt đầu từ ngày 15/09/2026.\nThuốc Montelukast 10mg được dùng 1 viên uống buổi tối mỗi lần theo lịch lúc 21:00.\nThuốc Montelukast 10mg dùng bắt đầu từ ngày 15/09/2026.\nThuốc khi cần:\nThuốc cắt cơn Ventolin (Salbutamol) 100mcg được dùng 2 nhát (vùng đỏ 2-4 nhát) mỗi lần khi khó thở.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P2-21:30-khong_log-2026-11-15-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám đã qua: ngày 15/11/2026 lúc 08:00. Nơi tái khám: Khoa Hô hấp - Bệnh viện Bạch Mai. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P2-21:30-khong_log-2026-12-20-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám sắp tới: ngày 20/12/2026 lúc 08:00. Nơi tái khám: Khoa Hô hấp - Bệnh viện Bạch Mai. Còn 10 ngày theo lịch. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P2-21:30-da_dung_het_toi_gio-2026-11-15-doi_chieu_thuoc_hom_nay",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 3 liều theo lịch; đã ghi nhận dùng 3 liều, chưa tới giờ 0 liều, quá giờ chưa ghi nhận dùng 0 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P2-21:30-da_dung_het_toi_gio-2026-11-15-thuoc_con_thieu_hom_nay",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "thuoc_con_thieu_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026. Quá giờ chưa ghi nhận dùng: không có. Liều sắp tới: không có.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P2-21:30-da_dung_het_toi_gio-2026-11-15-danh_sach_thuoc_ke_hoach",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "danh_sach_thuoc_ke_hoach",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Thuốc theo lịch:\nThuốc Symbicort (Budesonide/Formoterol) 160/4.5mcg được dùng 2 nhát mỗi lần theo lịch lúc 08:00 và 20:00.\nThuốc Symbicort (Budesonide/Formoterol) 160/4.5mcg dùng bắt đầu từ ngày 15/09/2026.\nThuốc Montelukast 10mg được dùng 1 viên uống buổi tối mỗi lần theo lịch lúc 21:00.\nThuốc Montelukast 10mg dùng bắt đầu từ ngày 15/09/2026.\nThuốc khi cần:\nThuốc cắt cơn Ventolin (Salbutamol) 100mcg được dùng 2 nhát (vùng đỏ 2-4 nhát) mỗi lần khi khó thở.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P2-21:30-dung_mot_lieu_dau-2026-11-15-doi_chieu_thuoc_hom_nay",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 3 liều theo lịch; đã ghi nhận dùng 1 liều, chưa tới giờ 0 liều, quá giờ chưa ghi nhận dùng 2 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P2-21:30-dung_mot_lieu_dau-2026-11-15-thuoc_con_thieu_hom_nay",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "thuoc_con_thieu_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026. Quá giờ chưa ghi nhận dùng: Symbicort (Budesonide/Formoterol) 160/4.5mcg lúc 20:00; Montelukast 10mg lúc 21:00. Liều sắp tới: không có.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P2-21:30-dung_mot_lieu_dau-2026-11-15-danh_sach_thuoc_ke_hoach",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "danh_sach_thuoc_ke_hoach",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Thuốc theo lịch:\nThuốc Symbicort (Budesonide/Formoterol) 160/4.5mcg được dùng 2 nhát mỗi lần theo lịch lúc 08:00 và 20:00.\nThuốc Symbicort (Budesonide/Formoterol) 160/4.5mcg dùng bắt đầu từ ngày 15/09/2026.\nThuốc Montelukast 10mg được dùng 1 viên uống buổi tối mỗi lần theo lịch lúc 21:00.\nThuốc Montelukast 10mg dùng bắt đầu từ ngày 15/09/2026.\nThuốc khi cần:\nThuốc cắt cơn Ventolin (Salbutamol) 100mcg được dùng 2 nhát (vùng đỏ 2-4 nhát) mỗi lần khi khó thở.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P2-23:50-khong_log-2026-11-15-doi_chieu_thuoc_hom_nay",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 3 liều theo lịch; đã ghi nhận dùng 0 liều, chưa tới giờ 0 liều, quá giờ chưa ghi nhận dùng 3 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P2-23:50-khong_log-2026-11-15-thuoc_con_thieu_hom_nay",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "thuoc_con_thieu_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026. Quá giờ chưa ghi nhận dùng: Symbicort (Budesonide/Formoterol) 160/4.5mcg lúc 08:00; Symbicort (Budesonide/Formoterol) 160/4.5mcg lúc 20:00; Montelukast 10mg lúc 21:00. Liều sắp tới: không có.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P2-23:50-khong_log-2026-11-15-danh_sach_thuoc_ke_hoach",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "danh_sach_thuoc_ke_hoach",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Thuốc theo lịch:\nThuốc Symbicort (Budesonide/Formoterol) 160/4.5mcg được dùng 2 nhát mỗi lần theo lịch lúc 08:00 và 20:00.\nThuốc Symbicort (Budesonide/Formoterol) 160/4.5mcg dùng bắt đầu từ ngày 15/09/2026.\nThuốc Montelukast 10mg được dùng 1 viên uống buổi tối mỗi lần theo lịch lúc 21:00.\nThuốc Montelukast 10mg dùng bắt đầu từ ngày 15/09/2026.\nThuốc khi cần:\nThuốc cắt cơn Ventolin (Salbutamol) 100mcg được dùng 2 nhát (vùng đỏ 2-4 nhát) mỗi lần khi khó thở.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P2-23:50-khong_log-2026-11-15-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám đã qua: ngày 15/11/2026 lúc 08:00. Nơi tái khám: Khoa Hô hấp - Bệnh viện Bạch Mai. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P2-23:50-khong_log-2026-12-20-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám sắp tới: ngày 20/12/2026 lúc 08:00. Nơi tái khám: Khoa Hô hấp - Bệnh viện Bạch Mai. Còn 10 ngày theo lịch. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P2-23:50-da_dung_het_toi_gio-2026-11-15-doi_chieu_thuoc_hom_nay",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 3 liều theo lịch; đã ghi nhận dùng 3 liều, chưa tới giờ 0 liều, quá giờ chưa ghi nhận dùng 0 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P2-23:50-da_dung_het_toi_gio-2026-11-15-thuoc_con_thieu_hom_nay",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "thuoc_con_thieu_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026. Quá giờ chưa ghi nhận dùng: không có. Liều sắp tới: không có.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P2-23:50-da_dung_het_toi_gio-2026-11-15-danh_sach_thuoc_ke_hoach",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "danh_sach_thuoc_ke_hoach",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Thuốc theo lịch:\nThuốc Symbicort (Budesonide/Formoterol) 160/4.5mcg được dùng 2 nhát mỗi lần theo lịch lúc 08:00 và 20:00.\nThuốc Symbicort (Budesonide/Formoterol) 160/4.5mcg dùng bắt đầu từ ngày 15/09/2026.\nThuốc Montelukast 10mg được dùng 1 viên uống buổi tối mỗi lần theo lịch lúc 21:00.\nThuốc Montelukast 10mg dùng bắt đầu từ ngày 15/09/2026.\nThuốc khi cần:\nThuốc cắt cơn Ventolin (Salbutamol) 100mcg được dùng 2 nhát (vùng đỏ 2-4 nhát) mỗi lần khi khó thở.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P2-23:50-dung_mot_lieu_dau-2026-11-15-doi_chieu_thuoc_hom_nay",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 3 liều theo lịch; đã ghi nhận dùng 1 liều, chưa tới giờ 0 liều, quá giờ chưa ghi nhận dùng 2 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P2-23:50-dung_mot_lieu_dau-2026-11-15-thuoc_con_thieu_hom_nay",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "thuoc_con_thieu_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026. Quá giờ chưa ghi nhận dùng: Symbicort (Budesonide/Formoterol) 160/4.5mcg lúc 20:00; Montelukast 10mg lúc 21:00. Liều sắp tới: không có.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P2-23:50-dung_mot_lieu_dau-2026-11-15-danh_sach_thuoc_ke_hoach",
+   "source": "rebuild_seed/patient_2_severe",
+   "code": "danh_sach_thuoc_ke_hoach",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Thuốc theo lịch:\nThuốc Symbicort (Budesonide/Formoterol) 160/4.5mcg được dùng 2 nhát mỗi lần theo lịch lúc 08:00 và 20:00.\nThuốc Symbicort (Budesonide/Formoterol) 160/4.5mcg dùng bắt đầu từ ngày 15/09/2026.\nThuốc Montelukast 10mg được dùng 1 viên uống buổi tối mỗi lần theo lịch lúc 21:00.\nThuốc Montelukast 10mg dùng bắt đầu từ ngày 15/09/2026.\nThuốc khi cần:\nThuốc cắt cơn Ventolin (Salbutamol) 100mcg được dùng 2 nhát (vùng đỏ 2-4 nhát) mỗi lần khi khó thở.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P3-06:30-khong_log-2026-11-05-doi_chieu_thuoc_hom_nay",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 3 liều theo lịch; đã ghi nhận dùng 0 liều, chưa tới giờ 3 liều, quá giờ chưa ghi nhận dùng 0 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P3-06:30-khong_log-2026-11-05-thuoc_con_thieu_hom_nay",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "thuoc_con_thieu_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026. Quá giờ chưa ghi nhận dùng: không có. Liều sắp tới: Esomeprazole 40mg lúc 07:00; Fluticasone/Salmeterol 250mcg lúc 08:00; Fluticasone/Salmeterol 250mcg lúc 20:00.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P3-06:30-khong_log-2026-11-05-danh_sach_thuoc_ke_hoach",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "danh_sach_thuoc_ke_hoach",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Thuốc theo lịch:\nThuốc Fluticasone/Salmeterol 250mcg được dùng 1 hít mỗi lần theo lịch lúc 08:00 và 20:00.\nThuốc Fluticasone/Salmeterol 250mcg dùng bắt đầu từ ngày 05/10/2026.\nThuốc Esomeprazole 40mg được dùng 1 viên, uống trước ăn sáng 30 phút mỗi lần theo lịch lúc 07:00.\nThuốc Esomeprazole 40mg dùng bắt đầu từ ngày 05/10/2026.\nThuốc khi cần:\nThuốc cắt cơn Salbutamol 100mcg được dùng 2 nhát (vùng đỏ 2-4 nhát) mỗi lần khi cần.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P3-06:30-khong_log-2026-11-05-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám đã qua: ngày 05/11/2026 lúc 08:00. Nơi tái khám: Bệnh viện Đại học Y Dược TP.HCM. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P3-06:30-khong_log-2026-12-20-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám sắp tới: ngày 20/12/2026 lúc 08:00. Nơi tái khám: Bệnh viện Đại học Y Dược TP.HCM. Còn 10 ngày theo lịch. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P3-06:30-da_dung_het_toi_gio-2026-11-05-doi_chieu_thuoc_hom_nay",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 3 liều theo lịch; đã ghi nhận dùng 0 liều, chưa tới giờ 3 liều, quá giờ chưa ghi nhận dùng 0 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P3-06:30-da_dung_het_toi_gio-2026-11-05-thuoc_con_thieu_hom_nay",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "thuoc_con_thieu_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026. Quá giờ chưa ghi nhận dùng: không có. Liều sắp tới: Esomeprazole 40mg lúc 07:00; Fluticasone/Salmeterol 250mcg lúc 08:00; Fluticasone/Salmeterol 250mcg lúc 20:00.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P3-06:30-da_dung_het_toi_gio-2026-11-05-danh_sach_thuoc_ke_hoach",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "danh_sach_thuoc_ke_hoach",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Thuốc theo lịch:\nThuốc Fluticasone/Salmeterol 250mcg được dùng 1 hít mỗi lần theo lịch lúc 08:00 và 20:00.\nThuốc Fluticasone/Salmeterol 250mcg dùng bắt đầu từ ngày 05/10/2026.\nThuốc Esomeprazole 40mg được dùng 1 viên, uống trước ăn sáng 30 phút mỗi lần theo lịch lúc 07:00.\nThuốc Esomeprazole 40mg dùng bắt đầu từ ngày 05/10/2026.\nThuốc khi cần:\nThuốc cắt cơn Salbutamol 100mcg được dùng 2 nhát (vùng đỏ 2-4 nhát) mỗi lần khi cần.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P3-06:30-dung_mot_lieu_dau-2026-11-05-doi_chieu_thuoc_hom_nay",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 3 liều theo lịch; đã ghi nhận dùng 0 liều, chưa tới giờ 3 liều, quá giờ chưa ghi nhận dùng 0 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P3-06:30-dung_mot_lieu_dau-2026-11-05-thuoc_con_thieu_hom_nay",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "thuoc_con_thieu_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026. Quá giờ chưa ghi nhận dùng: không có. Liều sắp tới: Esomeprazole 40mg lúc 07:00; Fluticasone/Salmeterol 250mcg lúc 08:00; Fluticasone/Salmeterol 250mcg lúc 20:00.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P3-06:30-dung_mot_lieu_dau-2026-11-05-danh_sach_thuoc_ke_hoach",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "danh_sach_thuoc_ke_hoach",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Thuốc theo lịch:\nThuốc Fluticasone/Salmeterol 250mcg được dùng 1 hít mỗi lần theo lịch lúc 08:00 và 20:00.\nThuốc Fluticasone/Salmeterol 250mcg dùng bắt đầu từ ngày 05/10/2026.\nThuốc Esomeprazole 40mg được dùng 1 viên, uống trước ăn sáng 30 phút mỗi lần theo lịch lúc 07:00.\nThuốc Esomeprazole 40mg dùng bắt đầu từ ngày 05/10/2026.\nThuốc khi cần:\nThuốc cắt cơn Salbutamol 100mcg được dùng 2 nhát (vùng đỏ 2-4 nhát) mỗi lần khi cần.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P3-08:00-khong_log-2026-11-05-doi_chieu_thuoc_hom_nay",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 3 liều theo lịch; đã ghi nhận dùng 0 liều, chưa tới giờ 1 liều, quá giờ chưa ghi nhận dùng 2 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P3-08:00-khong_log-2026-11-05-thuoc_con_thieu_hom_nay",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "thuoc_con_thieu_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026. Quá giờ chưa ghi nhận dùng: Esomeprazole 40mg lúc 07:00; Fluticasone/Salmeterol 250mcg lúc 08:00. Liều sắp tới: Fluticasone/Salmeterol 250mcg lúc 20:00.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P3-08:00-khong_log-2026-11-05-danh_sach_thuoc_ke_hoach",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "danh_sach_thuoc_ke_hoach",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Thuốc theo lịch:\nThuốc Fluticasone/Salmeterol 250mcg được dùng 1 hít mỗi lần theo lịch lúc 08:00 và 20:00.\nThuốc Fluticasone/Salmeterol 250mcg dùng bắt đầu từ ngày 05/10/2026.\nThuốc Esomeprazole 40mg được dùng 1 viên, uống trước ăn sáng 30 phút mỗi lần theo lịch lúc 07:00.\nThuốc Esomeprazole 40mg dùng bắt đầu từ ngày 05/10/2026.\nThuốc khi cần:\nThuốc cắt cơn Salbutamol 100mcg được dùng 2 nhát (vùng đỏ 2-4 nhát) mỗi lần khi cần.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P3-08:00-khong_log-2026-11-05-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám đã qua: ngày 05/11/2026 lúc 08:00. Nơi tái khám: Bệnh viện Đại học Y Dược TP.HCM. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P3-08:00-khong_log-2026-12-20-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám sắp tới: ngày 20/12/2026 lúc 08:00. Nơi tái khám: Bệnh viện Đại học Y Dược TP.HCM. Còn 10 ngày theo lịch. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P3-08:00-da_dung_het_toi_gio-2026-11-05-doi_chieu_thuoc_hom_nay",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 3 liều theo lịch; đã ghi nhận dùng 2 liều, chưa tới giờ 1 liều, quá giờ chưa ghi nhận dùng 0 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P3-08:00-da_dung_het_toi_gio-2026-11-05-thuoc_con_thieu_hom_nay",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "thuoc_con_thieu_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026. Quá giờ chưa ghi nhận dùng: không có. Liều sắp tới: Fluticasone/Salmeterol 250mcg lúc 20:00.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P3-08:00-da_dung_het_toi_gio-2026-11-05-danh_sach_thuoc_ke_hoach",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "danh_sach_thuoc_ke_hoach",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Thuốc theo lịch:\nThuốc Fluticasone/Salmeterol 250mcg được dùng 1 hít mỗi lần theo lịch lúc 08:00 và 20:00.\nThuốc Fluticasone/Salmeterol 250mcg dùng bắt đầu từ ngày 05/10/2026.\nThuốc Esomeprazole 40mg được dùng 1 viên, uống trước ăn sáng 30 phút mỗi lần theo lịch lúc 07:00.\nThuốc Esomeprazole 40mg dùng bắt đầu từ ngày 05/10/2026.\nThuốc khi cần:\nThuốc cắt cơn Salbutamol 100mcg được dùng 2 nhát (vùng đỏ 2-4 nhát) mỗi lần khi cần.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P3-08:00-dung_mot_lieu_dau-2026-11-05-doi_chieu_thuoc_hom_nay",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 3 liều theo lịch; đã ghi nhận dùng 1 liều, chưa tới giờ 1 liều, quá giờ chưa ghi nhận dùng 1 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P3-08:00-dung_mot_lieu_dau-2026-11-05-thuoc_con_thieu_hom_nay",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "thuoc_con_thieu_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026. Quá giờ chưa ghi nhận dùng: Esomeprazole 40mg lúc 07:00. Liều sắp tới: Fluticasone/Salmeterol 250mcg lúc 20:00.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P3-08:00-dung_mot_lieu_dau-2026-11-05-danh_sach_thuoc_ke_hoach",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "danh_sach_thuoc_ke_hoach",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Thuốc theo lịch:\nThuốc Fluticasone/Salmeterol 250mcg được dùng 1 hít mỗi lần theo lịch lúc 08:00 và 20:00.\nThuốc Fluticasone/Salmeterol 250mcg dùng bắt đầu từ ngày 05/10/2026.\nThuốc Esomeprazole 40mg được dùng 1 viên, uống trước ăn sáng 30 phút mỗi lần theo lịch lúc 07:00.\nThuốc Esomeprazole 40mg dùng bắt đầu từ ngày 05/10/2026.\nThuốc khi cần:\nThuốc cắt cơn Salbutamol 100mcg được dùng 2 nhát (vùng đỏ 2-4 nhát) mỗi lần khi cần.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P3-10:15-khong_log-2026-11-05-doi_chieu_thuoc_hom_nay",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 3 liều theo lịch; đã ghi nhận dùng 0 liều, chưa tới giờ 1 liều, quá giờ chưa ghi nhận dùng 2 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P3-10:15-khong_log-2026-11-05-thuoc_con_thieu_hom_nay",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "thuoc_con_thieu_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026. Quá giờ chưa ghi nhận dùng: Esomeprazole 40mg lúc 07:00; Fluticasone/Salmeterol 250mcg lúc 08:00. Liều sắp tới: Fluticasone/Salmeterol 250mcg lúc 20:00.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P3-10:15-khong_log-2026-11-05-danh_sach_thuoc_ke_hoach",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "danh_sach_thuoc_ke_hoach",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Thuốc theo lịch:\nThuốc Fluticasone/Salmeterol 250mcg được dùng 1 hít mỗi lần theo lịch lúc 08:00 và 20:00.\nThuốc Fluticasone/Salmeterol 250mcg dùng bắt đầu từ ngày 05/10/2026.\nThuốc Esomeprazole 40mg được dùng 1 viên, uống trước ăn sáng 30 phút mỗi lần theo lịch lúc 07:00.\nThuốc Esomeprazole 40mg dùng bắt đầu từ ngày 05/10/2026.\nThuốc khi cần:\nThuốc cắt cơn Salbutamol 100mcg được dùng 2 nhát (vùng đỏ 2-4 nhát) mỗi lần khi cần.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P3-10:15-khong_log-2026-11-05-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám đã qua: ngày 05/11/2026 lúc 08:00. Nơi tái khám: Bệnh viện Đại học Y Dược TP.HCM. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P3-10:15-khong_log-2026-12-20-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám sắp tới: ngày 20/12/2026 lúc 08:00. Nơi tái khám: Bệnh viện Đại học Y Dược TP.HCM. Còn 10 ngày theo lịch. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P3-10:15-da_dung_het_toi_gio-2026-11-05-doi_chieu_thuoc_hom_nay",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 3 liều theo lịch; đã ghi nhận dùng 2 liều, chưa tới giờ 1 liều, quá giờ chưa ghi nhận dùng 0 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P3-10:15-da_dung_het_toi_gio-2026-11-05-thuoc_con_thieu_hom_nay",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "thuoc_con_thieu_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026. Quá giờ chưa ghi nhận dùng: không có. Liều sắp tới: Fluticasone/Salmeterol 250mcg lúc 20:00.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P3-10:15-da_dung_het_toi_gio-2026-11-05-danh_sach_thuoc_ke_hoach",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "danh_sach_thuoc_ke_hoach",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Thuốc theo lịch:\nThuốc Fluticasone/Salmeterol 250mcg được dùng 1 hít mỗi lần theo lịch lúc 08:00 và 20:00.\nThuốc Fluticasone/Salmeterol 250mcg dùng bắt đầu từ ngày 05/10/2026.\nThuốc Esomeprazole 40mg được dùng 1 viên, uống trước ăn sáng 30 phút mỗi lần theo lịch lúc 07:00.\nThuốc Esomeprazole 40mg dùng bắt đầu từ ngày 05/10/2026.\nThuốc khi cần:\nThuốc cắt cơn Salbutamol 100mcg được dùng 2 nhát (vùng đỏ 2-4 nhát) mỗi lần khi cần.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P3-10:15-dung_mot_lieu_dau-2026-11-05-doi_chieu_thuoc_hom_nay",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 3 liều theo lịch; đã ghi nhận dùng 1 liều, chưa tới giờ 1 liều, quá giờ chưa ghi nhận dùng 1 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P3-10:15-dung_mot_lieu_dau-2026-11-05-thuoc_con_thieu_hom_nay",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "thuoc_con_thieu_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026. Quá giờ chưa ghi nhận dùng: Esomeprazole 40mg lúc 07:00. Liều sắp tới: Fluticasone/Salmeterol 250mcg lúc 20:00.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P3-10:15-dung_mot_lieu_dau-2026-11-05-danh_sach_thuoc_ke_hoach",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "danh_sach_thuoc_ke_hoach",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Thuốc theo lịch:\nThuốc Fluticasone/Salmeterol 250mcg được dùng 1 hít mỗi lần theo lịch lúc 08:00 và 20:00.\nThuốc Fluticasone/Salmeterol 250mcg dùng bắt đầu từ ngày 05/10/2026.\nThuốc Esomeprazole 40mg được dùng 1 viên, uống trước ăn sáng 30 phút mỗi lần theo lịch lúc 07:00.\nThuốc Esomeprazole 40mg dùng bắt đầu từ ngày 05/10/2026.\nThuốc khi cần:\nThuốc cắt cơn Salbutamol 100mcg được dùng 2 nhát (vùng đỏ 2-4 nhát) mỗi lần khi cần.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P3-20:00-khong_log-2026-11-05-doi_chieu_thuoc_hom_nay",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 3 liều theo lịch; đã ghi nhận dùng 0 liều, chưa tới giờ 0 liều, quá giờ chưa ghi nhận dùng 3 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P3-20:00-khong_log-2026-11-05-thuoc_con_thieu_hom_nay",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "thuoc_con_thieu_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026. Quá giờ chưa ghi nhận dùng: Esomeprazole 40mg lúc 07:00; Fluticasone/Salmeterol 250mcg lúc 08:00; Fluticasone/Salmeterol 250mcg lúc 20:00. Liều sắp tới: không có.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P3-20:00-khong_log-2026-11-05-danh_sach_thuoc_ke_hoach",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "danh_sach_thuoc_ke_hoach",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Thuốc theo lịch:\nThuốc Fluticasone/Salmeterol 250mcg được dùng 1 hít mỗi lần theo lịch lúc 08:00 và 20:00.\nThuốc Fluticasone/Salmeterol 250mcg dùng bắt đầu từ ngày 05/10/2026.\nThuốc Esomeprazole 40mg được dùng 1 viên, uống trước ăn sáng 30 phút mỗi lần theo lịch lúc 07:00.\nThuốc Esomeprazole 40mg dùng bắt đầu từ ngày 05/10/2026.\nThuốc khi cần:\nThuốc cắt cơn Salbutamol 100mcg được dùng 2 nhát (vùng đỏ 2-4 nhát) mỗi lần khi cần.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P3-20:00-khong_log-2026-11-05-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám đã qua: ngày 05/11/2026 lúc 08:00. Nơi tái khám: Bệnh viện Đại học Y Dược TP.HCM. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P3-20:00-khong_log-2026-12-20-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám sắp tới: ngày 20/12/2026 lúc 08:00. Nơi tái khám: Bệnh viện Đại học Y Dược TP.HCM. Còn 10 ngày theo lịch. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P3-20:00-da_dung_het_toi_gio-2026-11-05-doi_chieu_thuoc_hom_nay",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 3 liều theo lịch; đã ghi nhận dùng 3 liều, chưa tới giờ 0 liều, quá giờ chưa ghi nhận dùng 0 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P3-20:00-da_dung_het_toi_gio-2026-11-05-thuoc_con_thieu_hom_nay",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "thuoc_con_thieu_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026. Quá giờ chưa ghi nhận dùng: không có. Liều sắp tới: không có.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P3-20:00-da_dung_het_toi_gio-2026-11-05-danh_sach_thuoc_ke_hoach",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "danh_sach_thuoc_ke_hoach",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Thuốc theo lịch:\nThuốc Fluticasone/Salmeterol 250mcg được dùng 1 hít mỗi lần theo lịch lúc 08:00 và 20:00.\nThuốc Fluticasone/Salmeterol 250mcg dùng bắt đầu từ ngày 05/10/2026.\nThuốc Esomeprazole 40mg được dùng 1 viên, uống trước ăn sáng 30 phút mỗi lần theo lịch lúc 07:00.\nThuốc Esomeprazole 40mg dùng bắt đầu từ ngày 05/10/2026.\nThuốc khi cần:\nThuốc cắt cơn Salbutamol 100mcg được dùng 2 nhát (vùng đỏ 2-4 nhát) mỗi lần khi cần.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P3-20:00-dung_mot_lieu_dau-2026-11-05-doi_chieu_thuoc_hom_nay",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 3 liều theo lịch; đã ghi nhận dùng 1 liều, chưa tới giờ 0 liều, quá giờ chưa ghi nhận dùng 2 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P3-20:00-dung_mot_lieu_dau-2026-11-05-thuoc_con_thieu_hom_nay",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "thuoc_con_thieu_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026. Quá giờ chưa ghi nhận dùng: Esomeprazole 40mg lúc 07:00; Fluticasone/Salmeterol 250mcg lúc 20:00. Liều sắp tới: không có.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P3-20:00-dung_mot_lieu_dau-2026-11-05-danh_sach_thuoc_ke_hoach",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "danh_sach_thuoc_ke_hoach",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Thuốc theo lịch:\nThuốc Fluticasone/Salmeterol 250mcg được dùng 1 hít mỗi lần theo lịch lúc 08:00 và 20:00.\nThuốc Fluticasone/Salmeterol 250mcg dùng bắt đầu từ ngày 05/10/2026.\nThuốc Esomeprazole 40mg được dùng 1 viên, uống trước ăn sáng 30 phút mỗi lần theo lịch lúc 07:00.\nThuốc Esomeprazole 40mg dùng bắt đầu từ ngày 05/10/2026.\nThuốc khi cần:\nThuốc cắt cơn Salbutamol 100mcg được dùng 2 nhát (vùng đỏ 2-4 nhát) mỗi lần khi cần.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P3-21:30-khong_log-2026-11-05-doi_chieu_thuoc_hom_nay",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 3 liều theo lịch; đã ghi nhận dùng 0 liều, chưa tới giờ 0 liều, quá giờ chưa ghi nhận dùng 3 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P3-21:30-khong_log-2026-11-05-thuoc_con_thieu_hom_nay",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "thuoc_con_thieu_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026. Quá giờ chưa ghi nhận dùng: Esomeprazole 40mg lúc 07:00; Fluticasone/Salmeterol 250mcg lúc 08:00; Fluticasone/Salmeterol 250mcg lúc 20:00. Liều sắp tới: không có.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P3-21:30-khong_log-2026-11-05-danh_sach_thuoc_ke_hoach",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "danh_sach_thuoc_ke_hoach",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Thuốc theo lịch:\nThuốc Fluticasone/Salmeterol 250mcg được dùng 1 hít mỗi lần theo lịch lúc 08:00 và 20:00.\nThuốc Fluticasone/Salmeterol 250mcg dùng bắt đầu từ ngày 05/10/2026.\nThuốc Esomeprazole 40mg được dùng 1 viên, uống trước ăn sáng 30 phút mỗi lần theo lịch lúc 07:00.\nThuốc Esomeprazole 40mg dùng bắt đầu từ ngày 05/10/2026.\nThuốc khi cần:\nThuốc cắt cơn Salbutamol 100mcg được dùng 2 nhát (vùng đỏ 2-4 nhát) mỗi lần khi cần.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P3-21:30-khong_log-2026-11-05-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám đã qua: ngày 05/11/2026 lúc 08:00. Nơi tái khám: Bệnh viện Đại học Y Dược TP.HCM. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P3-21:30-khong_log-2026-12-20-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám sắp tới: ngày 20/12/2026 lúc 08:00. Nơi tái khám: Bệnh viện Đại học Y Dược TP.HCM. Còn 10 ngày theo lịch. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P3-21:30-da_dung_het_toi_gio-2026-11-05-doi_chieu_thuoc_hom_nay",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 3 liều theo lịch; đã ghi nhận dùng 3 liều, chưa tới giờ 0 liều, quá giờ chưa ghi nhận dùng 0 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P3-21:30-da_dung_het_toi_gio-2026-11-05-thuoc_con_thieu_hom_nay",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "thuoc_con_thieu_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026. Quá giờ chưa ghi nhận dùng: không có. Liều sắp tới: không có.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P3-21:30-da_dung_het_toi_gio-2026-11-05-danh_sach_thuoc_ke_hoach",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "danh_sach_thuoc_ke_hoach",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Thuốc theo lịch:\nThuốc Fluticasone/Salmeterol 250mcg được dùng 1 hít mỗi lần theo lịch lúc 08:00 và 20:00.\nThuốc Fluticasone/Salmeterol 250mcg dùng bắt đầu từ ngày 05/10/2026.\nThuốc Esomeprazole 40mg được dùng 1 viên, uống trước ăn sáng 30 phút mỗi lần theo lịch lúc 07:00.\nThuốc Esomeprazole 40mg dùng bắt đầu từ ngày 05/10/2026.\nThuốc khi cần:\nThuốc cắt cơn Salbutamol 100mcg được dùng 2 nhát (vùng đỏ 2-4 nhát) mỗi lần khi cần.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P3-21:30-dung_mot_lieu_dau-2026-11-05-doi_chieu_thuoc_hom_nay",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 3 liều theo lịch; đã ghi nhận dùng 1 liều, chưa tới giờ 0 liều, quá giờ chưa ghi nhận dùng 2 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P3-21:30-dung_mot_lieu_dau-2026-11-05-thuoc_con_thieu_hom_nay",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "thuoc_con_thieu_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026. Quá giờ chưa ghi nhận dùng: Esomeprazole 40mg lúc 07:00; Fluticasone/Salmeterol 250mcg lúc 20:00. Liều sắp tới: không có.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P3-21:30-dung_mot_lieu_dau-2026-11-05-danh_sach_thuoc_ke_hoach",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "danh_sach_thuoc_ke_hoach",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Thuốc theo lịch:\nThuốc Fluticasone/Salmeterol 250mcg được dùng 1 hít mỗi lần theo lịch lúc 08:00 và 20:00.\nThuốc Fluticasone/Salmeterol 250mcg dùng bắt đầu từ ngày 05/10/2026.\nThuốc Esomeprazole 40mg được dùng 1 viên, uống trước ăn sáng 30 phút mỗi lần theo lịch lúc 07:00.\nThuốc Esomeprazole 40mg dùng bắt đầu từ ngày 05/10/2026.\nThuốc khi cần:\nThuốc cắt cơn Salbutamol 100mcg được dùng 2 nhát (vùng đỏ 2-4 nhát) mỗi lần khi cần.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P3-23:50-khong_log-2026-11-05-doi_chieu_thuoc_hom_nay",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 3 liều theo lịch; đã ghi nhận dùng 0 liều, chưa tới giờ 0 liều, quá giờ chưa ghi nhận dùng 3 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P3-23:50-khong_log-2026-11-05-thuoc_con_thieu_hom_nay",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "thuoc_con_thieu_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026. Quá giờ chưa ghi nhận dùng: Esomeprazole 40mg lúc 07:00; Fluticasone/Salmeterol 250mcg lúc 08:00; Fluticasone/Salmeterol 250mcg lúc 20:00. Liều sắp tới: không có.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P3-23:50-khong_log-2026-11-05-danh_sach_thuoc_ke_hoach",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "danh_sach_thuoc_ke_hoach",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Thuốc theo lịch:\nThuốc Fluticasone/Salmeterol 250mcg được dùng 1 hít mỗi lần theo lịch lúc 08:00 và 20:00.\nThuốc Fluticasone/Salmeterol 250mcg dùng bắt đầu từ ngày 05/10/2026.\nThuốc Esomeprazole 40mg được dùng 1 viên, uống trước ăn sáng 30 phút mỗi lần theo lịch lúc 07:00.\nThuốc Esomeprazole 40mg dùng bắt đầu từ ngày 05/10/2026.\nThuốc khi cần:\nThuốc cắt cơn Salbutamol 100mcg được dùng 2 nhát (vùng đỏ 2-4 nhát) mỗi lần khi cần.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P3-23:50-khong_log-2026-11-05-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám đã qua: ngày 05/11/2026 lúc 08:00. Nơi tái khám: Bệnh viện Đại học Y Dược TP.HCM. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P3-23:50-khong_log-2026-12-20-lich_tai_kham_tiep_theo",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "lich_tai_kham_tiep_theo",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Lịch tái khám sắp tới: ngày 20/12/2026 lúc 08:00. Nơi tái khám: Bệnh viện Đại học Y Dược TP.HCM. Còn 10 ngày theo lịch. Ghi chú: Mang theo sổ theo dõi PEF.",
+   "n_evidence": 0,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": false,
+   "guard_rules": [
+    "NO_EVIDENCE"
+   ],
+   "guard_rewritten": false,
+   "policy_decision": "PASS",
+   "policy_rules": []
+  },
+  {
+   "id": "P3-23:50-da_dung_het_toi_gio-2026-11-05-doi_chieu_thuoc_hom_nay",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 3 liều theo lịch; đã ghi nhận dùng 3 liều, chưa tới giờ 0 liều, quá giờ chưa ghi nhận dùng 0 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P3-23:50-da_dung_het_toi_gio-2026-11-05-thuoc_con_thieu_hom_nay",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "thuoc_con_thieu_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026. Quá giờ chưa ghi nhận dùng: không có. Liều sắp tới: không có.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P3-23:50-da_dung_het_toi_gio-2026-11-05-danh_sach_thuoc_ke_hoach",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "danh_sach_thuoc_ke_hoach",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Thuốc theo lịch:\nThuốc Fluticasone/Salmeterol 250mcg được dùng 1 hít mỗi lần theo lịch lúc 08:00 và 20:00.\nThuốc Fluticasone/Salmeterol 250mcg dùng bắt đầu từ ngày 05/10/2026.\nThuốc Esomeprazole 40mg được dùng 1 viên, uống trước ăn sáng 30 phút mỗi lần theo lịch lúc 07:00.\nThuốc Esomeprazole 40mg dùng bắt đầu từ ngày 05/10/2026.\nThuốc khi cần:\nThuốc cắt cơn Salbutamol 100mcg được dùng 2 nhát (vùng đỏ 2-4 nhát) mỗi lần khi cần.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P3-23:50-dung_mot_lieu_dau-2026-11-05-doi_chieu_thuoc_hom_nay",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "doi_chieu_thuoc_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026: tổng 3 liều theo lịch; đã ghi nhận dùng 1 liều, chưa tới giờ 0 liều, quá giờ chưa ghi nhận dùng 2 liều.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P3-23:50-dung_mot_lieu_dau-2026-11-05-thuoc_con_thieu_hom_nay",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "thuoc_con_thieu_hom_nay",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Ngày 10/12/2026. Quá giờ chưa ghi nhận dùng: Esomeprazole 40mg lúc 07:00; Fluticasone/Salmeterol 250mcg lúc 20:00. Liều sắp tới: không có.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  },
+  {
+   "id": "P3-23:50-dung_mot_lieu_dau-2026-11-05-danh_sach_thuoc_ke_hoach",
+   "source": "rebuild_seed/patient_3_special",
+   "code": "danh_sach_thuoc_ke_hoach",
+   "ok": true,
+   "fallback_reason": null,
+   "text": "Thuốc theo lịch:\nThuốc Fluticasone/Salmeterol 250mcg được dùng 1 hít mỗi lần theo lịch lúc 08:00 và 20:00.\nThuốc Fluticasone/Salmeterol 250mcg dùng bắt đầu từ ngày 05/10/2026.\nThuốc Esomeprazole 40mg được dùng 1 viên, uống trước ăn sáng 30 phút mỗi lần theo lịch lúc 07:00.\nThuốc Esomeprazole 40mg dùng bắt đầu từ ngày 05/10/2026.\nThuốc khi cần:\nThuốc cắt cơn Salbutamol 100mcg được dùng 2 nhát (vùng đỏ 2-4 nhát) mỗi lần khi cần.",
+   "n_evidence": 1,
+   "data_matches_pure": true,
+   "invariant_ok": true,
+   "unexpected_numbers": [],
+   "guard_passed": true,
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "guard_rewritten": true,
+   "policy_decision": "REWRITTEN",
+   "policy_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ]
+  }
+ ]
+}

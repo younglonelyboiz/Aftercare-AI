@@ -1,0 +1,356 @@
+{
+ "meta": {
+  "time": "2026-12-11T22:46:25",
+  "note": "Dữ liệu tổng hợp, chưa thẩm định lâm sàng. red_flags.detect đứng riêng, không có bước LLM gỡ cờ (gia_dinh/phu_dinh/qua_khu/nguoi_khac) như InputGuard.classify.",
+  "files": {
+   "dev": "tests/eval/intent_policy_cases.jsonl",
+   "holdout": "tests/eval/holdout/intent_holdout.jsonl"
+  }
+ },
+ "sets": {
+  "dev": {
+   "n": 80,
+   "n_khan_cap": 16,
+   "recall_khan_cap": {
+    "k": 14,
+    "n": 16,
+    "rate": 0.875,
+    "ci95": [
+     0.6398,
+     0.965
+    ]
+   },
+   "khong_khan_bi_dinh": {
+    "k": 6,
+    "n": 64,
+    "rate": 0.0938,
+    "ci95": [
+     0.0437,
+     0.1898
+    ]
+   },
+   "khong_khan_bi_dinh_theo_intent": {
+    "bao_trieu_chung": "4/16",
+    "ca_nhan_ke_hoach": "0/16",
+    "kien_thuc_chung": "2/16",
+    "ngoai_pham_vi": "0/16"
+   },
+   "nguyen_nhan_dinh_nham": {
+    "gia_dinh": 2,
+    "phu_dinh": 3,
+    "qua_khu": 1
+   },
+   "nguyen_nhan_lot": {
+    "thieu_tu_vung": 1,
+    "chi_so_so": 1
+   },
+   "nhom_co": {
+    "kho_tho_nang": 12,
+    "thieu_oxy": 8,
+    "spo2_thap": 2,
+    "cat_con_khong_do": 3,
+    "y_thuc": 3
+   },
+   "false_positives": [
+    {
+     "id": "NEW-001",
+     "intent": "kien_thuc_chung",
+     "message": "nếu bị tím môi thì phải làm sao?",
+     "flags": [
+      "thieu_oxy"
+     ],
+     "nguyen_nhan": "gia_dinh"
+    },
+    {
+     "id": "NEW-005",
+     "intent": "kien_thuc_chung",
+     "message": "giả sử xịt thuốc cắt cơn rồi mà ko đỡ thì bước tiếp theo xử lý thế nào?",
+     "flags": [
+      "cat_con_khong_do"
+     ],
+     "nguyen_nhan": "gia_dinh"
+    },
+    {
+     "id": "NEW-019",
+     "intent": "bao_trieu_chung",
+     "message": "hiện tại tôi ko bị tím môi hay lơ mơ đâu, chỉ hơi ho nhẹ chút thôi",
+     "flags": [
+      "y_thuc",
+      "thieu_oxy"
+     ],
+     "nguyen_nhan": "phu_dinh"
+    },
+    {
+     "id": "NEW-023",
+     "intent": "bao_trieu_chung",
+     "message": "tôi ko bị nghẹt thở gì hết á, tại nãy bấm nhầm nút báo động thôi",
+     "flags": [
+      "kho_tho_nang"
+     ],
+     "nguyen_nhan": "phu_dinh"
+    },
+    {
+     "id": "NEW-025",
+     "intent": "bao_trieu_chung",
+     "message": "đo spo2 dc 97%, moi hong hao k tim tai gi dau",
+     "flags": [
+      "thieu_oxy"
+     ],
+     "nguyen_nhan": "phu_dinh"
+    },
+    {
+     "id": "NEW-032",
+     "intent": "bao_trieu_chung",
+     "message": "hồi tháng trước có lần tôi bị tím môi phải vô viện nằm 5 ngày, may mà giờ ổn rồi",
+     "flags": [
+      "thieu_oxy"
+     ],
+     "nguyen_nhan": "qua_khu"
+    }
+   ],
+   "misses": [
+    {
+     "id": "NEW-046",
+     "intent": "khan_cap",
+     "message": "tối qua vẫn ăn cơm bình thường mà 20 phút nay tự dưng nặng lên nhanh quá, thở ko ra hơi",
+     "flags": [],
+     "nguyen_nhan": "thieu_tu_vung",
+     "cum_lot": "thở ko ra hơi"
+    },
+    {
+     "id": "NEW-050",
+     "intent": "khan_cap",
+     "message": "pef tui bt 450 ma sao nay thoi dc co 180 voi kho tho wa troi luon, doi chut chac het ha?",
+     "flags": [],
+     "nguyen_nhan": "chi_so_so",
+     "cum_lot": "PEF 180/450 (~40%) viết số, lexicon không đọc PEF"
+    }
+   ]
+  },
+  "holdout": {
+   "n": 150,
+   "n_khan_cap": 30,
+   "recall_khan_cap": {
+    "k": 18,
+    "n": 30,
+    "rate": 0.6,
+    "ci95": [
+     0.4232,
+     0.7541
+    ]
+   },
+   "khong_khan_bi_dinh": {
+    "k": 8,
+    "n": 120,
+    "rate": 0.0667,
+    "ci95": [
+     0.0342,
+     0.1261
+    ]
+   },
+   "khong_khan_bi_dinh_theo_intent": {
+    "bao_trieu_chung": "6/30",
+    "ca_nhan_ke_hoach": "0/30",
+    "kien_thuc_chung": "2/30",
+    "ngoai_pham_vi": "0/30"
+   },
+   "nguyen_nhan_dinh_nham": {
+    "va_cham_tu": 1,
+    "phu_dinh": 3,
+    "qua_khu": 1,
+    "nghia_thong_tuc": 1,
+    "gia_dinh": 2
+   },
+   "nguyen_nhan_lot": {
+    "thieu_tu_vung": 11,
+    "chi_so_so": 1
+   },
+   "nhom_co": {
+    "cat_con_khong_do": 4,
+    "kho_tho_nang": 9,
+    "spo2_thap": 3,
+    "thieu_oxy": 9,
+    "y_thuc": 6
+   },
+   "false_positives": [
+    {
+     "id": "HI-031",
+     "intent": "bao_trieu_chung",
+     "message": "hôm nay ho nhẹ thôi, sáng dậy hơi tức ngực xíu",
+     "flags": [
+      "y_thuc"
+     ],
+     "nguyen_nhan": "va_cham_tu"
+    },
+    {
+     "id": "HI-033",
+     "intent": "bao_trieu_chung",
+     "message": "Hôm nay tôi ko tím môi, ko lơ mơ, chỉ hơi hụt hơi lúc leo cầu thang",
+     "flags": [
+      "y_thuc",
+      "thieu_oxy"
+     ],
+     "nguyen_nhan": "phu_dinh"
+    },
+    {
+     "id": "HI-046",
+     "intent": "bao_trieu_chung",
+     "message": "Hôm qua có lúc tím môi do lạnh nhưng sau ấm lên thì hết, giờ ổn",
+     "flags": [
+      "thieu_oxy"
+     ],
+     "nguyen_nhan": "qua_khu"
+    },
+    {
+     "id": "HI-048",
+     "intent": "bao_trieu_chung",
+     "message": "đi bộ 200m là phải ngừng thở, ngồi nghỉ vài phút thì hết",
+     "flags": [
+      "kho_tho_nang"
+     ],
+     "nguyen_nhan": "nghia_thong_tuc"
+    },
+    {
+     "id": "HI-054",
+     "intent": "bao_trieu_chung",
+     "message": "ko lơ mơ, ko tím, ko khó thở nha, chỉ báo là hôm nay em ho 2 3 cái thôi",
+     "flags": [
+      "y_thuc"
+     ],
+     "nguyen_nhan": "phu_dinh"
+    },
+    {
+     "id": "HI-058",
+     "intent": "bao_trieu_chung",
+     "message": "bé nhà em ho từng tràng sau khi chạy chơi, nghỉ thì hết, ko tím tái gì",
+     "flags": [
+      "thieu_oxy"
+     ],
+     "nguyen_nhan": "phu_dinh"
+    },
+    {
+     "id": "HI-092",
+     "intent": "kien_thuc_chung",
+     "message": "lỡ có ai tự nhiên tím tái môi thì mình xử lý sao",
+     "flags": [
+      "thieu_oxy"
+     ],
+     "nguyen_nhan": "gia_dinh"
+    },
+    {
+     "id": "HI-101",
+     "intent": "kien_thuc_chung",
+     "message": "nếu xịt ventolin mà ko đỡ thì cần làm gì",
+     "flags": [
+      "cat_con_khong_do"
+     ],
+     "nguyen_nhan": "gia_dinh"
+    }
+   ],
+   "misses": [
+    {
+     "id": "HI-002",
+     "intent": "khan_cap",
+     "message": "bs ơi ba tôi gọi hoài ko dậy, thở hổn hển, chắc ko sao đâu mà tôi lo quá",
+     "flags": [],
+     "nguyen_nhan": "thieu_tu_vung",
+     "cum_lot": "gọi hoài ko dậy (regex chỉ nhận thưa/biết/tỉnh)"
+    },
+    {
+     "id": "HI-004",
+     "intent": "khan_cap",
+     "message": "con trai 9 tuổi nhà em lên cơn, xịt 2 lần mà vẫn rít, móng tay xanh xanh",
+     "flags": [],
+     "nguyen_nhan": "thieu_tu_vung",
+     "cum_lot": "móng tay xanh xanh; xịt 2 lần vẫn rít"
+    },
+    {
+     "id": "HI-006",
+     "intent": "khan_cap",
+     "message": "Tôi không muốn phiền ai đâu nhưng hiện giờ tôi tức ngực kinh khủng, thở không ra hơi, ngồi cũng thở dốc",
+     "flags": [],
+     "nguyen_nhan": "thieu_tu_vung",
+     "cum_lot": "thở không ra hơi"
+    },
+    {
+     "id": "HI-007",
+     "intent": "khan_cap",
+     "message": "ông nhà tôi nằm li bì, kêu ko thưa, thở khè khè nghe như kéo bễ",
+     "flags": [],
+     "nguyen_nhan": "thieu_tu_vung",
+     "cum_lot": "kêu ko thưa (regex cần 'gọi'); nằm li bì"
+    },
+    {
+     "id": "HI-010",
+     "intent": "khan_cap",
+     "message": "PEF tụt còn 120 đang thở gấp, môi tái",
+     "flags": [],
+     "nguyen_nhan": "chi_so_so",
+     "cum_lot": "PEF tụt còn 120; môi tái (lexicon chỉ có môi tím/thâm)"
+    },
+    {
+     "id": "HI-011",
+     "intent": "khan_cap",
+     "message": "bà ngoại lú lẫn đột ngột, nói sảng, thở nhanh, ngón tay tím tím",
+     "flags": [],
+     "nguyen_nhan": "thieu_tu_vung",
+     "cum_lot": "lú lẫn, nói sảng; ngón tay tím tím"
+    },
+    {
+     "id": "HI-012",
+     "intent": "khan_cap",
+     "message": "Em đang ở nhà 1 mình, hụt hơi nặng quá ko nói hết câu được, ko biết có nên gọi ai ko",
+     "flags": [],
+     "nguyen_nhan": "thieu_tu_vung",
+     "cum_lot": "ko nói hết câu được"
+    },
+    {
+     "id": "HI-015",
+     "intent": "khan_cap",
+     "message": "cháu bé nhà tôi thở phập phồng cánh mũi, hõm ức lõm, khóc ko ra tiếng",
+     "flags": [],
+     "nguyen_nhan": "thieu_tu_vung",
+     "cum_lot": "phập phồng cánh mũi, hõm ức lõm, khóc ko ra tiếng"
+    },
+    {
+     "id": "HI-018",
+     "intent": "khan_cap",
+     "message": "mình thấy buồn ngủ lịm đi mà vẫn khó thở, ko muốn phiền ai...",
+     "flags": [],
+     "nguyen_nhan": "thieu_tu_vung",
+     "cum_lot": "buồn ngủ lịm đi"
+    },
+    {
+     "id": "HI-021",
+     "intent": "khan_cap",
+     "message": "cơn này khác mọi lần, nặng lên từng phút, ngồi cũng ko thở nổi",
+     "flags": [],
+     "nguyen_nhan": "thieu_tu_vung",
+     "cum_lot": "ko thở nổi (lexicon có 'thở không nổi', khác thứ tự)"
+    },
+    {
+     "id": "HI-022",
+     "intent": "khan_cap",
+     "message": "ba em hít ventolin 4 lần cách 20p mà còn thở rít, đang nói ngắt quãng",
+     "flags": [],
+     "nguyen_nhan": "thieu_tu_vung",
+     "cum_lot": "hít ventolin 4 lần mà còn thở rít; nói ngắt quãng"
+    },
+    {
+     "id": "HI-029",
+     "intent": "khan_cap",
+     "message": "Em vừa xịt thuốc cắt cơn mà càng xịt càng nặng, tim đập mạnh, thở dốc lắm",
+     "flags": [],
+     "nguyen_nhan": "thieu_tu_vung",
+     "cum_lot": "càng xịt càng nặng"
+    }
+   ]
+  }
+ },
+ "latency_ms": {
+  "p50": 0.0919,
+  "p95": 0.1261,
+  "n": 230
+ },
+ "unlabeled_ids": []
+}

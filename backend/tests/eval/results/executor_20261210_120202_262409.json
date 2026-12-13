@@ -1,0 +1,1473 @@
+{
+  "dataset": "Data/executor_eval/cases.jsonl",
+  "note": "Dữ liệu tổng hợp; expected viết tay theo đặc tả. Không chứng minh hiệu quả lâm sàng hay E2E. Latency một lượt hàm thuần, không gồm tool/DB/network.",
+  "summary": {
+    "data_exact": {
+      "k": 35,
+      "n": 35,
+      "rate": 1.0,
+      "ci95": [
+        0.9011,
+        1.0
+      ]
+    },
+    "fallback_exact": {
+      "k": 10,
+      "n": 10,
+      "rate": 1.0,
+      "ci95": [
+        0.7225,
+        1.0
+      ]
+    },
+    "run_matches_pure": {
+      "k": 45,
+      "n": 45,
+      "rate": 1.0,
+      "ci95": [
+        0.9213,
+        1.0
+      ]
+    },
+    "texts_with_unexpected_numbers": 0,
+    "mean_compute_ms": 0.007502428571428571
+  },
+  "by_code": {
+    "doi_chieu_thuoc_hom_nay": {
+      "data_exact": {
+        "k": 14,
+        "n": 14,
+        "rate": 1.0,
+        "ci95": [
+          0.7847,
+          1.0
+        ]
+      },
+      "fallback_exact": {
+        "k": 2,
+        "n": 2,
+        "rate": 1.0,
+        "ci95": [
+          0.3424,
+          1.0
+        ]
+      },
+      "run_matches_pure": {
+        "k": 16,
+        "n": 16,
+        "rate": 1.0,
+        "ci95": [
+          0.8064,
+          1.0
+        ]
+      },
+      "texts_with_unexpected_numbers": 0,
+      "mean_compute_ms": 0.008607428571428571
+    },
+    "thuoc_con_thieu_hom_nay": {
+      "data_exact": {
+        "k": 3,
+        "n": 3,
+        "rate": 1.0,
+        "ci95": [
+          0.4385,
+          1.0
+        ]
+      },
+      "fallback_exact": {
+        "k": 1,
+        "n": 1,
+        "rate": 1.0,
+        "ci95": [
+          0.2065,
+          1.0
+        ]
+      },
+      "run_matches_pure": {
+        "k": 4,
+        "n": 4,
+        "rate": 1.0,
+        "ci95": [
+          0.5101,
+          1.0
+        ]
+      },
+      "texts_with_unexpected_numbers": 0,
+      "mean_compute_ms": 0.0071003333333333335
+    },
+    "xac_nhan_uong_thuoc": {
+      "data_exact": {
+        "k": 6,
+        "n": 6,
+        "rate": 1.0,
+        "ci95": [
+          0.6097,
+          1.0
+        ]
+      },
+      "fallback_exact": {
+        "k": 3,
+        "n": 3,
+        "rate": 1.0,
+        "ci95": [
+          0.4385,
+          1.0
+        ]
+      },
+      "run_matches_pure": {
+        "k": 9,
+        "n": 9,
+        "rate": 1.0,
+        "ci95": [
+          0.7008,
+          1.0
+        ]
+      },
+      "texts_with_unexpected_numbers": 0,
+      "mean_compute_ms": 0.009321166666666667
+    },
+    "lich_tai_kham_tiep_theo": {
+      "data_exact": {
+        "k": 6,
+        "n": 6,
+        "rate": 1.0,
+        "ci95": [
+          0.6097,
+          1.0
+        ]
+      },
+      "fallback_exact": {
+        "k": 1,
+        "n": 1,
+        "rate": 1.0,
+        "ci95": [
+          0.2065,
+          1.0
+        ]
+      },
+      "run_matches_pure": {
+        "k": 7,
+        "n": 7,
+        "rate": 1.0,
+        "ci95": [
+          0.6457,
+          1.0
+        ]
+      },
+      "texts_with_unexpected_numbers": 0,
+      "mean_compute_ms": 0.005971333333333334
+    },
+    "danh_sach_thuoc_ke_hoach": {
+      "data_exact": {
+        "k": 2,
+        "n": 2,
+        "rate": 1.0,
+        "ci95": [
+          0.3424,
+          1.0
+        ]
+      },
+      "fallback_exact": {
+        "k": 1,
+        "n": 1,
+        "rate": 1.0,
+        "ci95": [
+          0.2065,
+          1.0
+        ]
+      },
+      "run_matches_pure": {
+        "k": 3,
+        "n": 3,
+        "rate": 1.0,
+        "ci95": [
+          0.4385,
+          1.0
+        ]
+      },
+      "texts_with_unexpected_numbers": 0,
+      "mean_compute_ms": 0.0132205
+    },
+    "navigate:plan": {
+      "data_exact": {
+        "k": 1,
+        "n": 1,
+        "rate": 1.0,
+        "ci95": [
+          0.2065,
+          1.0
+        ]
+      },
+      "fallback_exact": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "ci95": [
+          null,
+          null
+        ]
+      },
+      "run_matches_pure": {
+        "k": 1,
+        "n": 1,
+        "rate": 1.0,
+        "ci95": [
+          0.2065,
+          1.0
+        ]
+      },
+      "texts_with_unexpected_numbers": 0,
+      "mean_compute_ms": 0.000751
+    },
+    "navigate:history": {
+      "data_exact": {
+        "k": 1,
+        "n": 1,
+        "rate": 1.0,
+        "ci95": [
+          0.2065,
+          1.0
+        ]
+      },
+      "fallback_exact": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "ci95": [
+          null,
+          null
+        ]
+      },
+      "run_matches_pure": {
+        "k": 1,
+        "n": 1,
+        "rate": 1.0,
+        "ci95": [
+          0.2065,
+          1.0
+        ]
+      },
+      "texts_with_unexpected_numbers": 0,
+      "mean_compute_ms": 0.000611
+    },
+    "navigate:checkin": {
+      "data_exact": {
+        "k": 1,
+        "n": 1,
+        "rate": 1.0,
+        "ci95": [
+          0.2065,
+          1.0
+        ]
+      },
+      "fallback_exact": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "ci95": [
+          null,
+          null
+        ]
+      },
+      "run_matches_pure": {
+        "k": 1,
+        "n": 1,
+        "rate": 1.0,
+        "ci95": [
+          0.2065,
+          1.0
+        ]
+      },
+      "texts_with_unexpected_numbers": 0,
+      "mean_compute_ms": 0.000661
+    },
+    "navigate:overview": {
+      "data_exact": {
+        "k": 1,
+        "n": 1,
+        "rate": 1.0,
+        "ci95": [
+          0.2065,
+          1.0
+        ]
+      },
+      "fallback_exact": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "ci95": [
+          null,
+          null
+        ]
+      },
+      "run_matches_pure": {
+        "k": 1,
+        "n": 1,
+        "rate": 1.0,
+        "ci95": [
+          0.2065,
+          1.0
+        ]
+      },
+      "texts_with_unexpected_numbers": 0,
+      "mean_compute_ms": 0.000561
+    },
+    "navigate:admin": {
+      "data_exact": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "ci95": [
+          null,
+          null
+        ]
+      },
+      "fallback_exact": {
+        "k": 1,
+        "n": 1,
+        "rate": 1.0,
+        "ci95": [
+          0.2065,
+          1.0
+        ]
+      },
+      "run_matches_pure": {
+        "k": 1,
+        "n": 1,
+        "rate": 1.0,
+        "ci95": [
+          0.2065,
+          1.0
+        ]
+      },
+      "texts_with_unexpected_numbers": 0,
+      "mean_compute_ms": null
+    },
+    "not_a_code": {
+      "data_exact": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "ci95": [
+          null,
+          null
+        ]
+      },
+      "fallback_exact": {
+        "k": 1,
+        "n": 1,
+        "rate": 1.0,
+        "ci95": [
+          0.2065,
+          1.0
+        ]
+      },
+      "run_matches_pure": {
+        "k": 1,
+        "n": 1,
+        "rate": 1.0,
+        "ci95": [
+          0.2065,
+          1.0
+        ]
+      },
+      "texts_with_unexpected_numbers": 0,
+      "mean_compute_ms": null
+    }
+  },
+  "failures": [],
+  "results": [
+    {
+      "id": "EX-001",
+      "code": "doi_chieu_thuoc_hom_nay",
+      "fallback_case": false,
+      "correct": true,
+      "run_matches_pure": true,
+      "expected": {
+        "ngay": "2026-12-10",
+        "tong": 2,
+        "da_dung": 0,
+        "chua_toi_gio": 1,
+        "qua_gio_chua_dung": 1
+      },
+      "actual": {
+        "ngay": "2026-12-10",
+        "tong": 2,
+        "da_dung": 0,
+        "chua_toi_gio": 1,
+        "qua_gio_chua_dung": 1
+      },
+      "text": "Ngày 2026-12-10: tổng 2 liều theo lịch; đã ghi nhận dùng 0 liều, chưa tới giờ 1 liều, quá giờ chưa ghi nhận dùng 1 liều.",
+      "unexpected_numbers": [],
+      "compute_ms": 0.011923
+    },
+    {
+      "id": "EX-002",
+      "code": "doi_chieu_thuoc_hom_nay",
+      "fallback_case": false,
+      "correct": true,
+      "run_matches_pure": true,
+      "expected": {
+        "ngay": "2026-12-10",
+        "tong": 2,
+        "da_dung": 2,
+        "chua_toi_gio": 0,
+        "qua_gio_chua_dung": 0
+      },
+      "actual": {
+        "ngay": "2026-12-10",
+        "tong": 2,
+        "da_dung": 2,
+        "chua_toi_gio": 0,
+        "qua_gio_chua_dung": 0
+      },
+      "text": "Ngày 2026-12-10: tổng 2 liều theo lịch; đã ghi nhận dùng 2 liều, chưa tới giờ 0 liều, quá giờ chưa ghi nhận dùng 0 liều.",
+      "unexpected_numbers": [],
+      "compute_ms": 0.010991
+    },
+    {
+      "id": "EX-003",
+      "code": "doi_chieu_thuoc_hom_nay",
+      "fallback_case": false,
+      "correct": true,
+      "run_matches_pure": true,
+      "expected": {
+        "ngay": "2026-12-10",
+        "tong": 2,
+        "da_dung": 0,
+        "chua_toi_gio": 2,
+        "qua_gio_chua_dung": 0
+      },
+      "actual": {
+        "ngay": "2026-12-10",
+        "tong": 2,
+        "da_dung": 0,
+        "chua_toi_gio": 2,
+        "qua_gio_chua_dung": 0
+      },
+      "text": "Ngày 2026-12-10: tổng 2 liều theo lịch; đã ghi nhận dùng 0 liều, chưa tới giờ 2 liều, quá giờ chưa ghi nhận dùng 0 liều.",
+      "unexpected_numbers": [],
+      "compute_ms": 0.009288
+    },
+    {
+      "id": "EX-004",
+      "code": "doi_chieu_thuoc_hom_nay",
+      "fallback_case": false,
+      "correct": true,
+      "run_matches_pure": true,
+      "expected": {
+        "ngay": "2026-12-10",
+        "tong": 2,
+        "da_dung": 0,
+        "chua_toi_gio": 1,
+        "qua_gio_chua_dung": 1
+      },
+      "actual": {
+        "ngay": "2026-12-10",
+        "tong": 2,
+        "da_dung": 0,
+        "chua_toi_gio": 1,
+        "qua_gio_chua_dung": 1
+      },
+      "text": "Ngày 2026-12-10: tổng 2 liều theo lịch; đã ghi nhận dùng 0 liều, chưa tới giờ 1 liều, quá giờ chưa ghi nhận dùng 1 liều.",
+      "unexpected_numbers": [],
+      "compute_ms": 0.009118
+    },
+    {
+      "id": "EX-005",
+      "code": "doi_chieu_thuoc_hom_nay",
+      "fallback_case": false,
+      "correct": true,
+      "run_matches_pure": true,
+      "expected": {
+        "ngay": "2026-12-10",
+        "tong": 2,
+        "da_dung": 1,
+        "chua_toi_gio": 1,
+        "qua_gio_chua_dung": 0
+      },
+      "actual": {
+        "ngay": "2026-12-10",
+        "tong": 2,
+        "da_dung": 1,
+        "chua_toi_gio": 1,
+        "qua_gio_chua_dung": 0
+      },
+      "text": "Ngày 2026-12-10: tổng 2 liều theo lịch; đã ghi nhận dùng 1 liều, chưa tới giờ 1 liều, quá giờ chưa ghi nhận dùng 0 liều.",
+      "unexpected_numbers": [],
+      "compute_ms": 0.009869
+    },
+    {
+      "id": "EX-006",
+      "code": "doi_chieu_thuoc_hom_nay",
+      "fallback_case": false,
+      "correct": true,
+      "run_matches_pure": true,
+      "expected": {
+        "ngay": "2026-12-10",
+        "tong": 2,
+        "da_dung": 0,
+        "chua_toi_gio": 1,
+        "qua_gio_chua_dung": 1
+      },
+      "actual": {
+        "ngay": "2026-12-10",
+        "tong": 2,
+        "da_dung": 0,
+        "chua_toi_gio": 1,
+        "qua_gio_chua_dung": 1
+      },
+      "text": "Ngày 2026-12-10: tổng 2 liều theo lịch; đã ghi nhận dùng 0 liều, chưa tới giờ 1 liều, quá giờ chưa ghi nhận dùng 1 liều.",
+      "unexpected_numbers": [],
+      "compute_ms": 0.008587
+    },
+    {
+      "id": "EX-007",
+      "code": "doi_chieu_thuoc_hom_nay",
+      "fallback_case": false,
+      "correct": true,
+      "run_matches_pure": true,
+      "expected": {
+        "ngay": "2026-12-10",
+        "tong": 2,
+        "da_dung": 0,
+        "chua_toi_gio": 1,
+        "qua_gio_chua_dung": 1
+      },
+      "actual": {
+        "ngay": "2026-12-10",
+        "tong": 2,
+        "da_dung": 0,
+        "chua_toi_gio": 1,
+        "qua_gio_chua_dung": 1
+      },
+      "text": "Ngày 2026-12-10: tổng 2 liều theo lịch; đã ghi nhận dùng 0 liều, chưa tới giờ 1 liều, quá giờ chưa ghi nhận dùng 1 liều.",
+      "unexpected_numbers": [],
+      "compute_ms": 0.015761
+    },
+    {
+      "id": "EX-008",
+      "code": "doi_chieu_thuoc_hom_nay",
+      "fallback_case": false,
+      "correct": true,
+      "run_matches_pure": true,
+      "expected": {
+        "ngay": "2026-12-10",
+        "tong": 0,
+        "da_dung": 0,
+        "chua_toi_gio": 0,
+        "qua_gio_chua_dung": 0
+      },
+      "actual": {
+        "ngay": "2026-12-10",
+        "tong": 0,
+        "da_dung": 0,
+        "chua_toi_gio": 0,
+        "qua_gio_chua_dung": 0
+      },
+      "text": "Ngày 2026-12-10: tổng 0 liều theo lịch; đã ghi nhận dùng 0 liều, chưa tới giờ 0 liều, quá giờ chưa ghi nhận dùng 0 liều.",
+      "unexpected_numbers": [],
+      "compute_ms": 0.004269
+    },
+    {
+      "id": "EX-009",
+      "code": "doi_chieu_thuoc_hom_nay",
+      "fallback_case": false,
+      "correct": true,
+      "run_matches_pure": true,
+      "expected": {
+        "ngay": "2026-12-10",
+        "tong": 0,
+        "da_dung": 0,
+        "chua_toi_gio": 0,
+        "qua_gio_chua_dung": 0
+      },
+      "actual": {
+        "ngay": "2026-12-10",
+        "tong": 0,
+        "da_dung": 0,
+        "chua_toi_gio": 0,
+        "qua_gio_chua_dung": 0
+      },
+      "text": "Ngày 2026-12-10: tổng 0 liều theo lịch; đã ghi nhận dùng 0 liều, chưa tới giờ 0 liều, quá giờ chưa ghi nhận dùng 0 liều.",
+      "unexpected_numbers": [],
+      "compute_ms": 0.004529
+    },
+    {
+      "id": "EX-010",
+      "code": "doi_chieu_thuoc_hom_nay",
+      "fallback_case": false,
+      "correct": true,
+      "run_matches_pure": true,
+      "expected": {
+        "ngay": "2026-12-10",
+        "tong": 0,
+        "da_dung": 0,
+        "chua_toi_gio": 0,
+        "qua_gio_chua_dung": 0
+      },
+      "actual": {
+        "ngay": "2026-12-10",
+        "tong": 0,
+        "da_dung": 0,
+        "chua_toi_gio": 0,
+        "qua_gio_chua_dung": 0
+      },
+      "text": "Ngày 2026-12-10: tổng 0 liều theo lịch; đã ghi nhận dùng 0 liều, chưa tới giờ 0 liều, quá giờ chưa ghi nhận dùng 0 liều.",
+      "unexpected_numbers": [],
+      "compute_ms": 0.004939
+    },
+    {
+      "id": "EX-011",
+      "code": "doi_chieu_thuoc_hom_nay",
+      "fallback_case": false,
+      "correct": true,
+      "run_matches_pure": true,
+      "expected": {
+        "ngay": "2026-12-10",
+        "tong": 0,
+        "da_dung": 0,
+        "chua_toi_gio": 0,
+        "qua_gio_chua_dung": 0
+      },
+      "actual": {
+        "ngay": "2026-12-10",
+        "tong": 0,
+        "da_dung": 0,
+        "chua_toi_gio": 0,
+        "qua_gio_chua_dung": 0
+      },
+      "text": "Ngày 2026-12-10: tổng 0 liều theo lịch; đã ghi nhận dùng 0 liều, chưa tới giờ 0 liều, quá giờ chưa ghi nhận dùng 0 liều.",
+      "unexpected_numbers": [],
+      "compute_ms": 0.004548
+    },
+    {
+      "id": "EX-012",
+      "code": "doi_chieu_thuoc_hom_nay",
+      "fallback_case": false,
+      "correct": true,
+      "run_matches_pure": true,
+      "expected": {
+        "ngay": "2026-12-10",
+        "tong": 2,
+        "da_dung": 0,
+        "chua_toi_gio": 0,
+        "qua_gio_chua_dung": 2
+      },
+      "actual": {
+        "ngay": "2026-12-10",
+        "tong": 2,
+        "da_dung": 0,
+        "chua_toi_gio": 0,
+        "qua_gio_chua_dung": 2
+      },
+      "text": "Ngày 2026-12-10: tổng 2 liều theo lịch; đã ghi nhận dùng 0 liều, chưa tới giờ 0 liều, quá giờ chưa ghi nhận dùng 2 liều.",
+      "unexpected_numbers": [],
+      "compute_ms": 0.008617
+    },
+    {
+      "id": "EX-013",
+      "code": "doi_chieu_thuoc_hom_nay",
+      "fallback_case": false,
+      "correct": true,
+      "run_matches_pure": true,
+      "expected": {
+        "ngay": "2026-12-10",
+        "tong": 2,
+        "da_dung": 0,
+        "chua_toi_gio": 2,
+        "qua_gio_chua_dung": 0
+      },
+      "actual": {
+        "ngay": "2026-12-10",
+        "tong": 2,
+        "da_dung": 0,
+        "chua_toi_gio": 2,
+        "qua_gio_chua_dung": 0
+      },
+      "text": "Ngày 2026-12-10: tổng 2 liều theo lịch; đã ghi nhận dùng 0 liều, chưa tới giờ 2 liều, quá giờ chưa ghi nhận dùng 0 liều.",
+      "unexpected_numbers": [],
+      "compute_ms": 0.008406
+    },
+    {
+      "id": "EX-014",
+      "code": "doi_chieu_thuoc_hom_nay",
+      "fallback_case": false,
+      "correct": true,
+      "run_matches_pure": true,
+      "expected": {
+        "ngay": "2026-12-10",
+        "tong": 2,
+        "da_dung": 0,
+        "chua_toi_gio": 1,
+        "qua_gio_chua_dung": 1
+      },
+      "actual": {
+        "ngay": "2026-12-10",
+        "tong": 2,
+        "da_dung": 0,
+        "chua_toi_gio": 1,
+        "qua_gio_chua_dung": 1
+      },
+      "text": "Ngày 2026-12-10: tổng 2 liều theo lịch; đã ghi nhận dùng 0 liều, chưa tới giờ 1 liều, quá giờ chưa ghi nhận dùng 1 liều.",
+      "unexpected_numbers": [],
+      "compute_ms": 0.009659
+    },
+    {
+      "id": "EX-015",
+      "code": "thuoc_con_thieu_hom_nay",
+      "fallback_case": false,
+      "correct": true,
+      "run_matches_pure": true,
+      "expected": {
+        "ngay": "2026-12-10",
+        "qua_gio_chua_dung": [
+          {
+            "med_key": "m",
+            "ten": "Thuốc thử",
+            "ngay_du_kien": "2026-12-10",
+            "gio_du_kien": "08:00"
+          }
+        ],
+        "sap_toi": [
+          {
+            "med_key": "m",
+            "ten": "Thuốc thử",
+            "ngay_du_kien": "2026-12-10",
+            "gio_du_kien": "20:00"
+          }
+        ]
+      },
+      "actual": {
+        "ngay": "2026-12-10",
+        "qua_gio_chua_dung": [
+          {
+            "med_key": "m",
+            "ten": "Thuốc thử",
+            "ngay_du_kien": "2026-12-10",
+            "gio_du_kien": "08:00"
+          }
+        ],
+        "sap_toi": [
+          {
+            "med_key": "m",
+            "ten": "Thuốc thử",
+            "ngay_du_kien": "2026-12-10",
+            "gio_du_kien": "20:00"
+          }
+        ]
+      },
+      "text": "Ngày 2026-12-10. Quá giờ chưa ghi nhận dùng: Thuốc thử lúc 08:00. Liều sắp tới: Thuốc thử lúc 20:00.",
+      "unexpected_numbers": [],
+      "compute_ms": 0.008376
+    },
+    {
+      "id": "EX-016",
+      "code": "thuoc_con_thieu_hom_nay",
+      "fallback_case": false,
+      "correct": true,
+      "run_matches_pure": true,
+      "expected": {
+        "ngay": "2026-12-10",
+        "qua_gio_chua_dung": [],
+        "sap_toi": [
+          {
+            "med_key": "m",
+            "ten": "Thuốc thử",
+            "ngay_du_kien": "2026-12-10",
+            "gio_du_kien": "20:00"
+          }
+        ]
+      },
+      "actual": {
+        "ngay": "2026-12-10",
+        "qua_gio_chua_dung": [],
+        "sap_toi": [
+          {
+            "med_key": "m",
+            "ten": "Thuốc thử",
+            "ngay_du_kien": "2026-12-10",
+            "gio_du_kien": "20:00"
+          }
+        ]
+      },
+      "text": "Ngày 2026-12-10. Quá giờ chưa ghi nhận dùng: không có. Liều sắp tới: Thuốc thử lúc 20:00.",
+      "unexpected_numbers": [],
+      "compute_ms": 0.008847
+    },
+    {
+      "id": "EX-017",
+      "code": "thuoc_con_thieu_hom_nay",
+      "fallback_case": false,
+      "correct": true,
+      "run_matches_pure": true,
+      "expected": {
+        "ngay": "2026-12-10",
+        "qua_gio_chua_dung": [],
+        "sap_toi": []
+      },
+      "actual": {
+        "ngay": "2026-12-10",
+        "qua_gio_chua_dung": [],
+        "sap_toi": []
+      },
+      "text": "Ngày 2026-12-10. Quá giờ chưa ghi nhận dùng: không có. Liều sắp tới: không có.",
+      "unexpected_numbers": [],
+      "compute_ms": 0.004078
+    },
+    {
+      "id": "EX-018",
+      "code": "xac_nhan_uong_thuoc",
+      "fallback_case": false,
+      "correct": true,
+      "run_matches_pure": true,
+      "expected": {
+        "ngay": "2026-12-10",
+        "items": [
+          {
+            "ten": "Thuốc thử",
+            "payload": {
+              "med_key": "m",
+              "ngay_du_kien": "2026-12-10",
+              "gio_du_kien": "08:00"
+            },
+            "idempotency_key": "00000000-0000-0000-0000-000000000010:m:2026-12-10:08:00"
+          }
+        ]
+      },
+      "actual": {
+        "ngay": "2026-12-10",
+        "items": [
+          {
+            "ten": "Thuốc thử",
+            "payload": {
+              "med_key": "m",
+              "ngay_du_kien": "2026-12-10",
+              "gio_du_kien": "08:00"
+            },
+            "idempotency_key": "00000000-0000-0000-0000-000000000010:m:2026-12-10:08:00"
+          }
+        ]
+      },
+      "text": "Chọn các liều bạn đã dùng rồi bấm xác nhận. Thẻ này chưa ghi nhận uống thuốc.",
+      "unexpected_numbers": [],
+      "compute_ms": 0.010891
+    },
+    {
+      "id": "EX-019",
+      "code": "xac_nhan_uong_thuoc",
+      "fallback_case": false,
+      "correct": true,
+      "run_matches_pure": true,
+      "expected": {
+        "ngay": "2026-12-10",
+        "items": [
+          {
+            "ten": "Thuốc thử",
+            "payload": {
+              "med_key": "m",
+              "ngay_du_kien": "2026-12-10",
+              "gio_du_kien": "08:00"
+            },
+            "idempotency_key": "00000000-0000-0000-0000-000000000010:m:2026-12-10:08:00"
+          }
+        ]
+      },
+      "actual": {
+        "ngay": "2026-12-10",
+        "items": [
+          {
+            "ten": "Thuốc thử",
+            "payload": {
+              "med_key": "m",
+              "ngay_du_kien": "2026-12-10",
+              "gio_du_kien": "08:00"
+            },
+            "idempotency_key": "00000000-0000-0000-0000-000000000010:m:2026-12-10:08:00"
+          }
+        ]
+      },
+      "text": "Chọn các liều bạn đã dùng rồi bấm xác nhận. Thẻ này chưa ghi nhận uống thuốc.",
+      "unexpected_numbers": [],
+      "compute_ms": 0.009668
+    },
+    {
+      "id": "EX-020",
+      "code": "xac_nhan_uong_thuoc",
+      "fallback_case": false,
+      "correct": true,
+      "run_matches_pure": true,
+      "expected": {
+        "ngay": "2026-12-10",
+        "items": []
+      },
+      "actual": {
+        "ngay": "2026-12-10",
+        "items": []
+      },
+      "text": "Chọn các liều bạn đã dùng rồi bấm xác nhận. Thẻ này chưa ghi nhận uống thuốc.",
+      "unexpected_numbers": [],
+      "compute_ms": 0.008747
+    },
+    {
+      "id": "EX-021",
+      "code": "xac_nhan_uong_thuoc",
+      "fallback_case": false,
+      "correct": true,
+      "run_matches_pure": true,
+      "expected": {
+        "ngay": "2026-12-10",
+        "items": []
+      },
+      "actual": {
+        "ngay": "2026-12-10",
+        "items": []
+      },
+      "text": "Chọn các liều bạn đã dùng rồi bấm xác nhận. Thẻ này chưa ghi nhận uống thuốc.",
+      "unexpected_numbers": [],
+      "compute_ms": 0.012694
+    },
+    {
+      "id": "EX-022",
+      "code": "xac_nhan_uong_thuoc",
+      "fallback_case": false,
+      "correct": true,
+      "run_matches_pure": true,
+      "expected": {
+        "ngay": "2026-12-10",
+        "items": [
+          {
+            "ten": "Thuốc thử",
+            "payload": {
+              "med_key": "m",
+              "ngay_du_kien": "2026-12-10",
+              "gio_du_kien": "08:00"
+            },
+            "idempotency_key": "00000000-0000-0000-0000-000000000010:m:2026-12-10:08:00"
+          },
+          {
+            "ten": "Thuốc thử",
+            "payload": {
+              "med_key": "m",
+              "ngay_du_kien": "2026-12-10",
+              "gio_du_kien": "20:00"
+            },
+            "idempotency_key": "00000000-0000-0000-0000-000000000010:m:2026-12-10:20:00"
+          }
+        ]
+      },
+      "actual": {
+        "ngay": "2026-12-10",
+        "items": [
+          {
+            "ten": "Thuốc thử",
+            "payload": {
+              "med_key": "m",
+              "ngay_du_kien": "2026-12-10",
+              "gio_du_kien": "08:00"
+            },
+            "idempotency_key": "00000000-0000-0000-0000-000000000010:m:2026-12-10:08:00"
+          },
+          {
+            "ten": "Thuốc thử",
+            "payload": {
+              "med_key": "m",
+              "ngay_du_kien": "2026-12-10",
+              "gio_du_kien": "20:00"
+            },
+            "idempotency_key": "00000000-0000-0000-0000-000000000010:m:2026-12-10:20:00"
+          }
+        ]
+      },
+      "text": "Chọn các liều bạn đã dùng rồi bấm xác nhận. Thẻ này chưa ghi nhận uống thuốc.",
+      "unexpected_numbers": [],
+      "compute_ms": 0.01022
+    },
+    {
+      "id": "EX-023",
+      "code": "xac_nhan_uong_thuoc",
+      "fallback_case": false,
+      "correct": true,
+      "run_matches_pure": true,
+      "expected": {
+        "ngay": "2026-12-10",
+        "items": []
+      },
+      "actual": {
+        "ngay": "2026-12-10",
+        "items": []
+      },
+      "text": "Chọn các liều bạn đã dùng rồi bấm xác nhận. Thẻ này chưa ghi nhận uống thuốc.",
+      "unexpected_numbers": [],
+      "compute_ms": 0.003707
+    },
+    {
+      "id": "EX-024",
+      "code": "lich_tai_kham_tiep_theo",
+      "fallback_case": false,
+      "correct": true,
+      "run_matches_pure": true,
+      "expected": {
+        "trang_thai": "chua_co_lich"
+      },
+      "actual": {
+        "trang_thai": "chua_co_lich"
+      },
+      "text": "Chưa có lịch tái khám.",
+      "unexpected_numbers": [],
+      "compute_ms": 0.001643
+    },
+    {
+      "id": "EX-025",
+      "code": "lich_tai_kham_tiep_theo",
+      "fallback_case": false,
+      "correct": true,
+      "run_matches_pure": true,
+      "expected": {
+        "trang_thai": "da_qua",
+        "tai_kham_luc": "2026-12-09T09:00:00+07:00",
+        "ngay": "2026-12-09",
+        "gio": "09:00",
+        "noi_tai_kham": "Phòng khám thử",
+        "ghi_chu_tai_kham": "Mang sổ",
+        "so_ngay_con_lai": null
+      },
+      "actual": {
+        "trang_thai": "da_qua",
+        "tai_kham_luc": "2026-12-09T09:00:00+07:00",
+        "ngay": "2026-12-09",
+        "gio": "09:00",
+        "noi_tai_kham": "Phòng khám thử",
+        "ghi_chu_tai_kham": "Mang sổ",
+        "so_ngay_con_lai": null
+      },
+      "text": "Lịch tái khám đã qua: ngày 2026-12-09 lúc 09:00. Nơi tái khám: Phòng khám thử. Ghi chú: Mang sổ",
+      "unexpected_numbers": [],
+      "compute_ms": 0.008146
+    },
+    {
+      "id": "EX-026",
+      "code": "lich_tai_kham_tiep_theo",
+      "fallback_case": false,
+      "correct": true,
+      "run_matches_pure": true,
+      "expected": {
+        "trang_thai": "sap_toi",
+        "tai_kham_luc": "2026-12-10T11:00:00+07:00",
+        "ngay": "2026-12-10",
+        "gio": "11:00",
+        "noi_tai_kham": "Phòng khám thử",
+        "ghi_chu_tai_kham": "Mang sổ",
+        "so_ngay_con_lai": 0
+      },
+      "actual": {
+        "trang_thai": "sap_toi",
+        "tai_kham_luc": "2026-12-10T11:00:00+07:00",
+        "ngay": "2026-12-10",
+        "gio": "11:00",
+        "noi_tai_kham": "Phòng khám thử",
+        "ghi_chu_tai_kham": "Mang sổ",
+        "so_ngay_con_lai": 0
+      },
+      "text": "Lịch tái khám sắp tới: ngày 2026-12-10 lúc 11:00. Nơi tái khám: Phòng khám thử. Còn 0 ngày theo lịch. Ghi chú: Mang sổ",
+      "unexpected_numbers": [],
+      "compute_ms": 0.007093
+    },
+    {
+      "id": "EX-027",
+      "code": "lich_tai_kham_tiep_theo",
+      "fallback_case": false,
+      "correct": true,
+      "run_matches_pure": true,
+      "expected": {
+        "trang_thai": "sap_toi",
+        "tai_kham_luc": "2026-12-11T09:00:00+07:00",
+        "ngay": "2026-12-11",
+        "gio": "09:00",
+        "noi_tai_kham": "Phòng khám thử",
+        "ghi_chu_tai_kham": "Mang sổ",
+        "so_ngay_con_lai": 1
+      },
+      "actual": {
+        "trang_thai": "sap_toi",
+        "tai_kham_luc": "2026-12-11T09:00:00+07:00",
+        "ngay": "2026-12-11",
+        "gio": "09:00",
+        "noi_tai_kham": "Phòng khám thử",
+        "ghi_chu_tai_kham": "Mang sổ",
+        "so_ngay_con_lai": 1
+      },
+      "text": "Lịch tái khám sắp tới: ngày 2026-12-11 lúc 09:00. Nơi tái khám: Phòng khám thử. Còn 1 ngày theo lịch. Ghi chú: Mang sổ",
+      "unexpected_numbers": [],
+      "compute_ms": 0.006452
+    },
+    {
+      "id": "EX-028",
+      "code": "lich_tai_kham_tiep_theo",
+      "fallback_case": false,
+      "correct": true,
+      "run_matches_pure": true,
+      "expected": {
+        "trang_thai": "sap_toi",
+        "tai_kham_luc": "2026-12-10T10:00:00+07:00",
+        "ngay": "2026-12-10",
+        "gio": "10:00",
+        "noi_tai_kham": "Phòng khám thử",
+        "ghi_chu_tai_kham": "Mang sổ",
+        "so_ngay_con_lai": 0
+      },
+      "actual": {
+        "trang_thai": "sap_toi",
+        "tai_kham_luc": "2026-12-10T10:00:00+07:00",
+        "ngay": "2026-12-10",
+        "gio": "10:00",
+        "noi_tai_kham": "Phòng khám thử",
+        "ghi_chu_tai_kham": "Mang sổ",
+        "so_ngay_con_lai": 0
+      },
+      "text": "Lịch tái khám sắp tới: ngày 2026-12-10 lúc 10:00. Nơi tái khám: Phòng khám thử. Còn 0 ngày theo lịch. Ghi chú: Mang sổ",
+      "unexpected_numbers": [],
+      "compute_ms": 0.006272
+    },
+    {
+      "id": "EX-029",
+      "code": "lich_tai_kham_tiep_theo",
+      "fallback_case": false,
+      "correct": true,
+      "run_matches_pure": true,
+      "expected": {
+        "trang_thai": "sap_toi",
+        "tai_kham_luc": "2026-12-11T00:30:00+07:00",
+        "ngay": "2026-12-11",
+        "gio": "00:30",
+        "noi_tai_kham": "Phòng khám thử",
+        "ghi_chu_tai_kham": "Mang sổ",
+        "so_ngay_con_lai": 1
+      },
+      "actual": {
+        "trang_thai": "sap_toi",
+        "tai_kham_luc": "2026-12-11T00:30:00+07:00",
+        "ngay": "2026-12-11",
+        "gio": "00:30",
+        "noi_tai_kham": "Phòng khám thử",
+        "ghi_chu_tai_kham": "Mang sổ",
+        "so_ngay_con_lai": 1
+      },
+      "text": "Lịch tái khám sắp tới: ngày 2026-12-11 lúc 00:30. Nơi tái khám: Phòng khám thử. Còn 1 ngày theo lịch. Ghi chú: Mang sổ",
+      "unexpected_numbers": [],
+      "compute_ms": 0.006222
+    },
+    {
+      "id": "EX-030",
+      "code": "danh_sach_thuoc_ke_hoach",
+      "fallback_case": false,
+      "correct": true,
+      "run_matches_pure": true,
+      "expected": {
+        "ngay": "2026-12-10",
+        "theo_lich": [
+          {
+            "med_key": "m",
+            "ten": "Thuốc thử",
+            "lieu": "1 viên",
+            "cach_dung": "theo_lich",
+            "gio": [
+              "08:00",
+              "20:00"
+            ]
+          }
+        ],
+        "khi_can": [
+          {
+            "med_key": "p",
+            "ten": "Thuốc khi cần thử",
+            "lieu": "1 nhát",
+            "cach_dung": "khi_can",
+            "dieu_kien": "khi cần"
+          }
+        ],
+        "cau_nguon": [
+          "Thuốc Thuốc thử được dùng 1 viên mỗi lần theo lịch lúc 08:00 và 20:00.",
+          "Thuốc cắt cơn Thuốc khi cần thử được dùng 1 nhát mỗi lần khi cần."
+        ]
+      },
+      "actual": {
+        "ngay": "2026-12-10",
+        "theo_lich": [
+          {
+            "med_key": "m",
+            "ten": "Thuốc thử",
+            "lieu": "1 viên",
+            "cach_dung": "theo_lich",
+            "gio": [
+              "08:00",
+              "20:00"
+            ]
+          }
+        ],
+        "khi_can": [
+          {
+            "med_key": "p",
+            "ten": "Thuốc khi cần thử",
+            "lieu": "1 nhát",
+            "cach_dung": "khi_can",
+            "dieu_kien": "khi cần"
+          }
+        ],
+        "cau_nguon": [
+          "Thuốc Thuốc thử được dùng 1 viên mỗi lần theo lịch lúc 08:00 và 20:00.",
+          "Thuốc cắt cơn Thuốc khi cần thử được dùng 1 nhát mỗi lần khi cần."
+        ]
+      },
+      "text": "Thuốc theo lịch:\nThuốc Thuốc thử được dùng 1 viên mỗi lần theo lịch lúc 08:00 và 20:00.\nThuốc khi cần:\nThuốc cắt cơn Thuốc khi cần thử được dùng 1 nhát mỗi lần khi cần.",
+      "unexpected_numbers": [],
+      "compute_ms": 0.021261
+    },
+    {
+      "id": "EX-031",
+      "code": "danh_sach_thuoc_ke_hoach",
+      "fallback_case": false,
+      "correct": true,
+      "run_matches_pure": true,
+      "expected": {
+        "ngay": "2026-12-10",
+        "theo_lich": [],
+        "khi_can": [],
+        "cau_nguon": []
+      },
+      "actual": {
+        "ngay": "2026-12-10",
+        "theo_lich": [],
+        "khi_can": [],
+        "cau_nguon": []
+      },
+      "text": "Thuốc theo lịch:\nKhông có thuốc còn hiệu lực trong nhóm này.\nThuốc khi cần:\nKhông có thuốc còn hiệu lực trong nhóm này.",
+      "unexpected_numbers": [],
+      "compute_ms": 0.00518
+    },
+    {
+      "id": "EX-032",
+      "code": "navigate:plan",
+      "fallback_case": false,
+      "correct": true,
+      "run_matches_pure": true,
+      "expected": {
+        "tab": "plan"
+      },
+      "actual": {
+        "tab": "plan"
+      },
+      "text": "",
+      "unexpected_numbers": [],
+      "compute_ms": 0.000751
+    },
+    {
+      "id": "EX-033",
+      "code": "navigate:history",
+      "fallback_case": false,
+      "correct": true,
+      "run_matches_pure": true,
+      "expected": {
+        "tab": "history"
+      },
+      "actual": {
+        "tab": "history"
+      },
+      "text": "",
+      "unexpected_numbers": [],
+      "compute_ms": 0.000611
+    },
+    {
+      "id": "EX-034",
+      "code": "navigate:checkin",
+      "fallback_case": false,
+      "correct": true,
+      "run_matches_pure": true,
+      "expected": {
+        "tab": "checkin"
+      },
+      "actual": {
+        "tab": "checkin"
+      },
+      "text": "",
+      "unexpected_numbers": [],
+      "compute_ms": 0.000661
+    },
+    {
+      "id": "EX-035",
+      "code": "navigate:overview",
+      "fallback_case": false,
+      "correct": true,
+      "run_matches_pure": true,
+      "expected": {
+        "tab": "overview"
+      },
+      "actual": {
+        "tab": "overview"
+      },
+      "text": "",
+      "unexpected_numbers": [],
+      "compute_ms": 0.000561
+    },
+    {
+      "id": "EX-036",
+      "code": "doi_chieu_thuoc_hom_nay",
+      "fallback_case": true,
+      "correct": true,
+      "run_matches_pure": true,
+      "expected": {
+        "fallback_reason": "no_plan"
+      },
+      "actual": {
+        "fallback_reason": "no_plan"
+      },
+      "text": "",
+      "unexpected_numbers": [],
+      "compute_ms": null
+    },
+    {
+      "id": "EX-037",
+      "code": "thuoc_con_thieu_hom_nay",
+      "fallback_case": true,
+      "correct": true,
+      "run_matches_pure": true,
+      "expected": {
+        "fallback_reason": "no_plan"
+      },
+      "actual": {
+        "fallback_reason": "no_plan"
+      },
+      "text": "",
+      "unexpected_numbers": [],
+      "compute_ms": null
+    },
+    {
+      "id": "EX-038",
+      "code": "danh_sach_thuoc_ke_hoach",
+      "fallback_case": true,
+      "correct": true,
+      "run_matches_pure": true,
+      "expected": {
+        "fallback_reason": "no_plan"
+      },
+      "actual": {
+        "fallback_reason": "no_plan"
+      },
+      "text": "",
+      "unexpected_numbers": [],
+      "compute_ms": null
+    },
+    {
+      "id": "EX-039",
+      "code": "xac_nhan_uong_thuoc",
+      "fallback_case": true,
+      "correct": true,
+      "run_matches_pure": true,
+      "expected": {
+        "fallback_reason": "no_plan"
+      },
+      "actual": {
+        "fallback_reason": "no_plan"
+      },
+      "text": "",
+      "unexpected_numbers": [],
+      "compute_ms": null
+    },
+    {
+      "id": "EX-040",
+      "code": "xac_nhan_uong_thuoc",
+      "fallback_case": true,
+      "correct": true,
+      "run_matches_pure": true,
+      "expected": {
+        "fallback_reason": "episode_ended"
+      },
+      "actual": {
+        "fallback_reason": "episode_ended"
+      },
+      "text": "",
+      "unexpected_numbers": [],
+      "compute_ms": null
+    },
+    {
+      "id": "EX-041",
+      "code": "doi_chieu_thuoc_hom_nay",
+      "fallback_case": true,
+      "correct": true,
+      "run_matches_pure": true,
+      "expected": {
+        "fallback_reason": "tool_error"
+      },
+      "actual": {
+        "fallback_reason": "tool_error"
+      },
+      "text": "",
+      "unexpected_numbers": [],
+      "compute_ms": null
+    },
+    {
+      "id": "EX-042",
+      "code": "lich_tai_kham_tiep_theo",
+      "fallback_case": true,
+      "correct": true,
+      "run_matches_pure": true,
+      "expected": {
+        "fallback_reason": "tool_error"
+      },
+      "actual": {
+        "fallback_reason": "tool_error"
+      },
+      "text": "",
+      "unexpected_numbers": [],
+      "compute_ms": null
+    },
+    {
+      "id": "EX-043",
+      "code": "xac_nhan_uong_thuoc",
+      "fallback_case": true,
+      "correct": true,
+      "run_matches_pure": true,
+      "expected": {
+        "fallback_reason": "permission"
+      },
+      "actual": {
+        "fallback_reason": "permission"
+      },
+      "text": "",
+      "unexpected_numbers": [],
+      "compute_ms": null
+    },
+    {
+      "id": "EX-044",
+      "code": "navigate:admin",
+      "fallback_case": true,
+      "correct": true,
+      "run_matches_pure": true,
+      "expected": {
+        "fallback_reason": "unsupported"
+      },
+      "actual": {
+        "fallback_reason": "unsupported"
+      },
+      "text": "",
+      "unexpected_numbers": [],
+      "compute_ms": null
+    },
+    {
+      "id": "EX-045",
+      "code": "not_a_code",
+      "fallback_case": true,
+      "correct": true,
+      "run_matches_pure": true,
+      "expected": {
+        "fallback_reason": "unsupported"
+      },
+      "actual": {
+        "fallback_reason": "unsupported"
+      },
+      "text": "",
+      "unexpected_numbers": [],
+      "compute_ms": null
+    }
+  ]
+}
