@@ -76,7 +76,7 @@ PyMuPDF đọc được câu này. Đây là lỗi trích xuất cấu trúc b�
 không bảo đảm sửa được lỗi; OCR ảnh trang cung cấp bằng chứng cho chữ thiếu.
 OCR cũng có thể đọc sai dấu hoặc số, nên không thay toàn bộ text layer bằng OCR.
 
-Bằng chứng: [docling_table_audit.json](../Data/ir_pipeline_eval/20261210/docling_table_audit.json).
+Bằng chứng: docling_table_audit.json (`../Data/ir_pipeline_eval/20261210/docling_table_audit.json` — artifact local ngoài gói bàn giao).
 
 ## 4. Bước 3 — Xây bộ đọc native và OCR có ghi nhận bằng chứng
 
@@ -397,3 +397,5 @@ Không lấy điểm của các nhánh này để gán cho bản cuối `final_p
 
 Báo cáo mô tả công việc và số đo của phiên triển khai; việc tạo tài liệu này không chạy lại
 model, không đổi code pipeline và không thay đổi database/vector đang dùng.
+
+> Gói Git bàn giao đã lược bỏ artifact trung gian và dữ liệu sinh ra. Báo cáo này ghi nhận lần chạy lịch sử; các đường dẫn local và lệnh benchmark lịch sử có thể cần artifact ngoài nhánh. Xem [phạm vi gói bàn giao](../Data/ir_pipeline_eval/README_HANDOFF.md).

@@ -93,7 +93,7 @@ def chunk_page_indexed_records(
         if has_tables:
             headings = page.get("headings", [])
             sec_title = headings[0] if headings else f"Bảng dữ liệu Trang {pdf_page}"
-            
+
             chunk_obj = {
                 "chunk_id": f"CHK-{doc_tag.upper()}-P{pdf_page:02d}-01",
                 "content": content,
@@ -118,7 +118,7 @@ def chunk_page_indexed_records(
         if len(content) <= max_chunk_chars:
             headings = page.get("headings", [])
             sec_title = headings[0] if headings else f"Nội dung Trang {pdf_page}"
-            
+
             chunk_obj = {
                 "chunk_id": f"CHK-{doc_tag.upper()}-P{pdf_page:02d}-01",
                 "content": content,

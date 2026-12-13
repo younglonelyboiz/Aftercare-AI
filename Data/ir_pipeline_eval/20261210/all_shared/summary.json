@@ -1,0 +1,251 @@
+{
+  "summary": {
+    "old192/baseline15": {
+      "old_labels": {
+        "all50": {
+          "hit@1": 0.6,
+          "hit@3": 0.76,
+          "hit@5": 0.84,
+          "mrr@5": 0.6846666666666666,
+          "candidate_hit": 0.88
+        },
+        "development": {
+          "hit@1": 0.5333333333333333,
+          "hit@3": 0.6666666666666666,
+          "hit@5": 0.7666666666666667,
+          "mrr@5": 0.6105555555555555,
+          "candidate_hit": 0.8333333333333334
+        },
+        "validation": {
+          "hit@1": 0.7,
+          "hit@3": 0.9,
+          "hit@5": 0.95,
+          "mrr@5": 0.7958333333333333,
+          "candidate_hit": 0.95
+        }
+      },
+      "router_shared_all": {
+        "all50": {
+          "hit@1": 0.54,
+          "hit@3": 0.72,
+          "hit@5": 0.78,
+          "mrr@5": 0.634,
+          "candidate_hit": 0.84
+        },
+        "development": {
+          "hit@1": 0.5,
+          "hit@3": 0.6333333333333333,
+          "hit@5": 0.7,
+          "mrr@5": 0.576111111111111,
+          "candidate_hit": 0.8
+        },
+        "validation": {
+          "hit@1": 0.6,
+          "hit@3": 0.85,
+          "hit@5": 0.9,
+          "mrr@5": 0.7208333333333333,
+          "candidate_hit": 0.9
+        }
+      },
+      "paired": {
+        "improved": [],
+        "regressed": [
+          "TC02",
+          "TC03",
+          "TC09"
+        ]
+      }
+    },
+    "old192/child50_blend": {
+      "old_labels": {
+        "all50": {
+          "hit@1": 0.56,
+          "hit@3": 0.82,
+          "hit@5": 0.92,
+          "mrr@5": 0.6963333333333334,
+          "candidate_hit": 0.98
+        },
+        "development": {
+          "hit@1": 0.5333333333333333,
+          "hit@3": 0.7333333333333333,
+          "hit@5": 0.8666666666666667,
+          "mrr@5": 0.6538888888888889,
+          "candidate_hit": 0.9666666666666667
+        },
+        "validation": {
+          "hit@1": 0.6,
+          "hit@3": 0.95,
+          "hit@5": 1.0,
+          "mrr@5": 0.76,
+          "candidate_hit": 1.0
+        }
+      },
+      "router_shared_all": {
+        "all50": {
+          "hit@1": 0.56,
+          "hit@3": 0.76,
+          "hit@5": 0.88,
+          "mrr@5": 0.6703333333333334,
+          "candidate_hit": 0.98
+        },
+        "development": {
+          "hit@1": 0.5666666666666667,
+          "hit@3": 0.6666666666666666,
+          "hit@5": 0.8333333333333334,
+          "mrr@5": 0.6494444444444445,
+          "candidate_hit": 0.9666666666666667
+        },
+        "validation": {
+          "hit@1": 0.55,
+          "hit@3": 0.9,
+          "hit@5": 0.95,
+          "mrr@5": 0.7016666666666667,
+          "candidate_hit": 1.0
+        }
+      },
+      "paired": {
+        "improved": [],
+        "regressed": [
+          "TC03",
+          "TC09"
+        ]
+      }
+    },
+    "verified_pdf/baseline15": {
+      "old_labels": {
+        "all50": {
+          "hit@1": 0.44,
+          "hit@3": 0.76,
+          "hit@5": 0.84,
+          "mrr@5": 0.607,
+          "candidate_hit": 0.92
+        },
+        "development": {
+          "hit@1": 0.43333333333333335,
+          "hit@3": 0.6333333333333333,
+          "hit@5": 0.7666666666666667,
+          "mrr@5": 0.5505555555555556,
+          "candidate_hit": 0.9
+        },
+        "validation": {
+          "hit@1": 0.45,
+          "hit@3": 0.95,
+          "hit@5": 0.95,
+          "mrr@5": 0.6916666666666667,
+          "candidate_hit": 0.95
+        }
+      },
+      "router_shared_all": {
+        "all50": {
+          "hit@1": 0.46,
+          "hit@3": 0.74,
+          "hit@5": 0.82,
+          "mrr@5": 0.6036666666666667,
+          "candidate_hit": 0.88
+        },
+        "development": {
+          "hit@1": 0.43333333333333335,
+          "hit@3": 0.6333333333333333,
+          "hit@5": 0.7666666666666667,
+          "mrr@5": 0.5561111111111111,
+          "candidate_hit": 0.8666666666666667
+        },
+        "validation": {
+          "hit@1": 0.5,
+          "hit@3": 0.9,
+          "hit@5": 0.9,
+          "mrr@5": 0.675,
+          "candidate_hit": 0.9
+        }
+      },
+      "paired": {
+        "improved": [],
+        "regressed": [
+          "TC09"
+        ]
+      }
+    },
+    "verified_pdf/child50_blend": {
+      "old_labels": {
+        "all50": {
+          "hit@1": 0.46,
+          "hit@3": 0.82,
+          "hit@5": 0.88,
+          "mrr@5": 0.6273333333333333,
+          "candidate_hit": 1.0
+        },
+        "development": {
+          "hit@1": 0.4666666666666667,
+          "hit@3": 0.7,
+          "hit@5": 0.8,
+          "mrr@5": 0.5955555555555555,
+          "candidate_hit": 1.0
+        },
+        "validation": {
+          "hit@1": 0.45,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "mrr@5": 0.675,
+          "candidate_hit": 1.0
+        }
+      },
+      "router_shared_all": {
+        "all50": {
+          "hit@1": 0.46,
+          "hit@3": 0.8,
+          "hit@5": 0.86,
+          "mrr@5": 0.6273333333333333,
+          "candidate_hit": 1.0
+        },
+        "development": {
+          "hit@1": 0.4666666666666667,
+          "hit@3": 0.7,
+          "hit@5": 0.8,
+          "mrr@5": 0.5955555555555555,
+          "candidate_hit": 1.0
+        },
+        "validation": {
+          "hit@1": 0.45,
+          "hit@3": 0.95,
+          "hit@5": 0.95,
+          "mrr@5": 0.675,
+          "candidate_hit": 1.0
+        }
+      },
+      "paired": {
+        "improved": [],
+        "regressed": [
+          "TC09"
+        ]
+      }
+    }
+  },
+  "baseline_reproduction_discrepancies": [],
+  "label_distribution": {
+    "old192": {
+      "counts": {
+        "ALL": 106,
+        "KHO_1_CANH_BAO_CO_DO_CAP_CUU": 27,
+        "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI": 59
+      },
+      "all_reasons": {
+        "no_match": 63,
+        "mixed": 43
+      },
+      "changed": 130
+    },
+    "verified_pdf": {
+      "counts": {
+        "ALL": 105,
+        "KHO_1_CANH_BAO_CO_DO_CAP_CUU": 33,
+        "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI": 65
+      },
+      "all_reasons": {
+        "no_match": 63,
+        "mixed": 42
+      },
+      "changed": 131
+    }
+  },
+  "note": "Compact handoff summary. Per-query traces, source chunks, vectors, screenshots and intermediate experiments remain local; excluded from this branch."
+}

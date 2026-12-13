@@ -83,10 +83,10 @@ venv/bin/python Data/ir_pipeline_eval/20261210/all_shared/evaluate.py
 
 Output mở chế độ tạo độc quyền; chạy lại cần thư mục đầu ra mới, không ghi đè kết quả đã có.
 
-- [Kết quả từng câu và tổng hợp](../Data/ir_pipeline_eval/20261210/all_shared/results.json)
-- [Audit nhãn và từ khóa khớp từng chunk](../Data/ir_pipeline_eval/20261210/all_shared/labels.json)
+- [Kết quả tổng hợp được giữ trong gói bàn giao](../Data/ir_pipeline_eval/20261210/all_shared/summary.json)
+- Audit nhãn từng chunk: `all_shared/labels.json` (artifact local, không đưa vào nhánh bàn giao).
 - [Manifest nguồn/model](../Data/ir_pipeline_eval/20261210/all_shared/manifest.json)
-- [Điểm reranker bổ sung](../Data/ir_pipeline_eval/20261210/all_shared/additional_rerank_scores.json)
+- Điểm reranker bổ sung: `all_shared/additional_rerank_scores.json` (artifact local, không đưa vào nhánh bàn giao).
 
 ## Chẩn đoán cụ thể
 
@@ -95,3 +95,5 @@ Output mở chế độ tạo độc quyền; chạy lại cần thư mục đ�
 - **TC02:** mất Hit@5 ở baseline15 nhưng vẫn có đáp án top 5 ở child50_blend. Pool nhỏ nhạy hơn với tập ứng viên mở rộng trong ca này.
 
 Các nhận xét trên dựa trên audit nhãn và top 5 đã lưu; chưa đánh giá thủ công mức liên quan của toàn bộ các đoạn mới được đưa vào.
+
+> Gói Git bàn giao đã lược bỏ artifact trung gian và dữ liệu sinh ra. Báo cáo này ghi nhận lần chạy lịch sử; các đường dẫn local và lệnh benchmark lịch sử có thể cần artifact ngoài nhánh. Xem [phạm vi gói bàn giao](../Data/ir_pipeline_eval/README_HANDOFF.md).
