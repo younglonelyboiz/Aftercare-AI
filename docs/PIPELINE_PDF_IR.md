@@ -92,7 +92,7 @@ Khởi động lại backend với hai biến này để các upload mới dùng
 Không đặt biến thì vẫn dùng Docling HybridChunker cũ. Chưa bật cấu hình này trong phiên chạy hiện tại.
 Nhãn kho, embedding, ghi PostgreSQL và hiển thị phiên bản vẫn theo service cũ.
 UI xem chunk có nhãn “Cần đối chiếu PDF” và chữ bổ sung theo OCR.
-**Service hiện tại tự hiện phiên bản khi ingest xong; cảnh báo không tạo bước duyệt bắt buộc.**
+**Cập nhật 11/12/2026:** service không còn tự hiện; bản mới chờ quản trị viên duyệt (xem BAO_CAO_THUC_NGHIEM_E1_E8_20261211.md mục 7).
 
 Phần parent/child IR và rank fusion hiện là module dùng chung cho CLI/benchmark;
 chưa được nối vào `PgVectorRetriever`. Vì vậy chỉ bật extractor không tự mang điểm IR mới

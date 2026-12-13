@@ -27,7 +27,7 @@ Mục tiêu và các ràng buộc cần giữ:
 
 | Hạng mục | Hiện trạng |
 |---|---|
-| Upload web | Đọc PDF → chunk → embedding → lưu DB; xử lý xong đang tự hiện phiên bản mới |
+| Upload web | Đọc PDF → chunk → embedding → lưu DB; xử lý xong ở trạng thái chờ duyệt (đã làm 11/12/2026, trước đó tự hiện) |
 | Gán nhãn upload | Admin nhập dải trang cấp cứu/cảnh báo; trang không nhập mặc định Kho 2 |
 | Extractor mặc định | Docling HybridChunker |
 | Extractor thử nghiệm | `verified_docling`: Docling + native text + OCR có kiểm soát, bật opt-in |
@@ -36,7 +36,7 @@ Mục tiêu và các ràng buộc cần giữ:
 | ALL ở production | Router query có ALL để tìm toàn bộ; bộ lọc kho cụ thể chưa hỗ trợ chunk ALL như thành viên chung |
 | Tự gán kho bằng router | Chỉ mới đo offline; kết quả giảm, chưa triển khai |
 
-Không coi “bật extractor mới” là đã bật IR mới. Không coi nút “Xem đoạn” hiện tại là cổng duyệt: service vẫn tự kích hoạt sau ingest.
+Không coi “bật extractor mới” là đã bật IR mới. Không coi nút “Xem đoạn” hiện tại là cổng duyệt: (tình trạng 10/12; từ 11/12 đã có cổng duyệt riêng).
 
 ## 3. Baseline bắt buộc dùng để đối chiếu
 

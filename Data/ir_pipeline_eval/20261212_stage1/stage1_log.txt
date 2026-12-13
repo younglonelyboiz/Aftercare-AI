@@ -1,0 +1,21 @@
+old192               rrf_k15  n=192 page H@1=0.64 H@3=0.78 H@5=0.84 MRR=0.7173 | cover H@5=0.84
+old192               rrf_k10  n=192 page H@1=0.64 H@3=0.80 H@5=0.86 MRR=0.7273 | cover H@5=0.86
+old192_dual          rrf_k15  n=192 page H@1=0.64 H@3=0.78 H@5=0.84 MRR=0.7173 | cover H@5=0.84
+old192_dual          rrf_k10  n=192 page H@1=0.64 H@3=0.80 H@5=0.86 MRR=0.7273 | cover H@5=0.86
+up_size800           rrf_k15  n=282 page H@1=0.60 H@3=0.84 H@5=0.88 MRR=0.7023 | cover H@5=0.84
+up_size800           rrf_k10  n=282 page H@1=0.60 H@3=0.78 H@5=0.84 MRR=0.6917 | cover H@5=0.78
+up_size1200          rrf_k15  n=208 page H@1=0.62 H@3=0.86 H@5=0.88 MRR=0.7340 | cover H@5=0.88
+up_size1200          rrf_k10  n=208 page H@1=0.60 H@3=0.82 H@5=0.82 MRR=0.7000 | cover H@5=0.76
+up_size1600          rrf_k15  n=159 page H@1=0.56 H@3=0.76 H@5=0.88 MRR=0.6770 | cover H@5=0.78
+up_size1600          rrf_k10  n=159 page H@1=0.58 H@3=0.80 H@5=0.90 MRR=0.6953 | cover H@5=0.80
+  [RerankCache] Scoring 365 new unique pairs (global length-sorted)...
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 29369.67it/s]
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights:   6%|▌         | 23/393 [00:00<00:01, 229.96it/s]Loading weights:  12%|█▏        | 46/393 [00:00<00:01, 225.56it/s]Loading weights:  18%|█▊        | 69/393 [00:00<00:01, 204.78it/s]Loading weights:  31%|███▏      | 123/393 [00:00<00:00, 315.28it/s]Loading weights:  39%|███▉      | 155/393 [00:00<00:00, 271.66it/s]Loading weights:  50%|████▉     | 195/393 [00:00<00:00, 261.14it/s]Loading weights:  56%|█████▋    | 222/393 [00:00<00:00, 257.13it/s]Loading weights:  63%|██████▎   | 249/393 [00:01<00:00, 211.00it/s]Loading weights: 100%|██████████| 393/393 [00:01<00:00, 353.85it/s]
+up_size2000          rrf_k15  n=148 page H@1=0.64 H@3=0.74 H@5=0.86 MRR=0.7113 | cover H@5=0.76
+up_size2000          rrf_k10  n=148 page H@1=0.64 H@3=0.74 H@5=0.86 MRR=0.7103 | cover H@5=0.74
+  [RerankCache] Scoring 77 new unique pairs (global length-sorted)...
+up_size1200_repair   rrf_k15  n=208 page H@1=0.62 H@3=0.86 H@5=0.88 MRR=0.7340 | cover H@5=0.88
+up_size1200_repair   rrf_k10  n=208 page H@1=0.60 H@3=0.82 H@5=0.82 MRR=0.7000 | cover H@5=0.76
+  [RerankCache] Scoring 17 new unique pairs (global length-sorted)...
+up_size1200_dual     rrf_k15  n=208 page H@1=0.60 H@3=0.84 H@5=0.86 MRR=0.7140 | cover H@5=0.86
+up_size1200_dual     rrf_k10  n=208 page H@1=0.58 H@3=0.80 H@5=0.80 MRR=0.6800 | cover H@5=0.74

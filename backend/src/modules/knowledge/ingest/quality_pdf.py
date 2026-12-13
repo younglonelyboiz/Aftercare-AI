@@ -165,8 +165,15 @@ def extract_pages(path: str | Path, *, ocr: str = 'auto') -> tuple[list[PdfPage]
                 warnings.append('suspicious_text_layer')
             run_ocr=ocr=='audit' or (ocr=='auto' and (suspicious or scanned))
             method='pymupdf_native_tables'
+            words=None
             if run_ocr:
-                words=ocr_words(page)
+                try:
+                    words=ocr_words(page)
+                except RuntimeError:
+                    # Không có tesseract: giữ lớp chữ gốc, báo người duyệt đối chiếu thay vì làm hỏng cả lần tải.
+                    # Trang toàn ảnh (sơ đồ) thì bỏ qua kèm cảnh báo; cả PDF không có chữ vẫn báo lỗi ở dưới.
+                    warnings.append('image_page_no_text_review' if scanned else 'ocr_unavailable_review')
+            if words is not None:
                 if scanned:
                     text=' '.join(w['text'] for w in words)
                     if len(text.strip())<20:
@@ -181,8 +188,8 @@ def extract_pages(path: str | Path, *, ocr: str = 'auto') -> tuple[list[PdfPage]
                     if corrections:
                         warnings.append('ocr_prefix_corrections_require_review')
                         method+='__ocr_prefix_verified'
-            elif scanned:
-                raise ValueError(f'Trang {number} có ảnh nhưng không có text; bật OCR tiếng Việt.')
+            elif scanned and not run_ocr:
+                warnings.append('image_page_no_text_review')
             if blocks:
                 pages.append(PdfPage(number,native,blocks,warnings,corrections,method))
     if not pages:

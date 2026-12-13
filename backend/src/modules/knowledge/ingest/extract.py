@@ -9,6 +9,7 @@ Sửa các lỗi của script Docling cũ:
 OCR tắt: PDF phác đồ có lớp chữ; OCR mặc định (tiếng Anh) làm hỏng dấu tiếng Việt. PDF scan sẽ ra rỗng và báo lỗi.
 """
 from __future__ import annotations
+from src.core.config import env_value
 
 from dataclasses import dataclass, field
 import re
@@ -99,8 +100,11 @@ def _extract_docling_chunks(pdf_path: str | Path) -> list[RawChunk]:
 
 
 def extract_chunks(pdf_path: str | Path) -> list[RawChunk]:
-    """Select the explicitly configured extractor; existing default is preserved."""
-    backend=os.getenv('KNOWLEDGE_PDF_EXTRACTOR','docling')
+    """Chọn bộ đọc PDF. Mặc định verified_docling: Docling đọc từng trang (đối chiếu lớp chữ gốc)
+    rồi chia bằng bộ chia theo trang của corpus 192 (page_chunker). Trên BYT+GINA cách này đạt
+    Hit@5 84% (ngang corpus 192) so với 78% của Docling HybridChunker; xem
+    docs/BAO_CAO_PDF_IR_20261210.md. Đặt KNOWLEDGE_PDF_EXTRACTOR=docling để dùng HybridChunker."""
+    backend=env_value('KNOWLEDGE_PDF_EXTRACTOR','verified_docling')
     if backend=='docling':
         return _extract_docling_chunks(pdf_path)
     if backend not in ('quality_native','verified_docling'):
@@ -108,9 +112,9 @@ def extract_chunks(pdf_path: str | Path) -> list[RawChunk]:
     from .quality_pdf import extract_pages,chunk_pages
     if backend=='verified_docling':
         from .verified_docling import extract_verified
-        chunks,manifest,_=extract_verified(pdf_path,ocr=os.getenv('KNOWLEDGE_PDF_OCR','auto'))
+        chunks,manifest,_=extract_verified(pdf_path,ocr=env_value('KNOWLEDGE_PDF_OCR','auto'))
     else:
-        pages,manifest=extract_pages(pdf_path,ocr=os.getenv('KNOWLEDGE_PDF_OCR','auto'))
+        pages,manifest=extract_pages(pdf_path,ocr=env_value('KNOWLEDGE_PDF_OCR','auto'))
         chunks=chunk_pages(pages)
     return [RawChunk(c['content'],c['section_title'],c['pdf_page'],c['has_table'],[],
                      {'source_sha256':manifest['source_sha256'],'pdf_pages':c['pdf_pages'],

@@ -54,10 +54,24 @@ class ChunkOut(BaseModel):
     pdf_pages: list[int] = Field(default_factory=list)
     quality_warnings: list[str] = Field(default_factory=list)
     ocr_corrections: list[dict] = Field(default_factory=list)
+    noi_dung_sua_tay: bool = False
+    d2q_questions: list[str] = Field(default_factory=list)
 
 
 class VisibilityIn(BaseModel):
     hien: bool
+
+
+class ContentIn(BaseModel):
+    content: str = Field(min_length=1, max_length=20000)
+
+
+class QuestionsIn(BaseModel):
+    questions: list[str] = Field(default_factory=list, max_length=10)
+
+
+class RollbackIn(BaseModel):
+    khoa_tai_lieu: str
 
 
 class RelabelIn(BaseModel):
@@ -111,6 +125,41 @@ def document_chunks(ma: UUID, ctx: AuthContext = Depends(get_ctx), db: Session =
 @router.patch("/chunks/{chunk_id}")
 def relabel_chunk(chunk_id: str, body: RelabelIn, ctx: AuthContext = Depends(get_ctx), db: Session = Depends(get_db)):
     out = service.relabel_chunk(ctx, db, chunk_id, body.knowledge_store, body.safety_tier)
+    db.commit()
+    service.reload_corpus()
+    return out
+
+
+@router.post("/documents/{ma}/approve", response_model=DocumentOut)
+def approve_document(ma: UUID, ctx: AuthContext = Depends(get_ctx), db: Session = Depends(get_db)):
+    """Duyệt bản chờ duyệt (hoặc kích hoạt lại bản cũ). Bản đang hiện cùng khoá chuyển HET_HIEU_LUC."""
+    out = service.approve_document(ctx, db, ma)
+    db.commit()
+    service.reload_corpus()
+    return out
+
+
+@router.post("/rollback", response_model=DocumentOut)
+def rollback_document(body: RollbackIn, ctx: AuthContext = Depends(get_ctx), db: Session = Depends(get_db)):
+    out = service.rollback_document(ctx, db, body.khoa_tai_lieu)
+    db.commit()
+    service.reload_corpus()
+    return out
+
+
+@router.put("/chunks/{chunk_id}/content")
+def edit_chunk_content(chunk_id: str, body: ContentIn, ctx: AuthContext = Depends(get_ctx),
+                       db: Session = Depends(get_db)):
+    out = service.edit_chunk_content(ctx, db, chunk_id, body.content)
+    db.commit()
+    service.reload_corpus()
+    return out
+
+
+@router.put("/chunks/{chunk_id}/questions")
+def set_chunk_questions(chunk_id: str, body: QuestionsIn, ctx: AuthContext = Depends(get_ctx),
+                        db: Session = Depends(get_db)):
+    out = service.set_chunk_questions(ctx, db, chunk_id, body.questions)
     db.commit()
     service.reload_corpus()
     return out
