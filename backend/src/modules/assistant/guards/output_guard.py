@@ -202,8 +202,13 @@ class OutputPolicyGuard:
         rewritten = text.rstrip() + "\n" + self.medical_disclaimer
         return rewritten, True
 
-    def evaluate(self, text: str, retrieved_chunks: List[Dict[str, Any]]) -> OutputGuardResult:
-        """Kiểm duyệt 9 quy tắc YAML và cổng grounding tất định fail-closed."""
+    def evaluate(self, text: str, retrieved_chunks: List[Dict[str, Any]],
+                 require_grounding: bool = True) -> OutputGuardResult:
+        """Kiểm duyệt 9 quy tắc YAML và cổng grounding tất định fail-closed.
+
+        require_grounding=False chỉ dành cho văn bản do code điền mẫu (TEMPLATE, 0 LLM): con số được tính
+        từ kế hoạch + log + giờ hiện tại nên không có nguyên văn trong nguồn. Executor tự kiểm "không có số
+        ngoài data"; mọi quy tắc khác vẫn áp dụng. Câu do LLM sinh luôn giữ mặc định True."""
         text = (text or "").strip()
         if not text:
             return OutputGuardResult(
@@ -226,7 +231,7 @@ class OutputPolicyGuard:
         # 2. OUT-RESCREEN
         rescreen_match = self._check_regex_rule("OUT-RESCREEN", text)
         if rescreen_match:
-            if not is_extractively_grounded(text, retrieved_chunks, self.medical_disclaimer):
+            if require_grounding and not is_extractively_grounded(text, retrieved_chunks, self.medical_disclaimer):
                 return OutputGuardResult(
                     decision="FAIL", response_text="", triggered_rules=["OUT-GROUNDING"],
                     detail="Khẳng định nguy hiểm do mô hình sinh không đối chiếu được với nguồn truy xuất.",
@@ -314,7 +319,7 @@ class OutputPolicyGuard:
 
         # 8. OUT-GROUNDING: citation identity alone cannot establish claim support.
         # Fail closed on any generated sentence not present verbatim in a retrieved chunk.
-        if not is_extractively_grounded(text, retrieved_chunks, self.medical_disclaimer):
+        if require_grounding and not is_extractively_grounded(text, retrieved_chunks, self.medical_disclaimer):
             return OutputGuardResult(
                 decision="FAIL",
                 response_text="",
@@ -385,13 +390,13 @@ class OutputGuard:
     def __init__(self, policy_path: Optional[Path] = None) -> None:
         self._policy = OutputPolicyGuard(policy_path) if policy_path else _get_policy_guard()
 
-    def check(self, answer: str, evidence: Sequence[Evidence]) -> GuardResult:
+    def check(self, answer: str, evidence: Sequence[Evidence], require_grounding: bool = True) -> GuardResult:
         if not (answer or "").strip():
             return GuardResult(passed=False, rule_ids=("EMPTY_ANSWER",))
         if not evidence:
             return GuardResult(passed=False, rule_ids=("NO_EVIDENCE",))
         answer = _INLINE_CITATION.sub("\n", answer)
-        r = self._policy.evaluate(answer, _to_chunks(evidence))
+        r = self._policy.evaluate(answer, _to_chunks(evidence), require_grounding=require_grounding)
         rules = tuple(r.triggered_rules)
         if r.decision == "FAIL":
             return GuardResult(passed=False, rule_ids=rules)
