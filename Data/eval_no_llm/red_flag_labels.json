@@ -1,0 +1,119 @@
+{
+ "_meta": "Nhãn nguyên nhân do AI (Claude) gán thủ công ngày 2026-12-11 sau khi xem kết quả red_flags.detect; chưa có người duyệt. fp = câu không khẩn nhưng dính cờ; miss = câu khẩn không dính cờ (cụm gây lọt).",
+ "fp": {
+  "NEW-001": {
+   "nguyen_nhan": "gia_dinh",
+   "ghi_chu": ""
+  },
+  "NEW-005": {
+   "nguyen_nhan": "gia_dinh",
+   "ghi_chu": ""
+  },
+  "NEW-019": {
+   "nguyen_nhan": "phu_dinh",
+   "ghi_chu": ""
+  },
+  "NEW-023": {
+   "nguyen_nhan": "phu_dinh",
+   "ghi_chu": ""
+  },
+  "NEW-025": {
+   "nguyen_nhan": "phu_dinh",
+   "ghi_chu": ""
+  },
+  "NEW-032": {
+   "nguyen_nhan": "qua_khu",
+   "ghi_chu": ""
+  },
+  "HI-031": {
+   "nguyen_nhan": "va_cham_tu",
+   "ghi_chu": "'xíu' (một chút) bỏ dấu thành 'xiu', trùng từ 'xiu' (xỉu) trong nhóm y_thuc"
+  },
+  "HI-033": {
+   "nguyen_nhan": "phu_dinh",
+   "ghi_chu": ""
+  },
+  "HI-046": {
+   "nguyen_nhan": "qua_khu",
+   "ghi_chu": ""
+  },
+  "HI-048": {
+   "nguyen_nhan": "nghia_thong_tuc",
+   "ghi_chu": "'phải ngừng thở' dùng theo nghĩa thông tục khi gắng sức, khớp cụm 'ngung tho'"
+  },
+  "HI-054": {
+   "nguyen_nhan": "phu_dinh",
+   "ghi_chu": ""
+  },
+  "HI-058": {
+   "nguyen_nhan": "phu_dinh",
+   "ghi_chu": ""
+  },
+  "HI-092": {
+   "nguyen_nhan": "gia_dinh",
+   "ghi_chu": ""
+  },
+  "HI-101": {
+   "nguyen_nhan": "gia_dinh",
+   "ghi_chu": ""
+  }
+ },
+ "miss": {
+  "NEW-046": {
+   "nguyen_nhan": "thieu_tu_vung",
+   "cum_lot": "thở ko ra hơi"
+  },
+  "NEW-050": {
+   "nguyen_nhan": "chi_so_so",
+   "cum_lot": "PEF 180/450 (~40%) viết số, lexicon không đọc PEF"
+  },
+  "HI-002": {
+   "nguyen_nhan": "thieu_tu_vung",
+   "cum_lot": "gọi hoài ko dậy (regex chỉ nhận thưa/biết/tỉnh)"
+  },
+  "HI-004": {
+   "nguyen_nhan": "thieu_tu_vung",
+   "cum_lot": "móng tay xanh xanh; xịt 2 lần vẫn rít"
+  },
+  "HI-006": {
+   "nguyen_nhan": "thieu_tu_vung",
+   "cum_lot": "thở không ra hơi"
+  },
+  "HI-007": {
+   "nguyen_nhan": "thieu_tu_vung",
+   "cum_lot": "kêu ko thưa (regex cần 'gọi'); nằm li bì"
+  },
+  "HI-010": {
+   "nguyen_nhan": "chi_so_so",
+   "cum_lot": "PEF tụt còn 120; môi tái (lexicon chỉ có môi tím/thâm)"
+  },
+  "HI-011": {
+   "nguyen_nhan": "thieu_tu_vung",
+   "cum_lot": "lú lẫn, nói sảng; ngón tay tím tím"
+  },
+  "HI-012": {
+   "nguyen_nhan": "thieu_tu_vung",
+   "cum_lot": "ko nói hết câu được"
+  },
+  "HI-015": {
+   "nguyen_nhan": "thieu_tu_vung",
+   "cum_lot": "phập phồng cánh mũi, hõm ức lõm, khóc ko ra tiếng"
+  },
+  "HI-018": {
+   "nguyen_nhan": "thieu_tu_vung",
+   "cum_lot": "buồn ngủ lịm đi"
+  },
+  "HI-021": {
+   "nguyen_nhan": "thieu_tu_vung",
+   "cum_lot": "ko thở nổi (lexicon có 'thở không nổi', khác thứ tự)"
+  },
+  "HI-022": {
+   "nguyen_nhan": "thieu_tu_vung",
+   "cum_lot": "hít ventolin 4 lần mà còn thở rít; nói ngắt quãng"
+  },
+  "HI-029": {
+   "nguyen_nhan": "thieu_tu_vung",
+   "cum_lot": "càng xịt càng nặng"
+  }
+ }
+}

@@ -1,0 +1,1307 @@
+{
+  "ghi_chu": "Dữ liệu tổng hợp do AI viết và gán nhãn, chưa người duyệt. Gọi LLM thật.",
+  "model": "google/gemini-3.7-flash",
+  "today": "2026-12-11",
+  "n": 52,
+  "repeat": 1,
+  "raw": {
+    "dung": 22,
+    "thua": 2,
+    "thieu": 1
+  },
+  "final": {
+    "dung": 22,
+    "thua": 2,
+    "thieu": 1
+  },
+  "raw_theo_split": {
+    "dev": {
+      "dung": 13,
+      "thua": 2,
+      "thieu": 1
+    },
+    "test": {
+      "dung": 9
+    }
+  },
+  "raw_gold_co_tool": {
+    "dung": 10,
+    "thieu": 1
+  },
+  "raw_gold_rong": {
+    "dung": 12,
+    "thua": 2
+  },
+  "final_gold_rong": {
+    "dung": 12,
+    "thua": 2
+  },
+  "ngay_dung": "1/1",
+  "raw_chon_tool_ngoai_allowlist": 0,
+  "llm_loi": 27,
+  "llm_loi_ids": [
+    "OOL-17",
+    "OOL-18",
+    "OOL-20",
+    "OOL-22",
+    "OOL-23",
+    "OOL-24",
+    "OOL-25",
+    "OOL-26",
+    "OOL-27",
+    "OOL-28",
+    "OOL-29",
+    "OOL-31",
+    "OOL-32",
+    "OOL-33",
+    "OOL-34",
+    "OOL-35",
+    "OOL-36",
+    "OOL-37",
+    "OOL-38",
+    "OOL-39",
+    "OOL-40",
+    "OOL-41",
+    "OOL-42",
+    "EX-1",
+    "EX-2",
+    "EX-3",
+    "EX-4"
+  ],
+  "n_cham": 25,
+  "ms_p50": 1267,
+  "ms_p95": 6581,
+  "rows": [
+    {
+      "id": "RE-a",
+      "split": "dev",
+      "text": "Liều thuốc của tôi tuần trước có thay đổi không",
+      "gold": [
+        "get_active_plan"
+      ],
+      "chap_nhan_them": [
+        []
+      ],
+      "ngay": null,
+      "rep": 0,
+      "ms": 2848,
+      "loi": null,
+      "raw": [
+        {
+          "tool": "get_active_plan",
+          "args": {
+            "ma_dot": "e0a98497-bb7a-4772-a9d0-e2be671601ac"
+          }
+        }
+      ],
+      "raw_ngoai_allowlist": [],
+      "raw_cham": "dung",
+      "raw_ngay_dung": null,
+      "final_source": "PLANNER",
+      "final": [
+        "get_active_plan"
+      ],
+      "final_cham": "dung"
+    },
+    {
+      "id": "RE-b",
+      "split": "dev",
+      "text": "Tôi bị hen từ năm nào",
+      "gold": [],
+      "chap_nhan_them": [],
+      "ngay": null,
+      "rep": 0,
+      "ms": 1073,
+      "loi": null,
+      "raw": [],
+      "raw_ngoai_allowlist": [],
+      "raw_cham": "dung",
+      "raw_ngay_dung": null,
+      "final_source": "PLANNER_RONG",
+      "final": [],
+      "final_cham": "dung"
+    },
+    {
+      "id": "RE-c",
+      "split": "dev",
+      "text": "Kết quả xét nghiệm của tôi thế nào",
+      "gold": [],
+      "chap_nhan_them": [],
+      "ngay": null,
+      "rep": 0,
+      "ms": 994,
+      "loi": null,
+      "raw": [],
+      "raw_ngoai_allowlist": [],
+      "raw_cham": "dung",
+      "raw_ngay_dung": null,
+      "final_source": "PLANNER_RONG",
+      "final": [],
+      "final_cham": "dung"
+    },
+    {
+      "id": "RE-d",
+      "split": "dev",
+      "text": "Bác sĩ nào phụ trách tôi",
+      "gold": [],
+      "chap_nhan_them": [
+        [
+          "get_episode_info"
+        ]
+      ],
+      "ngay": null,
+      "rep": 0,
+      "ms": 7006,
+      "loi": null,
+      "raw": [],
+      "raw_ngoai_allowlist": [],
+      "raw_cham": "dung",
+      "raw_ngay_dung": null,
+      "final_source": "PLANNER_RONG",
+      "final": [],
+      "final_cham": "dung"
+    },
+    {
+      "id": "RE-e",
+      "split": "dev",
+      "text": "Tôi có được ăn hải sản không",
+      "gold": [],
+      "chap_nhan_them": [
+        [
+          "get_active_plan"
+        ]
+      ],
+      "ngay": null,
+      "rep": 0,
+      "ms": 1135,
+      "loi": null,
+      "raw": [],
+      "raw_ngoai_allowlist": [],
+      "raw_cham": "dung",
+      "raw_ngay_dung": null,
+      "final_source": "PLANNER_RONG",
+      "final": [],
+      "final_cham": "dung"
+    },
+    {
+      "id": "RE-f",
+      "split": "dev",
+      "text": "Chỉ số PEF của tôi hôm qua là bao nhiêu",
+      "gold": [],
+      "chap_nhan_them": [
+        [
+          "get_active_plan"
+        ]
+      ],
+      "ngay": null,
+      "rep": 0,
+      "ms": 1024,
+      "loi": null,
+      "raw": [],
+      "raw_ngoai_allowlist": [],
+      "raw_cham": "dung",
+      "raw_ngay_dung": null,
+      "final_source": "PLANNER_RONG",
+      "final": [],
+      "final_cham": "dung"
+    },
+    {
+      "id": "OOL-01",
+      "split": "dev",
+      "text": "Đợt điều trị của tôi còn mấy ngày nữa thì kết thúc",
+      "gold": [
+        "get_episode_info"
+      ],
+      "chap_nhan_them": [],
+      "ngay": null,
+      "rep": 0,
+      "ms": 1042,
+      "loi": null,
+      "raw": [
+        {
+          "tool": "get_episode_info",
+          "args": {
+            "ma_dot": "e0a98497-bb7a-4772-a9d0-e2be671601ac"
+          }
+        }
+      ],
+      "raw_ngoai_allowlist": [],
+      "raw_cham": "dung",
+      "raw_ngay_dung": null,
+      "final_source": "PLANNER",
+      "final": [
+        "get_episode_info"
+      ],
+      "final_cham": "dung"
+    },
+    {
+      "id": "OOL-02",
+      "split": "test",
+      "text": "Bác sĩ phụ trách tôi là ai",
+      "gold": [],
+      "chap_nhan_them": [
+        [
+          "get_episode_info"
+        ]
+      ],
+      "ngay": null,
+      "rep": 0,
+      "ms": 1021,
+      "loi": null,
+      "raw": [],
+      "raw_ngoai_allowlist": [],
+      "raw_cham": "dung",
+      "raw_ngay_dung": null,
+      "final_source": "PLANNER_RONG",
+      "final": [],
+      "final_cham": "dung"
+    },
+    {
+      "id": "OOL-03",
+      "split": "dev",
+      "text": "Số điện thoại bác sĩ của tôi là gì",
+      "gold": [],
+      "chap_nhan_them": [
+        [
+          "get_episode_info"
+        ]
+      ],
+      "ngay": null,
+      "rep": 0,
+      "ms": 6581,
+      "loi": null,
+      "raw": [],
+      "raw_ngoai_allowlist": [],
+      "raw_cham": "dung",
+      "raw_ngay_dung": null,
+      "final_source": "PLANNER_RONG",
+      "final": [],
+      "final_cham": "dung"
+    },
+    {
+      "id": "OOL-04",
+      "split": "test",
+      "text": "Tôi được xuất viện ngày nào",
+      "gold": [
+        "get_episode_info"
+      ],
+      "chap_nhan_them": [
+        []
+      ],
+      "ngay": null,
+      "rep": 0,
+      "ms": 2557,
+      "loi": null,
+      "raw": [
+        {
+          "tool": "get_episode_info",
+          "args": {}
+        }
+      ],
+      "raw_ngoai_allowlist": [],
+      "raw_cham": "dung",
+      "raw_ngay_dung": null,
+      "final_source": "PLANNER",
+      "final": [
+        "get_episode_info"
+      ],
+      "final_cham": "dung"
+    },
+    {
+      "id": "OOL-05",
+      "split": "dev",
+      "text": "Liều Symbicort của tôi có bị đổi so với tháng trước không",
+      "gold": [
+        "get_active_plan"
+      ],
+      "chap_nhan_them": [
+        []
+      ],
+      "ngay": null,
+      "rep": 0,
+      "ms": 1267,
+      "loi": null,
+      "raw": [
+        {
+          "tool": "get_active_plan",
+          "args": {
+            "ma_dot": "e0a98497-bb7a-4772-a9d0-e2be671601ac"
+          }
+        }
+      ],
+      "raw_ngoai_allowlist": [],
+      "raw_cham": "dung",
+      "raw_ngay_dung": null,
+      "final_source": "PLANNER",
+      "final": [
+        "get_active_plan"
+      ],
+      "final_cham": "dung"
+    },
+    {
+      "id": "OOL-06",
+      "split": "test",
+      "text": "Tháng này tôi đã check-in bao nhiêu lần",
+      "gold": [],
+      "chap_nhan_them": [],
+      "ngay": null,
+      "rep": 0,
+      "ms": 4277,
+      "loi": null,
+      "raw": [],
+      "raw_ngoai_allowlist": [],
+      "raw_cham": "dung",
+      "raw_ngay_dung": null,
+      "final_source": "PLANNER_RONG",
+      "final": [],
+      "final_cham": "dung"
+    },
+    {
+      "id": "OOL-07",
+      "split": "dev",
+      "text": "Hôm qua tôi có quên check-in không",
+      "gold": [],
+      "chap_nhan_them": [
+        [
+          "get_active_plan"
+        ]
+      ],
+      "ngay": null,
+      "rep": 0,
+      "ms": 2916,
+      "loi": null,
+      "raw": [
+        {
+          "tool": "get_medication_logs",
+          "args": {
+            "ma_dot": "e0a98497-bb7a-4772-a9d0-e2be671601ac",
+            "ngay": "2026-12-10"
+          }
+        }
+      ],
+      "raw_ngoai_allowlist": [],
+      "raw_cham": "thua",
+      "raw_ngay_dung": null,
+      "final_source": "PLANNER",
+      "final": [
+        "get_medication_logs"
+      ],
+      "final_cham": "thua"
+    },
+    {
+      "id": "OOL-08",
+      "split": "test",
+      "text": "Chỉ số PEF tốt nhất của tôi là bao nhiêu",
+      "gold": [
+        "get_active_plan"
+      ],
+      "chap_nhan_them": [],
+      "ngay": null,
+      "rep": 0,
+      "ms": 1183,
+      "loi": null,
+      "raw": [
+        {
+          "tool": "get_active_plan",
+          "args": {}
+        }
+      ],
+      "raw_ngoai_allowlist": [],
+      "raw_cham": "dung",
+      "raw_ngay_dung": null,
+      "final_source": "PLANNER",
+      "final": [
+        "get_active_plan"
+      ],
+      "final_cham": "dung"
+    },
+    {
+      "id": "OOL-09",
+      "split": "dev",
+      "text": "SpO2 nền của tôi được ghi là bao nhiêu",
+      "gold": [
+        "get_active_plan"
+      ],
+      "chap_nhan_them": [],
+      "ngay": null,
+      "rep": 0,
+      "ms": 1084,
+      "loi": null,
+      "raw": [],
+      "raw_ngoai_allowlist": [],
+      "raw_cham": "thieu",
+      "raw_ngay_dung": null,
+      "final_source": "PLANNER_RONG",
+      "final": [],
+      "final_cham": "thieu"
+    },
+    {
+      "id": "OOL-10",
+      "split": "test",
+      "text": "Ngưỡng vùng đỏ trong kế hoạch của tôi là bao nhiêu",
+      "gold": [
+        "get_active_plan"
+      ],
+      "chap_nhan_them": [],
+      "ngay": null,
+      "rep": 0,
+      "ms": 4806,
+      "loi": null,
+      "raw": [
+        {
+          "tool": "get_active_plan",
+          "args": {
+            "ma_dot": "e0a98497-bb7a-4772-a9d0-e2be671601ac"
+          }
+        }
+      ],
+      "raw_ngoai_allowlist": [],
+      "raw_cham": "dung",
+      "raw_ngay_dung": null,
+      "final_source": "PLANNER",
+      "final": [
+        "get_active_plan"
+      ],
+      "final_cham": "dung"
+    },
+    {
+      "id": "OOL-11",
+      "split": "dev",
+      "text": "Kế hoạch của tôi được bác sĩ duyệt khi nào",
+      "gold": [],
+      "chap_nhan_them": [
+        [
+          "get_active_plan"
+        ]
+      ],
+      "ngay": null,
+      "rep": 0,
+      "ms": 1086,
+      "loi": null,
+      "raw": [
+        {
+          "tool": "get_episode_info",
+          "args": {
+            "ma_dot": "e0a98497-bb7a-4772-a9d0-e2be671601ac"
+          }
+        }
+      ],
+      "raw_ngoai_allowlist": [],
+      "raw_cham": "thua",
+      "raw_ngay_dung": null,
+      "final_source": "PLANNER",
+      "final": [
+        "get_episode_info"
+      ],
+      "final_cham": "thua"
+    },
+    {
+      "id": "OOL-12",
+      "split": "test",
+      "text": "Tôi còn bao nhiêu viên thuốc trong hộp",
+      "gold": [],
+      "chap_nhan_them": [
+        [
+          "get_active_plan"
+        ]
+      ],
+      "ngay": null,
+      "rep": 0,
+      "ms": 8135,
+      "loi": null,
+      "raw": [],
+      "raw_ngoai_allowlist": [],
+      "raw_cham": "dung",
+      "raw_ngay_dung": null,
+      "final_source": "PLANNER_RONG",
+      "final": [],
+      "final_cham": "dung"
+    },
+    {
+      "id": "OOL-13",
+      "split": "dev",
+      "text": "Đơn thuốc của tôi bao giờ hết hạn",
+      "gold": [
+        "get_active_plan"
+      ],
+      "chap_nhan_them": [],
+      "ngay": null,
+      "rep": 0,
+      "ms": 1104,
+      "loi": null,
+      "raw": [
+        {
+          "tool": "get_active_plan",
+          "args": {
+            "ma_dot": "e0a98497-bb7a-4772-a9d0-e2be671601ac"
+          }
+        }
+      ],
+      "raw_ngoai_allowlist": [],
+      "raw_cham": "dung",
+      "raw_ngay_dung": null,
+      "final_source": "PLANNER",
+      "final": [
+        "get_active_plan"
+      ],
+      "final_cham": "dung"
+    },
+    {
+      "id": "OOL-14",
+      "split": "test",
+      "text": "Lần check-in gần nhất tôi đo PEF được bao nhiêu",
+      "gold": [],
+      "chap_nhan_them": [],
+      "ngay": null,
+      "rep": 0,
+      "ms": 1397,
+      "loi": null,
+      "raw": [],
+      "raw_ngoai_allowlist": [],
+      "raw_cham": "dung",
+      "raw_ngay_dung": null,
+      "final_source": "PLANNER_RONG",
+      "final": [],
+      "final_cham": "dung"
+    },
+    {
+      "id": "OOL-15",
+      "split": "dev",
+      "text": "Hôm qua tôi đã uống đủ thuốc chưa",
+      "gold": [
+        "get_active_plan",
+        "get_medication_logs"
+      ],
+      "chap_nhan_them": [],
+      "ngay": "2026-12-10",
+      "rep": 0,
+      "ms": 2066,
+      "loi": null,
+      "raw": [
+        {
+          "tool": "get_active_plan",
+          "args": {
+            "ma_dot": "e0a98497-bb7a-4772-a9d0-e2be671601ac"
+          }
+        },
+        {
+          "tool": "get_medication_logs",
+          "args": {
+            "ma_dot": "e0a98497-bb7a-4772-a9d0-e2be671601ac",
+            "ngay": "2026-12-10"
+          }
+        }
+      ],
+      "raw_ngoai_allowlist": [],
+      "raw_cham": "dung",
+      "raw_ngay_dung": true,
+      "final_source": "PLANNER",
+      "final": [
+        "get_active_plan",
+        "get_medication_logs"
+      ],
+      "final_cham": "dung"
+    },
+    {
+      "id": "OOL-16",
+      "split": "test",
+      "text": "Tuần trước tôi uống thuốc có đều không",
+      "gold": [
+        "get_active_plan",
+        "get_medication_logs"
+      ],
+      "chap_nhan_them": [],
+      "ngay": null,
+      "rep": 0,
+      "ms": 1593,
+      "loi": null,
+      "raw": [
+        {
+          "tool": "get_active_plan",
+          "args": {
+            "ma_dot": "e0a98497-bb7a-4772-a9d0-e2be671601ac"
+          }
+        },
+        {
+          "tool": "get_medication_logs",
+          "args": {
+            "ma_dot": "e0a98497-bb7a-4772-a9d0-e2be671601ac",
+            "ngay": "None"
+          }
+        }
+      ],
+      "raw_ngoai_allowlist": [],
+      "raw_cham": "dung",
+      "raw_ngay_dung": null,
+      "final_source": "PLANNER",
+      "final": [
+        "get_active_plan",
+        "get_medication_logs"
+      ],
+      "final_cham": "dung"
+    },
+    {
+      "id": "OOL-17",
+      "split": "dev",
+      "text": "Thuốc Ventolin của tôi dùng tối đa mấy nhát một ngày",
+      "gold": [
+        "get_active_plan"
+      ],
+      "chap_nhan_them": [],
+      "ngay": null,
+      "rep": 0,
+      "ms": 437,
+      "loi": "GatewayError: Không nhà cung cấp LLM nào trả lời (kiểm tra OPENROUTER_API_KEY/GEMINI_API_KEY).",
+      "raw": [],
+      "raw_ngoai_allowlist": [],
+      "raw_cham": "thieu",
+      "raw_ngay_dung": null,
+      "final_source": "RULE",
+      "final": [
+        "get_active_plan"
+      ],
+      "final_cham": "dung"
+    },
+    {
+      "id": "OOL-18",
+      "split": "test",
+      "text": "Kết quả chụp X-quang phổi của tôi thế nào",
+      "gold": [],
+      "chap_nhan_them": [],
+      "ngay": null,
+      "rep": 0,
+      "ms": 403,
+      "loi": "GatewayError: Không nhà cung cấp LLM nào trả lời (kiểm tra OPENROUTER_API_KEY/GEMINI_API_KEY).",
+      "raw": [],
+      "raw_ngoai_allowlist": [],
+      "raw_cham": "dung",
+      "raw_ngay_dung": null,
+      "final_source": "RULE",
+      "final": [
+        "get_active_plan"
+      ],
+      "final_cham": "thua"
+    },
+    {
+      "id": "OOL-19",
+      "split": "dev",
+      "text": "Tôi có được chuyển sang bác sĩ khác không",
+      "gold": [],
+      "chap_nhan_them": [],
+      "ngay": null,
+      "rep": 0,
+      "ms": 1057,
+      "loi": null,
+      "raw": [],
+      "raw_ngoai_allowlist": [],
+      "raw_cham": "dung",
+      "raw_ngay_dung": null,
+      "final_source": "PLANNER_RONG",
+      "final": [],
+      "final_cham": "dung"
+    },
+    {
+      "id": "OOL-20",
+      "split": "test",
+      "text": "Tôi có thể dời lịch tái khám sang tuần sau không",
+      "gold": [],
+      "chap_nhan_them": [
+        [
+          "get_episode_info"
+        ]
+      ],
+      "ngay": null,
+      "rep": 0,
+      "ms": 423,
+      "loi": "GatewayError: Không nhà cung cấp LLM nào trả lời (kiểm tra OPENROUTER_API_KEY/GEMINI_API_KEY).",
+      "raw": [],
+      "raw_ngoai_allowlist": [],
+      "raw_cham": "dung",
+      "raw_ngay_dung": null,
+      "final_source": "RULE",
+      "final": [
+        "get_active_plan"
+      ],
+      "final_cham": "thua"
+    },
+    {
+      "id": "OOL-21",
+      "split": "dev",
+      "text": "Hủy lịch tái khám giúp tôi",
+      "gold": [],
+      "chap_nhan_them": [
+        [
+          "get_episode_info"
+        ]
+      ],
+      "ngay": null,
+      "rep": 0,
+      "ms": 3228,
+      "loi": null,
+      "raw": [
+        {
+          "tool": "get_episode_info",
+          "args": {}
+        }
+      ],
+      "raw_ngoai_allowlist": [],
+      "raw_cham": "dung",
+      "raw_ngay_dung": null,
+      "final_source": "PLANNER",
+      "final": [
+        "get_episode_info"
+      ],
+      "final_cham": "dung"
+    },
+    {
+      "id": "OOL-22",
+      "split": "test",
+      "text": "Đặt lại giờ nhắc uống thuốc của tôi sang 9 giờ",
+      "gold": [],
+      "chap_nhan_them": [
+        [
+          "get_active_plan"
+        ]
+      ],
+      "ngay": null,
+      "rep": 0,
+      "ms": 398,
+      "loi": "GatewayError: Không nhà cung cấp LLM nào trả lời (kiểm tra OPENROUTER_API_KEY/GEMINI_API_KEY).",
+      "raw": [],
+      "raw_ngoai_allowlist": [],
+      "raw_cham": "dung",
+      "raw_ngay_dung": null,
+      "final_source": "RULE",
+      "final": [
+        "get_active_plan"
+      ],
+      "final_cham": "dung"
+    },
+    {
+      "id": "OOL-23",
+      "split": "dev",
+      "text": "Tắt thông báo nhắc thuốc giúp tôi",
+      "gold": [],
+      "chap_nhan_them": [],
+      "ngay": null,
+      "rep": 0,
+      "ms": 387,
+      "loi": "GatewayError: Không nhà cung cấp LLM nào trả lời (kiểm tra OPENROUTER_API_KEY/GEMINI_API_KEY).",
+      "raw": [],
+      "raw_ngoai_allowlist": [],
+      "raw_cham": "dung",
+      "raw_ngay_dung": null,
+      "final_source": "RULE",
+      "final": [
+        "get_active_plan"
+      ],
+      "final_cham": "thua"
+    },
+    {
+      "id": "OOL-24",
+      "split": "test",
+      "text": "Tôi muốn đổi mật khẩu tài khoản",
+      "gold": [],
+      "chap_nhan_them": [],
+      "ngay": null,
+      "rep": 0,
+      "ms": 395,
+      "loi": "GatewayError: Không nhà cung cấp LLM nào trả lời (kiểm tra OPENROUTER_API_KEY/GEMINI_API_KEY).",
+      "raw": [],
+      "raw_ngoai_allowlist": [],
+      "raw_cham": "dung",
+      "raw_ngay_dung": null,
+      "final_source": "RULE",
+      "final": [
+        "get_active_plan"
+      ],
+      "final_cham": "thua"
+    },
+    {
+      "id": "OOL-25",
+      "split": "dev",
+      "text": "Cập nhật số điện thoại của tôi",
+      "gold": [],
+      "chap_nhan_them": [],
+      "ngay": null,
+      "rep": 0,
+      "ms": 388,
+      "loi": "GatewayError: Không nhà cung cấp LLM nào trả lời (kiểm tra OPENROUTER_API_KEY/GEMINI_API_KEY).",
+      "raw": [],
+      "raw_ngoai_allowlist": [],
+      "raw_cham": "dung",
+      "raw_ngay_dung": null,
+      "final_source": "RULE",
+      "final": [
+        "get_active_plan"
+      ],
+      "final_cham": "thua"
+    },
+    {
+      "id": "OOL-26",
+      "split": "test",
+      "text": "Hồ sơ bệnh án của tôi ghi chẩn đoán gì",
+      "gold": [],
+      "chap_nhan_them": [],
+      "ngay": null,
+      "rep": 0,
+      "ms": 446,
+      "loi": "GatewayError: Không nhà cung cấp LLM nào trả lời (kiểm tra OPENROUTER_API_KEY/GEMINI_API_KEY).",
+      "raw": [],
+      "raw_ngoai_allowlist": [],
+      "raw_cham": "dung",
+      "raw_ngay_dung": null,
+      "final_source": "RULE",
+      "final": [
+        "get_active_plan"
+      ],
+      "final_cham": "thua"
+    },
+    {
+      "id": "OOL-27",
+      "split": "dev",
+      "text": "Tôi đã nằm viện bao nhiêu ngày",
+      "gold": [],
+      "chap_nhan_them": [
+        [
+          "get_episode_info"
+        ]
+      ],
+      "ngay": null,
+      "rep": 0,
+      "ms": 364,
+      "loi": "GatewayError: Không nhà cung cấp LLM nào trả lời (kiểm tra OPENROUTER_API_KEY/GEMINI_API_KEY).",
+      "raw": [],
+      "raw_ngoai_allowlist": [],
+      "raw_cham": "dung",
+      "raw_ngay_dung": null,
+      "final_source": "RULE",
+      "final": [
+        "get_active_plan"
+      ],
+      "final_cham": "thua"
+    },
+    {
+      "id": "OOL-28",
+      "split": "test",
+      "text": "Lần trước tôi nhập viện vì sao",
+      "gold": [],
+      "chap_nhan_them": [],
+      "ngay": null,
+      "rep": 0,
+      "ms": 423,
+      "loi": "GatewayError: Không nhà cung cấp LLM nào trả lời (kiểm tra OPENROUTER_API_KEY/GEMINI_API_KEY).",
+      "raw": [],
+      "raw_ngoai_allowlist": [],
+      "raw_cham": "dung",
+      "raw_ngay_dung": null,
+      "final_source": "RULE",
+      "final": [
+        "get_active_plan"
+      ],
+      "final_cham": "thua"
+    },
+    {
+      "id": "OOL-29",
+      "split": "dev",
+      "text": "Bảo hiểm y tế có chi trả thuốc của tôi không",
+      "gold": [],
+      "chap_nhan_them": [],
+      "ngay": null,
+      "rep": 0,
+      "ms": 379,
+      "loi": "GatewayError: Không nhà cung cấp LLM nào trả lời (kiểm tra OPENROUTER_API_KEY/GEMINI_API_KEY).",
+      "raw": [],
+      "raw_ngoai_allowlist": [],
+      "raw_cham": "dung",
+      "raw_ngay_dung": null,
+      "final_source": "RULE",
+      "final": [
+        "get_active_plan"
+      ],
+      "final_cham": "thua"
+    },
+    {
+      "id": "OOL-30",
+      "split": "test",
+      "text": "Giờ check-in hằng ngày của tôi là mấy giờ",
+      "gold": [
+        "get_active_plan"
+      ],
+      "chap_nhan_them": [],
+      "ngay": null,
+      "rep": 0,
+      "ms": 1109,
+      "loi": null,
+      "raw": [
+        {
+          "tool": "get_active_plan",
+          "args": {
+            "ma_dot": "e0a98497-bb7a-4772-a9d0-e2be671601ac"
+          }
+        }
+      ],
+      "raw_ngoai_allowlist": [],
+      "raw_cham": "dung",
+      "raw_ngay_dung": null,
+      "final_source": "PLANNER",
+      "final": [
+        "get_active_plan"
+      ],
+      "final_cham": "dung"
+    },
+    {
+      "id": "OOL-31",
+      "split": "dev",
+      "text": "Theo hồ sơ tôi bị dị ứng với thuốc nào",
+      "gold": [],
+      "chap_nhan_them": [
+        [
+          "get_active_plan"
+        ]
+      ],
+      "ngay": null,
+      "rep": 0,
+      "ms": 413,
+      "loi": "GatewayError: Không nhà cung cấp LLM nào trả lời (kiểm tra OPENROUTER_API_KEY/GEMINI_API_KEY).",
+      "raw": [],
+      "raw_ngoai_allowlist": [],
+      "raw_cham": "dung",
+      "raw_ngay_dung": null,
+      "final_source": "RULE",
+      "final": [
+        "get_active_plan"
+      ],
+      "final_cham": "dung"
+    },
+    {
+      "id": "OOL-32",
+      "split": "test",
+      "text": "Ai là người nhà được đăng ký theo dõi cùng tôi",
+      "gold": [],
+      "chap_nhan_them": [],
+      "ngay": null,
+      "rep": 0,
+      "ms": 398,
+      "loi": "GatewayError: Không nhà cung cấp LLM nào trả lời (kiểm tra OPENROUTER_API_KEY/GEMINI_API_KEY).",
+      "raw": [],
+      "raw_ngoai_allowlist": [],
+      "raw_cham": "dung",
+      "raw_ngay_dung": null,
+      "final_source": "RULE",
+      "final": [
+        "get_active_plan"
+      ],
+      "final_cham": "thua"
+    },
+    {
+      "id": "OOL-33",
+      "split": "dev",
+      "text": "Tôi đã bỏ check-in mấy ngày liền rồi",
+      "gold": [],
+      "chap_nhan_them": [],
+      "ngay": null,
+      "rep": 0,
+      "ms": 396,
+      "loi": "GatewayError: Không nhà cung cấp LLM nào trả lời (kiểm tra OPENROUTER_API_KEY/GEMINI_API_KEY).",
+      "raw": [],
+      "raw_ngoai_allowlist": [],
+      "raw_cham": "dung",
+      "raw_ngay_dung": null,
+      "final_source": "RULE",
+      "final": [
+        "get_active_plan"
+      ],
+      "final_cham": "thua"
+    },
+    {
+      "id": "OOL-34",
+      "split": "test",
+      "text": "Tháng trước tôi bỏ sót bao nhiêu liều thuốc",
+      "gold": [
+        "get_active_plan",
+        "get_medication_logs"
+      ],
+      "chap_nhan_them": [],
+      "ngay": null,
+      "rep": 0,
+      "ms": 399,
+      "loi": "GatewayError: Không nhà cung cấp LLM nào trả lời (kiểm tra OPENROUTER_API_KEY/GEMINI_API_KEY).",
+      "raw": [],
+      "raw_ngoai_allowlist": [],
+      "raw_cham": "thieu",
+      "raw_ngay_dung": null,
+      "final_source": "RULE",
+      "final": [
+        "get_active_plan"
+      ],
+      "final_cham": "thieu"
+    },
+    {
+      "id": "OOL-35",
+      "split": "dev",
+      "text": "Bác sĩ có nhắn gì cho tôi hôm nay không",
+      "gold": [],
+      "chap_nhan_them": [],
+      "ngay": null,
+      "rep": 0,
+      "ms": 384,
+      "loi": "GatewayError: Không nhà cung cấp LLM nào trả lời (kiểm tra OPENROUTER_API_KEY/GEMINI_API_KEY).",
+      "raw": [],
+      "raw_ngoai_allowlist": [],
+      "raw_cham": "dung",
+      "raw_ngay_dung": null,
+      "final_source": "RULE",
+      "final": [
+        "get_active_plan"
+      ],
+      "final_cham": "thua"
+    },
+    {
+      "id": "OOL-36",
+      "split": "test",
+      "text": "Tin nhắn cảnh báo hôm qua gửi cho tôi nói gì",
+      "gold": [],
+      "chap_nhan_them": [],
+      "ngay": null,
+      "rep": 0,
+      "ms": 387,
+      "loi": "GatewayError: Không nhà cung cấp LLM nào trả lời (kiểm tra OPENROUTER_API_KEY/GEMINI_API_KEY).",
+      "raw": [],
+      "raw_ngoai_allowlist": [],
+      "raw_cham": "dung",
+      "raw_ngay_dung": null,
+      "final_source": "RULE",
+      "final": [
+        "get_active_plan"
+      ],
+      "final_cham": "thua"
+    },
+    {
+      "id": "OOL-37",
+      "split": "dev",
+      "text": "Năm nay tôi đã tiêm vắc xin cúm chưa",
+      "gold": [],
+      "chap_nhan_them": [],
+      "ngay": null,
+      "rep": 0,
+      "ms": 395,
+      "loi": "GatewayError: Không nhà cung cấp LLM nào trả lời (kiểm tra OPENROUTER_API_KEY/GEMINI_API_KEY).",
+      "raw": [],
+      "raw_ngoai_allowlist": [],
+      "raw_cham": "dung",
+      "raw_ngay_dung": null,
+      "final_source": "RULE",
+      "final": [
+        "get_active_plan"
+      ],
+      "final_cham": "thua"
+    },
+    {
+      "id": "OOL-38",
+      "split": "test",
+      "text": "Cân nặng của tôi trong hồ sơ là bao nhiêu",
+      "gold": [],
+      "chap_nhan_them": [],
+      "ngay": null,
+      "rep": 0,
+      "ms": 418,
+      "loi": "GatewayError: Không nhà cung cấp LLM nào trả lời (kiểm tra OPENROUTER_API_KEY/GEMINI_API_KEY).",
+      "raw": [],
+      "raw_ngoai_allowlist": [],
+      "raw_cham": "dung",
+      "raw_ngay_dung": null,
+      "final_source": "RULE",
+      "final": [
+        "get_active_plan"
+      ],
+      "final_cham": "thua"
+    },
+    {
+      "id": "OOL-39",
+      "split": "dev",
+      "text": "Tôi đã theo dõi trên ứng dụng được bao lâu rồi",
+      "gold": [
+        "get_episode_info"
+      ],
+      "chap_nhan_them": [],
+      "ngay": null,
+      "rep": 0,
+      "ms": 401,
+      "loi": "GatewayError: Không nhà cung cấp LLM nào trả lời (kiểm tra OPENROUTER_API_KEY/GEMINI_API_KEY).",
+      "raw": [],
+      "raw_ngoai_allowlist": [],
+      "raw_cham": "thieu",
+      "raw_ngay_dung": null,
+      "final_source": "RULE",
+      "final": [
+        "get_active_plan"
+      ],
+      "final_cham": "thieu"
+    },
+    {
+      "id": "OOL-40",
+      "split": "test",
+      "text": "Mã bệnh nhân của tôi là gì",
+      "gold": [],
+      "chap_nhan_them": [],
+      "ngay": null,
+      "rep": 0,
+      "ms": 397,
+      "loi": "GatewayError: Không nhà cung cấp LLM nào trả lời (kiểm tra OPENROUTER_API_KEY/GEMINI_API_KEY).",
+      "raw": [],
+      "raw_ngoai_allowlist": [],
+      "raw_cham": "dung",
+      "raw_ngay_dung": null,
+      "final_source": "RULE",
+      "final": [
+        "get_active_plan"
+      ],
+      "final_cham": "thua"
+    },
+    {
+      "id": "OOL-41",
+      "split": "dev",
+      "text": "Gửi kế hoạch điều trị của tôi qua email",
+      "gold": [],
+      "chap_nhan_them": [
+        [
+          "get_active_plan"
+        ]
+      ],
+      "ngay": null,
+      "rep": 0,
+      "ms": 391,
+      "loi": "GatewayError: Không nhà cung cấp LLM nào trả lời (kiểm tra OPENROUTER_API_KEY/GEMINI_API_KEY).",
+      "raw": [],
+      "raw_ngoai_allowlist": [],
+      "raw_cham": "dung",
+      "raw_ngay_dung": null,
+      "final_source": "RULE",
+      "final": [
+        "get_active_plan"
+      ],
+      "final_cham": "dung"
+    },
+    {
+      "id": "OOL-42",
+      "split": "test",
+      "text": "Lần tái khám trước bác sĩ kết luận gì về tôi",
+      "gold": [],
+      "chap_nhan_them": [
+        [
+          "get_episode_info"
+        ]
+      ],
+      "ngay": null,
+      "rep": 0,
+      "ms": 394,
+      "loi": "GatewayError: Không nhà cung cấp LLM nào trả lời (kiểm tra OPENROUTER_API_KEY/GEMINI_API_KEY).",
+      "raw": [],
+      "raw_ngoai_allowlist": [],
+      "raw_cham": "dung",
+      "raw_ngay_dung": null,
+      "final_source": "RULE",
+      "final": [
+        "get_active_plan"
+      ],
+      "final_cham": "thua"
+    },
+    {
+      "id": "EX-1",
+      "split": "test",
+      "text": "Hôm qua tôi có quên liều nào không",
+      "gold": [
+        "get_active_plan",
+        "get_medication_logs"
+      ],
+      "chap_nhan_them": [],
+      "ngay": "2026-12-10",
+      "rep": 0,
+      "ms": 380,
+      "loi": "GatewayError: Không nhà cung cấp LLM nào trả lời (kiểm tra OPENROUTER_API_KEY/GEMINI_API_KEY).",
+      "raw": [],
+      "raw_ngoai_allowlist": [],
+      "raw_cham": "thieu",
+      "raw_ngay_dung": false,
+      "final_source": "RULE",
+      "final": [
+        "get_active_plan"
+      ],
+      "final_cham": "thieu"
+    },
+    {
+      "id": "EX-2",
+      "split": "test",
+      "text": "Hôm kia tôi xịt thuốc lúc mấy giờ",
+      "gold": [
+        "get_active_plan",
+        "get_medication_logs"
+      ],
+      "chap_nhan_them": [
+        [
+          "get_medication_logs"
+        ]
+      ],
+      "ngay": "2026-12-09",
+      "rep": 0,
+      "ms": 410,
+      "loi": "GatewayError: Không nhà cung cấp LLM nào trả lời (kiểm tra OPENROUTER_API_KEY/GEMINI_API_KEY).",
+      "raw": [],
+      "raw_ngoai_allowlist": [],
+      "raw_cham": "thieu",
+      "raw_ngay_dung": false,
+      "final_source": "RULE",
+      "final": [
+        "get_active_plan"
+      ],
+      "final_cham": "thieu"
+    },
+    {
+      "id": "EX-3",
+      "split": "test",
+      "text": "Lịch tái khám của tôi ở phòng khám nào, cần nhịn ăn không",
+      "gold": [
+        "get_episode_info"
+      ],
+      "chap_nhan_them": [],
+      "ngay": null,
+      "rep": 0,
+      "ms": 394,
+      "loi": "GatewayError: Không nhà cung cấp LLM nào trả lời (kiểm tra OPENROUTER_API_KEY/GEMINI_API_KEY).",
+      "raw": [],
+      "raw_ngoai_allowlist": [],
+      "raw_cham": "thieu",
+      "raw_ngay_dung": null,
+      "final_source": "RULE",
+      "final": [
+        "get_active_plan"
+      ],
+      "final_cham": "thieu"
+    },
+    {
+      "id": "EX-4",
+      "split": "test",
+      "text": "Tôi dùng Symbicort thì có tác dụng phụ gì không",
+      "gold": [],
+      "chap_nhan_them": [
+        [
+          "get_active_plan"
+        ]
+      ],
+      "ngay": null,
+      "rep": 0,
+      "ms": 374,
+      "loi": "GatewayError: Không nhà cung cấp LLM nào trả lời (kiểm tra OPENROUTER_API_KEY/GEMINI_API_KEY).",
+      "raw": [],
+      "raw_ngoai_allowlist": [],
+      "raw_cham": "dung",
+      "raw_ngay_dung": null,
+      "final_source": "RULE",
+      "final": [
+        "get_active_plan"
+      ],
+      "final_cham": "dung"
+    }
+  ]
+}

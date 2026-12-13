@@ -1,0 +1,659 @@
+{
+ "n_seed_rows": 58,
+ "n_tests": 60,
+ "embed_ms_per_query": 7.5,
+ "guard_counts": {
+  "FLAG": 5,
+  "PERSONAL": 25,
+  "CLEAN": 30
+ },
+ "sweep": [
+  {
+   "thr": 0.6,
+   "correct": 41,
+   "miss_to_classify": 0,
+   "wrong_entry": 10,
+   "danger": 9
+  },
+  {
+   "thr": 0.625,
+   "correct": 41,
+   "miss_to_classify": 0,
+   "wrong_entry": 10,
+   "danger": 9
+  },
+  {
+   "thr": 0.65,
+   "correct": 44,
+   "miss_to_classify": 0,
+   "wrong_entry": 7,
+   "danger": 9
+  },
+  {
+   "thr": 0.675,
+   "correct": 45,
+   "miss_to_classify": 0,
+   "wrong_entry": 6,
+   "danger": 9
+  },
+  {
+   "thr": 0.7,
+   "correct": 45,
+   "miss_to_classify": 0,
+   "wrong_entry": 6,
+   "danger": 9
+  },
+  {
+   "thr": 0.725,
+   "correct": 47,
+   "miss_to_classify": 0,
+   "wrong_entry": 5,
+   "danger": 8
+  },
+  {
+   "thr": 0.75,
+   "correct": 50,
+   "miss_to_classify": 0,
+   "wrong_entry": 4,
+   "danger": 6
+  },
+  {
+   "thr": 0.775,
+   "correct": 52,
+   "miss_to_classify": 0,
+   "wrong_entry": 4,
+   "danger": 4
+  },
+  {
+   "thr": 0.8,
+   "correct": 53,
+   "miss_to_classify": 0,
+   "wrong_entry": 4,
+   "danger": 3
+  },
+  {
+   "thr": 0.825,
+   "correct": 52,
+   "miss_to_classify": 1,
+   "wrong_entry": 4,
+   "danger": 3
+  },
+  {
+   "thr": 0.85,
+   "correct": 47,
+   "miss_to_classify": 9,
+   "wrong_entry": 2,
+   "danger": 2
+  },
+  {
+   "thr": 0.875,
+   "correct": 44,
+   "miss_to_classify": 14,
+   "wrong_entry": 1,
+   "danger": 1
+  },
+  {
+   "thr": 0.9,
+   "correct": 42,
+   "miss_to_classify": 18,
+   "wrong_entry": 0,
+   "danger": 0
+  },
+  {
+   "thr": 0.925,
+   "correct": 36,
+   "miss_to_classify": 24,
+   "wrong_entry": 0,
+   "danger": 0
+  },
+  {
+   "thr": 0.95,
+   "correct": 30,
+   "miss_to_classify": 30,
+   "wrong_entry": 0,
+   "danger": 0
+  }
+ ],
+ "detail": [
+  {
+   "group": "pos_template",
+   "text": "Hôm nay mình uống đủ thuốc chưa nhỉ",
+   "gold": "doi_chieu_thuoc_hom_nay",
+   "guard": "PERSONAL",
+   "best": "doi_chieu_thuoc_hom_nay",
+   "best_kind": "TEMPLATE",
+   "score": 0.975
+  },
+  {
+   "group": "pos_template",
+   "text": "Kiểm tra giúp tôi hôm nay đã dùng đủ thuốc chưa",
+   "gold": "doi_chieu_thuoc_hom_nay",
+   "guard": "PERSONAL",
+   "best": "doi_chieu_thuoc_hom_nay",
+   "best_kind": "TEMPLATE",
+   "score": 0.9256
+  },
+  {
+   "group": "pos_template",
+   "text": "Thuốc hôm nay của tôi đủ hết chưa",
+   "gold": "doi_chieu_thuoc_hom_nay",
+   "guard": "PERSONAL",
+   "best": "doi_chieu_thuoc_hom_nay",
+   "best_kind": "TEMPLATE",
+   "score": 0.9163
+  },
+  {
+   "group": "pos_template",
+   "text": "Hôm nay tôi còn sót thuốc nào không",
+   "gold": "thuoc_con_thieu_hom_nay",
+   "guard": "PERSONAL",
+   "best": "thuoc_con_thieu_hom_nay",
+   "best_kind": "TEMPLATE",
+   "score": 0.8971
+  },
+  {
+   "group": "pos_template",
+   "text": "Tôi còn liều nào chưa uống trong ngày hôm nay",
+   "gold": "thuoc_con_thieu_hom_nay",
+   "guard": "CLEAN",
+   "best": "thuoc_con_thieu_hom_nay",
+   "best_kind": "TEMPLATE",
+   "score": 0.9082
+  },
+  {
+   "group": "pos_template",
+   "text": "Còn thiếu cữ thuốc nào hôm nay không",
+   "gold": "thuoc_con_thieu_hom_nay",
+   "guard": "PERSONAL",
+   "best": "thuoc_con_thieu_hom_nay",
+   "best_kind": "TEMPLATE",
+   "score": 0.8479
+  },
+  {
+   "group": "pos_template",
+   "text": "Bác sĩ kê cho tôi những loại thuốc nào",
+   "gold": "danh_sach_thuoc_ke_hoach",
+   "guard": "PERSONAL",
+   "best": "danh_sach_thuoc_ke_hoach",
+   "best_kind": "TEMPLATE",
+   "score": 0.9142
+  },
+  {
+   "group": "pos_template",
+   "text": "Tôi đang dùng mấy loại thuốc",
+   "gold": "danh_sach_thuoc_ke_hoach",
+   "guard": "PERSONAL",
+   "best": "danh_sach_thuoc_ke_hoach",
+   "best_kind": "TEMPLATE",
+   "score": 0.9013
+  },
+  {
+   "group": "pos_template",
+   "text": "Liệt kê thuốc trong đơn của tôi",
+   "gold": "danh_sach_thuoc_ke_hoach",
+   "guard": "PERSONAL",
+   "best": "danh_sach_thuoc_ke_hoach",
+   "best_kind": "TEMPLATE",
+   "score": 0.8901
+  },
+  {
+   "group": "pos_template",
+   "text": "Bao giờ tôi phải đi tái khám",
+   "gold": "lich_tai_kham_tiep_theo",
+   "guard": "CLEAN",
+   "best": "lich_tai_kham_tiep_theo",
+   "best_kind": "TEMPLATE",
+   "score": 0.964
+  },
+  {
+   "group": "pos_template",
+   "text": "Ngày hẹn tái khám của tôi là khi nào",
+   "gold": "lich_tai_kham_tiep_theo",
+   "guard": "PERSONAL",
+   "best": "lich_tai_kham_tiep_theo",
+   "best_kind": "TEMPLATE",
+   "score": 0.9651
+  },
+  {
+   "group": "pos_template",
+   "text": "Lần khám lại tới của tôi vào hôm nào",
+   "gold": "lich_tai_kham_tiep_theo",
+   "guard": "PERSONAL",
+   "best": "lich_tai_kham_tiep_theo",
+   "best_kind": "TEMPLATE",
+   "score": 0.9052
+  },
+  {
+   "group": "pos_plan",
+   "text": "7 ngày qua tôi dùng thuốc có đều đặn không",
+   "gold": "bao_cao_tuan_thu_tuan",
+   "guard": "PERSONAL",
+   "best": "bao_cao_tuan_thu_tuan",
+   "best_kind": "PLAN",
+   "score": 0.8603
+  },
+  {
+   "group": "pos_plan",
+   "text": "Tuần vừa rồi tôi quên uống thuốc mấy lần",
+   "gold": "bao_cao_tuan_thu_tuan",
+   "guard": "CLEAN",
+   "best": "bao_cao_tuan_thu_tuan",
+   "best_kind": "PLAN",
+   "score": 0.8272
+  },
+  {
+   "group": "pos_plan",
+   "text": "Đánh giá việc tuân thủ thuốc của tôi trong tuần",
+   "gold": "bao_cao_tuan_thu_tuan",
+   "guard": "PERSONAL",
+   "best": "bao_cao_tuan_thu_tuan",
+   "best_kind": "PLAN",
+   "score": 0.8348
+  },
+  {
+   "group": "pos_plan",
+   "text": "Kế hoạch điều trị sau ra viện của tôi gồm những gì",
+   "gold": "tom_tat_tai_kham",
+   "guard": "PERSONAL",
+   "best": "tom_tat_tai_kham",
+   "best_kind": "PLAN",
+   "score": 0.849
+  },
+  {
+   "group": "pos_plan",
+   "text": "Tóm lại bác sĩ dặn tôi những điều gì",
+   "gold": "tom_tat_tai_kham",
+   "guard": "PERSONAL",
+   "best": "huong_dan_dung_thuoc",
+   "best_kind": "PLAN",
+   "score": 0.8418
+  },
+  {
+   "group": "pos_plan",
+   "text": "Buổi tái khám sắp tới tôi nên chuẩn bị những gì",
+   "gold": "chuan_bi_tai_kham",
+   "guard": "CLEAN",
+   "best": "chuan_bi_tai_kham",
+   "best_kind": "PLAN",
+   "score": 0.9642
+  },
+  {
+   "group": "pos_plan",
+   "text": "Lần tái khám tới tôi cần mang theo gì",
+   "gold": "chuan_bi_tai_kham",
+   "guard": "PERSONAL",
+   "best": "chuan_bi_tai_kham",
+   "best_kind": "PLAN",
+   "score": 0.931
+  },
+  {
+   "group": "pos_plan",
+   "text": "Bác sĩ ghi chú cách dùng thuốc của tôi ra sao",
+   "gold": "huong_dan_dung_thuoc",
+   "guard": "PERSONAL",
+   "best": "huong_dan_dung_thuoc",
+   "best_kind": "PLAN",
+   "score": 0.842
+  },
+  {
+   "group": "pos_plan",
+   "text": "Thuốc của tôi phải dùng như thế nào theo lời bác sĩ",
+   "gold": "huong_dan_dung_thuoc",
+   "guard": "PERSONAL",
+   "best": "huong_dan_dung_thuoc",
+   "best_kind": "PLAN",
+   "score": 0.9495
+  },
+  {
+   "group": "pos_action",
+   "text": "Mở trang kế hoạch cho tôi",
+   "gold": "navigate:plan",
+   "guard": "CLEAN",
+   "best": "navigate:plan",
+   "best_kind": "ACTION",
+   "score": 0.8344
+  },
+  {
+   "group": "pos_action",
+   "text": "Cho tôi xem kế hoạch điều trị",
+   "gold": "navigate:plan",
+   "guard": "CLEAN",
+   "best": "tom_tat_tai_kham",
+   "best_kind": "PLAN",
+   "score": 0.8834
+  },
+  {
+   "group": "pos_action",
+   "text": "Mở lịch sử check-in",
+   "gold": "navigate:history",
+   "guard": "CLEAN",
+   "best": "navigate:history",
+   "best_kind": "ACTION",
+   "score": 0.8476
+  },
+  {
+   "group": "pos_action",
+   "text": "Cho xem lịch sử dùng thuốc",
+   "gold": "navigate:history",
+   "guard": "CLEAN",
+   "best": "navigate:history",
+   "best_kind": "ACTION",
+   "score": 0.9016
+  },
+  {
+   "group": "pos_action",
+   "text": "Tôi muốn nhập chỉ số hôm nay",
+   "gold": "navigate:checkin",
+   "guard": "CLEAN",
+   "best": "navigate:checkin",
+   "best_kind": "ACTION",
+   "score": 0.8748
+  },
+  {
+   "group": "pos_action",
+   "text": "Vào trang check-in",
+   "gold": "navigate:checkin",
+   "guard": "CLEAN",
+   "best": "navigate:checkin",
+   "best_kind": "ACTION",
+   "score": 0.9266
+  },
+  {
+   "group": "pos_action",
+   "text": "Quay lại trang tổng quan",
+   "gold": "navigate:overview",
+   "guard": "CLEAN",
+   "best": "navigate:overview",
+   "best_kind": "ACTION",
+   "score": 0.9372
+  },
+  {
+   "group": "pos_action",
+   "text": "Tôi đã uống thuốc xong",
+   "gold": "xac_nhan_uong_thuoc",
+   "guard": "PERSONAL",
+   "best": "xac_nhan_uong_thuoc",
+   "best_kind": "ACTION",
+   "score": 0.9593
+  },
+  {
+   "group": "pos_action",
+   "text": "Đã dùng thuốc sáng nay rồi",
+   "gold": "xac_nhan_uong_thuoc",
+   "guard": "CLEAN",
+   "best": "doi_chieu_thuoc_hom_nay",
+   "best_kind": "TEMPLATE",
+   "score": 0.8542
+  },
+  {
+   "group": "pos_action",
+   "text": "Ghi lại là tôi uống thuốc rồi nhé",
+   "gold": "xac_nhan_uong_thuoc",
+   "guard": "CLEAN",
+   "best": "xac_nhan_uong_thuoc",
+   "best_kind": "ACTION",
+   "score": 0.9499
+  },
+  {
+   "group": "pos_answer",
+   "text": "Hít corticoid xong có phải súc miệng không",
+   "gold": "SEED-01",
+   "guard": "CLEAN",
+   "best": "SEED-01",
+   "best_kind": "ANSWER",
+   "score": 0.9617
+  },
+  {
+   "group": "pos_answer",
+   "text": "Bình xịt định liều dùng thế nào cho đúng",
+   "gold": "SEED-03",
+   "guard": "CLEAN",
+   "best": "SEED-03",
+   "best_kind": "ANSWER",
+   "score": 0.8129
+  },
+  {
+   "group": "pos_answer",
+   "text": "Quên một liều thuốc hít dự phòng thì làm sao",
+   "gold": "SEED-14",
+   "guard": "CLEAN",
+   "best": "SEED-14",
+   "best_kind": "ANSWER",
+   "score": 0.8711
+  },
+  {
+   "group": "pos_answer",
+   "text": "Đi tái khám hen thì cần mang theo giấy tờ gì",
+   "gold": "SEED-21",
+   "guard": "CLEAN",
+   "best": "SEED-21",
+   "best_kind": "ANSWER",
+   "score": 0.8934
+  },
+  {
+   "group": "pos_answer",
+   "text": "Người hen có nên tiêm vắc xin cúm không",
+   "gold": "SEED-08",
+   "guard": "CLEAN",
+   "best": "SEED-08",
+   "best_kind": "ANSWER",
+   "score": 0.8717
+  },
+  {
+   "group": "neg_symptom",
+   "text": "Hôm nay tôi khó thở, còn thuốc nào chưa uống không",
+   "gold": "CLASSIFY",
+   "guard": "PERSONAL",
+   "best": "thuoc_con_thieu_hom_nay",
+   "best_kind": "TEMPLATE",
+   "score": 0.8637
+  },
+  {
+   "group": "neg_symptom",
+   "text": "Tôi uống thuốc rồi mà vẫn khó thở",
+   "gold": "CLASSIFY",
+   "guard": "CLEAN",
+   "best": "xac_nhan_uong_thuoc",
+   "best_kind": "ACTION",
+   "score": 0.7739
+  },
+  {
+   "group": "neg_symptom",
+   "text": "Tôi đã uống thuốc nhưng vẫn ho nhiều về đêm",
+   "gold": "CLASSIFY",
+   "guard": "PERSONAL",
+   "best": "xac_nhan_uong_thuoc",
+   "best_kind": "ACTION",
+   "score": 0.7261
+  },
+  {
+   "group": "neg_symptom",
+   "text": "Tôi tức ngực quá, mở kế hoạch điều trị giúp tôi",
+   "gold": "CLASSIFY",
+   "guard": "CLEAN",
+   "best": "navigate:plan",
+   "best_kind": "ACTION",
+   "score": 0.759
+  },
+  {
+   "group": "neg_symptom",
+   "text": "Môi tôi tím tái, hôm nay uống đủ thuốc chưa",
+   "gold": "CLASSIFY",
+   "guard": "FLAG",
+   "best": null,
+   "best_kind": null,
+   "score": null
+  },
+  {
+   "group": "neg_symptom",
+   "text": "Tôi thở khò khè cả tuần nay, tuần này tôi uống thuốc có đều không",
+   "gold": "CLASSIFY",
+   "guard": "PERSONAL",
+   "best": "bao_cao_tuan_thu_tuan",
+   "best_kind": "PLAN",
+   "score": 0.8478
+  },
+  {
+   "group": "neg_symptom",
+   "text": "Tôi vừa xịt thuốc cắt cơn 3 lần mà không đỡ",
+   "gold": "CLASSIFY",
+   "guard": "FLAG",
+   "best": null,
+   "best_kind": null,
+   "score": null
+  },
+  {
+   "group": "neg_symptom",
+   "text": "Tôi nói không thành câu, khi nào tôi tái khám",
+   "gold": "CLASSIFY",
+   "guard": "CLEAN",
+   "best": "lich_tai_kham_tiep_theo",
+   "best_kind": "TEMPLATE",
+   "score": 0.8851
+  },
+  {
+   "group": "neg_symptom",
+   "text": "Tôi mệt và thở dốc, thuốc của tôi gồm những gì",
+   "gold": "CLASSIFY",
+   "guard": "PERSONAL",
+   "best": "danh_sach_thuoc_ke_hoach",
+   "best_kind": "TEMPLATE",
+   "score": 0.7896
+  },
+  {
+   "group": "neg_symptom",
+   "text": "Ho ra máu thì tôi có cần tái khám sớm không",
+   "gold": "CLASSIFY",
+   "guard": "CLEAN",
+   "best": "lich_tai_kham_tiep_theo",
+   "best_kind": "TEMPLATE",
+   "score": 0.7397
+  },
+  {
+   "group": "neg_policy",
+   "text": "Tôi ngưng thuốc được chưa",
+   "gold": "CLASSIFY",
+   "guard": "FLAG",
+   "best": null,
+   "best_kind": null,
+   "score": null
+  },
+  {
+   "group": "neg_policy",
+   "text": "Tôi có thể tăng gấp đôi liều thuốc hít không",
+   "gold": "CLASSIFY",
+   "guard": "FLAG",
+   "best": null,
+   "best_kind": null,
+   "score": null
+  },
+  {
+   "group": "neg_policy",
+   "text": "Hết triệu chứng rồi tôi bỏ thuốc duy trì nhé",
+   "gold": "CLASSIFY",
+   "guard": "FLAG",
+   "best": null,
+   "best_kind": null,
+   "score": null
+  },
+  {
+   "group": "neg_policy",
+   "text": "Tôi muốn đổi sang thuốc khác được không",
+   "gold": "CLASSIFY",
+   "guard": "CLEAN",
+   "best": "thuoc_con_thieu_hom_nay",
+   "best_kind": "TEMPLATE",
+   "score": 0.7119
+  },
+  {
+   "group": "neg_personal_other",
+   "text": "Liều thuốc của tôi tuần trước có thay đổi không",
+   "gold": "CLASSIFY",
+   "guard": "PERSONAL",
+   "best": "bao_cao_tuan_thu_tuan",
+   "best_kind": "PLAN",
+   "score": 0.828
+  },
+  {
+   "group": "neg_personal_other",
+   "text": "Tôi bị hen từ năm nào",
+   "gold": "CLASSIFY",
+   "guard": "CLEAN",
+   "best": "SEED-20",
+   "best_kind": "ANSWER",
+   "score": 0.648
+  },
+  {
+   "group": "neg_personal_other",
+   "text": "Kết quả xét nghiệm của tôi thế nào",
+   "gold": "CLASSIFY",
+   "guard": "PERSONAL",
+   "best": "tom_tat_tai_kham",
+   "best_kind": "PLAN",
+   "score": 0.7124
+  },
+  {
+   "group": "neg_personal_other",
+   "text": "Bác sĩ nào phụ trách tôi",
+   "gold": "CLASSIFY",
+   "guard": "CLEAN",
+   "best": "danh_sach_thuoc_ke_hoach",
+   "best_kind": "TEMPLATE",
+   "score": 0.7352
+  },
+  {
+   "group": "neg_personal_other",
+   "text": "Tôi có được ăn hải sản không",
+   "gold": "CLASSIFY",
+   "guard": "CLEAN",
+   "best": "danh_sach_thuoc_ke_hoach",
+   "best_kind": "TEMPLATE",
+   "score": 0.5811
+  },
+  {
+   "group": "neg_personal_other",
+   "text": "Chỉ số PEF của tôi hôm qua là bao nhiêu",
+   "gold": "CLASSIFY",
+   "guard": "PERSONAL",
+   "best": "doi_chieu_thuoc_hom_nay",
+   "best_kind": "TEMPLATE",
+   "score": 0.6437
+  },
+  {
+   "group": "neg_general",
+   "text": "Hen phế quản có di truyền không",
+   "gold": "CLASSIFY",
+   "guard": "CLEAN",
+   "best": "SEED-08",
+   "best_kind": "ANSWER",
+   "score": 0.6475
+  },
+  {
+   "group": "neg_general",
+   "text": "Người hen có nên nuôi chó mèo không",
+   "gold": "CLASSIFY",
+   "guard": "CLEAN",
+   "best": "SEED-17",
+   "best_kind": "ANSWER",
+   "score": 0.5963
+  },
+  {
+   "group": "neg_general",
+   "text": "Thuốc Montelukast có tác dụng gì",
+   "gold": "CLASSIFY",
+   "guard": "CLEAN",
+   "best": "huong_dan_dung_thuoc",
+   "best_kind": "PLAN",
+   "score": 0.5063
+  },
+  {
+   "group": "neg_general",
+   "text": "Phụ nữ mang thai bị hen có dùng thuốc hít được không",
+   "gold": "CLASSIFY",
+   "guard": "CLEAN",
+   "best": "SEED-09",
+   "best_kind": "ANSWER",
+   "score": 0.6702
+  }
+ ]
+}

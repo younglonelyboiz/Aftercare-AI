@@ -117,7 +117,8 @@ def test_planner_llm_loc_tool_la_va_ghi_de_ma_dot():
     assert plan.steps[0].args["ma_dot"] == str(CTX.ma_dot)
 
 
-@pytest.mark.parametrize("reply", ["không phải json", {"steps": []}, {"steps": [{"tool": "xxx"}]}])
+# {"steps": []} (LLM chủ động trả rỗng) không còn rơi về rule_plan: xem test_agent_flow.test_planner_tra_rong_khong_roi_ve_rule_plan
+@pytest.mark.parametrize("reply", ["không phải json", {"steps": [{"tool": "xxx"}]}])
 def test_planner_llm_hong_thi_dung_rule_plan(reply):
     p, plan = _plan(reply)
     assert not p.last_used_llm and plan.steps[0].tool == "get_active_plan"
