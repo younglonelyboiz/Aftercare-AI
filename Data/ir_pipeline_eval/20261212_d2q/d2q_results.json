@@ -1,0 +1,7280 @@
+{
+ "sacred_sha256": {
+  "Data/embedded_rag_chunks_bge_m3.json": "738b9539e5f9cb86b5a26b0b28765528179f5c2f06425f122d3eb78eddc822ad",
+  "Data/seeds/embedded_rag_chunks_bge_m3.json": "738b9539e5f9cb86b5a26b0b28765528179f5c2f06425f122d3eb78eddc822ad"
+ },
+ "results": {
+  "B0_rrf_k15": {
+   "exp_id": "B0_rrf_k15",
+   "title": "Baseline RRF k15",
+   "corpus": "old192",
+   "spec": {
+    "exp_id": "B0_rrf_k15",
+    "title": "Baseline RRF k15",
+    "candidate_k": 15,
+    "rerank_k": 15,
+    "routing": "hard",
+    "soft_prior": 0.08,
+    "fusion": "rrf",
+    "rrf_k": 60,
+    "cc_alpha": 0.65,
+    "ctx_bm25": false,
+    "ctx_dense": false,
+    "ctx_rerank": false,
+    "doc2query_bm25": false,
+    "hype_dense": false,
+    "hype_min_cos": 0.55,
+    "hype_weight": 0.35,
+    "ce_interp": 0.0,
+    "use_reranker": true
+   },
+   "development": {
+    "n": 30,
+    "hit@1": 0.53333,
+    "hit@3": 0.66667,
+    "hit@5": 0.76667,
+    "mrr@5": 0.61056,
+    "candidate_hit": 0.83333
+   },
+   "validation": {
+    "n": 20,
+    "hit@1": 0.7,
+    "hit@3": 0.9,
+    "hit@5": 0.95,
+    "mrr@5": 0.79583,
+    "candidate_hit": 0.95
+   },
+   "all50": {
+    "n": 50,
+    "hit@1": 0.6,
+    "hit@3": 0.76,
+    "hit@5": 0.84,
+    "mrr@5": 0.68467,
+    "candidate_hit": 0.88
+   },
+   "per_query": [
+    {
+     "id": "TC01",
+     "split": "development",
+     "routed_store": "KHO_1_CANH_BAO_CO_DO_CAP_CUU",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P42-02",
+      "CHK-BYT_1851-P42-02",
+      "CHK-BYT_1851-P45-01",
+      "CHK-GINA_2023-P40-01",
+      "CHK-BYT_1851-P44-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC02",
+     "split": "development",
+     "routed_store": "KHO_1_CANH_BAO_CO_DO_CAP_CUU",
+     "n_candidates": 15,
+     "rank_cover": 3,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P42-02",
+      "CHK-GINA_2023-P40-01",
+      "CHK-BYT_1851-P42-02",
+      "CHK-BYT_1851-P45-01",
+      "CHK-BYT_1851-P39-02"
+     ],
+     "rank_exact": 3,
+     "cand_exact": true
+    },
+    {
+     "id": "TC03",
+     "split": "development",
+     "routed_store": "KHO_1_CANH_BAO_CO_DO_CAP_CUU",
+     "n_candidates": 15,
+     "rank_cover": 5,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P42-02",
+      "CHK-GINA_2023-P19-01",
+      "CHK-GINA_2023-P42-02",
+      "CHK-BYT_1851-P43-01",
+      "CHK-BYT_1851-P46-01"
+     ],
+     "rank_exact": 5,
+     "cand_exact": true
+    },
+    {
+     "id": "TC04",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P41-01",
+      "CHK-BYT_1851-P39-02",
+      "CHK-GINA_2023-P35-02",
+      "CHK-GINA_2023-P11-03",
+      "CHK-BYT_1851-P25-03"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC05",
+     "split": "validation",
+     "routed_store": "KHO_1_CANH_BAO_CO_DO_CAP_CUU",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P42-01",
+      "CHK-BYT_1851-P42-01",
+      "CHK-BYT_1851-P41-01",
+      "CHK-BYT_1851-P44-01",
+      "CHK-BYT_1851-P42-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC06",
+     "split": "development",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P45-02",
+      "CHK-BYT_1851-P23-02",
+      "CHK-GINA_2023-P39-03",
+      "CHK-GINA_2023-P35-03",
+      "CHK-GINA_2023-P37-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC07",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P48-02",
+      "CHK-BYT_1851-P44-01",
+      "CHK-GINA_2023-P20-03",
+      "CHK-GINA_2023-P48-01",
+      "CHK-GINA_2023-P29-03"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC08",
+     "split": "validation",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P24-02",
+      "CHK-GINA_2023-P34-01",
+      "CHK-GINA_2023-P45-02",
+      "CHK-GINA_2023-P38-03",
+      "CHK-GINA_2023-P03-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC09",
+     "split": "validation",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P21-03",
+      "CHK-BYT_1851-P09-02",
+      "CHK-BYT_1851-P09-01",
+      "CHK-BYT_1851-P12-03",
+      "CHK-BYT_1851-P22-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC10",
+     "split": "development",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 15,
+     "rank_cover": 2,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P26-01",
+      "CHK-BYT_1851-P23-02",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P09-01",
+      "CHK-BYT_1851-P09-02"
+     ],
+     "rank_exact": 2,
+     "cand_exact": true
+    },
+    {
+     "id": "TC11",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P15-01",
+      "CHK-BYT_1851-P14-01",
+      "CHK-GINA_2023-P12-01",
+      "CHK-GINA_2023-P13-01",
+      "CHK-BYT_1851-P16-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC12",
+     "split": "validation",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P36-03",
+      "CHK-BYT_1851-P26-01",
+      "CHK-GINA_2023-P45-02",
+      "CHK-GINA_2023-P13-01",
+      "CHK-BYT_1851-P24-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC13",
+     "split": "validation",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 15,
+     "rank_cover": 2,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P27-01",
+      "CHK-GINA_2023-P37-01",
+      "CHK-GINA_2023-P36-02",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P26-01"
+     ],
+     "rank_exact": 2,
+     "cand_exact": true
+    },
+    {
+     "id": "TC14",
+     "split": "validation",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P26-01",
+      "CHK-GINA_2023-P37-01",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P14-01",
+      "CHK-GINA_2023-P12-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC15",
+     "split": "development",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P23-02",
+      "CHK-GINA_2023-P39-02",
+      "CHK-GINA_2023-P37-01",
+      "CHK-BYT_1851-P18-01",
+      "CHK-BYT_1851-P09-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC16",
+     "split": "development",
+     "routed_store": "KHO_1_CANH_BAO_CO_DO_CAP_CUU",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P44-02",
+      "CHK-GINA_2023-P19-02",
+      "CHK-BYT_1851-P42-02",
+      "CHK-BYT_1851-P38-02",
+      "CHK-BYT_1851-P43-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC17",
+     "split": "development",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P24-02",
+      "CHK-BYT_1851-P47-01",
+      "CHK-BYT_1851-P18-01",
+      "CHK-BYT_1851-P21-01",
+      "CHK-BYT_1851-P16-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC18",
+     "split": "development",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P37-01",
+      "CHK-BYT_1851-P24-01",
+      "CHK-BYT_1851-P26-01",
+      "CHK-GINA_2023-P30-02",
+      "CHK-BYT_1851-P09-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC19",
+     "split": "development",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P11-01",
+      "CHK-GINA_2023-P10-03",
+      "CHK-BYT_1851-P13-02",
+      "CHK-BYT_1851-P12-01",
+      "CHK-BYT_1851-P09-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC20",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P23-02",
+      "CHK-GINA_2023-P07-02",
+      "CHK-GINA_2023-P13-01",
+      "CHK-BYT_1851-P15-01",
+      "CHK-GINA_2023-P07-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC21",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": null,
+     "cand_cover": false,
+     "top5_ids": [
+      "CHK-BYT_1851-P09-01",
+      "CHK-BYT_1851-P09-02",
+      "CHK-BYT_1851-P08-01",
+      "CHK-BYT_1851-P46-01",
+      "CHK-BYT_1851-P47-01"
+     ],
+     "rank_exact": null,
+     "cand_exact": false
+    },
+    {
+     "id": "TC22",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 3,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P38-01",
+      "CHK-GINA_2023-P40-01",
+      "CHK-BYT_1851-P39-01",
+      "CHK-GINA_2023-P13-01",
+      "CHK-BYT_1851-P15-01"
+     ],
+     "rank_exact": 3,
+     "cand_exact": true
+    },
+    {
+     "id": "TC23",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": null,
+     "cand_cover": false,
+     "top5_ids": [
+      "CHK-BYT_1851-P09-01",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P11-01",
+      "CHK-GINA_2023-P09-01",
+      "CHK-BYT_1851-P10-01"
+     ],
+     "rank_exact": null,
+     "cand_exact": false
+    },
+    {
+     "id": "TC24",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P35-01",
+      "CHK-BYT_1851-P26-01",
+      "CHK-BYT_1851-P15-01",
+      "CHK-GINA_2023-P13-01",
+      "CHK-BYT_1851-P25-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC25",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": null,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P49-01",
+      "CHK-GINA_2023-P30-02",
+      "CHK-GINA_2023-P48-01",
+      "CHK-GINA_2023-P30-01",
+      "CHK-GINA_2023-P31-02"
+     ],
+     "rank_exact": null,
+     "cand_exact": true
+    },
+    {
+     "id": "TC26",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P38-02",
+      "CHK-GINA_2023-P39-03",
+      "CHK-GINA_2023-P42-01",
+      "CHK-BYT_1851-P42-03",
+      "CHK-GINA_2023-P38-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC27",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P26-01",
+      "CHK-GINA_2023-P37-01",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P13-02",
+      "CHK-BYT_1851-P23-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC28",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P27-01",
+      "CHK-BYT_1851-P23-02",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P26-01",
+      "CHK-BYT_1851-P25-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC29",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P37-01",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P26-01",
+      "CHK-BYT_1851-P45-01",
+      "CHK-GINA_2023-P39-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC30",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P26-01",
+      "CHK-BYT_1851-P15-01",
+      "CHK-GINA_2023-P37-01",
+      "CHK-BYT_1851-P16-01",
+      "CHK-BYT_1851-P17-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC31",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 4,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P35-03",
+      "CHK-GINA_2023-P42-02",
+      "CHK-BYT_1851-P09-02",
+      "CHK-BYT_1851-P26-01",
+      "CHK-GINA_2023-P37-01"
+     ],
+     "rank_exact": 4,
+     "cand_exact": true
+    },
+    {
+     "id": "TC32",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 3,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P23-02",
+      "CHK-BYT_1851-P27-01",
+      "CHK-BYT_1851-P41-01",
+      "CHK-GINA_2023-P40-02",
+      "CHK-BYT_1851-P21-02"
+     ],
+     "rank_exact": 3,
+     "cand_exact": true
+    },
+    {
+     "id": "TC33",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P07-01",
+      "CHK-GINA_2023-P37-01",
+      "CHK-BYT_1851-P27-01",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P18-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC34",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": null,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P09-02",
+      "CHK-GINA_2023-P14-03",
+      "CHK-GINA_2023-P11-02",
+      "CHK-GINA_2023-P10-01",
+      "CHK-BYT_1851-P16-01"
+     ],
+     "rank_exact": null,
+     "cand_exact": true
+    },
+    {
+     "id": "TC35",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 3,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P12-03",
+      "CHK-BYT_1851-P16-01",
+      "CHK-GINA_2023-P10-01",
+      "CHK-BYT_1851-P25-02",
+      "CHK-BYT_1851-P24-02"
+     ],
+     "rank_exact": 3,
+     "cand_exact": true
+    },
+    {
+     "id": "TC36",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P16-01",
+      "CHK-BYT_1851-P18-02",
+      "CHK-BYT_1851-P04-01",
+      "CHK-BYT_1851-P17-02",
+      "CHK-BYT_1851-P16-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC37",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 2,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P09-01",
+      "CHK-BYT_1851-P21-01",
+      "CHK-GINA_2023-P33-02",
+      "CHK-BYT_1851-P44-01",
+      "CHK-GINA_2023-P09-01"
+     ],
+     "rank_exact": 2,
+     "cand_exact": true
+    },
+    {
+     "id": "TC38",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P24-01",
+      "CHK-BYT_1851-P04-01",
+      "CHK-GINA_2023-P11-01",
+      "CHK-BYT_1851-P13-02",
+      "CHK-BYT_1851-P26-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC39",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 2,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P20-01",
+      "CHK-GINA_2023-P29-02",
+      "CHK-GINA_2023-P30-02",
+      "CHK-BYT_1851-P24-01",
+      "CHK-GINA_2023-P31-02"
+     ],
+     "rank_exact": 2,
+     "cand_exact": true
+    },
+    {
+     "id": "TC40",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P27-02",
+      "CHK-GINA_2023-P14-03",
+      "CHK-GINA_2023-P07-01",
+      "CHK-BYT_1851-P14-02",
+      "CHK-GINA_2023-P07-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC41",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": null,
+     "cand_cover": false,
+     "top5_ids": [
+      "CHK-BYT_1851-P26-01",
+      "CHK-BYT_1851-P27-01",
+      "CHK-GINA_2023-P45-05",
+      "CHK-GINA_2023-P29-01",
+      "CHK-BYT_1851-P42-01"
+     ],
+     "rank_exact": null,
+     "cand_exact": false
+    },
+    {
+     "id": "TC42",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": null,
+     "cand_cover": false,
+     "top5_ids": [
+      "CHK-GINA_2023-P46-02",
+      "CHK-GINA_2023-P32-01",
+      "CHK-GINA_2023-P48-03",
+      "CHK-BYT_1851-P41-01",
+      "CHK-GINA_2023-P47-01"
+     ],
+     "rank_exact": null,
+     "cand_exact": false
+    },
+    {
+     "id": "TC43",
+     "split": "validation",
+     "routed_store": "KHO_1_CANH_BAO_CO_DO_CAP_CUU",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P42-01",
+      "CHK-BYT_1851-P42-01",
+      "CHK-BYT_1851-P44-01",
+      "CHK-BYT_1851-P42-02",
+      "CHK-BYT_1851-P45-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC44",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 5,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P38-04",
+      "CHK-GINA_2023-P11-03",
+      "CHK-BYT_1851-P28-02",
+      "CHK-GINA_2023-P09-03",
+      "CHK-BYT_1851-P25-03"
+     ],
+     "rank_exact": 5,
+     "cand_exact": true
+    },
+    {
+     "id": "TC45",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": null,
+     "cand_cover": false,
+     "top5_ids": [
+      "CHK-BYT_1851-P23-02",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P26-01",
+      "CHK-GINA_2023-P37-01",
+      "CHK-GINA_2023-P07-01"
+     ],
+     "rank_exact": null,
+     "cand_exact": false
+    },
+    {
+     "id": "TC46",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 4,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P09-02",
+      "CHK-BYT_1851-P24-02",
+      "CHK-BYT_1851-P26-01",
+      "CHK-BYT_1851-P27-01",
+      "CHK-GINA_2023-P10-03"
+     ],
+     "rank_exact": 4,
+     "cand_exact": true
+    },
+    {
+     "id": "TC47",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P23-02",
+      "CHK-BYT_1851-P25-02",
+      "CHK-GINA_2023-P07-02",
+      "CHK-GINA_2023-P38-01",
+      "CHK-BYT_1851-P26-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC48",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P25-01",
+      "CHK-GINA_2023-P05-01",
+      "CHK-BYT_1851-P42-03",
+      "CHK-BYT_1851-P22-01",
+      "CHK-GINA_2023-P45-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC49",
+     "split": "validation",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P32-03",
+      "CHK-BYT_1851-P47-02",
+      "CHK-BYT_1851-P21-01",
+      "CHK-GINA_2023-P32-02",
+      "CHK-GINA_2023-P33-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC50",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": null,
+     "cand_cover": false,
+     "top5_ids": [
+      "CHK-GINA_2023-P37-01",
+      "CHK-BYT_1851-P46-02",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P23-02",
+      "CHK-BYT_1851-P27-01"
+     ],
+     "rank_exact": null,
+     "cand_exact": false
+    }
+   ],
+   "exact_id_all50": {
+    "n": 50,
+    "hit@1": 0.6,
+    "hit@3": 0.76,
+    "hit@5": 0.84,
+    "mrr@5": 0.68467,
+    "candidate_hit": 0.88
+   }
+  },
+  "B0_rrf_k10": {
+   "exp_id": "B0_rrf_k10",
+   "title": "Baseline RRF k10",
+   "corpus": "old192",
+   "spec": {
+    "exp_id": "B0_rrf_k10",
+    "title": "Baseline RRF k10",
+    "candidate_k": 15,
+    "rerank_k": 10,
+    "routing": "hard",
+    "soft_prior": 0.08,
+    "fusion": "rrf",
+    "rrf_k": 60,
+    "cc_alpha": 0.65,
+    "ctx_bm25": false,
+    "ctx_dense": false,
+    "ctx_rerank": false,
+    "doc2query_bm25": false,
+    "hype_dense": false,
+    "hype_min_cos": 0.55,
+    "hype_weight": 0.35,
+    "ce_interp": 0.0,
+    "use_reranker": true
+   },
+   "development": {
+    "n": 30,
+    "hit@1": 0.53333,
+    "hit@3": 0.7,
+    "hit@5": 0.8,
+    "mrr@5": 0.62333,
+    "candidate_hit": 0.8
+   },
+   "validation": {
+    "n": 20,
+    "hit@1": 0.7,
+    "hit@3": 0.9,
+    "hit@5": 0.95,
+    "mrr@5": 0.80417,
+    "candidate_hit": 0.95
+   },
+   "all50": {
+    "n": 50,
+    "hit@1": 0.6,
+    "hit@3": 0.78,
+    "hit@5": 0.86,
+    "mrr@5": 0.69567,
+    "candidate_hit": 0.86
+   },
+   "per_query": [
+    {
+     "id": "TC01",
+     "split": "development",
+     "routed_store": "KHO_1_CANH_BAO_CO_DO_CAP_CUU",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P42-02",
+      "CHK-BYT_1851-P42-02",
+      "CHK-BYT_1851-P45-01",
+      "CHK-GINA_2023-P40-01",
+      "CHK-BYT_1851-P39-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC02",
+     "split": "development",
+     "routed_store": "KHO_1_CANH_BAO_CO_DO_CAP_CUU",
+     "n_candidates": 10,
+     "rank_cover": 3,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P42-02",
+      "CHK-GINA_2023-P40-01",
+      "CHK-BYT_1851-P42-02",
+      "CHK-BYT_1851-P45-01",
+      "CHK-BYT_1851-P39-02"
+     ],
+     "rank_exact": 3,
+     "cand_exact": true
+    },
+    {
+     "id": "TC03",
+     "split": "development",
+     "routed_store": "KHO_1_CANH_BAO_CO_DO_CAP_CUU",
+     "n_candidates": 10,
+     "rank_cover": 4,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P42-02",
+      "CHK-GINA_2023-P19-01",
+      "CHK-GINA_2023-P42-02",
+      "CHK-BYT_1851-P46-01",
+      "CHK-BYT_1851-P45-01"
+     ],
+     "rank_exact": 4,
+     "cand_exact": true
+    },
+    {
+     "id": "TC04",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P41-01",
+      "CHK-BYT_1851-P39-02",
+      "CHK-GINA_2023-P35-02",
+      "CHK-GINA_2023-P11-03",
+      "CHK-BYT_1851-P25-03"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC05",
+     "split": "validation",
+     "routed_store": "KHO_1_CANH_BAO_CO_DO_CAP_CUU",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P42-01",
+      "CHK-BYT_1851-P42-01",
+      "CHK-BYT_1851-P41-01",
+      "CHK-BYT_1851-P44-01",
+      "CHK-BYT_1851-P42-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC06",
+     "split": "development",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P45-02",
+      "CHK-BYT_1851-P23-02",
+      "CHK-GINA_2023-P39-03",
+      "CHK-GINA_2023-P37-01",
+      "CHK-BYT_1851-P24-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC07",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P48-02",
+      "CHK-BYT_1851-P44-01",
+      "CHK-GINA_2023-P20-03",
+      "CHK-GINA_2023-P48-01",
+      "CHK-GINA_2023-P29-03"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC08",
+     "split": "validation",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P24-02",
+      "CHK-GINA_2023-P34-01",
+      "CHK-GINA_2023-P38-03",
+      "CHK-BYT_1851-P47-01",
+      "CHK-BYT_1851-P25-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC09",
+     "split": "validation",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P21-03",
+      "CHK-BYT_1851-P09-02",
+      "CHK-BYT_1851-P12-03",
+      "CHK-BYT_1851-P22-01",
+      "CHK-BYT_1851-P12-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC10",
+     "split": "development",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 10,
+     "rank_cover": 2,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P26-01",
+      "CHK-BYT_1851-P23-02",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P09-02",
+      "CHK-BYT_1851-P18-01"
+     ],
+     "rank_exact": 2,
+     "cand_exact": true
+    },
+    {
+     "id": "TC11",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P15-01",
+      "CHK-BYT_1851-P14-01",
+      "CHK-GINA_2023-P12-01",
+      "CHK-GINA_2023-P13-01",
+      "CHK-BYT_1851-P16-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC12",
+     "split": "validation",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P36-03",
+      "CHK-BYT_1851-P26-01",
+      "CHK-BYT_1851-P24-02",
+      "CHK-GINA_2023-P10-02",
+      "CHK-BYT_1851-P13-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC13",
+     "split": "validation",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 10,
+     "rank_cover": 2,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P27-01",
+      "CHK-GINA_2023-P37-01",
+      "CHK-GINA_2023-P36-02",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P26-01"
+     ],
+     "rank_exact": 2,
+     "cand_exact": true
+    },
+    {
+     "id": "TC14",
+     "split": "validation",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P26-01",
+      "CHK-GINA_2023-P37-01",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P14-01",
+      "CHK-GINA_2023-P12-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC15",
+     "split": "development",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P23-02",
+      "CHK-GINA_2023-P39-02",
+      "CHK-GINA_2023-P37-01",
+      "CHK-BYT_1851-P18-01",
+      "CHK-BYT_1851-P09-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC16",
+     "split": "development",
+     "routed_store": "KHO_1_CANH_BAO_CO_DO_CAP_CUU",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P44-02",
+      "CHK-GINA_2023-P19-02",
+      "CHK-BYT_1851-P42-02",
+      "CHK-BYT_1851-P38-02",
+      "CHK-BYT_1851-P43-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC17",
+     "split": "development",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P24-02",
+      "CHK-BYT_1851-P47-01",
+      "CHK-BYT_1851-P18-01",
+      "CHK-BYT_1851-P21-01",
+      "CHK-BYT_1851-P16-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC18",
+     "split": "development",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P37-01",
+      "CHK-BYT_1851-P24-01",
+      "CHK-BYT_1851-P26-01",
+      "CHK-BYT_1851-P09-02",
+      "CHK-GINA_2023-P31-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC19",
+     "split": "development",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P11-01",
+      "CHK-GINA_2023-P10-03",
+      "CHK-BYT_1851-P13-02",
+      "CHK-BYT_1851-P12-01",
+      "CHK-BYT_1851-P09-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC20",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P23-02",
+      "CHK-GINA_2023-P07-02",
+      "CHK-GINA_2023-P13-01",
+      "CHK-GINA_2023-P07-01",
+      "CHK-GINA_2023-P36-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC21",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": null,
+     "cand_cover": false,
+     "top5_ids": [
+      "CHK-BYT_1851-P09-02",
+      "CHK-BYT_1851-P08-01",
+      "CHK-BYT_1851-P46-01",
+      "CHK-BYT_1851-P10-01",
+      "CHK-BYT_1851-P42-02"
+     ],
+     "rank_exact": null,
+     "cand_exact": false
+    },
+    {
+     "id": "TC22",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 3,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P38-01",
+      "CHK-GINA_2023-P40-01",
+      "CHK-BYT_1851-P39-01",
+      "CHK-BYT_1851-P15-01",
+      "CHK-GINA_2023-P07-02"
+     ],
+     "rank_exact": 3,
+     "cand_exact": true
+    },
+    {
+     "id": "TC23",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": null,
+     "cand_cover": false,
+     "top5_ids": [
+      "CHK-BYT_1851-P09-01",
+      "CHK-GINA_2023-P07-02",
+      "CHK-GINA_2023-P09-01",
+      "CHK-BYT_1851-P13-02",
+      "CHK-GINA_2023-P08-01"
+     ],
+     "rank_exact": null,
+     "cand_exact": false
+    },
+    {
+     "id": "TC24",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P35-01",
+      "CHK-BYT_1851-P15-01",
+      "CHK-GINA_2023-P13-01",
+      "CHK-BYT_1851-P25-02",
+      "CHK-GINA_2023-P36-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC25",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 4,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P49-01",
+      "CHK-GINA_2023-P30-01",
+      "CHK-GINA_2023-P31-02",
+      "CHK-GINA_2023-P27-02",
+      "CHK-GINA_2023-P28-02"
+     ],
+     "rank_exact": 4,
+     "cand_exact": true
+    },
+    {
+     "id": "TC26",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P38-02",
+      "CHK-GINA_2023-P38-01",
+      "CHK-GINA_2023-P38-03",
+      "CHK-BYT_1851-P47-01",
+      "CHK-BYT_1851-P08-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC27",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P26-01",
+      "CHK-GINA_2023-P37-01",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P13-02",
+      "CHK-BYT_1851-P23-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC28",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P27-01",
+      "CHK-BYT_1851-P23-02",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P26-01",
+      "CHK-BYT_1851-P25-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC29",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P37-01",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P26-01",
+      "CHK-BYT_1851-P25-03",
+      "CHK-GINA_2023-P38-03"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC30",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P26-01",
+      "CHK-BYT_1851-P15-01",
+      "CHK-GINA_2023-P37-01",
+      "CHK-GINA_2023-P07-01",
+      "CHK-GINA_2023-P13-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC31",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 3,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P35-03",
+      "CHK-BYT_1851-P09-02",
+      "CHK-BYT_1851-P26-01",
+      "CHK-GINA_2023-P37-01",
+      "CHK-GINA_2023-P07-02"
+     ],
+     "rank_exact": 3,
+     "cand_exact": true
+    },
+    {
+     "id": "TC32",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 2,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P23-02",
+      "CHK-BYT_1851-P41-01",
+      "CHK-GINA_2023-P40-02",
+      "CHK-BYT_1851-P21-01",
+      "CHK-GINA_2023-P32-02"
+     ],
+     "rank_exact": 2,
+     "cand_exact": true
+    },
+    {
+     "id": "TC33",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P07-01",
+      "CHK-GINA_2023-P37-01",
+      "CHK-BYT_1851-P27-01",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P18-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC34",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": null,
+     "cand_cover": false,
+     "top5_ids": [
+      "CHK-BYT_1851-P09-02",
+      "CHK-GINA_2023-P14-03",
+      "CHK-GINA_2023-P11-02",
+      "CHK-BYT_1851-P16-01",
+      "CHK-GINA_2023-P14-02"
+     ],
+     "rank_exact": null,
+     "cand_exact": false
+    },
+    {
+     "id": "TC35",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 3,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P12-03",
+      "CHK-BYT_1851-P16-01",
+      "CHK-GINA_2023-P10-01",
+      "CHK-BYT_1851-P25-02",
+      "CHK-BYT_1851-P24-02"
+     ],
+     "rank_exact": 3,
+     "cand_exact": true
+    },
+    {
+     "id": "TC36",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P16-01",
+      "CHK-BYT_1851-P18-02",
+      "CHK-BYT_1851-P04-01",
+      "CHK-BYT_1851-P17-02",
+      "CHK-GINA_2023-P16-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC37",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 2,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P09-01",
+      "CHK-BYT_1851-P21-01",
+      "CHK-GINA_2023-P33-02",
+      "CHK-BYT_1851-P44-01",
+      "CHK-GINA_2023-P09-01"
+     ],
+     "rank_exact": 2,
+     "cand_exact": true
+    },
+    {
+     "id": "TC38",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P24-01",
+      "CHK-BYT_1851-P04-01",
+      "CHK-GINA_2023-P11-01",
+      "CHK-BYT_1851-P13-02",
+      "CHK-BYT_1851-P26-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC39",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 2,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P20-01",
+      "CHK-GINA_2023-P29-02",
+      "CHK-GINA_2023-P30-02",
+      "CHK-BYT_1851-P24-01",
+      "CHK-GINA_2023-P31-02"
+     ],
+     "rank_exact": 2,
+     "cand_exact": true
+    },
+    {
+     "id": "TC40",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P27-02",
+      "CHK-GINA_2023-P14-03",
+      "CHK-GINA_2023-P07-01",
+      "CHK-BYT_1851-P14-02",
+      "CHK-GINA_2023-P07-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC41",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": null,
+     "cand_cover": false,
+     "top5_ids": [
+      "CHK-BYT_1851-P26-01",
+      "CHK-BYT_1851-P27-01",
+      "CHK-GINA_2023-P45-05",
+      "CHK-GINA_2023-P29-01",
+      "CHK-BYT_1851-P42-01"
+     ],
+     "rank_exact": null,
+     "cand_exact": false
+    },
+    {
+     "id": "TC42",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": null,
+     "cand_cover": false,
+     "top5_ids": [
+      "CHK-GINA_2023-P46-02",
+      "CHK-GINA_2023-P32-01",
+      "CHK-GINA_2023-P48-03",
+      "CHK-BYT_1851-P27-01",
+      "CHK-GINA_2023-P33-01"
+     ],
+     "rank_exact": null,
+     "cand_exact": false
+    },
+    {
+     "id": "TC43",
+     "split": "validation",
+     "routed_store": "KHO_1_CANH_BAO_CO_DO_CAP_CUU",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P42-01",
+      "CHK-BYT_1851-P42-01",
+      "CHK-BYT_1851-P44-01",
+      "CHK-BYT_1851-P42-02",
+      "CHK-BYT_1851-P39-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC44",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 5,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P38-04",
+      "CHK-GINA_2023-P11-03",
+      "CHK-BYT_1851-P28-02",
+      "CHK-GINA_2023-P09-03",
+      "CHK-BYT_1851-P25-03"
+     ],
+     "rank_exact": 5,
+     "cand_exact": true
+    },
+    {
+     "id": "TC45",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": null,
+     "cand_cover": false,
+     "top5_ids": [
+      "CHK-BYT_1851-P23-02",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P26-01",
+      "CHK-GINA_2023-P37-01",
+      "CHK-GINA_2023-P07-01"
+     ],
+     "rank_exact": null,
+     "cand_exact": false
+    },
+    {
+     "id": "TC46",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 4,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P09-02",
+      "CHK-BYT_1851-P24-02",
+      "CHK-BYT_1851-P26-01",
+      "CHK-BYT_1851-P27-01",
+      "CHK-GINA_2023-P10-03"
+     ],
+     "rank_exact": 4,
+     "cand_exact": true
+    },
+    {
+     "id": "TC47",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P23-02",
+      "CHK-BYT_1851-P25-02",
+      "CHK-GINA_2023-P07-02",
+      "CHK-GINA_2023-P38-01",
+      "CHK-BYT_1851-P26-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC48",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P25-01",
+      "CHK-GINA_2023-P05-01",
+      "CHK-BYT_1851-P42-03",
+      "CHK-BYT_1851-P22-01",
+      "CHK-GINA_2023-P14-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC49",
+     "split": "validation",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P32-03",
+      "CHK-BYT_1851-P47-02",
+      "CHK-BYT_1851-P21-01",
+      "CHK-GINA_2023-P32-02",
+      "CHK-GINA_2023-P12-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC50",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": null,
+     "cand_cover": false,
+     "top5_ids": [
+      "CHK-GINA_2023-P37-01",
+      "CHK-BYT_1851-P46-02",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P23-02",
+      "CHK-GINA_2023-P36-02"
+     ],
+     "rank_exact": null,
+     "cand_exact": false
+    }
+   ],
+   "exact_id_all50": {
+    "n": 50,
+    "hit@1": 0.6,
+    "hit@3": 0.78,
+    "hit@5": 0.86,
+    "mrr@5": 0.69567,
+    "candidate_hit": 0.86
+   }
+  },
+  "RRF_d2q_k15": {
+   "exp_id": "RRF_d2q_k15",
+   "title": "RRF + D2Q k15",
+   "corpus": "old192",
+   "spec": {
+    "exp_id": "RRF_d2q_k15",
+    "title": "RRF + D2Q k15",
+    "candidate_k": 15,
+    "rerank_k": 15,
+    "routing": "hard",
+    "soft_prior": 0.08,
+    "fusion": "rrf",
+    "rrf_k": 60,
+    "cc_alpha": 0.65,
+    "ctx_bm25": false,
+    "ctx_dense": false,
+    "ctx_rerank": false,
+    "doc2query_bm25": true,
+    "hype_dense": false,
+    "hype_min_cos": 0.55,
+    "hype_weight": 0.35,
+    "ce_interp": 0.0,
+    "use_reranker": true
+   },
+   "development": {
+    "n": 30,
+    "hit@1": 0.56667,
+    "hit@3": 0.7,
+    "hit@5": 0.8,
+    "mrr@5": 0.64389,
+    "candidate_hit": 0.86667
+   },
+   "validation": {
+    "n": 20,
+    "hit@1": 0.75,
+    "hit@3": 0.95,
+    "hit@5": 1.0,
+    "mrr@5": 0.85417,
+    "candidate_hit": 1.0
+   },
+   "all50": {
+    "n": 50,
+    "hit@1": 0.64,
+    "hit@3": 0.8,
+    "hit@5": 0.88,
+    "mrr@5": 0.728,
+    "candidate_hit": 0.92
+   },
+   "per_query": [
+    {
+     "id": "TC01",
+     "split": "development",
+     "routed_store": "KHO_1_CANH_BAO_CO_DO_CAP_CUU",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P42-02",
+      "CHK-BYT_1851-P42-02",
+      "CHK-BYT_1851-P45-01",
+      "CHK-GINA_2023-P40-01",
+      "CHK-BYT_1851-P44-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC02",
+     "split": "development",
+     "routed_store": "KHO_1_CANH_BAO_CO_DO_CAP_CUU",
+     "n_candidates": 15,
+     "rank_cover": 3,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P42-02",
+      "CHK-GINA_2023-P40-01",
+      "CHK-BYT_1851-P42-02",
+      "CHK-BYT_1851-P45-01",
+      "CHK-BYT_1851-P39-02"
+     ],
+     "rank_exact": 3,
+     "cand_exact": true
+    },
+    {
+     "id": "TC03",
+     "split": "development",
+     "routed_store": "KHO_1_CANH_BAO_CO_DO_CAP_CUU",
+     "n_candidates": 15,
+     "rank_cover": 5,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P42-02",
+      "CHK-GINA_2023-P19-01",
+      "CHK-GINA_2023-P42-02",
+      "CHK-BYT_1851-P43-01",
+      "CHK-BYT_1851-P46-01"
+     ],
+     "rank_exact": 5,
+     "cand_exact": true
+    },
+    {
+     "id": "TC04",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P41-01",
+      "CHK-BYT_1851-P39-02",
+      "CHK-GINA_2023-P35-02",
+      "CHK-GINA_2023-P11-03",
+      "CHK-BYT_1851-P25-03"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC05",
+     "split": "validation",
+     "routed_store": "KHO_1_CANH_BAO_CO_DO_CAP_CUU",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P42-01",
+      "CHK-BYT_1851-P42-01",
+      "CHK-BYT_1851-P41-01",
+      "CHK-BYT_1851-P44-01",
+      "CHK-BYT_1851-P42-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC06",
+     "split": "development",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P45-02",
+      "CHK-BYT_1851-P23-02",
+      "CHK-GINA_2023-P39-03",
+      "CHK-GINA_2023-P35-03",
+      "CHK-GINA_2023-P37-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC07",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P48-02",
+      "CHK-BYT_1851-P44-01",
+      "CHK-GINA_2023-P20-03",
+      "CHK-GINA_2023-P48-01",
+      "CHK-GINA_2023-P29-03"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC08",
+     "split": "validation",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P24-02",
+      "CHK-GINA_2023-P34-01",
+      "CHK-BYT_1851-P08-01",
+      "CHK-GINA_2023-P38-03",
+      "CHK-GINA_2023-P29-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC09",
+     "split": "validation",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P21-03",
+      "CHK-BYT_1851-P09-02",
+      "CHK-BYT_1851-P12-03",
+      "CHK-BYT_1851-P22-01",
+      "CHK-BYT_1851-P24-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC10",
+     "split": "development",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 15,
+     "rank_cover": 2,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P26-01",
+      "CHK-BYT_1851-P23-02",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P09-01",
+      "CHK-BYT_1851-P09-02"
+     ],
+     "rank_exact": 2,
+     "cand_exact": true
+    },
+    {
+     "id": "TC11",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P15-01",
+      "CHK-BYT_1851-P14-01",
+      "CHK-GINA_2023-P12-01",
+      "CHK-GINA_2023-P13-01",
+      "CHK-BYT_1851-P16-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC12",
+     "split": "validation",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P36-03",
+      "CHK-BYT_1851-P26-01",
+      "CHK-GINA_2023-P45-02",
+      "CHK-GINA_2023-P13-01",
+      "CHK-BYT_1851-P24-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC13",
+     "split": "validation",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 15,
+     "rank_cover": 2,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P27-01",
+      "CHK-GINA_2023-P37-01",
+      "CHK-GINA_2023-P36-02",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P26-01"
+     ],
+     "rank_exact": 2,
+     "cand_exact": true
+    },
+    {
+     "id": "TC14",
+     "split": "validation",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P26-01",
+      "CHK-GINA_2023-P37-01",
+      "CHK-GINA_2023-P07-02",
+      "CHK-GINA_2023-P13-01",
+      "CHK-BYT_1851-P27-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC15",
+     "split": "development",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P23-02",
+      "CHK-GINA_2023-P39-02",
+      "CHK-GINA_2023-P37-01",
+      "CHK-BYT_1851-P18-01",
+      "CHK-BYT_1851-P09-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC16",
+     "split": "development",
+     "routed_store": "KHO_1_CANH_BAO_CO_DO_CAP_CUU",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P44-02",
+      "CHK-GINA_2023-P19-02",
+      "CHK-BYT_1851-P42-02",
+      "CHK-BYT_1851-P38-02",
+      "CHK-BYT_1851-P43-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC17",
+     "split": "development",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P24-02",
+      "CHK-BYT_1851-P47-01",
+      "CHK-BYT_1851-P18-01",
+      "CHK-BYT_1851-P21-01",
+      "CHK-BYT_1851-P47-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC18",
+     "split": "development",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P37-01",
+      "CHK-BYT_1851-P24-01",
+      "CHK-BYT_1851-P26-01",
+      "CHK-GINA_2023-P30-02",
+      "CHK-BYT_1851-P09-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC19",
+     "split": "development",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P11-01",
+      "CHK-GINA_2023-P10-03",
+      "CHK-BYT_1851-P13-02",
+      "CHK-BYT_1851-P12-01",
+      "CHK-BYT_1851-P09-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC20",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P23-02",
+      "CHK-GINA_2023-P07-02",
+      "CHK-GINA_2023-P13-01",
+      "CHK-GINA_2023-P35-03",
+      "CHK-BYT_1851-P15-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC21",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": null,
+     "cand_cover": false,
+     "top5_ids": [
+      "CHK-BYT_1851-P09-02",
+      "CHK-BYT_1851-P08-01",
+      "CHK-BYT_1851-P46-01",
+      "CHK-BYT_1851-P47-01",
+      "CHK-BYT_1851-P10-01"
+     ],
+     "rank_exact": null,
+     "cand_exact": false
+    },
+    {
+     "id": "TC22",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 3,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P38-01",
+      "CHK-GINA_2023-P40-01",
+      "CHK-BYT_1851-P39-01",
+      "CHK-GINA_2023-P13-01",
+      "CHK-BYT_1851-P15-01"
+     ],
+     "rank_exact": 3,
+     "cand_exact": true
+    },
+    {
+     "id": "TC23",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 2,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P09-01",
+      "CHK-BYT_1851-P27-01",
+      "CHK-GINA_2023-P07-02",
+      "CHK-GINA_2023-P09-01",
+      "CHK-BYT_1851-P38-02"
+     ],
+     "rank_exact": 2,
+     "cand_exact": true
+    },
+    {
+     "id": "TC24",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P35-01",
+      "CHK-BYT_1851-P15-01",
+      "CHK-GINA_2023-P13-01",
+      "CHK-BYT_1851-P25-02",
+      "CHK-BYT_1851-P33-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC25",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": null,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P49-01",
+      "CHK-GINA_2023-P30-02",
+      "CHK-GINA_2023-P48-01",
+      "CHK-GINA_2023-P30-01",
+      "CHK-GINA_2023-P31-02"
+     ],
+     "rank_exact": null,
+     "cand_exact": true
+    },
+    {
+     "id": "TC26",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P38-02",
+      "CHK-GINA_2023-P39-03",
+      "CHK-GINA_2023-P42-01",
+      "CHK-GINA_2023-P38-01",
+      "CHK-GINA_2023-P38-03"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC27",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P26-01",
+      "CHK-GINA_2023-P37-01",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P13-02",
+      "CHK-BYT_1851-P23-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC28",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P27-01",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P26-01",
+      "CHK-GINA_2023-P07-01",
+      "CHK-BYT_1851-P23-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC29",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P37-01",
+      "CHK-BYT_1851-P27-01",
+      "CHK-BYT_1851-P26-01",
+      "CHK-BYT_1851-P45-01",
+      "CHK-BYT_1851-P25-03"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC30",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P26-01",
+      "CHK-BYT_1851-P15-01",
+      "CHK-GINA_2023-P37-01",
+      "CHK-GINA_2023-P07-01",
+      "CHK-GINA_2023-P07-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC31",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 4,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P35-03",
+      "CHK-GINA_2023-P42-02",
+      "CHK-BYT_1851-P09-02",
+      "CHK-BYT_1851-P26-01",
+      "CHK-GINA_2023-P37-01"
+     ],
+     "rank_exact": 4,
+     "cand_exact": true
+    },
+    {
+     "id": "TC32",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 2,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P23-02",
+      "CHK-BYT_1851-P41-01",
+      "CHK-GINA_2023-P40-02",
+      "CHK-BYT_1851-P21-02",
+      "CHK-BYT_1851-P21-01"
+     ],
+     "rank_exact": 2,
+     "cand_exact": true
+    },
+    {
+     "id": "TC33",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P07-01",
+      "CHK-GINA_2023-P37-01",
+      "CHK-BYT_1851-P27-01",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P18-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC34",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": null,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P09-02",
+      "CHK-GINA_2023-P14-03",
+      "CHK-GINA_2023-P11-02",
+      "CHK-GINA_2023-P10-01",
+      "CHK-BYT_1851-P16-01"
+     ],
+     "rank_exact": null,
+     "cand_exact": true
+    },
+    {
+     "id": "TC35",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 3,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P12-03",
+      "CHK-BYT_1851-P14-01",
+      "CHK-GINA_2023-P10-01",
+      "CHK-BYT_1851-P25-02",
+      "CHK-BYT_1851-P24-02"
+     ],
+     "rank_exact": 3,
+     "cand_exact": true
+    },
+    {
+     "id": "TC36",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P16-01",
+      "CHK-BYT_1851-P18-02",
+      "CHK-BYT_1851-P04-01",
+      "CHK-BYT_1851-P17-02",
+      "CHK-BYT_1851-P16-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC37",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P21-01",
+      "CHK-GINA_2023-P10-01",
+      "CHK-GINA_2023-P33-02",
+      "CHK-BYT_1851-P44-01",
+      "CHK-GINA_2023-P41-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC38",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P24-01",
+      "CHK-GINA_2023-P11-01",
+      "CHK-GINA_2023-P44-01",
+      "CHK-BYT_1851-P13-02",
+      "CHK-BYT_1851-P34-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC39",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 2,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P20-01",
+      "CHK-GINA_2023-P29-02",
+      "CHK-GINA_2023-P30-02",
+      "CHK-BYT_1851-P24-01",
+      "CHK-GINA_2023-P31-02"
+     ],
+     "rank_exact": 2,
+     "cand_exact": true
+    },
+    {
+     "id": "TC40",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P27-02",
+      "CHK-GINA_2023-P14-03",
+      "CHK-GINA_2023-P07-01",
+      "CHK-BYT_1851-P14-02",
+      "CHK-GINA_2023-P07-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC41",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": null,
+     "cand_cover": false,
+     "top5_ids": [
+      "CHK-BYT_1851-P27-01",
+      "CHK-GINA_2023-P45-05",
+      "CHK-GINA_2023-P29-01",
+      "CHK-GINA_2023-P29-02",
+      "CHK-BYT_1851-P42-01"
+     ],
+     "rank_exact": null,
+     "cand_exact": false
+    },
+    {
+     "id": "TC42",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": null,
+     "cand_cover": false,
+     "top5_ids": [
+      "CHK-GINA_2023-P46-02",
+      "CHK-BYT_1851-P20-01",
+      "CHK-GINA_2023-P32-01",
+      "CHK-GINA_2023-P48-03",
+      "CHK-GINA_2023-P28-01"
+     ],
+     "rank_exact": null,
+     "cand_exact": false
+    },
+    {
+     "id": "TC43",
+     "split": "validation",
+     "routed_store": "KHO_1_CANH_BAO_CO_DO_CAP_CUU",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P42-01",
+      "CHK-BYT_1851-P42-01",
+      "CHK-BYT_1851-P44-01",
+      "CHK-BYT_1851-P42-02",
+      "CHK-BYT_1851-P45-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC44",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 5,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P38-04",
+      "CHK-GINA_2023-P11-03",
+      "CHK-BYT_1851-P28-02",
+      "CHK-GINA_2023-P09-03",
+      "CHK-BYT_1851-P25-03"
+     ],
+     "rank_exact": 5,
+     "cand_exact": true
+    },
+    {
+     "id": "TC45",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": null,
+     "cand_cover": false,
+     "top5_ids": [
+      "CHK-BYT_1851-P23-02",
+      "CHK-BYT_1851-P26-01",
+      "CHK-GINA_2023-P37-01",
+      "CHK-GINA_2023-P07-01",
+      "CHK-BYT_1851-P18-01"
+     ],
+     "rank_exact": null,
+     "cand_exact": false
+    },
+    {
+     "id": "TC46",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 4,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P09-02",
+      "CHK-BYT_1851-P24-02",
+      "CHK-BYT_1851-P26-01",
+      "CHK-BYT_1851-P27-01",
+      "CHK-GINA_2023-P10-03"
+     ],
+     "rank_exact": 4,
+     "cand_exact": true
+    },
+    {
+     "id": "TC47",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P23-02",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P16-01",
+      "CHK-GINA_2023-P38-01",
+      "CHK-BYT_1851-P26-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC48",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P25-01",
+      "CHK-BYT_1851-P19-01",
+      "CHK-GINA_2023-P05-01",
+      "CHK-BYT_1851-P42-03",
+      "CHK-BYT_1851-P22-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC49",
+     "split": "validation",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P32-03",
+      "CHK-BYT_1851-P47-02",
+      "CHK-BYT_1851-P21-01",
+      "CHK-GINA_2023-P32-02",
+      "CHK-GINA_2023-P33-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC50",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P43-01",
+      "CHK-BYT_1851-P46-02",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P27-01",
+      "CHK-GINA_2023-P07-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    }
+   ],
+   "exact_id_all50": {
+    "n": 50,
+    "hit@1": 0.64,
+    "hit@3": 0.8,
+    "hit@5": 0.88,
+    "mrr@5": 0.728,
+    "candidate_hit": 0.92
+   }
+  },
+  "CC_k15": {
+   "exp_id": "CC_k15",
+   "title": "CC0.75 k15",
+   "corpus": "old192",
+   "spec": {
+    "exp_id": "CC_k15",
+    "title": "CC0.75 k15",
+    "candidate_k": 15,
+    "rerank_k": 15,
+    "routing": "hard",
+    "soft_prior": 0.08,
+    "fusion": "cc",
+    "rrf_k": 60,
+    "cc_alpha": 0.75,
+    "ctx_bm25": false,
+    "ctx_dense": false,
+    "ctx_rerank": false,
+    "doc2query_bm25": false,
+    "hype_dense": false,
+    "hype_min_cos": 0.55,
+    "hype_weight": 0.35,
+    "ce_interp": 0.0,
+    "use_reranker": true
+   },
+   "development": {
+    "n": 30,
+    "hit@1": 0.53333,
+    "hit@3": 0.7,
+    "hit@5": 0.83333,
+    "mrr@5": 0.63222,
+    "candidate_hit": 0.9
+   },
+   "validation": {
+    "n": 20,
+    "hit@1": 0.8,
+    "hit@3": 0.85,
+    "hit@5": 1.0,
+    "mrr@5": 0.8575,
+    "candidate_hit": 1.0
+   },
+   "all50": {
+    "n": 50,
+    "hit@1": 0.64,
+    "hit@3": 0.76,
+    "hit@5": 0.9,
+    "mrr@5": 0.72233,
+    "candidate_hit": 0.94
+   },
+   "per_query": [
+    {
+     "id": "TC01",
+     "split": "development",
+     "routed_store": "KHO_1_CANH_BAO_CO_DO_CAP_CUU",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P42-02",
+      "CHK-BYT_1851-P42-02",
+      "CHK-BYT_1851-P45-01",
+      "CHK-GINA_2023-P40-01",
+      "CHK-BYT_1851-P44-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC02",
+     "split": "development",
+     "routed_store": "KHO_1_CANH_BAO_CO_DO_CAP_CUU",
+     "n_candidates": 15,
+     "rank_cover": 3,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P42-02",
+      "CHK-GINA_2023-P40-01",
+      "CHK-BYT_1851-P42-02",
+      "CHK-BYT_1851-P45-01",
+      "CHK-BYT_1851-P39-02"
+     ],
+     "rank_exact": 3,
+     "cand_exact": true
+    },
+    {
+     "id": "TC03",
+     "split": "development",
+     "routed_store": "KHO_1_CANH_BAO_CO_DO_CAP_CUU",
+     "n_candidates": 15,
+     "rank_cover": 5,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P42-02",
+      "CHK-GINA_2023-P19-01",
+      "CHK-GINA_2023-P42-02",
+      "CHK-BYT_1851-P43-01",
+      "CHK-BYT_1851-P46-01"
+     ],
+     "rank_exact": 5,
+     "cand_exact": true
+    },
+    {
+     "id": "TC04",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P41-01",
+      "CHK-BYT_1851-P39-02",
+      "CHK-GINA_2023-P35-02",
+      "CHK-GINA_2023-P11-03",
+      "CHK-BYT_1851-P25-03"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC05",
+     "split": "validation",
+     "routed_store": "KHO_1_CANH_BAO_CO_DO_CAP_CUU",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P42-01",
+      "CHK-BYT_1851-P42-01",
+      "CHK-BYT_1851-P41-01",
+      "CHK-BYT_1851-P44-01",
+      "CHK-BYT_1851-P42-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC06",
+     "split": "development",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P45-02",
+      "CHK-BYT_1851-P23-02",
+      "CHK-GINA_2023-P39-03",
+      "CHK-GINA_2023-P35-03",
+      "CHK-GINA_2023-P37-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC07",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P48-02",
+      "CHK-BYT_1851-P44-01",
+      "CHK-GINA_2023-P20-03",
+      "CHK-GINA_2023-P48-01",
+      "CHK-GINA_2023-P29-03"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC08",
+     "split": "validation",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P24-02",
+      "CHK-GINA_2023-P34-01",
+      "CHK-BYT_1851-P08-01",
+      "CHK-GINA_2023-P38-03",
+      "CHK-GINA_2023-P29-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC09",
+     "split": "validation",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P21-03",
+      "CHK-BYT_1851-P09-02",
+      "CHK-BYT_1851-P12-03",
+      "CHK-BYT_1851-P24-02",
+      "CHK-GINA_2023-P27-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC10",
+     "split": "development",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 15,
+     "rank_cover": 2,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P26-01",
+      "CHK-BYT_1851-P23-02",
+      "CHK-BYT_1851-P10-01",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P09-01"
+     ],
+     "rank_exact": 2,
+     "cand_exact": true
+    },
+    {
+     "id": "TC11",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P15-01",
+      "CHK-BYT_1851-P14-01",
+      "CHK-GINA_2023-P12-01",
+      "CHK-GINA_2023-P13-01",
+      "CHK-BYT_1851-P16-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC12",
+     "split": "validation",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P36-03",
+      "CHK-BYT_1851-P26-01",
+      "CHK-GINA_2023-P45-02",
+      "CHK-BYT_1851-P24-02",
+      "CHK-GINA_2023-P10-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC13",
+     "split": "validation",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 15,
+     "rank_cover": 2,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P27-01",
+      "CHK-GINA_2023-P37-01",
+      "CHK-BYT_1851-P24-02",
+      "CHK-GINA_2023-P36-02",
+      "CHK-BYT_1851-P26-01"
+     ],
+     "rank_exact": 2,
+     "cand_exact": true
+    },
+    {
+     "id": "TC14",
+     "split": "validation",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P26-01",
+      "CHK-GINA_2023-P37-01",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P27-01",
+      "CHK-BYT_1851-P34-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC15",
+     "split": "development",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P23-02",
+      "CHK-GINA_2023-P39-02",
+      "CHK-GINA_2023-P37-01",
+      "CHK-BYT_1851-P18-01",
+      "CHK-BYT_1851-P09-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC16",
+     "split": "development",
+     "routed_store": "KHO_1_CANH_BAO_CO_DO_CAP_CUU",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P44-02",
+      "CHK-GINA_2023-P19-02",
+      "CHK-BYT_1851-P42-02",
+      "CHK-BYT_1851-P38-02",
+      "CHK-BYT_1851-P43-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC17",
+     "split": "development",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P24-02",
+      "CHK-BYT_1851-P04-01",
+      "CHK-BYT_1851-P18-01",
+      "CHK-BYT_1851-P21-01",
+      "CHK-BYT_1851-P47-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC18",
+     "split": "development",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P37-01",
+      "CHK-BYT_1851-P24-01",
+      "CHK-BYT_1851-P26-01",
+      "CHK-BYT_1851-P27-01",
+      "CHK-GINA_2023-P12-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC19",
+     "split": "development",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P11-01",
+      "CHK-GINA_2023-P10-03",
+      "CHK-BYT_1851-P13-02",
+      "CHK-BYT_1851-P12-01",
+      "CHK-BYT_1851-P09-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC20",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P23-02",
+      "CHK-GINA_2023-P07-02",
+      "CHK-GINA_2023-P13-01",
+      "CHK-GINA_2023-P35-03",
+      "CHK-BYT_1851-P15-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC21",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": null,
+     "cand_cover": false,
+     "top5_ids": [
+      "CHK-BYT_1851-P09-02",
+      "CHK-BYT_1851-P08-01",
+      "CHK-BYT_1851-P46-01",
+      "CHK-BYT_1851-P47-01",
+      "CHK-BYT_1851-P10-01"
+     ],
+     "rank_exact": null,
+     "cand_exact": false
+    },
+    {
+     "id": "TC22",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 3,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P38-01",
+      "CHK-GINA_2023-P40-01",
+      "CHK-BYT_1851-P39-01",
+      "CHK-GINA_2023-P13-01",
+      "CHK-BYT_1851-P15-01"
+     ],
+     "rank_exact": 3,
+     "cand_exact": true
+    },
+    {
+     "id": "TC23",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 2,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P09-01",
+      "CHK-BYT_1851-P27-01",
+      "CHK-GINA_2023-P07-02",
+      "CHK-GINA_2023-P09-01",
+      "CHK-BYT_1851-P13-02"
+     ],
+     "rank_exact": 2,
+     "cand_exact": true
+    },
+    {
+     "id": "TC24",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P35-01",
+      "CHK-BYT_1851-P15-01",
+      "CHK-GINA_2023-P13-01",
+      "CHK-BYT_1851-P41-01",
+      "CHK-BYT_1851-P25-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC25",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 5,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P49-01",
+      "CHK-GINA_2023-P48-01",
+      "CHK-GINA_2023-P30-01",
+      "CHK-GINA_2023-P31-02",
+      "CHK-GINA_2023-P27-02"
+     ],
+     "rank_exact": 5,
+     "cand_exact": true
+    },
+    {
+     "id": "TC26",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P38-02",
+      "CHK-GINA_2023-P39-03",
+      "CHK-GINA_2023-P42-01",
+      "CHK-BYT_1851-P42-03",
+      "CHK-BYT_1851-P21-03"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC27",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P26-01",
+      "CHK-GINA_2023-P37-01",
+      "CHK-BYT_1851-P15-01",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P13-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC28",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P27-01",
+      "CHK-BYT_1851-P23-02",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P26-01",
+      "CHK-BYT_1851-P25-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC29",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P37-01",
+      "CHK-BYT_1851-P27-01",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P26-01",
+      "CHK-GINA_2023-P39-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC30",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P26-01",
+      "CHK-BYT_1851-P15-01",
+      "CHK-GINA_2023-P37-01",
+      "CHK-BYT_1851-P16-01",
+      "CHK-BYT_1851-P17-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC31",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 5,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P35-03",
+      "CHK-BYT_1851-P23-02",
+      "CHK-BYT_1851-P09-02",
+      "CHK-BYT_1851-P21-02",
+      "CHK-BYT_1851-P26-01"
+     ],
+     "rank_exact": 5,
+     "cand_exact": true
+    },
+    {
+     "id": "TC32",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 4,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P23-02",
+      "CHK-BYT_1851-P42-01",
+      "CHK-BYT_1851-P27-01",
+      "CHK-BYT_1851-P41-01",
+      "CHK-GINA_2023-P40-02"
+     ],
+     "rank_exact": 4,
+     "cand_exact": true
+    },
+    {
+     "id": "TC33",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P07-01",
+      "CHK-GINA_2023-P37-01",
+      "CHK-BYT_1851-P26-01",
+      "CHK-BYT_1851-P27-01",
+      "CHK-GINA_2023-P07-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC34",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": null,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P09-02",
+      "CHK-GINA_2023-P14-03",
+      "CHK-GINA_2023-P11-02",
+      "CHK-GINA_2023-P10-01",
+      "CHK-BYT_1851-P16-01"
+     ],
+     "rank_exact": null,
+     "cand_exact": true
+    },
+    {
+     "id": "TC35",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 5,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P12-03",
+      "CHK-GINA_2023-P19-02",
+      "CHK-GINA_2023-P12-01",
+      "CHK-BYT_1851-P16-01",
+      "CHK-GINA_2023-P10-01"
+     ],
+     "rank_exact": 5,
+     "cand_exact": true
+    },
+    {
+     "id": "TC36",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P16-01",
+      "CHK-BYT_1851-P18-02",
+      "CHK-BYT_1851-P04-01",
+      "CHK-BYT_1851-P17-02",
+      "CHK-BYT_1851-P16-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC37",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 2,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P15-01",
+      "CHK-BYT_1851-P21-01",
+      "CHK-GINA_2023-P33-02",
+      "CHK-BYT_1851-P44-01",
+      "CHK-GINA_2023-P41-02"
+     ],
+     "rank_exact": 2,
+     "cand_exact": true
+    },
+    {
+     "id": "TC38",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P24-01",
+      "CHK-GINA_2023-P11-01",
+      "CHK-BYT_1851-P13-02",
+      "CHK-BYT_1851-P26-01",
+      "CHK-BYT_1851-P34-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC39",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P29-02",
+      "CHK-GINA_2023-P30-02",
+      "CHK-BYT_1851-P24-01",
+      "CHK-GINA_2023-P31-02",
+      "CHK-GINA_2023-P46-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC40",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P27-02",
+      "CHK-GINA_2023-P14-03",
+      "CHK-GINA_2023-P07-01",
+      "CHK-BYT_1851-P14-02",
+      "CHK-GINA_2023-P07-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC41",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": null,
+     "cand_cover": false,
+     "top5_ids": [
+      "CHK-BYT_1851-P27-01",
+      "CHK-BYT_1851-P22-01",
+      "CHK-GINA_2023-P45-05",
+      "CHK-GINA_2023-P29-01",
+      "CHK-GINA_2023-P29-02"
+     ],
+     "rank_exact": null,
+     "cand_exact": false
+    },
+    {
+     "id": "TC42",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": null,
+     "cand_cover": false,
+     "top5_ids": [
+      "CHK-GINA_2023-P46-02",
+      "CHK-BYT_1851-P20-01",
+      "CHK-GINA_2023-P32-01",
+      "CHK-BYT_1851-P33-02",
+      "CHK-GINA_2023-P48-03"
+     ],
+     "rank_exact": null,
+     "cand_exact": false
+    },
+    {
+     "id": "TC43",
+     "split": "validation",
+     "routed_store": "KHO_1_CANH_BAO_CO_DO_CAP_CUU",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P42-01",
+      "CHK-BYT_1851-P42-01",
+      "CHK-BYT_1851-P44-01",
+      "CHK-BYT_1851-P42-02",
+      "CHK-BYT_1851-P45-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC44",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 5,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P38-04",
+      "CHK-GINA_2023-P11-03",
+      "CHK-BYT_1851-P28-02",
+      "CHK-GINA_2023-P09-03",
+      "CHK-BYT_1851-P25-03"
+     ],
+     "rank_exact": 5,
+     "cand_exact": true
+    },
+    {
+     "id": "TC45",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": null,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P23-02",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P26-01",
+      "CHK-GINA_2023-P37-01",
+      "CHK-GINA_2023-P07-01"
+     ],
+     "rank_exact": null,
+     "cand_exact": true
+    },
+    {
+     "id": "TC46",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 5,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P23-02",
+      "CHK-BYT_1851-P09-02",
+      "CHK-BYT_1851-P24-02",
+      "CHK-BYT_1851-P26-01",
+      "CHK-BYT_1851-P27-01"
+     ],
+     "rank_exact": 5,
+     "cand_exact": true
+    },
+    {
+     "id": "TC47",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P23-02",
+      "CHK-BYT_1851-P25-02",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P26-01",
+      "CHK-GINA_2023-P18-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC48",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P25-01",
+      "CHK-BYT_1851-P19-01",
+      "CHK-BYT_1851-P42-03",
+      "CHK-BYT_1851-P22-01",
+      "CHK-BYT_1851-P42-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC49",
+     "split": "validation",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P32-03",
+      "CHK-BYT_1851-P47-02",
+      "CHK-BYT_1851-P21-01",
+      "CHK-GINA_2023-P32-02",
+      "CHK-GINA_2023-P33-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC50",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P43-01",
+      "CHK-GINA_2023-P37-01",
+      "CHK-BYT_1851-P46-02",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P23-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    }
+   ],
+   "exact_id_all50": {
+    "n": 50,
+    "hit@1": 0.64,
+    "hit@3": 0.76,
+    "hit@5": 0.9,
+    "mrr@5": 0.72233,
+    "candidate_hit": 0.94
+   }
+  },
+  "CC_d2q_k15": {
+   "exp_id": "CC_d2q_k15",
+   "title": "CC0.75 + D2Q k15",
+   "corpus": "old192",
+   "spec": {
+    "exp_id": "CC_d2q_k15",
+    "title": "CC0.75 + D2Q k15",
+    "candidate_k": 15,
+    "rerank_k": 15,
+    "routing": "hard",
+    "soft_prior": 0.08,
+    "fusion": "cc",
+    "rrf_k": 60,
+    "cc_alpha": 0.75,
+    "ctx_bm25": false,
+    "ctx_dense": false,
+    "ctx_rerank": false,
+    "doc2query_bm25": true,
+    "hype_dense": false,
+    "hype_min_cos": 0.55,
+    "hype_weight": 0.35,
+    "ce_interp": 0.0,
+    "use_reranker": true
+   },
+   "development": {
+    "n": 30,
+    "hit@1": 0.53333,
+    "hit@3": 0.7,
+    "hit@5": 0.8,
+    "mrr@5": 0.62722,
+    "candidate_hit": 0.9
+   },
+   "validation": {
+    "n": 20,
+    "hit@1": 0.8,
+    "hit@3": 0.9,
+    "hit@5": 1.0,
+    "mrr@5": 0.86167,
+    "candidate_hit": 1.0
+   },
+   "all50": {
+    "n": 50,
+    "hit@1": 0.64,
+    "hit@3": 0.78,
+    "hit@5": 0.88,
+    "mrr@5": 0.721,
+    "candidate_hit": 0.94
+   },
+   "per_query": [
+    {
+     "id": "TC01",
+     "split": "development",
+     "routed_store": "KHO_1_CANH_BAO_CO_DO_CAP_CUU",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P42-02",
+      "CHK-BYT_1851-P42-02",
+      "CHK-BYT_1851-P45-01",
+      "CHK-GINA_2023-P40-01",
+      "CHK-BYT_1851-P44-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC02",
+     "split": "development",
+     "routed_store": "KHO_1_CANH_BAO_CO_DO_CAP_CUU",
+     "n_candidates": 15,
+     "rank_cover": 3,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P42-02",
+      "CHK-GINA_2023-P40-01",
+      "CHK-BYT_1851-P42-02",
+      "CHK-BYT_1851-P45-01",
+      "CHK-BYT_1851-P39-02"
+     ],
+     "rank_exact": 3,
+     "cand_exact": true
+    },
+    {
+     "id": "TC03",
+     "split": "development",
+     "routed_store": "KHO_1_CANH_BAO_CO_DO_CAP_CUU",
+     "n_candidates": 15,
+     "rank_cover": 5,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P42-02",
+      "CHK-GINA_2023-P19-01",
+      "CHK-GINA_2023-P42-02",
+      "CHK-BYT_1851-P43-01",
+      "CHK-BYT_1851-P46-01"
+     ],
+     "rank_exact": 5,
+     "cand_exact": true
+    },
+    {
+     "id": "TC04",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P41-01",
+      "CHK-BYT_1851-P39-02",
+      "CHK-GINA_2023-P35-02",
+      "CHK-GINA_2023-P11-03",
+      "CHK-BYT_1851-P25-03"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC05",
+     "split": "validation",
+     "routed_store": "KHO_1_CANH_BAO_CO_DO_CAP_CUU",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P42-01",
+      "CHK-BYT_1851-P42-01",
+      "CHK-BYT_1851-P41-01",
+      "CHK-BYT_1851-P44-01",
+      "CHK-BYT_1851-P42-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC06",
+     "split": "development",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P45-02",
+      "CHK-BYT_1851-P23-02",
+      "CHK-GINA_2023-P36-02",
+      "CHK-GINA_2023-P39-03",
+      "CHK-GINA_2023-P35-03"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC07",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P48-02",
+      "CHK-BYT_1851-P44-01",
+      "CHK-GINA_2023-P20-03",
+      "CHK-GINA_2023-P48-01",
+      "CHK-GINA_2023-P29-03"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC08",
+     "split": "validation",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P24-02",
+      "CHK-GINA_2023-P34-01",
+      "CHK-BYT_1851-P08-01",
+      "CHK-GINA_2023-P38-03",
+      "CHK-GINA_2023-P29-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC09",
+     "split": "validation",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P21-03",
+      "CHK-BYT_1851-P09-02",
+      "CHK-BYT_1851-P12-03",
+      "CHK-BYT_1851-P24-02",
+      "CHK-GINA_2023-P27-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC10",
+     "split": "development",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 15,
+     "rank_cover": 2,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P26-01",
+      "CHK-BYT_1851-P23-02",
+      "CHK-BYT_1851-P10-01",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P09-01"
+     ],
+     "rank_exact": 2,
+     "cand_exact": true
+    },
+    {
+     "id": "TC11",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P15-01",
+      "CHK-BYT_1851-P14-01",
+      "CHK-GINA_2023-P12-01",
+      "CHK-GINA_2023-P13-01",
+      "CHK-BYT_1851-P16-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC12",
+     "split": "validation",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P36-03",
+      "CHK-BYT_1851-P26-01",
+      "CHK-GINA_2023-P45-02",
+      "CHK-BYT_1851-P24-02",
+      "CHK-GINA_2023-P10-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC13",
+     "split": "validation",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 15,
+     "rank_cover": 2,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P27-01",
+      "CHK-GINA_2023-P37-01",
+      "CHK-GINA_2023-P36-02",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P26-01"
+     ],
+     "rank_exact": 2,
+     "cand_exact": true
+    },
+    {
+     "id": "TC14",
+     "split": "validation",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P26-01",
+      "CHK-GINA_2023-P37-01",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P27-01",
+      "CHK-GINA_2023-P35-03"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC15",
+     "split": "development",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P23-02",
+      "CHK-GINA_2023-P39-02",
+      "CHK-GINA_2023-P37-01",
+      "CHK-BYT_1851-P18-01",
+      "CHK-BYT_1851-P09-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC16",
+     "split": "development",
+     "routed_store": "KHO_1_CANH_BAO_CO_DO_CAP_CUU",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P44-02",
+      "CHK-GINA_2023-P19-02",
+      "CHK-BYT_1851-P42-02",
+      "CHK-BYT_1851-P38-02",
+      "CHK-BYT_1851-P43-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC17",
+     "split": "development",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P24-02",
+      "CHK-BYT_1851-P04-01",
+      "CHK-BYT_1851-P18-01",
+      "CHK-BYT_1851-P21-01",
+      "CHK-BYT_1851-P47-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC18",
+     "split": "development",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P37-01",
+      "CHK-BYT_1851-P24-01",
+      "CHK-BYT_1851-P26-01",
+      "CHK-BYT_1851-P27-01",
+      "CHK-GINA_2023-P29-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC19",
+     "split": "development",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P11-01",
+      "CHK-GINA_2023-P10-03",
+      "CHK-BYT_1851-P13-02",
+      "CHK-BYT_1851-P12-01",
+      "CHK-BYT_1851-P09-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC20",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P23-02",
+      "CHK-GINA_2023-P07-02",
+      "CHK-GINA_2023-P13-01",
+      "CHK-GINA_2023-P35-03",
+      "CHK-BYT_1851-P15-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC21",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": null,
+     "cand_cover": false,
+     "top5_ids": [
+      "CHK-BYT_1851-P09-02",
+      "CHK-BYT_1851-P08-01",
+      "CHK-BYT_1851-P46-01",
+      "CHK-BYT_1851-P47-01",
+      "CHK-BYT_1851-P10-01"
+     ],
+     "rank_exact": null,
+     "cand_exact": false
+    },
+    {
+     "id": "TC22",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 3,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P38-01",
+      "CHK-GINA_2023-P40-01",
+      "CHK-BYT_1851-P39-01",
+      "CHK-BYT_1851-P15-01",
+      "CHK-GINA_2023-P07-02"
+     ],
+     "rank_exact": 3,
+     "cand_exact": true
+    },
+    {
+     "id": "TC23",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 2,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P09-01",
+      "CHK-BYT_1851-P27-01",
+      "CHK-GINA_2023-P07-02",
+      "CHK-GINA_2023-P09-01",
+      "CHK-BYT_1851-P13-02"
+     ],
+     "rank_exact": 2,
+     "cand_exact": true
+    },
+    {
+     "id": "TC24",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P35-01",
+      "CHK-BYT_1851-P15-01",
+      "CHK-GINA_2023-P13-01",
+      "CHK-BYT_1851-P41-01",
+      "CHK-BYT_1851-P25-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC25",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": null,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P49-01",
+      "CHK-GINA_2023-P30-02",
+      "CHK-GINA_2023-P48-01",
+      "CHK-GINA_2023-P30-01",
+      "CHK-GINA_2023-P31-02"
+     ],
+     "rank_exact": null,
+     "cand_exact": true
+    },
+    {
+     "id": "TC26",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P38-02",
+      "CHK-GINA_2023-P39-03",
+      "CHK-GINA_2023-P42-01",
+      "CHK-BYT_1851-P42-03",
+      "CHK-BYT_1851-P21-03"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC27",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P26-01",
+      "CHK-GINA_2023-P37-01",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P13-02",
+      "CHK-BYT_1851-P23-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC28",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P27-01",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P26-01",
+      "CHK-BYT_1851-P25-02",
+      "CHK-GINA_2023-P07-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC29",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P37-01",
+      "CHK-BYT_1851-P27-01",
+      "CHK-BYT_1851-P26-01",
+      "CHK-BYT_1851-P45-01",
+      "CHK-BYT_1851-P25-03"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC30",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P26-01",
+      "CHK-BYT_1851-P15-01",
+      "CHK-GINA_2023-P37-01",
+      "CHK-BYT_1851-P17-02",
+      "CHK-GINA_2023-P07-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC31",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 4,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P35-03",
+      "CHK-BYT_1851-P23-02",
+      "CHK-BYT_1851-P09-02",
+      "CHK-BYT_1851-P26-01",
+      "CHK-GINA_2023-P37-01"
+     ],
+     "rank_exact": 4,
+     "cand_exact": true
+    },
+    {
+     "id": "TC32",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 3,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P23-02",
+      "CHK-BYT_1851-P42-01",
+      "CHK-BYT_1851-P41-01",
+      "CHK-GINA_2023-P40-02",
+      "CHK-BYT_1851-P36-01"
+     ],
+     "rank_exact": 3,
+     "cand_exact": true
+    },
+    {
+     "id": "TC33",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P07-01",
+      "CHK-GINA_2023-P37-01",
+      "CHK-BYT_1851-P27-01",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P18-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC34",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": null,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P09-02",
+      "CHK-GINA_2023-P14-03",
+      "CHK-GINA_2023-P11-02",
+      "CHK-GINA_2023-P10-01",
+      "CHK-BYT_1851-P16-01"
+     ],
+     "rank_exact": null,
+     "cand_exact": true
+    },
+    {
+     "id": "TC35",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 5,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P12-03",
+      "CHK-GINA_2023-P19-02",
+      "CHK-GINA_2023-P12-01",
+      "CHK-BYT_1851-P16-01",
+      "CHK-GINA_2023-P10-01"
+     ],
+     "rank_exact": 5,
+     "cand_exact": true
+    },
+    {
+     "id": "TC36",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P16-01",
+      "CHK-BYT_1851-P18-02",
+      "CHK-BYT_1851-P04-01",
+      "CHK-BYT_1851-P17-02",
+      "CHK-GINA_2023-P17-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC37",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 2,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P15-01",
+      "CHK-BYT_1851-P21-01",
+      "CHK-GINA_2023-P33-02",
+      "CHK-BYT_1851-P44-01",
+      "CHK-BYT_1851-P42-03"
+     ],
+     "rank_exact": 2,
+     "cand_exact": true
+    },
+    {
+     "id": "TC38",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P24-01",
+      "CHK-BYT_1851-P13-02",
+      "CHK-BYT_1851-P34-01",
+      "CHK-GINA_2023-P44-03",
+      "CHK-BYT_1851-P43-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC39",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P29-02",
+      "CHK-GINA_2023-P30-02",
+      "CHK-BYT_1851-P24-01",
+      "CHK-GINA_2023-P31-02",
+      "CHK-GINA_2023-P46-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC40",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P27-02",
+      "CHK-GINA_2023-P14-03",
+      "CHK-GINA_2023-P07-01",
+      "CHK-BYT_1851-P14-02",
+      "CHK-GINA_2023-P07-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC41",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": null,
+     "cand_cover": false,
+     "top5_ids": [
+      "CHK-BYT_1851-P27-01",
+      "CHK-GINA_2023-P45-05",
+      "CHK-GINA_2023-P29-01",
+      "CHK-GINA_2023-P29-02",
+      "CHK-BYT_1851-P42-01"
+     ],
+     "rank_exact": null,
+     "cand_exact": false
+    },
+    {
+     "id": "TC42",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": null,
+     "cand_cover": false,
+     "top5_ids": [
+      "CHK-GINA_2023-P46-02",
+      "CHK-BYT_1851-P20-01",
+      "CHK-GINA_2023-P32-01",
+      "CHK-BYT_1851-P33-02",
+      "CHK-GINA_2023-P48-03"
+     ],
+     "rank_exact": null,
+     "cand_exact": false
+    },
+    {
+     "id": "TC43",
+     "split": "validation",
+     "routed_store": "KHO_1_CANH_BAO_CO_DO_CAP_CUU",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P42-01",
+      "CHK-BYT_1851-P42-01",
+      "CHK-BYT_1851-P44-01",
+      "CHK-BYT_1851-P42-02",
+      "CHK-BYT_1851-P45-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC44",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 5,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P38-04",
+      "CHK-GINA_2023-P11-03",
+      "CHK-BYT_1851-P28-02",
+      "CHK-GINA_2023-P09-03",
+      "CHK-BYT_1851-P25-03"
+     ],
+     "rank_exact": 5,
+     "cand_exact": true
+    },
+    {
+     "id": "TC45",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": null,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P23-02",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P26-01",
+      "CHK-GINA_2023-P37-01",
+      "CHK-GINA_2023-P07-01"
+     ],
+     "rank_exact": null,
+     "cand_exact": true
+    },
+    {
+     "id": "TC46",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 5,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P23-02",
+      "CHK-BYT_1851-P09-02",
+      "CHK-BYT_1851-P24-02",
+      "CHK-BYT_1851-P26-01",
+      "CHK-BYT_1851-P27-01"
+     ],
+     "rank_exact": 5,
+     "cand_exact": true
+    },
+    {
+     "id": "TC47",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P23-02",
+      "CHK-BYT_1851-P25-02",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P26-01",
+      "CHK-GINA_2023-P18-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC48",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P25-01",
+      "CHK-BYT_1851-P20-01",
+      "CHK-BYT_1851-P19-01",
+      "CHK-BYT_1851-P42-03",
+      "CHK-BYT_1851-P22-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC49",
+     "split": "validation",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P32-03",
+      "CHK-BYT_1851-P47-02",
+      "CHK-BYT_1851-P21-01",
+      "CHK-GINA_2023-P32-02",
+      "CHK-GINA_2023-P33-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC50",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 15,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P43-01",
+      "CHK-GINA_2023-P37-01",
+      "CHK-BYT_1851-P46-02",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P23-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    }
+   ],
+   "exact_id_all50": {
+    "n": 50,
+    "hit@1": 0.64,
+    "hit@3": 0.78,
+    "hit@5": 0.88,
+    "mrr@5": 0.721,
+    "candidate_hit": 0.94
+   }
+  },
+  "RRF_d2q_k10": {
+   "exp_id": "RRF_d2q_k10",
+   "title": "RRF + D2Q k10",
+   "corpus": "old192",
+   "spec": {
+    "exp_id": "RRF_d2q_k10",
+    "title": "RRF + D2Q k10",
+    "candidate_k": 15,
+    "rerank_k": 10,
+    "routing": "hard",
+    "soft_prior": 0.08,
+    "fusion": "rrf",
+    "rrf_k": 60,
+    "cc_alpha": 0.65,
+    "ctx_bm25": false,
+    "ctx_dense": false,
+    "ctx_rerank": false,
+    "doc2query_bm25": true,
+    "hype_dense": false,
+    "hype_min_cos": 0.55,
+    "hype_weight": 0.35,
+    "ce_interp": 0.0,
+    "use_reranker": true
+   },
+   "development": {
+    "n": 30,
+    "hit@1": 0.56667,
+    "hit@3": 0.7,
+    "hit@5": 0.83333,
+    "mrr@5": 0.65056,
+    "candidate_hit": 0.86667
+   },
+   "validation": {
+    "n": 20,
+    "hit@1": 0.75,
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "mrr@5": 0.86667,
+    "candidate_hit": 1.0
+   },
+   "all50": {
+    "n": 50,
+    "hit@1": 0.64,
+    "hit@3": 0.82,
+    "hit@5": 0.9,
+    "mrr@5": 0.737,
+    "candidate_hit": 0.92
+   },
+   "per_query": [
+    {
+     "id": "TC01",
+     "split": "development",
+     "routed_store": "KHO_1_CANH_BAO_CO_DO_CAP_CUU",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P42-02",
+      "CHK-BYT_1851-P42-02",
+      "CHK-BYT_1851-P45-01",
+      "CHK-GINA_2023-P40-01",
+      "CHK-BYT_1851-P44-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC02",
+     "split": "development",
+     "routed_store": "KHO_1_CANH_BAO_CO_DO_CAP_CUU",
+     "n_candidates": 10,
+     "rank_cover": 3,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P42-02",
+      "CHK-GINA_2023-P40-01",
+      "CHK-BYT_1851-P42-02",
+      "CHK-BYT_1851-P45-01",
+      "CHK-BYT_1851-P39-02"
+     ],
+     "rank_exact": 3,
+     "cand_exact": true
+    },
+    {
+     "id": "TC03",
+     "split": "development",
+     "routed_store": "KHO_1_CANH_BAO_CO_DO_CAP_CUU",
+     "n_candidates": 10,
+     "rank_cover": 5,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P42-02",
+      "CHK-GINA_2023-P19-01",
+      "CHK-GINA_2023-P42-02",
+      "CHK-BYT_1851-P43-01",
+      "CHK-BYT_1851-P46-01"
+     ],
+     "rank_exact": 5,
+     "cand_exact": true
+    },
+    {
+     "id": "TC04",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P41-01",
+      "CHK-BYT_1851-P39-02",
+      "CHK-GINA_2023-P35-02",
+      "CHK-GINA_2023-P11-03",
+      "CHK-BYT_1851-P25-03"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC05",
+     "split": "validation",
+     "routed_store": "KHO_1_CANH_BAO_CO_DO_CAP_CUU",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P42-01",
+      "CHK-BYT_1851-P42-01",
+      "CHK-BYT_1851-P41-01",
+      "CHK-BYT_1851-P44-01",
+      "CHK-BYT_1851-P42-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC06",
+     "split": "development",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P45-02",
+      "CHK-BYT_1851-P23-02",
+      "CHK-GINA_2023-P39-03",
+      "CHK-GINA_2023-P35-03",
+      "CHK-GINA_2023-P37-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC07",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P48-02",
+      "CHK-BYT_1851-P44-01",
+      "CHK-GINA_2023-P20-03",
+      "CHK-GINA_2023-P48-01",
+      "CHK-GINA_2023-P29-03"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC08",
+     "split": "validation",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P24-02",
+      "CHK-GINA_2023-P34-01",
+      "CHK-GINA_2023-P38-03",
+      "CHK-GINA_2023-P29-01",
+      "CHK-BYT_1851-P25-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC09",
+     "split": "validation",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P21-03",
+      "CHK-BYT_1851-P09-02",
+      "CHK-BYT_1851-P12-03",
+      "CHK-BYT_1851-P24-02",
+      "CHK-GINA_2023-P27-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC10",
+     "split": "development",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 10,
+     "rank_cover": 2,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P26-01",
+      "CHK-BYT_1851-P23-02",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P09-01",
+      "CHK-BYT_1851-P09-02"
+     ],
+     "rank_exact": 2,
+     "cand_exact": true
+    },
+    {
+     "id": "TC11",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P15-01",
+      "CHK-BYT_1851-P14-01",
+      "CHK-GINA_2023-P12-01",
+      "CHK-GINA_2023-P13-01",
+      "CHK-GINA_2023-P19-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC12",
+     "split": "validation",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P36-03",
+      "CHK-BYT_1851-P26-01",
+      "CHK-GINA_2023-P45-02",
+      "CHK-GINA_2023-P13-01",
+      "CHK-BYT_1851-P24-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC13",
+     "split": "validation",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 10,
+     "rank_cover": 2,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P27-01",
+      "CHK-GINA_2023-P37-01",
+      "CHK-GINA_2023-P36-02",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P26-01"
+     ],
+     "rank_exact": 2,
+     "cand_exact": true
+    },
+    {
+     "id": "TC14",
+     "split": "validation",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P26-01",
+      "CHK-GINA_2023-P37-01",
+      "CHK-GINA_2023-P07-02",
+      "CHK-GINA_2023-P13-01",
+      "CHK-BYT_1851-P27-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC15",
+     "split": "development",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P23-02",
+      "CHK-GINA_2023-P39-02",
+      "CHK-GINA_2023-P37-01",
+      "CHK-BYT_1851-P18-01",
+      "CHK-BYT_1851-P09-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC16",
+     "split": "development",
+     "routed_store": "KHO_1_CANH_BAO_CO_DO_CAP_CUU",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P44-02",
+      "CHK-GINA_2023-P19-02",
+      "CHK-BYT_1851-P42-02",
+      "CHK-BYT_1851-P38-02",
+      "CHK-BYT_1851-P43-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC17",
+     "split": "development",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P24-02",
+      "CHK-BYT_1851-P18-01",
+      "CHK-BYT_1851-P21-01",
+      "CHK-BYT_1851-P47-02",
+      "CHK-BYT_1851-P09-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC18",
+     "split": "development",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P37-01",
+      "CHK-BYT_1851-P24-01",
+      "CHK-BYT_1851-P26-01",
+      "CHK-GINA_2023-P30-02",
+      "CHK-BYT_1851-P09-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC19",
+     "split": "development",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P11-01",
+      "CHK-GINA_2023-P10-03",
+      "CHK-BYT_1851-P13-02",
+      "CHK-BYT_1851-P12-01",
+      "CHK-BYT_1851-P09-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC20",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P23-02",
+      "CHK-GINA_2023-P07-02",
+      "CHK-GINA_2023-P13-01",
+      "CHK-GINA_2023-P35-03",
+      "CHK-GINA_2023-P36-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC21",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": null,
+     "cand_cover": false,
+     "top5_ids": [
+      "CHK-BYT_1851-P09-02",
+      "CHK-BYT_1851-P08-01",
+      "CHK-BYT_1851-P46-01",
+      "CHK-BYT_1851-P42-02",
+      "CHK-BYT_1851-P45-01"
+     ],
+     "rank_exact": null,
+     "cand_exact": false
+    },
+    {
+     "id": "TC22",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 3,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P38-01",
+      "CHK-GINA_2023-P40-01",
+      "CHK-BYT_1851-P39-01",
+      "CHK-GINA_2023-P13-01",
+      "CHK-BYT_1851-P15-01"
+     ],
+     "rank_exact": 3,
+     "cand_exact": true
+    },
+    {
+     "id": "TC23",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 2,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P09-01",
+      "CHK-BYT_1851-P27-01",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P13-02",
+      "CHK-GINA_2023-P08-01"
+     ],
+     "rank_exact": 2,
+     "cand_exact": true
+    },
+    {
+     "id": "TC24",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P35-01",
+      "CHK-BYT_1851-P15-01",
+      "CHK-GINA_2023-P13-01",
+      "CHK-BYT_1851-P25-02",
+      "CHK-BYT_1851-P33-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC25",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 5,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P49-01",
+      "CHK-GINA_2023-P30-02",
+      "CHK-GINA_2023-P30-01",
+      "CHK-GINA_2023-P31-02",
+      "CHK-GINA_2023-P27-02"
+     ],
+     "rank_exact": 5,
+     "cand_exact": true
+    },
+    {
+     "id": "TC26",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P38-02",
+      "CHK-GINA_2023-P39-03",
+      "CHK-GINA_2023-P38-01",
+      "CHK-GINA_2023-P38-03",
+      "CHK-GINA_2023-P03-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC27",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P26-01",
+      "CHK-GINA_2023-P37-01",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P13-02",
+      "CHK-GINA_2023-P07-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC28",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P27-01",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P26-01",
+      "CHK-GINA_2023-P07-01",
+      "CHK-GINA_2023-P36-03"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC29",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P37-01",
+      "CHK-BYT_1851-P27-01",
+      "CHK-BYT_1851-P26-01",
+      "CHK-BYT_1851-P45-01",
+      "CHK-BYT_1851-P25-03"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC30",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P26-01",
+      "CHK-BYT_1851-P15-01",
+      "CHK-GINA_2023-P37-01",
+      "CHK-GINA_2023-P07-01",
+      "CHK-GINA_2023-P13-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC31",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 4,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P35-03",
+      "CHK-GINA_2023-P42-02",
+      "CHK-BYT_1851-P09-02",
+      "CHK-BYT_1851-P26-01",
+      "CHK-GINA_2023-P37-01"
+     ],
+     "rank_exact": 4,
+     "cand_exact": true
+    },
+    {
+     "id": "TC32",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 2,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P23-02",
+      "CHK-BYT_1851-P41-01",
+      "CHK-GINA_2023-P40-02",
+      "CHK-BYT_1851-P21-02",
+      "CHK-BYT_1851-P21-01"
+     ],
+     "rank_exact": 2,
+     "cand_exact": true
+    },
+    {
+     "id": "TC33",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P07-01",
+      "CHK-BYT_1851-P27-01",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P18-01",
+      "CHK-BYT_1851-P25-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC34",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": null,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P09-02",
+      "CHK-GINA_2023-P14-03",
+      "CHK-GINA_2023-P11-02",
+      "CHK-BYT_1851-P16-01",
+      "CHK-GINA_2023-P14-02"
+     ],
+     "rank_exact": null,
+     "cand_exact": true
+    },
+    {
+     "id": "TC35",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 2,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P12-03",
+      "CHK-GINA_2023-P10-01",
+      "CHK-BYT_1851-P25-02",
+      "CHK-BYT_1851-P24-02",
+      "CHK-BYT_1851-P09-02"
+     ],
+     "rank_exact": 2,
+     "cand_exact": true
+    },
+    {
+     "id": "TC36",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P16-01",
+      "CHK-BYT_1851-P18-02",
+      "CHK-BYT_1851-P04-01",
+      "CHK-BYT_1851-P17-02",
+      "CHK-GINA_2023-P17-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC37",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P21-01",
+      "CHK-GINA_2023-P33-02",
+      "CHK-BYT_1851-P44-01",
+      "CHK-GINA_2023-P41-02",
+      "CHK-GINA_2023-P41-03"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC38",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P24-01",
+      "CHK-GINA_2023-P11-01",
+      "CHK-GINA_2023-P44-01",
+      "CHK-BYT_1851-P13-02",
+      "CHK-BYT_1851-P34-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC39",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 2,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P20-01",
+      "CHK-GINA_2023-P29-02",
+      "CHK-GINA_2023-P30-02",
+      "CHK-BYT_1851-P24-01",
+      "CHK-GINA_2023-P31-02"
+     ],
+     "rank_exact": 2,
+     "cand_exact": true
+    },
+    {
+     "id": "TC40",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P27-02",
+      "CHK-GINA_2023-P14-03",
+      "CHK-GINA_2023-P07-01",
+      "CHK-BYT_1851-P14-02",
+      "CHK-GINA_2023-P07-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC41",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": null,
+     "cand_cover": false,
+     "top5_ids": [
+      "CHK-BYT_1851-P27-01",
+      "CHK-GINA_2023-P45-05",
+      "CHK-GINA_2023-P29-01",
+      "CHK-GINA_2023-P29-02",
+      "CHK-GINA_2023-P46-01"
+     ],
+     "rank_exact": null,
+     "cand_exact": false
+    },
+    {
+     "id": "TC42",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": null,
+     "cand_cover": false,
+     "top5_ids": [
+      "CHK-GINA_2023-P46-02",
+      "CHK-GINA_2023-P32-01",
+      "CHK-GINA_2023-P48-03",
+      "CHK-GINA_2023-P28-01",
+      "CHK-GINA_2023-P47-01"
+     ],
+     "rank_exact": null,
+     "cand_exact": false
+    },
+    {
+     "id": "TC43",
+     "split": "validation",
+     "routed_store": "KHO_1_CANH_BAO_CO_DO_CAP_CUU",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P42-01",
+      "CHK-BYT_1851-P42-01",
+      "CHK-BYT_1851-P44-01",
+      "CHK-BYT_1851-P42-02",
+      "CHK-BYT_1851-P45-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC44",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 5,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P38-04",
+      "CHK-GINA_2023-P11-03",
+      "CHK-BYT_1851-P28-02",
+      "CHK-GINA_2023-P09-03",
+      "CHK-BYT_1851-P25-03"
+     ],
+     "rank_exact": 5,
+     "cand_exact": true
+    },
+    {
+     "id": "TC45",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": null,
+     "cand_cover": false,
+     "top5_ids": [
+      "CHK-BYT_1851-P23-02",
+      "CHK-BYT_1851-P26-01",
+      "CHK-GINA_2023-P37-01",
+      "CHK-GINA_2023-P07-01",
+      "CHK-BYT_1851-P13-02"
+     ],
+     "rank_exact": null,
+     "cand_exact": false
+    },
+    {
+     "id": "TC46",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 3,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P09-02",
+      "CHK-BYT_1851-P24-02",
+      "CHK-BYT_1851-P27-01",
+      "CHK-GINA_2023-P10-03",
+      "CHK-GINA_2023-P37-01"
+     ],
+     "rank_exact": 3,
+     "cand_exact": true
+    },
+    {
+     "id": "TC47",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P23-02",
+      "CHK-GINA_2023-P07-02",
+      "CHK-GINA_2023-P38-01",
+      "CHK-BYT_1851-P26-01",
+      "CHK-GINA_2023-P47-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC48",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P25-01",
+      "CHK-BYT_1851-P19-01",
+      "CHK-BYT_1851-P42-03",
+      "CHK-BYT_1851-P22-01",
+      "CHK-GINA_2023-P42-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC49",
+     "split": "validation",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P32-03",
+      "CHK-BYT_1851-P47-02",
+      "CHK-BYT_1851-P21-01",
+      "CHK-GINA_2023-P32-02",
+      "CHK-GINA_2023-P12-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC50",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P43-01",
+      "CHK-BYT_1851-P46-02",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P27-01",
+      "CHK-GINA_2023-P36-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    }
+   ],
+   "exact_id_all50": {
+    "n": 50,
+    "hit@1": 0.64,
+    "hit@3": 0.82,
+    "hit@5": 0.9,
+    "mrr@5": 0.737,
+    "candidate_hit": 0.92
+   }
+  },
+  "CC_k10": {
+   "exp_id": "CC_k10",
+   "title": "CC0.75 k10",
+   "corpus": "old192",
+   "spec": {
+    "exp_id": "CC_k10",
+    "title": "CC0.75 k10",
+    "candidate_k": 15,
+    "rerank_k": 10,
+    "routing": "hard",
+    "soft_prior": 0.08,
+    "fusion": "cc",
+    "rrf_k": 60,
+    "cc_alpha": 0.75,
+    "ctx_bm25": false,
+    "ctx_dense": false,
+    "ctx_rerank": false,
+    "doc2query_bm25": false,
+    "hype_dense": false,
+    "hype_min_cos": 0.55,
+    "hype_weight": 0.35,
+    "ce_interp": 0.0,
+    "use_reranker": true
+   },
+   "development": {
+    "n": 30,
+    "hit@1": 0.46667,
+    "hit@3": 0.63333,
+    "hit@5": 0.8,
+    "mrr@5": 0.57,
+    "candidate_hit": 0.8
+   },
+   "validation": {
+    "n": 20,
+    "hit@1": 0.8,
+    "hit@3": 0.9,
+    "hit@5": 1.0,
+    "mrr@5": 0.86667,
+    "candidate_hit": 1.0
+   },
+   "all50": {
+    "n": 50,
+    "hit@1": 0.6,
+    "hit@3": 0.74,
+    "hit@5": 0.88,
+    "mrr@5": 0.68867,
+    "candidate_hit": 0.88
+   },
+   "per_query": [
+    {
+     "id": "TC01",
+     "split": "development",
+     "routed_store": "KHO_1_CANH_BAO_CO_DO_CAP_CUU",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P42-02",
+      "CHK-BYT_1851-P42-02",
+      "CHK-BYT_1851-P45-01",
+      "CHK-GINA_2023-P40-01",
+      "CHK-BYT_1851-P44-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC02",
+     "split": "development",
+     "routed_store": "KHO_1_CANH_BAO_CO_DO_CAP_CUU",
+     "n_candidates": 10,
+     "rank_cover": 3,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P42-02",
+      "CHK-GINA_2023-P40-01",
+      "CHK-BYT_1851-P42-02",
+      "CHK-BYT_1851-P45-01",
+      "CHK-BYT_1851-P39-02"
+     ],
+     "rank_exact": 3,
+     "cand_exact": true
+    },
+    {
+     "id": "TC03",
+     "split": "development",
+     "routed_store": "KHO_1_CANH_BAO_CO_DO_CAP_CUU",
+     "n_candidates": 10,
+     "rank_cover": 5,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P42-02",
+      "CHK-GINA_2023-P19-01",
+      "CHK-GINA_2023-P42-02",
+      "CHK-BYT_1851-P43-01",
+      "CHK-BYT_1851-P46-01"
+     ],
+     "rank_exact": 5,
+     "cand_exact": true
+    },
+    {
+     "id": "TC04",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P41-01",
+      "CHK-BYT_1851-P39-02",
+      "CHK-GINA_2023-P11-03",
+      "CHK-BYT_1851-P25-03",
+      "CHK-GINA_2023-P38-04"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC05",
+     "split": "validation",
+     "routed_store": "KHO_1_CANH_BAO_CO_DO_CAP_CUU",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P42-01",
+      "CHK-BYT_1851-P42-01",
+      "CHK-BYT_1851-P41-01",
+      "CHK-BYT_1851-P44-01",
+      "CHK-BYT_1851-P42-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC06",
+     "split": "development",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 10,
+     "rank_cover": null,
+     "cand_cover": false,
+     "top5_ids": [
+      "CHK-BYT_1851-P23-02",
+      "CHK-GINA_2023-P39-03",
+      "CHK-GINA_2023-P35-03",
+      "CHK-GINA_2023-P37-01",
+      "CHK-BYT_1851-P24-02"
+     ],
+     "rank_exact": null,
+     "cand_exact": false
+    },
+    {
+     "id": "TC07",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P48-02",
+      "CHK-BYT_1851-P44-01",
+      "CHK-GINA_2023-P20-03",
+      "CHK-GINA_2023-P48-01",
+      "CHK-GINA_2023-P29-03"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC08",
+     "split": "validation",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P24-02",
+      "CHK-GINA_2023-P34-01",
+      "CHK-GINA_2023-P38-03",
+      "CHK-BYT_1851-P25-01",
+      "CHK-GINA_2023-P03-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC09",
+     "split": "validation",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P21-03",
+      "CHK-BYT_1851-P09-02",
+      "CHK-BYT_1851-P12-03",
+      "CHK-BYT_1851-P24-02",
+      "CHK-GINA_2023-P27-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC10",
+     "split": "development",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 10,
+     "rank_cover": 2,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P26-01",
+      "CHK-BYT_1851-P23-02",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P09-01",
+      "CHK-BYT_1851-P09-02"
+     ],
+     "rank_exact": 2,
+     "cand_exact": true
+    },
+    {
+     "id": "TC11",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 3,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P14-01",
+      "CHK-GINA_2023-P12-01",
+      "CHK-GINA_2023-P13-01",
+      "CHK-BYT_1851-P16-01",
+      "CHK-BYT_1851-P25-02"
+     ],
+     "rank_exact": 3,
+     "cand_exact": true
+    },
+    {
+     "id": "TC12",
+     "split": "validation",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P36-03",
+      "CHK-BYT_1851-P26-01",
+      "CHK-GINA_2023-P45-02",
+      "CHK-BYT_1851-P24-02",
+      "CHK-GINA_2023-P10-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC13",
+     "split": "validation",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 10,
+     "rank_cover": 2,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P27-01",
+      "CHK-GINA_2023-P37-01",
+      "CHK-GINA_2023-P36-02",
+      "CHK-BYT_1851-P26-01",
+      "CHK-BYT_1851-P12-02"
+     ],
+     "rank_exact": 2,
+     "cand_exact": true
+    },
+    {
+     "id": "TC14",
+     "split": "validation",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P26-01",
+      "CHK-GINA_2023-P37-01",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P34-01",
+      "CHK-GINA_2023-P07-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC15",
+     "split": "development",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P23-02",
+      "CHK-GINA_2023-P39-02",
+      "CHK-BYT_1851-P18-01",
+      "CHK-BYT_1851-P09-01",
+      "CHK-BYT_1851-P25-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC16",
+     "split": "development",
+     "routed_store": "KHO_1_CANH_BAO_CO_DO_CAP_CUU",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P44-02",
+      "CHK-GINA_2023-P19-02",
+      "CHK-BYT_1851-P42-02",
+      "CHK-BYT_1851-P38-02",
+      "CHK-BYT_1851-P43-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC17",
+     "split": "development",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P24-02",
+      "CHK-BYT_1851-P04-01",
+      "CHK-BYT_1851-P18-01",
+      "CHK-BYT_1851-P21-01",
+      "CHK-BYT_1851-P47-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC18",
+     "split": "development",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P37-01",
+      "CHK-BYT_1851-P24-01",
+      "CHK-BYT_1851-P26-01",
+      "CHK-BYT_1851-P09-02",
+      "CHK-GINA_2023-P07-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC19",
+     "split": "development",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P11-01",
+      "CHK-GINA_2023-P10-03",
+      "CHK-BYT_1851-P13-02",
+      "CHK-BYT_1851-P12-01",
+      "CHK-BYT_1851-P09-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC20",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P23-02",
+      "CHK-GINA_2023-P07-02",
+      "CHK-GINA_2023-P13-01",
+      "CHK-BYT_1851-P15-01",
+      "CHK-GINA_2023-P07-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC21",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": null,
+     "cand_cover": false,
+     "top5_ids": [
+      "CHK-BYT_1851-P09-02",
+      "CHK-BYT_1851-P08-01",
+      "CHK-BYT_1851-P46-01",
+      "CHK-BYT_1851-P47-01",
+      "CHK-BYT_1851-P10-01"
+     ],
+     "rank_exact": null,
+     "cand_exact": false
+    },
+    {
+     "id": "TC22",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 3,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P38-01",
+      "CHK-GINA_2023-P40-01",
+      "CHK-BYT_1851-P39-01",
+      "CHK-BYT_1851-P15-01",
+      "CHK-GINA_2023-P07-02"
+     ],
+     "rank_exact": 3,
+     "cand_exact": true
+    },
+    {
+     "id": "TC23",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": null,
+     "cand_cover": false,
+     "top5_ids": [
+      "CHK-BYT_1851-P09-01",
+      "CHK-GINA_2023-P07-02",
+      "CHK-GINA_2023-P09-01",
+      "CHK-BYT_1851-P13-02",
+      "CHK-GINA_2023-P08-01"
+     ],
+     "rank_exact": null,
+     "cand_exact": false
+    },
+    {
+     "id": "TC24",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P35-01",
+      "CHK-BYT_1851-P15-01",
+      "CHK-GINA_2023-P13-01",
+      "CHK-BYT_1851-P25-02",
+      "CHK-GINA_2023-P36-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC25",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 4,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P49-01",
+      "CHK-GINA_2023-P30-01",
+      "CHK-GINA_2023-P31-02",
+      "CHK-GINA_2023-P27-02",
+      "CHK-GINA_2023-P28-02"
+     ],
+     "rank_exact": 4,
+     "cand_exact": true
+    },
+    {
+     "id": "TC26",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P38-02",
+      "CHK-GINA_2023-P39-03",
+      "CHK-GINA_2023-P38-01",
+      "CHK-GINA_2023-P38-03",
+      "CHK-BYT_1851-P47-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC27",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P26-01",
+      "CHK-GINA_2023-P37-01",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P13-02",
+      "CHK-BYT_1851-P23-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC28",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P27-01",
+      "CHK-BYT_1851-P23-02",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P26-01",
+      "CHK-BYT_1851-P25-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC29",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P37-01",
+      "CHK-BYT_1851-P26-01",
+      "CHK-GINA_2023-P39-01",
+      "CHK-BYT_1851-P25-03",
+      "CHK-GINA_2023-P38-03"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC30",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P26-01",
+      "CHK-BYT_1851-P15-01",
+      "CHK-GINA_2023-P37-01",
+      "CHK-GINA_2023-P07-01",
+      "CHK-GINA_2023-P07-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC31",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 4,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P35-03",
+      "CHK-BYT_1851-P23-02",
+      "CHK-BYT_1851-P09-02",
+      "CHK-BYT_1851-P26-01",
+      "CHK-GINA_2023-P37-01"
+     ],
+     "rank_exact": 4,
+     "cand_exact": true
+    },
+    {
+     "id": "TC32",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 3,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P23-02",
+      "CHK-BYT_1851-P42-01",
+      "CHK-BYT_1851-P41-01",
+      "CHK-GINA_2023-P40-02",
+      "CHK-BYT_1851-P36-01"
+     ],
+     "rank_exact": 3,
+     "cand_exact": true
+    },
+    {
+     "id": "TC33",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P07-01",
+      "CHK-GINA_2023-P37-01",
+      "CHK-BYT_1851-P27-01",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P18-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC34",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 5,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P09-02",
+      "CHK-GINA_2023-P14-03",
+      "CHK-GINA_2023-P11-02",
+      "CHK-BYT_1851-P16-01",
+      "CHK-GINA_2023-P09-01"
+     ],
+     "rank_exact": 5,
+     "cand_exact": true
+    },
+    {
+     "id": "TC35",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 4,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P12-03",
+      "CHK-GINA_2023-P12-01",
+      "CHK-BYT_1851-P16-01",
+      "CHK-GINA_2023-P10-01",
+      "CHK-BYT_1851-P25-02"
+     ],
+     "rank_exact": 4,
+     "cand_exact": true
+    },
+    {
+     "id": "TC36",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P16-01",
+      "CHK-BYT_1851-P18-02",
+      "CHK-BYT_1851-P04-01",
+      "CHK-BYT_1851-P17-02",
+      "CHK-GINA_2023-P17-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC37",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 2,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P15-01",
+      "CHK-BYT_1851-P21-01",
+      "CHK-GINA_2023-P33-02",
+      "CHK-BYT_1851-P44-01",
+      "CHK-GINA_2023-P41-03"
+     ],
+     "rank_exact": 2,
+     "cand_exact": true
+    },
+    {
+     "id": "TC38",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P24-01",
+      "CHK-BYT_1851-P13-02",
+      "CHK-BYT_1851-P34-01",
+      "CHK-GINA_2023-P44-03",
+      "CHK-GINA_2023-P37-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC39",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P29-02",
+      "CHK-GINA_2023-P30-02",
+      "CHK-BYT_1851-P24-01",
+      "CHK-GINA_2023-P31-02",
+      "CHK-GINA_2023-P46-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC40",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P27-02",
+      "CHK-GINA_2023-P14-03",
+      "CHK-GINA_2023-P07-01",
+      "CHK-BYT_1851-P14-02",
+      "CHK-GINA_2023-P07-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC41",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": null,
+     "cand_cover": false,
+     "top5_ids": [
+      "CHK-BYT_1851-P27-01",
+      "CHK-BYT_1851-P22-01",
+      "CHK-GINA_2023-P45-05",
+      "CHK-GINA_2023-P29-01",
+      "CHK-BYT_1851-P42-01"
+     ],
+     "rank_exact": null,
+     "cand_exact": false
+    },
+    {
+     "id": "TC42",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": null,
+     "cand_cover": false,
+     "top5_ids": [
+      "CHK-GINA_2023-P46-02",
+      "CHK-GINA_2023-P32-01",
+      "CHK-GINA_2023-P48-03",
+      "CHK-GINA_2023-P28-01",
+      "CHK-GINA_2023-P47-01"
+     ],
+     "rank_exact": null,
+     "cand_exact": false
+    },
+    {
+     "id": "TC43",
+     "split": "validation",
+     "routed_store": "KHO_1_CANH_BAO_CO_DO_CAP_CUU",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P42-01",
+      "CHK-BYT_1851-P42-01",
+      "CHK-BYT_1851-P44-01",
+      "CHK-BYT_1851-P42-02",
+      "CHK-BYT_1851-P41-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC44",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 5,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P38-04",
+      "CHK-GINA_2023-P11-03",
+      "CHK-BYT_1851-P28-02",
+      "CHK-GINA_2023-P09-03",
+      "CHK-BYT_1851-P25-03"
+     ],
+     "rank_exact": 5,
+     "cand_exact": true
+    },
+    {
+     "id": "TC45",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": null,
+     "cand_cover": false,
+     "top5_ids": [
+      "CHK-BYT_1851-P23-02",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P26-01",
+      "CHK-GINA_2023-P37-01",
+      "CHK-GINA_2023-P07-01"
+     ],
+     "rank_exact": null,
+     "cand_exact": false
+    },
+    {
+     "id": "TC46",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 4,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P09-02",
+      "CHK-BYT_1851-P24-02",
+      "CHK-BYT_1851-P26-01",
+      "CHK-BYT_1851-P27-01",
+      "CHK-GINA_2023-P10-03"
+     ],
+     "rank_exact": 4,
+     "cand_exact": true
+    },
+    {
+     "id": "TC47",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P23-02",
+      "CHK-BYT_1851-P25-02",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P26-01",
+      "CHK-GINA_2023-P18-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC48",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P25-01",
+      "CHK-BYT_1851-P19-01",
+      "CHK-BYT_1851-P42-03",
+      "CHK-BYT_1851-P22-01",
+      "CHK-GINA_2023-P42-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC49",
+     "split": "validation",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P32-03",
+      "CHK-BYT_1851-P47-02",
+      "CHK-BYT_1851-P21-01",
+      "CHK-GINA_2023-P32-02",
+      "CHK-GINA_2023-P33-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC50",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P43-01",
+      "CHK-GINA_2023-P37-01",
+      "CHK-BYT_1851-P46-02",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P23-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    }
+   ],
+   "exact_id_all50": {
+    "n": 50,
+    "hit@1": 0.6,
+    "hit@3": 0.74,
+    "hit@5": 0.88,
+    "mrr@5": 0.68867,
+    "candidate_hit": 0.88
+   }
+  },
+  "CC_d2q_k10": {
+   "exp_id": "CC_d2q_k10",
+   "title": "CC0.75 + D2Q k10",
+   "corpus": "old192",
+   "spec": {
+    "exp_id": "CC_d2q_k10",
+    "title": "CC0.75 + D2Q k10",
+    "candidate_k": 15,
+    "rerank_k": 10,
+    "routing": "hard",
+    "soft_prior": 0.08,
+    "fusion": "cc",
+    "rrf_k": 60,
+    "cc_alpha": 0.75,
+    "ctx_bm25": false,
+    "ctx_dense": false,
+    "ctx_rerank": false,
+    "doc2query_bm25": true,
+    "hype_dense": false,
+    "hype_min_cos": 0.55,
+    "hype_weight": 0.35,
+    "ce_interp": 0.0,
+    "use_reranker": true
+   },
+   "development": {
+    "n": 30,
+    "hit@1": 0.53333,
+    "hit@3": 0.7,
+    "hit@5": 0.83333,
+    "mrr@5": 0.62278,
+    "candidate_hit": 0.86667
+   },
+   "validation": {
+    "n": 20,
+    "hit@1": 0.8,
+    "hit@3": 0.95,
+    "hit@5": 1.0,
+    "mrr@5": 0.87083,
+    "candidate_hit": 1.0
+   },
+   "all50": {
+    "n": 50,
+    "hit@1": 0.64,
+    "hit@3": 0.8,
+    "hit@5": 0.9,
+    "mrr@5": 0.722,
+    "candidate_hit": 0.92
+   },
+   "per_query": [
+    {
+     "id": "TC01",
+     "split": "development",
+     "routed_store": "KHO_1_CANH_BAO_CO_DO_CAP_CUU",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P42-02",
+      "CHK-BYT_1851-P42-02",
+      "CHK-BYT_1851-P45-01",
+      "CHK-GINA_2023-P40-01",
+      "CHK-BYT_1851-P44-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC02",
+     "split": "development",
+     "routed_store": "KHO_1_CANH_BAO_CO_DO_CAP_CUU",
+     "n_candidates": 10,
+     "rank_cover": 3,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P42-02",
+      "CHK-GINA_2023-P40-01",
+      "CHK-BYT_1851-P42-02",
+      "CHK-BYT_1851-P45-01",
+      "CHK-BYT_1851-P39-02"
+     ],
+     "rank_exact": 3,
+     "cand_exact": true
+    },
+    {
+     "id": "TC03",
+     "split": "development",
+     "routed_store": "KHO_1_CANH_BAO_CO_DO_CAP_CUU",
+     "n_candidates": 10,
+     "rank_cover": 5,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P42-02",
+      "CHK-GINA_2023-P19-01",
+      "CHK-GINA_2023-P42-02",
+      "CHK-BYT_1851-P43-01",
+      "CHK-BYT_1851-P46-01"
+     ],
+     "rank_exact": 5,
+     "cand_exact": true
+    },
+    {
+     "id": "TC04",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P41-01",
+      "CHK-BYT_1851-P39-02",
+      "CHK-GINA_2023-P11-03",
+      "CHK-BYT_1851-P25-03",
+      "CHK-GINA_2023-P38-04"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC05",
+     "split": "validation",
+     "routed_store": "KHO_1_CANH_BAO_CO_DO_CAP_CUU",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P42-01",
+      "CHK-BYT_1851-P42-01",
+      "CHK-BYT_1851-P41-01",
+      "CHK-BYT_1851-P44-01",
+      "CHK-BYT_1851-P42-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC06",
+     "split": "development",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P45-02",
+      "CHK-BYT_1851-P23-02",
+      "CHK-GINA_2023-P36-02",
+      "CHK-GINA_2023-P39-03",
+      "CHK-GINA_2023-P35-03"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC07",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P48-02",
+      "CHK-BYT_1851-P44-01",
+      "CHK-GINA_2023-P20-03",
+      "CHK-GINA_2023-P48-01",
+      "CHK-GINA_2023-P29-03"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC08",
+     "split": "validation",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P24-02",
+      "CHK-GINA_2023-P34-01",
+      "CHK-GINA_2023-P38-03",
+      "CHK-GINA_2023-P29-01",
+      "CHK-BYT_1851-P25-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC09",
+     "split": "validation",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P21-03",
+      "CHK-BYT_1851-P09-02",
+      "CHK-BYT_1851-P12-03",
+      "CHK-BYT_1851-P24-02",
+      "CHK-GINA_2023-P27-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC10",
+     "split": "development",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 10,
+     "rank_cover": 2,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P26-01",
+      "CHK-BYT_1851-P23-02",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P09-01",
+      "CHK-BYT_1851-P09-02"
+     ],
+     "rank_exact": 2,
+     "cand_exact": true
+    },
+    {
+     "id": "TC11",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 3,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P14-01",
+      "CHK-GINA_2023-P12-01",
+      "CHK-GINA_2023-P13-01",
+      "CHK-BYT_1851-P16-01",
+      "CHK-GINA_2023-P19-02"
+     ],
+     "rank_exact": 3,
+     "cand_exact": true
+    },
+    {
+     "id": "TC12",
+     "split": "validation",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P36-03",
+      "CHK-BYT_1851-P26-01",
+      "CHK-GINA_2023-P45-02",
+      "CHK-BYT_1851-P24-02",
+      "CHK-GINA_2023-P10-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC13",
+     "split": "validation",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 10,
+     "rank_cover": 2,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P27-01",
+      "CHK-GINA_2023-P37-01",
+      "CHK-GINA_2023-P36-02",
+      "CHK-BYT_1851-P26-01",
+      "CHK-BYT_1851-P12-02"
+     ],
+     "rank_exact": 2,
+     "cand_exact": true
+    },
+    {
+     "id": "TC14",
+     "split": "validation",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P26-01",
+      "CHK-GINA_2023-P37-01",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P34-01",
+      "CHK-GINA_2023-P07-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC15",
+     "split": "development",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P23-02",
+      "CHK-GINA_2023-P39-02",
+      "CHK-GINA_2023-P37-01",
+      "CHK-BYT_1851-P18-01",
+      "CHK-BYT_1851-P09-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC16",
+     "split": "development",
+     "routed_store": "KHO_1_CANH_BAO_CO_DO_CAP_CUU",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P44-02",
+      "CHK-GINA_2023-P19-02",
+      "CHK-BYT_1851-P42-02",
+      "CHK-BYT_1851-P38-02",
+      "CHK-BYT_1851-P43-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC17",
+     "split": "development",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P24-02",
+      "CHK-BYT_1851-P18-01",
+      "CHK-BYT_1851-P21-01",
+      "CHK-BYT_1851-P47-02",
+      "CHK-BYT_1851-P09-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC18",
+     "split": "development",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P37-01",
+      "CHK-BYT_1851-P24-01",
+      "CHK-BYT_1851-P26-01",
+      "CHK-BYT_1851-P09-02",
+      "CHK-GINA_2023-P07-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC19",
+     "split": "development",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P11-01",
+      "CHK-GINA_2023-P10-03",
+      "CHK-BYT_1851-P13-02",
+      "CHK-BYT_1851-P12-01",
+      "CHK-BYT_1851-P09-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC20",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P23-02",
+      "CHK-GINA_2023-P07-02",
+      "CHK-GINA_2023-P13-01",
+      "CHK-BYT_1851-P15-01",
+      "CHK-GINA_2023-P07-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC21",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": null,
+     "cand_cover": false,
+     "top5_ids": [
+      "CHK-BYT_1851-P09-02",
+      "CHK-BYT_1851-P08-01",
+      "CHK-BYT_1851-P46-01",
+      "CHK-BYT_1851-P47-01",
+      "CHK-BYT_1851-P10-01"
+     ],
+     "rank_exact": null,
+     "cand_exact": false
+    },
+    {
+     "id": "TC22",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 3,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P38-01",
+      "CHK-GINA_2023-P40-01",
+      "CHK-BYT_1851-P39-01",
+      "CHK-BYT_1851-P15-01",
+      "CHK-GINA_2023-P07-02"
+     ],
+     "rank_exact": 3,
+     "cand_exact": true
+    },
+    {
+     "id": "TC23",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": null,
+     "cand_cover": false,
+     "top5_ids": [
+      "CHK-BYT_1851-P09-01",
+      "CHK-GINA_2023-P07-02",
+      "CHK-GINA_2023-P09-01",
+      "CHK-BYT_1851-P13-02",
+      "CHK-GINA_2023-P08-01"
+     ],
+     "rank_exact": null,
+     "cand_exact": false
+    },
+    {
+     "id": "TC24",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P35-01",
+      "CHK-BYT_1851-P15-01",
+      "CHK-GINA_2023-P13-01",
+      "CHK-BYT_1851-P25-02",
+      "CHK-GINA_2023-P36-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC25",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 4,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P49-01",
+      "CHK-GINA_2023-P30-01",
+      "CHK-GINA_2023-P31-02",
+      "CHK-GINA_2023-P27-02",
+      "CHK-GINA_2023-P28-02"
+     ],
+     "rank_exact": 4,
+     "cand_exact": true
+    },
+    {
+     "id": "TC26",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P38-02",
+      "CHK-GINA_2023-P39-03",
+      "CHK-GINA_2023-P42-01",
+      "CHK-BYT_1851-P42-03",
+      "CHK-GINA_2023-P38-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC27",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P26-01",
+      "CHK-GINA_2023-P37-01",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P13-02",
+      "CHK-BYT_1851-P23-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC28",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P27-01",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P26-01",
+      "CHK-BYT_1851-P25-02",
+      "CHK-GINA_2023-P07-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC29",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P37-01",
+      "CHK-BYT_1851-P27-01",
+      "CHK-BYT_1851-P26-01",
+      "CHK-BYT_1851-P45-01",
+      "CHK-BYT_1851-P25-03"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC30",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P26-01",
+      "CHK-BYT_1851-P15-01",
+      "CHK-GINA_2023-P37-01",
+      "CHK-GINA_2023-P07-01",
+      "CHK-GINA_2023-P07-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC31",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 3,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P35-03",
+      "CHK-BYT_1851-P09-02",
+      "CHK-BYT_1851-P26-01",
+      "CHK-GINA_2023-P37-01",
+      "CHK-GINA_2023-P07-02"
+     ],
+     "rank_exact": 3,
+     "cand_exact": true
+    },
+    {
+     "id": "TC32",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 3,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P23-02",
+      "CHK-BYT_1851-P42-01",
+      "CHK-BYT_1851-P41-01",
+      "CHK-GINA_2023-P40-02",
+      "CHK-BYT_1851-P36-01"
+     ],
+     "rank_exact": 3,
+     "cand_exact": true
+    },
+    {
+     "id": "TC33",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P07-01",
+      "CHK-GINA_2023-P37-01",
+      "CHK-BYT_1851-P27-01",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P18-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC34",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 5,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P09-02",
+      "CHK-GINA_2023-P14-03",
+      "CHK-GINA_2023-P11-02",
+      "CHK-BYT_1851-P16-01",
+      "CHK-GINA_2023-P09-01"
+     ],
+     "rank_exact": 5,
+     "cand_exact": true
+    },
+    {
+     "id": "TC35",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 3,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P12-03",
+      "CHK-GINA_2023-P12-01",
+      "CHK-GINA_2023-P10-01",
+      "CHK-BYT_1851-P12-02",
+      "CHK-BYT_1851-P25-02"
+     ],
+     "rank_exact": 3,
+     "cand_exact": true
+    },
+    {
+     "id": "TC36",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P16-01",
+      "CHK-BYT_1851-P18-02",
+      "CHK-BYT_1851-P04-01",
+      "CHK-BYT_1851-P17-02",
+      "CHK-GINA_2023-P17-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC37",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P21-01",
+      "CHK-GINA_2023-P33-02",
+      "CHK-BYT_1851-P44-01",
+      "CHK-GINA_2023-P41-02",
+      "CHK-GINA_2023-P41-03"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC38",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P24-01",
+      "CHK-BYT_1851-P13-02",
+      "CHK-BYT_1851-P34-01",
+      "CHK-GINA_2023-P44-03",
+      "CHK-GINA_2023-P32-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC39",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P29-02",
+      "CHK-GINA_2023-P30-02",
+      "CHK-BYT_1851-P24-01",
+      "CHK-GINA_2023-P31-02",
+      "CHK-GINA_2023-P46-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC40",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P27-02",
+      "CHK-GINA_2023-P14-03",
+      "CHK-GINA_2023-P07-01",
+      "CHK-BYT_1851-P14-02",
+      "CHK-GINA_2023-P07-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC41",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": null,
+     "cand_cover": false,
+     "top5_ids": [
+      "CHK-GINA_2023-P45-05",
+      "CHK-GINA_2023-P29-01",
+      "CHK-GINA_2023-P29-02",
+      "CHK-BYT_1851-P42-01",
+      "CHK-GINA_2023-P46-02"
+     ],
+     "rank_exact": null,
+     "cand_exact": false
+    },
+    {
+     "id": "TC42",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": null,
+     "cand_cover": false,
+     "top5_ids": [
+      "CHK-GINA_2023-P46-02",
+      "CHK-GINA_2023-P32-01",
+      "CHK-GINA_2023-P48-03",
+      "CHK-GINA_2023-P28-01",
+      "CHK-GINA_2023-P47-01"
+     ],
+     "rank_exact": null,
+     "cand_exact": false
+    },
+    {
+     "id": "TC43",
+     "split": "validation",
+     "routed_store": "KHO_1_CANH_BAO_CO_DO_CAP_CUU",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P42-01",
+      "CHK-BYT_1851-P42-01",
+      "CHK-BYT_1851-P44-01",
+      "CHK-BYT_1851-P42-02",
+      "CHK-BYT_1851-P41-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC44",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 5,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P38-04",
+      "CHK-GINA_2023-P11-03",
+      "CHK-BYT_1851-P28-02",
+      "CHK-GINA_2023-P09-03",
+      "CHK-BYT_1851-P25-03"
+     ],
+     "rank_exact": 5,
+     "cand_exact": true
+    },
+    {
+     "id": "TC45",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": null,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P23-02",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P26-01",
+      "CHK-GINA_2023-P37-01",
+      "CHK-GINA_2023-P07-01"
+     ],
+     "rank_exact": null,
+     "cand_exact": true
+    },
+    {
+     "id": "TC46",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 4,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P09-02",
+      "CHK-BYT_1851-P24-02",
+      "CHK-BYT_1851-P26-01",
+      "CHK-BYT_1851-P27-01",
+      "CHK-GINA_2023-P10-03"
+     ],
+     "rank_exact": 4,
+     "cand_exact": true
+    },
+    {
+     "id": "TC47",
+     "split": "development",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P23-02",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P26-01",
+      "CHK-GINA_2023-P18-01",
+      "CHK-GINA_2023-P47-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC48",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P25-01",
+      "CHK-BYT_1851-P19-01",
+      "CHK-BYT_1851-P42-03",
+      "CHK-BYT_1851-P22-01",
+      "CHK-GINA_2023-P42-01"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC49",
+     "split": "validation",
+     "routed_store": "KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-GINA_2023-P32-03",
+      "CHK-BYT_1851-P47-02",
+      "CHK-BYT_1851-P21-01",
+      "CHK-GINA_2023-P32-02",
+      "CHK-GINA_2023-P33-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    },
+    {
+     "id": "TC50",
+     "split": "validation",
+     "routed_store": "ALL",
+     "n_candidates": 10,
+     "rank_cover": 1,
+     "cand_cover": true,
+     "top5_ids": [
+      "CHK-BYT_1851-P43-01",
+      "CHK-BYT_1851-P46-02",
+      "CHK-GINA_2023-P07-02",
+      "CHK-BYT_1851-P23-02",
+      "CHK-GINA_2023-P36-02"
+     ],
+     "rank_exact": 1,
+     "cand_exact": true
+    }
+   ],
+   "exact_id_all50": {
+    "n": 50,
+    "hit@1": 0.64,
+    "hit@3": 0.8,
+    "hit@5": 0.9,
+    "mrr@5": 0.722,
+    "candidate_hit": 0.92
+   }
+  }
+ }
+}

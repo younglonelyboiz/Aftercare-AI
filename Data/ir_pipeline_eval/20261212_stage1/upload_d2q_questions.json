@@ -1,0 +1,1861 @@
+{
+ "model": "google/gemini-2.5-flash-lite",
+ "prompt_version": "v1",
+ "seconds": 65.5,
+ "items": [
+  {
+   "chunk_id": "S1-BYT_1851-P01-001",
+   "questions": []
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P01-002",
+   "questions": []
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P02-003",
+   "questions": []
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P03-004",
+   "questions": []
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P04-005",
+   "questions": [
+    "Hen phế quản là gì?",
+    "Làm sao để biết mình bị hen phế quản?",
+    "Khi nào thì cần đi khám hen phế quản ở tuyến trên?",
+    "Làm sao để dùng bình xịt thuốc hen cho đúng cách?",
+    "Có những loại thuốc nào để điều trị hen phế quản?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P05-006",
+   "questions": [
+    "Khi nào tôi cần tự xử trí hen theo hướng dẫn?",
+    "Làm sao để xử trí hen khi có bệnh lý khác đi kèm?",
+    "Làm sao để xử trí hen nặng ở người lớn?",
+    "Khi nào thì tôi cần đi khám cấp cứu vì hen?",
+    "Làm sao để biết mình đang bị đợt cấp hen?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P06-007",
+   "questions": []
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P07-008",
+   "questions": []
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P08-009",
+   "questions": []
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P09-010",
+   "questions": [
+    "Hen phế quản là bệnh gì vậy ạ?",
+    "Tại sao lại bị khó thở, khò khè khi bị hen?",
+    "Khi nào thì cơn khó thở của bệnh hen hay xuất hiện nhất?",
+    "Bệnh hen có bị nặng hơn khi thay đổi thời tiết không ạ?",
+    "Làm sao biết mình bị cơn khó thở kiểu hen ạ?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P09-011",
+   "questions": [
+    "Tôi bị sổ mũi, ngứa mắt, ho khan thì có phải sắp lên cơn hen không?",
+    "Khi lên cơn hen thì khó thở như thế nào, kéo dài bao lâu?",
+    "Làm sao để biết chắc chắn mình bị hen phế quản chứ không phải bệnh khác?",
+    "Nếu đo hô hấp ký lúc không lên cơn thì kết quả có bình thường không?",
+    "Sau khi xịt thuốc cắt cơn thì kết quả đo hô hấp ký có thay đổi không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P10-012",
+   "questions": [
+    "Làm sao biết tôi bị hen phế quản?",
+    "Hen phế quản có phải là bệnh viêm đường thở không?",
+    "Tại sao tôi lại bị khó thở, khò khè, tức ngực và ho?",
+    "Làm sao để biết tình trạng khó thở của tôi có phải do hen phế quản không?",
+    "Làm sao để đo được tình trạng khó thở của tôi?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P10-013",
+   "questions": [
+    "Tôi bị hen phế quản, bác sĩ có thể giải thích cách điều trị ban đầu cho tôi không?",
+    "Khi nào thì tôi cần dùng thuốc cắt cơn hen?",
+    "Nếu tôi dùng thuốc cắt cơn mà không đỡ thì phải làm sao?",
+    "Bác sĩ sẽ đánh giá việc điều trị hen của tôi như thế nào?",
+    "Ngoài thuốc điều trị hen, tôi có cần điều trị bệnh khác không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P11-014",
+   "questions": [
+    "Làm sao biết mình bị hen phế quản?",
+    "Hen phế quản có những triệu chứng gì?",
+    "Khi nào thì triệu chứng hen thường xuất hiện hoặc nặng hơn?",
+    "Tại sao việc chẩn đoán hen lại khó hơn sau khi đã dùng thuốc kiểm soát?",
+    "Làm sao để biết luồng khí thở ra có bị hạn chế hay không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P11-015",
+   "questions": [
+    "Làm sao biết được tôi bị hen phế quản?",
+    "Khi nào thì bác sĩ sẽ cho tôi làm các xét nghiệm để chẩn đoán hen?",
+    "Nếu tôi dùng thuốc giãn phế quản mà thấy dễ thở hơn thì có phải là dấu hiệu của hen không?",
+    "Tại sao bác sĩ lại muốn tôi làm xét nghiệm nhiều lần để chẩn đoán hen?",
+    "Có trường hợp nào làm xét nghiệm mà không phát hiện ra hen không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P11-016",
+   "questions": [
+    "Bác sĩ sẽ hỏi tôi về những triệu chứng hô hấp nào khi đi khám hen?",
+    "Tiền sử gia đình có ai bị dị ứng thì có liên quan đến bệnh hen của tôi không?",
+    "Bác sĩ có hỏi về các bệnh dị ứng khác như viêm mũi dị ứng hay chàm không ạ?",
+    "Làm sao để biết bệnh hen của tôi bắt đầu như thế nào ạ?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P12-017",
+   "questions": [
+    "Bác sĩ khám phổi cho tôi có thể phát hiện ra những dấu hiệu gì của bệnh hen?",
+    "Làm sao để biết đường thở của tôi có bị co thắt quá mức không?",
+    "Có cách nào để biết tôi bị dị ứng với những tác nhân nào gây khó thở không?",
+    "Bệnh phổi tắc nghẽn mạn tính có triệu chứng giống hen không và làm sao phân biệt?",
+    "Suy tim có thể gây khó thở giống hen không và làm sao để biết mình bị suy tim?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P12-018",
+   "questions": [
+    "Nếu tôi bị khó thở, có tiếng rít mà xịt thuốc không đỡ thì có phải là hen không?",
+    "Trào ngược dạ dày có thể gây ho và khó thở không, đặc biệt khi tôi nằm hay cúi người?",
+    "Ho và khó thở tăng lên khi ăn uống có thể là dấu hiệu của bệnh gì?",
+    "Nếu tôi ho khạc đờm mủ lâu năm thì có thể bị bệnh gì khác ngoài hen không?",
+    "Bác sĩ sẽ hỏi gì về tiền sử bệnh và dị ứng để chẩn đoán hen cho tôi?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P12-019",
+   "questions": [
+    "Nếu tôi đang dùng thuốc kiểm soát hen mà vẫn còn triệu chứng thì làm sao bác sĩ biết tôi bị hen thật không?",
+    "Bác sĩ sẽ xem xét tôi có hợp với thuốc giãn phế quản hay corticoid không khi chẩn đoán hen đúng không ạ?",
+    "Nếu tôi đang dùng thuốc kiểm soát hen mà thấy đỡ nhiều thì có nghĩa là tôi bị hen không?",
+    "Nếu tôi đang dùng thuốc kiểm soát hen mà không đỡ thì bác sĩ sẽ làm gì tiếp theo?",
+    "Nếu bác sĩ yêu cầu dừng thuốc kiểm soát hen thì bao lâu tôi mới được đo chức năng phổi lại?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P13-020",
+   "questions": [
+    "Nếu tôi bị ho kéo dài mà không rõ nguyên nhân, bác sĩ có thể làm xét nghiệm gì để chẩn đoán hen không?",
+    "Khi nào thì cần làm test kích thích phế quản để chẩn đoán hen?",
+    "Nếu bác sĩ nghi ngờ tôi bị hen thể ho khan, cần loại trừ những bệnh gì khác?",
+    "Bác sĩ sẽ hỏi gì về công việc của tôi nếu tôi bị hen khi trưởng thành?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P13-021",
+   "questions": [
+    "Bệnh hen của tôi có đỡ hơn nếu tôi tránh xa chỗ làm không?",
+    "Nếu tôi đang mang thai hoặc định có em bé, tôi có cần chú ý gì về bệnh hen không?",
+    "Tại sao người lớn tuổi đôi khi bị chẩn đoán sai bệnh hen?",
+    "Làm sao phân biệt được bệnh hen với bệnh phổi tắc nghẽn mãn tính (COPD) ở người hút thuốc?",
+    "Khi nào thì cần đi khám chuyên gia về hen?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P13-022",
+   "questions": [
+    "Khi nào thì cần đi khám để đánh giá bệnh hen?",
+    "Bao lâu thì nên đi khám lại bệnh hen một lần?",
+    "Nếu tôi vừa bị lên cơn hen cấp thì có cần đi khám ngay không?",
+    "Khi nào thì bác sĩ sẽ đánh giá bệnh hen cho tôi?",
+    "Tôi có thể yêu cầu bác sĩ kiểm tra bệnh hen của mình khi nào?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P14-023",
+   "questions": [
+    "Làm sao biết được hen của tôi nặng hay nhẹ ạ?",
+    "Bác sĩ sẽ kiểm tra tôi về những gì để xem hen có được kiểm soát tốt không?",
+    "Ngoài hen ra, tôi còn có thể bị bệnh gì khác ảnh hưởng đến hen không?",
+    "Khi đi khám, bác sĩ sẽ hỏi tôi về thuốc men và cách dùng bình xịt như thế nào?",
+    "Bác sĩ có hỏi tôi về mong muốn của tôi trong việc điều trị hen không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P14-024",
+   "questions": [
+    "Làm sao biết hen của tôi đang được kiểm soát tốt hay không?",
+    "Hen nhẹ thì cần dùng thuốc gì để kiểm soát ạ?",
+    "Nếu hen ở mức trung bình thì điều trị như thế nào?",
+    "Hen nặng là khi nào và cần điều trị ra sao?",
+    "Kiểm soát hen có nghĩa là gì và bao gồm những gì?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P15-025",
+   "questions": [
+    "Làm sao để biết bệnh hen của tôi đang được kiểm soát tốt hay không?",
+    "Nếu tôi hay bị thức giấc ban đêm vì hen thì có nghĩa là bệnh chưa kiểm soát được phải không?",
+    "Dùng thuốc xịt cắt cơn nhiều có nguy hiểm không?",
+    "Những yếu tố nào có thể làm bệnh hen của tôi nặng hơn, dù tôi đã dùng thuốc?",
+    "Bị béo phì hoặc lo lắng có ảnh hưởng đến bệnh hen không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P16-026",
+   "questions": [
+    "Tại sao cần đo chức năng hô hấp khi bị hen?",
+    "Khi nào thì cần đo chức năng hô hấp lại sau khi đã chẩn đoán hen?",
+    "Làm sao biết hen có nặng lên không dựa vào kết quả đo chức năng hô hấp?",
+    "Nếu tôi dùng thuốc xịt không đúng cách thì có ảnh hưởng gì không?",
+    "Nếu hen không đỡ dù đã điều trị một thời gian thì phải làm sao?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P17-027",
+   "questions": [
+    "Làm sao để kiểm soát bệnh hen tốt và vẫn sinh hoạt bình thường ạ?",
+    "Bác sĩ ơi, làm sao để giảm nguy cơ hen nặng lên hoặc tử vong vì hen ạ?",
+    "Tại sao việc tôi và bác sĩ cùng bàn bạc lại quan trọng trong điều trị hen?",
+    "Làm sao để tôi tự tin hơn khi dùng bình xịt thuốc hen và xử lý khi lên cơn hen?",
+    "Tại sao bác sĩ cần nói chuyện rõ ràng, dễ hiểu với tôi về bệnh hen?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P17-028",
+   "questions": [
+    "Làm sao để tôi hiểu rõ hơn về bệnh hen của mình?",
+    "Tại sao việc hiểu biết về bệnh hen lại quan trọng cho việc điều trị?",
+    "Bác sĩ sẽ hướng dẫn tôi cách dùng bình xịt hen như thế nào?",
+    "Việc điều trị hen có cần làm đi làm lại không?",
+    "Ngoài triệu chứng khó thở, bác sĩ còn xem xét những gì khi điều trị cho tôi?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P18-029",
+   "questions": [
+    "Tôi bị hen thì cần uống thuốc gì để kiểm soát bệnh ạ?",
+    "Tại sao tôi cần mang theo thuốc cắt cơn hen bên mình mọi lúc?",
+    "Ngoài thuốc, tôi cần làm gì để quản lý bệnh hen tốt hơn?",
+    "Khi nào thì bác sĩ sẽ xem xét thay đổi thuốc điều trị cho tôi?",
+    "Việc tập huấn về hen có những nội dung gì quan trọng cho người bệnh như tôi?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P18-030",
+   "questions": [
+    "Thuốc kiểm soát hen là thuốc uống hay xịt ạ?",
+    "Khi nào thì tôi cần dùng thuốc cắt cơn hen?",
+    "Dùng thuốc cắt cơn hen nhiều có phải là tốt không ạ?",
+    "Nếu dùng thuốc xịt theo đơn mà vẫn khó thở thì phải làm sao?",
+    "Bắt đầu dùng thuốc kiểm soát hen khi nào là tốt nhất?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P19-031",
+   "questions": [
+    "Nếu tôi bị hen ít hơn 2 lần một tháng thì dùng thuốc thế nào ạ?",
+    "Tôi bị khó thở thường xuyên, gần như mỗi ngày, thì nên dùng thuốc gì cho tốt?",
+    "Bác sĩ ơi, tôi bị hen nặng và mới bị đợt cấp, giờ phải điều trị ra sao ạ?",
+    "Thuốc cắt cơn hen có dùng một mình được không ạ?",
+    "Tôi muốn biết liều lượng thuốc ICS tương đương giữa các loại thuốc ạ?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P20-032",
+   "questions": [
+    "Bác sĩ điều chỉnh thuốc hen của tôi lên hay xuống bậc là dựa vào cái gì ạ?",
+    "Khi nào thì tôi cần dùng thuốc cắt cơn hen ạ?",
+    "Thuốc kiểm soát hen có những loại nào và bác sĩ sẽ chọn loại nào cho tôi?",
+    "Nếu dùng thuốc kiểm soát hen rồi thì có cần dùng thêm thuốc cắt cơn không ạ?",
+    "Trong trường hợp nào thì cần chuyển lên tuyến trên để điều trị hen ạ?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P21-033",
+   "questions": [
+    "Khi nào thì tôi cần đi khám lại bác sĩ để kiểm tra bệnh hen?",
+    "Nếu tôi dùng thuốc kiểm soát hen rồi mà vẫn còn triệu chứng thì phải làm sao?",
+    "Bác sĩ sẽ xem xét những gì khi chọn thuốc kiểm soát hen cho tôi?",
+    "Sau khi bắt đầu dùng thuốc kiểm soát hen, bao lâu thì tôi mới thấy đỡ hẳn?",
+    "Nếu tôi vẫn bị lên cơn hen dù đã dùng thuốc kiểm soát hen rồi, bác sĩ sẽ xem xét những gì trước khi đổi thuốc?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P21-034",
+   "questions": [
+    "Khi nào thì tôi có thể giảm bậc thuốc điều trị hen?",
+    "Làm sao để biết hen đã được kiểm soát tốt để giảm thuốc?",
+    "Tôi có thể tự giảm liều thuốc xịt hen của mình không?",
+    "Nếu tôi bị cảm hoặc dị ứng thì có cần tăng thuốc hen không?",
+    "Giảm thuốc hen như thế nào để vừa hiệu quả vừa ít tác dụng phụ?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P21-035",
+   "questions": [
+    "Tôi có thể tự ý ngưng thuốc xịt hen được không?",
+    "Nếu tôi giảm liều thuốc hen đột ngột thì có sao không?",
+    "Khi nào thì tôi nên tái khám để bác sĩ xem lại việc điều trị hen?",
+    "Việc ngưng thuốc hen có làm tăng nguy cơ bị lên cơn hen không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P22-036",
+   "questions": [
+    "Nếu tôi đang dùng thuốc hen ở bậc 4 với liều trung bình, thì có thể giảm liều thuốc kiểm soát hen như thế nào?",
+    "Tôi đang dùng ICS/formoterol vừa để kiểm soát vừa để cắt cơn hen ở bậc 4, giờ muốn giảm bậc thì làm sao?",
+    "Bác sĩ có thể giải thích cách giảm bậc thuốc hen khi tôi đang dùng liều thấp ICS/LABA hàng ngày không?",
+    "Nếu tôi đang dùng thuốc hen ở bậc 2 với liều thấp ICS, thì có những lựa chọn nào để giảm bậc điều trị?",
+    "Tôi đang dùng ICS liều thấp hoặc montelukast ở bậc 2, có cách nào để giảm liều thuốc không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P23-037",
+   "questions": [
+    "Nếu tôi bị hen suyễn và có yếu tố nguy cơ nào đó, tôi cần làm gì để giảm nguy cơ lên cơn hen?",
+    "Bác sĩ có thể giải thích về việc dùng thuốc kiểm soát hen có chứa ICS và kế hoạch hành động hen không?",
+    "Nếu tôi bị lên cơn hen trong năm ngoái, tôi nên dùng loại thuốc nào để giảm bớt cơn hen?",
+    "Tôi có FEV1 thấp thì có cần lưu ý gì đặc biệt không?",
+    "Làm sao để biết mình có yếu tố nguy cơ nào có thể thay đổi được để điều trị hen tốt hơn?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P23-038",
+   "questions": [
+    "Tôi hút thuốc lá thì có ảnh hưởng gì đến bệnh hen không, có cách nào bỏ thuốc không?",
+    "Tôi nên làm gì để tránh bị khó thở khi tập thể dục?",
+    "Có loại thuốc nào tôi cần tránh dùng vì có thể làm bệnh hen nặng hơn không?",
+    "Tôi nên ăn uống như thế nào để tốt cho sức khỏe và bệnh hen?",
+    "Tôi có cần tiêm phòng cúm hàng năm không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P23-039",
+   "questions": []
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P24-040",
+   "questions": [
+    "Tôi bị hen và viêm mũi xoang dị ứng, có cách nào điều trị khác không?",
+    "Bổ sung Vitamin D có giúp ích gì cho người bị hen không?",
+    "Khi nào thì tôi cần đi khám ở bệnh viện tuyến trên vì bệnh hen?",
+    "Nếu hen của tôi khó chẩn đoán thì phải làm sao?",
+    "Hen nghề nghiệp là gì và khi nào cần đi khám chuyên khoa?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P24-041",
+   "questions": [
+    "Tại sao việc dùng bình xịt không đúng cách lại làm bệnh hen nặng hơn?",
+    "Làm sao để chọn được loại bình xịt hen phù hợp nhất cho mình?",
+    "Khi nào thì cần dùng thêm cái ống nối vào bình xịt (buồng đệm)?",
+    "Bác sĩ có hướng dẫn cách dùng bình xịt hen hiệu quả không ạ?",
+    "Hen là bệnh cần chữa lâu dài hay chỉ chữa lúc lên cơn thôi ạ?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P24-042",
+   "questions": [
+    "Bác sĩ có kiểm tra cách tôi xịt thuốc hen không ạ?",
+    "Làm sao để biết tôi xịt thuốc đúng cách?",
+    "Tôi cần mang theo bình xịt thuốc hen khi đi khám lại không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P25-043",
+   "questions": [
+    "Làm sao để biết tôi dùng bình xịt đúng cách?",
+    "Bác sĩ có thể chỉ lại cho tôi cách dùng thuốc hít không?",
+    "Tôi cần chú ý gì khi dùng thuốc hen theo lời bác sĩ dặn?",
+    "Có cách nào để kiểm tra xem tôi đã dùng thuốc hít đúng chưa?",
+    "Bác sĩ sẽ hướng dẫn tôi dùng thuốc hít như thế nào?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P25-044",
+   "questions": [
+    "Tại sao tôi cần uống thuốc kiểm soát hen mỗi ngày dù không thấy khó thở?",
+    "Nếu tôi ít bị hen thì có cần uống thuốc kiểm soát hen không?",
+    "Làm sao để biết tôi có đang dùng thuốc kiểm soát hen đều đặn không?",
+    "Nếu tôi quên uống thuốc kiểm soát hen thì có sao không?",
+    "Bác sĩ có thể thay đổi thuốc kiểm soát hen cho tôi không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P25-045",
+   "questions": [
+    "Huấn luyện tự xử trí hen có giúp tôi đỡ tốn tiền đi khám không?",
+    "Tôi cần làm gì khi thấy khó thở hơn?",
+    "Làm sao biết khi nào cơn hen của mình nặng lên?",
+    "Kế hoạch hành động hen giúp ích gì cho tôi?",
+    "Bác sĩ sẽ hỏi tôi những gì khi đi khám định kỳ?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P25-046",
+   "questions": []
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P26-047",
+   "questions": [
+    "Tôi bị béo phì, việc giảm cân có giúp kiểm soát bệnh hen tốt hơn không?",
+    "Tôi hay bị ợ hơi, ợ chua và ho khan, có phải do bệnh trào ngược dạ dày không và cần điều trị thế nào?",
+    "Tôi thấy mình hay lo lắng, buồn bã, điều này có ảnh hưởng đến bệnh hen không và làm sao để phân biệt với triệu chứng hen?",
+    "Tôi có tiền sử hen, nếu ăn phải thức ăn gây phản vệ thì có nguy hiểm không và cần làm gì?",
+    "Tôi bị viêm mũi dị ứng, có cần dùng thêm thuốc xịt mũi hay thuốc uống gì để hỗ trợ điều trị hen không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P26-048",
+   "questions": [
+    "Khi mang thai, tôi có nên giảm liều thuốc hen không?",
+    "Nếu bị lên cơn hen cấp khi đang mang thai thì điều trị thế nào?",
+    "Lúc sinh nở, tôi có cần tiếp tục dùng thuốc hen không?",
+    "Khi nào thì tôi cần dùng thuốc cắt cơn hen lúc mang thai?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P27-049",
+   "questions": [
+    "Tôi bị hen nặng hơn vào những ngày gần kỳ kinh nguyệt, có cách nào để kiểm soát tốt hơn không?",
+    "Nếu tôi bị hen do công việc, tôi cần làm gì để giảm bớt tình trạng này?",
+    "Tôi lớn tuổi và có nhiều bệnh khác, việc điều trị hen có gì cần lưu ý đặc biệt không?",
+    "Tôi sắp phẫu thuật, có cần chuẩn bị gì về thuốc hen không?",
+    "Tôi đang dùng thuốc xịt hen lâu ngày, có cần dùng thêm thuốc gì khi phẫu thuật không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P27-050",
+   "questions": [
+    "Tôi bị hen mà uống thuốc giảm đau như aspirin lại bị khó thở thì có phải là hen do Aspirin không?",
+    "Nếu bị hen do Aspirin thì thuốc nào là chính để điều trị ạ?",
+    "Bệnh hen của tôi có liên quan gì đến nấm Aspergillus không?",
+    "Nếu bị hen do nấm Aspergillus thì triệu chứng thường gặp là gì?",
+    "Bị hen do nấm Aspergillus thì điều trị bằng thuốc gì và có cần tập vật lý trị liệu không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P27-051",
+   "questions": [
+    "Hen không kiểm soát là gì ạ?",
+    "Thế nào là hen khó điều trị?",
+    "Hen nặng khác với hen khó điều trị như thế nào?",
+    "Nếu tôi bị hen nặng thì có nghĩa là gì?",
+    "Khi bị hen cấp thì phụ nữ có thai có cần điều trị không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P28-052",
+   "questions": [
+    "Khi nào tôi cần đi khám chuyên gia hen suyễn?",
+    "Làm sao để biết chắc chắn mình bị hen suyễn hay do nguyên nhân khác?",
+    "Nếu tôi hay phải đi cấp cứu vì khó thở thì có phải là dấu hiệu hen nặng không?",
+    "Tôi có cần đi khám chuyên gia nếu nghi ngờ hen do công việc không?",
+    "Bác sĩ sẽ hỏi gì về tiền sử bệnh của tôi để chẩn đoán hen?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P28-053",
+   "questions": [
+    "Làm sao để biết chắc chắn mình bị hen nặng?",
+    "Nếu test ban đầu không ra kết quả, có cần làm lại không?",
+    "Khi nào thì cần theo dõi bằng máy đo lưu lượng đỉnh?",
+    "Tại sao lại cần đo chức năng phổi để chẩn đoán hen?",
+    "Làm sao để đánh giá mức độ dao động của bệnh hen?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P29-054",
+   "questions": []
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P30-055",
+   "questions": []
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P31-056",
+   "questions": []
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P32-057",
+   "questions": []
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P33-058",
+   "questions": [
+    "Tại sao tôi lại bị lên cơn hen dù đã dùng thuốc?",
+    "Bị hen có bị ảnh hưởng bởi các bệnh khác không?",
+    "Có những yếu tố nào xung quanh có thể làm bệnh hen của tôi nặng hơn?",
+    "Dùng thuốc cắt cơn nhiều có sao không ạ?",
+    "Làm sao để tôi biết mình đang dùng bình xịt đúng cách?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P33-059",
+   "questions": [
+    "Làm sao để biết mình dùng bình xịt đúng cách?",
+    "Nếu tôi từng bị lên cơn hen cấp, có nên dùng loại thuốc nào để vừa kiểm soát vừa cắt cơn không?",
+    "Tôi có nên tránh những loại thuốc nào nếu bị hen suyễn?",
+    "Ngoài thuốc, tôi có thể làm gì để kiểm soát bệnh hen tốt hơn?",
+    "Khi nào thì tôi cần đi khám lại để đánh giá hiệu quả điều trị hen?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P33-060",
+   "questions": [
+    "Làm sao biết thuốc điều trị hen có hiệu quả không?",
+    "Bác sĩ sẽ hỏi về những gì khi tái khám?",
+    "Nếu bị lên cơn hen thì xử lý thế nào?",
+    "Thuốc hen có gây tác dụng phụ gì không?",
+    "Cách dùng bình xịt thuốc hen đúng là sao?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P34-061",
+   "questions": [
+    "Nếu dùng thuốc hen rồi mà vẫn khó thở thì phải làm sao ạ?",
+    "Khi nào thì mình có thể giảm bớt thuốc hen đang dùng?",
+    "Nếu giảm thuốc hen mà bệnh nặng lên thì có phải là hen nặng không?",
+    "Làm sao để biết hen của mình đã được kiểm soát tốt chưa ạ?",
+    "Nếu hen nặng thì có cần đi khám ở bệnh viện chuyên khoa không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P34-062",
+   "questions": [
+    "Hen nặng có phải lúc nào cũng do dị ứng không?",
+    "Tại sao hen nặng lại khó điều trị hơn hen thông thường?",
+    "Bác sĩ sẽ làm gì để biết tôi bị hen nặng loại nào?",
+    "Thuốc xịt (ICS) có luôn hiệu quả với hen nặng không?",
+    "Hen nặng có liên quan đến việc bị nhiễm trùng hay không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P34-063",
+   "questions": [
+    "Khi nào thì bác sĩ nghi ngờ tôi bị hen nặng có viêm dai dẳng?",
+    "Tôi cần làm những xét nghiệm gì để biết mình có bị viêm type 2 dai dẳng không?",
+    "Nếu tôi đang dùng thuốc xịt hoặc thuốc uống liều cao, có dấu hiệu nào cho thấy tôi bị viêm type 2 dai dẳng không?",
+    "Bạch cầu ái toan bao nhiêu thì được coi là cao?",
+    "Xét nghiệm FENO bao nhiêu thì có thể là dấu hiệu của viêm type 2 dai dẳng?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P35-064",
+   "questions": [
+    "Tôi cần làm những xét nghiệm máu nào để kiểm tra hen?",
+    "Nếu tôi chưa làm xét nghiệm dị ứng, tôi có thể làm những loại nào?",
+    "Ngoài xét nghiệm máu, còn những xét nghiệm nào khác cho phổi của tôi?",
+    "Nếu hen của tôi không phải do viêm type 2, tôi cần xem xét những vấn đề gì khác?",
+    "Có những loại thuốc nào khác tôi có thể dùng nếu chưa thử các thuốc sinh học?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P35-065",
+   "questions": [
+    "Khi nào thì tôi nên cân nhắc dùng thuốc sinh học bổ sung cho bệnh hen?",
+    "Làm sao để biết tôi có bị viêm type 2 hay không?",
+    "Nếu tôi dùng thuốc hen liều cao mà vẫn không đỡ, có những lựa chọn nào khác không?",
+    "Làm sao để bác sĩ biết tôi có uống thuốc hen đều đặn không?",
+    "Nếu tôi bị hen kèm theo viêm mũi hay polyp mũi thì có cách điều trị nào khác không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P35-066",
+   "questions": [
+    "Khi nào thì tôi nên cân nhắc dùng thuốc sinh học bổ sung cho bệnh hen?",
+    "Nếu tôi dùng thuốc xịt hen liều cao mà vẫn khó thở thì có thuốc nào khác không?",
+    "Thuốc sinh học này có cần kiểm tra gì trước khi dùng không?",
+    "Có những loại thuốc sinh học nào cho bệnh hen?",
+    "Thuốc sinh học có giúp kiểm soát triệu chứng hen tốt hơn không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P36-067",
+   "questions": [
+    "Thuốc chống IgE này dùng cho người lớn hay trẻ em vậy ạ?",
+    "Thuốc này tiêm hay uống, bao lâu thì tiêm một lần?",
+    "Làm sao biết mình có hợp với thuốc này không?",
+    "Thuốc này có tác dụng phụ gì không, có nguy hiểm không?",
+    "Nếu dùng thuốc này thì bao lâu mới thấy hiệu quả ạ?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P36-068",
+   "questions": [
+    "Loại thuốc nào dùng để điều trị hen nặng có tăng bạch cầu ái toan?",
+    "Thuốc này tiêm hay truyền vào cơ thể?",
+    "Khi nào thì bác sĩ sẽ xem xét cho tôi dùng thuốc này?",
+    "Thuốc này có tác dụng phụ gì không?",
+    "Tôi cần dùng thuốc này trong bao lâu để biết nó có hiệu quả không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P37-069",
+   "questions": [
+    "Thuốc dupilumab này dùng cho người lớn bị hen phế quản như thế nào?",
+    "Làm sao biết mình có hợp với thuốc dupilumab này không?",
+    "Thuốc này có tác dụng phụ gì không?",
+    "Tôi có thể tự tiêm thuốc này ở nhà được không?",
+    "Nếu dùng thuốc này mà chưa thấy đỡ thì có cần dùng lâu hơn không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P37-070",
+   "questions": [
+    "Nếu dùng thuốc sinh học mà không đỡ thì có đổi sang loại khác không?",
+    "Sau bao lâu thì biết thuốc sinh học có hợp với mình không?",
+    "Khi dùng thuốc sinh học, cần theo dõi những gì về bệnh hen?",
+    "Nếu dùng thuốc sinh học tốt rồi, có cần giảm hay bỏ hẳn thuốc hít không?",
+    "Có nên giảm thuốc uống trước khi giảm thuốc hít không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P38-071",
+   "questions": [
+    "Sau bao lâu thì có thể giảm liều thuốc hít ICS ạ?",
+    "Khi nào thì có thể xem xét ngừng thuốc sinh học ạ?",
+    "Nếu dùng thuốc sinh học mà không đỡ thì bác sĩ sẽ làm gì tiếp theo?",
+    "Có cần phải ngừng hẳn thuốc hít ICS không ạ?",
+    "Việc điều trị hen nặng cần có sự phối hợp của ai ạ?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P38-072",
+   "questions": [
+    "Khi nào tôi cần đi khám lại bác sĩ nếu bị hen suyễn?",
+    "Bác sĩ sẽ kiểm tra những gì khi tôi đi khám định kỳ về bệnh hen?",
+    "Đợt cấp hen phế quản là gì và nó biểu hiện như thế nào?",
+    "Tại sao việc kiểm tra cách dùng bình xịt lại quan trọng khi tôi bị hen?",
+    "Bác sĩ sẽ xem xét những yếu tố nào để quyết định lịch tái khám cho tôi?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P39-073",
+   "questions": [
+    "Tại sao tôi lại bị lên cơn hen cấp vậy bác sĩ?",
+    "Tôi có thể bị lên cơn hen cấp ngay cả khi bệnh hen của tôi đang kiểm soát tốt không?",
+    "Những dấu hiệu nào cho thấy tôi có nguy cơ bị hen nặng hơn?",
+    "Việc tôi dùng thuốc xịt cắt cơn nhiều có nguy hiểm không?",
+    "Nếu tôi không có kế hoạch hành động hen thì có sao không ạ?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P39-074",
+   "questions": [
+    "Khi nào thì biết mình bị đợt cấp hen?",
+    "Làm sao để biết hen nặng lên?",
+    "Đợt cấp hen là gì?",
+    "Làm sao để đo được hen nặng lên?",
+    "Bản kế hoạch hành động giúp gì khi bị hen cấp?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P40-075",
+   "questions": []
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P41-076",
+   "questions": [
+    "Khi nào tôi cần tăng thuốc cắt cơn?",
+    "Nếu tôi dùng bình xịt ICS/formoterol, khi nào thì cần tăng liều?",
+    "Tôi nên làm gì nếu cơn hen trở nặng và không đỡ?",
+    "Bác sĩ có thể cho tôi uống thuốc gì khi hen trở nặng?",
+    "Tôi có cần uống thuốc corticoid đường uống lâu dài không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P42-077",
+   "questions": [
+    "Khi nào tôi cần tăng liều thuốc cắt cơn hen?",
+    "Tôi có thể dùng thuốc xịt có buồng đệm khi nào?",
+    "Nếu đang dùng thuốc ICS/formoterol duy trì, khi nào thì tôi cần tăng liều?",
+    "Tôi nên dùng thuốc corticoid uống bao nhiêu mg mỗi ngày và trong bao lâu nếu bị nặng hơn?",
+    "Làm sao để biết khi nào cần thay đổi thuốc trong kế hoạch hành động hen của mình?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P42-078",
+   "questions": [
+    "Sau khi hết cơn hen cấp, tôi cần làm gì tiếp theo?",
+    "Làm sao để biết cơn hen của tôi nặng hay nhẹ?",
+    "Ngoài hen suyễn, còn có bệnh gì khác có thể gây khó thở đột ngột không?",
+    "Khi nào thì cần đưa người bệnh hen đi cấp cứu ngay lập tức?",
+    "Nếu cần chuyển viện gấp, người bệnh hen sẽ được xử lý ban đầu như thế nào?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P42-079",
+   "questions": [
+    "Khi bị khó thở, tôi nên dùng bình xịt oxy hay loại nào khác ạ?",
+    "Nếu tôi đang dùng thuốc cắt cơn, có cần tăng liều hay dùng nhiều lần hơn không?",
+    "Bác sĩ có thể cho biết liều thuốc uống (như prednisolone) cho người lớn là bao nhiêu và dùng trong bao lâu không?",
+    "Tôi có thể dùng thuốc xịt corticoid (như budesonide) với liều lượng thế nào ạ?",
+    "Nếu tôi chưa dùng thuốc kiểm soát hen, giờ có cần bắt đầu dùng không và dùng như thế nào?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P43-080",
+   "questions": [
+    "Khi nào thì bác sĩ mới cho tôi dùng kháng sinh khi bị hen cấp?",
+    "Nếu cơn hen của tôi nặng lên thì cần làm gì?",
+    "Làm sao để biết cơn hen của tôi là nhẹ, trung bình hay nặng?",
+    "Khi bị hen cấp, tôi sẽ được dùng thuốc xịt cắt cơn (SABA) như thế nào?",
+    "Sau khi điều trị hen cấp, tôi cần tái khám lại trong bao lâu?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P44-081",
+   "questions": [
+    "Sau khi hết đợt cấp, tôi có cần uống thuốc kiểm soát hen không?",
+    "Nếu tôi dùng thuốc cắt cơn mà không đỡ thì phải làm sao?",
+    "Tôi cần chú ý những gì khi về nhà để tránh bị hen cấp trở lại?",
+    "Khi nào thì tôi cần đi cấp cứu ngay lập tức?",
+    "Về nhà, tôi có cần uống thuốc gì nữa không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P44-082",
+   "questions": [
+    "Sau khi bị hen cấp cứu ở bệnh viện, tôi cần tái khám lại sau bao lâu?",
+    "Bác sĩ có kiểm tra lại cách tôi dùng thuốc kiểm soát hen hàng ngày không?",
+    "Hen cấp cứu có nguy hiểm đến tính mạng không ạ?",
+    "Nếu bị hen cấp cứu thì nên đến đâu để được xử trí tốt nhất?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P45-083",
+   "questions": [
+    "Khi nào thì tôi cần đi cấp cứu ngay lập tức vì bệnh hen?",
+    "Nếu tôi bị hen nhẹ hoặc trung bình thì bác sĩ sẽ cho tôi dùng thuốc gì?",
+    "Trong trường hợp hen nặng, tôi sẽ được điều trị như thế nào?",
+    "Bác sĩ sẽ theo dõi độ bão hòa oxy của tôi như thế nào khi bị hen?",
+    "Khi nào thì bác sĩ xem xét cho tôi xuất viện sau khi điều trị hen?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P46-084",
+   "questions": [
+    "Khi nào thì bác sĩ có thể cho tôi dùng thuốc giãn phế quản dạng tiêm hoặc xịt dưới da?",
+    "Nếu tôi bị hen cấp nặng, dùng thuốc giãn phế quản nào cùng với thuốc cắt cơn thì tốt hơn?",
+    "Tại sao bác sĩ không khuyên dùng thuốc Aminophylline và theophylline khi lên cơn hen cấp?",
+    "Khi bị hen cấp, truyền Magnesium có giúp tôi bớt khó thở và giảm nhập viện không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P46-085",
+   "questions": [
+    "Khi nào thì tôi nên dùng thuốc ICS/ABA?",
+    "Bác sĩ có thể cho tôi dùng kháng sinh khi nào?",
+    "Khi nào thì tôi cần dùng máy thở không xâm lấn (NIV)?",
+    "Làm sao để biết tôi đã đáp ứng tốt với việc điều trị hen chưa?",
+    "Nếu tình trạng hen của tôi nặng hơn thì sẽ được xử lý thế nào?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P47-086",
+   "questions": [
+    "Tôi bị hen, khi nào thì cần dùng thuốc cắt cơn?",
+    "Bác sĩ ơi, tôi nên dùng thuốc xịt (ICS) khi nào và dùng như thế nào ạ?",
+    "Làm sao để tránh các yếu tố làm bệnh hen của tôi nặng thêm?",
+    "Tôi cần làm gì để tự xử lý khi lên cơn hen?",
+    "Khi nào tôi cần đi khám lại bác sĩ sau khi xuất viện?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P47-087",
+   "questions": [
+    "Sau khi xuất viện, tôi cần đi khám lại sau bao lâu nếu bệnh chưa ổn?",
+    "Về nhà, tôi có cần uống thuốc gì để cắt cơn hen không?",
+    "Bác sĩ có kê thuốc uống corticoid cho tôi không, và uống trong bao lâu?",
+    "Nếu đang xịt thuốc hen, tôi có cần tăng liều thuốc xịt trong vài tuần không?",
+    "Sau khi bị hen cấp, tôi có cần đi khám lại sớm để kiểm tra không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P48-088",
+   "questions": []
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P48-089",
+   "questions": []
+  },
+  {
+   "chunk_id": "S1-BYT_1851-P48-090",
+   "questions": []
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P01-001",
+   "questions": []
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P02-002",
+   "questions": []
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P03-003",
+   "questions": []
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P04-004",
+   "questions": []
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P05-005",
+   "questions": []
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P06-006",
+   "questions": [
+    "Bệnh hen ảnh hưởng đến bao nhiêu người trên thế giới ạ?",
+    "Bệnh hen có gây tử vong không ạ?",
+    "Tại sao bệnh hen lại gây gánh nặng cho xã hội và gia đình?",
+    "Tình hình bệnh hen ở các nước đang phát triển thế nào ạ?",
+    "Việc chăm sóc người bệnh hen có gặp khó khăn gì không ạ?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P06-007",
+   "questions": [
+    "GINA là gì và tại sao họ lại làm việc này?",
+    "Báo cáo GINA có giúp ích gì cho việc điều trị hen không?",
+    "Báo cáo GINA được cập nhật thường xuyên như thế nào?",
+    "Làm sao để tôi xem được báo cáo GINA 2023 đầy đủ?",
+    "Cách tiếp cận của GINA trong quản lý hen có linh hoạt không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P07-008",
+   "questions": [
+    "Bệnh hen có chữa khỏi hẳn được không?",
+    "Nếu bị hen thì có thể sống một cuộc sống bình thường, năng động được không?",
+    "Bệnh hen có nguy hiểm không?",
+    "Kiểm soát tốt bệnh hen nghĩa là sao?",
+    "Bệnh hen có ảnh hưởng đến mọi người không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P07-009",
+   "questions": [
+    "Bệnh hen là bệnh như thế nào, biểu hiện ra sao?",
+    "Tại sao tôi lại bị khó thở khi bị hen?",
+    "Những yếu tố nào có thể làm bệnh hen của tôi nặng hơn?",
+    "Có những loại thuốc nào có thể gây ra cơn hen không?",
+    "Sự thay đổi dòng khí thở ra có phải chỉ xảy ra ở người bị hen không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P07-010",
+   "questions": [
+    "Bị hen nhẹ có nguy hiểm không?",
+    "Tại sao cần có kế hoạch hành động hen bằng văn bản?",
+    "Thuốc xịt có chứa corticoid giúp ích gì cho người bị hen?",
+    "Việc điều trị hen có giống nhau cho tất cả mọi người không?",
+    "Khi nào thì cơn hen dễ bùng phát hơn?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P08-011",
+   "questions": [
+    "Làm sao biết mình bị hen phế quản?",
+    "Hen phế quản là bệnh như thế nào?",
+    "Khi nào thì bác sĩ cần chẩn đoán hen?",
+    "Khám phổi có phát hiện được hen không?",
+    "Tại sao việc chẩn đoán hen lại khó hơn sau khi đã dùng thuốc?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P09-012",
+   "questions": [
+    "Làm sao biết mình bị hen khi có triệu chứng khó thở, ho?",
+    "Tại sao triệu chứng hen lại hay xuất hiện vào ban đêm hoặc lúc sáng sớm?",
+    "Những yếu tố nào thường làm cơn hen của tôi nặng hơn?",
+    "Làm sao để biết thuốc xịt có tác dụng với bệnh hen của tôi?",
+    "Làm sao để biết tình trạng hen của mình có thay đổi hay không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P09-013",
+   "questions": [
+    "Làm sao biết thuốc kháng viêm có hiệu quả với bệnh hen không?",
+    "Khi nào thì việc chẩn đoán hen chắc chắn hơn?",
+    "Có cần làm xét nghiệm lại khi đang lên cơn hen không?",
+    "Nếu lần đầu xét nghiệm không thấy hen, thì làm sao tiếp tục chẩn đoán?",
+    "Ngoài xét nghiệm đo chức năng hô hấp, còn cách nào khác để chẩn đoán hen không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P09-014",
+   "questions": []
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P10-015",
+   "questions": [
+    "Nếu tôi đang uống thuốc hen đều đặn mà vẫn hay bị khó thở, thì bác sĩ sẽ làm gì tiếp theo?",
+    "Bác sĩ có thể làm gì nếu ban đầu chẩn đoán hen của tôi chưa chắc chắn?",
+    "Nếu kết quả đo chức năng hô hấp của tôi bình thường, bác sĩ có cần làm lại xét nghiệm không?",
+    "Khi nào thì tôi cần ngưng thuốc xịt hen trước khi đi đo chức năng hô hấp lại?",
+    "Nếu tôi ít bị khó thở, bác sĩ có thể giảm liều thuốc hen cho tôi không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P10-016",
+   "questions": [
+    "Tại sao người lớn tuổi hay bị chẩn đoán nhầm bệnh hen?",
+    "Làm sao để biết người lớn tuổi có bị hen hay không, vì họ hay bị khó thở?",
+    "Hen suyễn ở người lớn tuổi có thể bị nhầm với bệnh gì khác?",
+    "Nếu tôi là phụ nữ mang thai, tôi có cần dùng thuốc hen không?",
+    "Bệnh hen nghề nghiệp là gì và làm sao để biết mình có bị không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P10-017",
+   "questions": []
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P11-018",
+   "questions": [
+    "Tôi bị ho hoài không hết, có phải là bị hen không?",
+    "Hen và COPD là gì, có giống nhau không?",
+    "Nếu tôi vừa bị hen vừa bị COPD thì có nguy hiểm không?",
+    "Bị hen và COPD cùng lúc thì điều trị thế nào?",
+    "Tại sao người bị hen và COPD lại ít được thử nghiệm thuốc mới?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P11-019",
+   "questions": [
+    "Ngoài hen, còn bệnh gì khác có thể gây ho mãn tính không ạ?",
+    "Nếu chỉ ho mà không có thay đổi chức năng hô hấp thì có phải là hen không?",
+    "Ở những nước nghèo, người ta hay nhầm hen với bệnh gì khác ạ?",
+    "Bác sĩ ơi, làm sao để biết chắc chắn là hen hay chỉ là ho do chảy dịch mũi sau ạ?",
+    "Nếu đi khám mà chỉ có triệu chứng ho thì có cần làm thêm xét nghiệm gì để chẩn đoán hen không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P11-020",
+   "questions": [
+    "Ở những nơi khó làm đo hô hấp, làm sao biết tôi bị hen?",
+    "Nếu tôi dùng thuốc cắt cơn mà thấy dễ thở hơn thì có phải tôi bị hen không?",
+    "Dùng thuốc xịt có giúp bác sĩ chẩn đoán hen không?",
+    "Làm sao để chẩn đoán hen khi không có máy đo hô hấp đắt tiền?",
+    "Nếu dùng thuốc xịt hen một thời gian mà thấy đỡ thì có chắc chắn là hen không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P12-021",
+   "questions": [
+    "Khi nào thì bác sĩ nên kiểm tra tình trạng hen của tôi?",
+    "Làm sao để biết hen của tôi có đang được kiểm soát tốt không?",
+    "Ngoài bệnh hen, tôi còn có thể mắc thêm những bệnh gì khác làm ảnh hưởng đến hen?",
+    "Tại sao việc điều trị các bệnh khác lại làm cho việc kiểm soát hen khó khăn hơn?",
+    "Bác sĩ sẽ kiểm tra tôi dùng thuốc hít đúng cách như thế nào?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P12-022",
+   "questions": [
+    "Bác sĩ ơi, làm sao để tôi nhớ uống thuốc hen đều đặn ạ?",
+    "Tôi có cần phải có một bản kế hoạch hành động hen không ạ?",
+    "Tôi có thể nói với bác sĩ về mong muốn của mình trong việc điều trị hen không?",
+    "Làm sao để tôi biết mình có đang tuân thủ đúng phác đồ điều trị không ạ?",
+    "Bác sĩ có thể giải thích cho tôi về các lựa chọn điều trị hen không ạ?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P13-023",
+   "questions": [
+    "Làm sao để biết hen của tôi đang được kiểm soát tốt hay chưa?",
+    "Nếu tôi dùng thuốc cắt cơn nhiều hơn 2 lần một tuần thì có sao không?",
+    "Những yếu tố nào có thể làm bệnh hen của tôi nặng hơn?",
+    "Tôi cần đi khám định kỳ bao lâu một lần để kiểm tra các yếu tố nguy cơ?",
+    "Nếu tôi bị béo phì hoặc trào ngược dạ dày thì có ảnh hưởng đến bệnh hen không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P14-024",
+   "questions": [
+    "Bệnh hen của tôi có thể nặng hơn nếu có những yếu tố nào?",
+    "Tôi cần chú ý gì về thuốc men để tránh làm bệnh hen xấu đi?",
+    "Những tác nhân nào từ môi trường có thể làm bệnh hen của tôi nặng hơn?",
+    "Làm sao biết được bệnh hen của tôi có bị giới hạn dòng khí hay không?",
+    "Tôi có nguy cơ bị tác dụng phụ của thuốc hen không và do đâu?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P14-025",
+   "questions": [
+    "Làm sao biết bệnh hen của tôi đã được kiểm soát tốt chưa?",
+    "Tại sao bác sĩ lại hỏi về các yếu tố nguy cơ của bệnh hen?",
+    "Việc kiểm soát triệu chứng hen kém có ảnh hưởng gì đến tôi?",
+    "Đo chức năng hô hấp giúp ích gì cho việc điều trị hen của tôi?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P14-026",
+   "questions": [
+    "Làm sao biết được hen của tôi nặng hay nhẹ ạ?",
+    "Tại sao phải đo chức năng hô hấp khi bị hen?",
+    "Bao lâu thì người bị hen cần đi đo chức năng hô hấp một lần?",
+    "Nếu hen nhẹ thì có cần uống thuốc không ạ?",
+    "Hen nặng là khi nào thì mình không kiểm soát được ạ?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P15-027",
+   "questions": [
+    "Tại sao không nên dùng từ 'hen nhẹ' để nói về bệnh của tôi?",
+    "Nếu tôi chỉ bị hen nhẹ hoặc không thường xuyên thì có nguy hiểm không?",
+    "Dùng thuốc xịt có chứa ICS có giúp giảm nguy cơ bị cơn hen nặng không?",
+    "Làm sao để biết hen của tôi có được kiểm soát tốt không, dù đã dùng thuốc ICS?",
+    "Nếu dùng thuốc ICS mà hen vẫn không kiểm soát thì cần làm gì tiếp theo?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P15-028",
+   "questions": []
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P16-029",
+   "questions": [
+    "Mục đích chính của việc điều trị hen là gì?",
+    "Làm sao để biết phương pháp điều trị nào là tốt nhất cho mình?",
+    "Khi bác sĩ quyết định cách chữa bệnh cho tôi, họ sẽ xem xét những gì?",
+    "Ngoài việc kiểm soát triệu chứng, việc điều trị hen còn giúp giảm những nguy cơ nào khác?",
+    "Có cách điều trị khác nhau cho người lớn và trẻ em không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P16-030",
+   "questions": [
+    "Bác sĩ sẽ chọn cách điều trị hen cho tôi dựa vào những yếu tố nào?",
+    "Làm sao để tôi hiểu rõ hơn về bệnh hen của mình để tự chăm sóc tốt hơn?",
+    "Việc tôi hợp tác với bác sĩ có quan trọng lắm không trong việc điều trị hen?",
+    "Việc quản lý bệnh hen của tôi diễn ra như thế nào, có phải là một quá trình liên tục không?",
+    "Tôi có thể tìm hiểu thêm về các phương thức điều trị hen ở đâu?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P16-031",
+   "questions": [
+    "Bác sĩ sẽ xem xét những gì khi khám cho người bị hen suyễn?",
+    "Ngoài việc kiểm soát triệu chứng hen, còn yếu tố nào khác cần được quan tâm không?",
+    "Tại sao việc hỏi về mục tiêu điều trị của tôi lại quan trọng?",
+    "Việc có bệnh khác có ảnh hưởng đến cách điều trị hen không?",
+    "Làm sao để tôi và bác sĩ cùng quyết định cách chữa trị hen tốt nhất?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P17-032",
+   "questions": [
+    "Tôi bị hen, có cần dùng thuốc ICS không, dù triệu chứng không thường xuyên?",
+    "Khi lên cơn hen, tôi nên dùng thuốc cắt cơn nào là tốt nhất?",
+    "Nếu tôi đang dùng thuốc ICS-LABA hàng ngày, thì khi lên cơn hen nên dùng thuốc gì?",
+    "Ngoài thuốc, tôi cần làm gì để kiểm soát bệnh hen tốt hơn?",
+    "Tôi cần được hướng dẫn những kỹ năng gì để tự xử trí bệnh hen của mình?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P17-033",
+   "questions": [
+    "Khi nào thì cần kiểm tra lại tình hình bệnh hen của tôi sau khi thay đổi thuốc?",
+    "Mục tiêu chính của việc điều trị hen là gì?",
+    "Ngoài việc giảm triệu chứng, việc điều trị hen còn giúp ngăn ngừa điều gì?",
+    "Khi đi khám, bác sĩ sẽ xem xét những gì để đánh giá tình trạng hen của tôi?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P18-034",
+   "questions": [
+    "Tại sao giờ không nên chỉ dùng thuốc cắt cơn hen nữa?",
+    "Dùng thuốc cắt cơn hen đơn độc có nguy hiểm không?",
+    "Bệnh hen có phải chỉ do co thắt phế quản không?",
+    "Tại sao bác sĩ khuyên dùng thuốc xịt có corticoid?",
+    "Dùng thuốc cắt cơn hen đơn độc có làm bệnh nặng hơn không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P18-035",
+   "questions": [
+    "Tại sao tôi không nên lạm dụng thuốc cắt cơn hen (SABA)?",
+    "Dùng thuốc xịt cắt cơn nhiều có nguy hiểm không?",
+    "Khi nào thì tôi nên bắt đầu dùng thuốc ICS?",
+    "Thuốc ICS có tác dụng gì cho người bị hen nhẹ?",
+    "Dùng thuốc ICS sớm có lợi gì cho phổi của tôi về lâu dài?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P18-036",
+   "questions": [
+    "Khi nào thì nên bắt đầu dùng thuốc có chứa ICS cho người bị hen?",
+    "Nếu tôi đã từng dùng thuốc cắt cơn hoặc thuốc khác, thì dùng ICS-formoterol khi cần có lợi hơn không?",
+    "Dùng ICS-formoterol khi cần có giúp giảm nguy cơ phải đi cấp cứu hay nhập viện không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P19-037",
+   "questions": [
+    "Tôi bị hen, bác sĩ có thể bắt đầu điều trị bằng thuốc xịt cắt cơn hay thuốc xịt hàng ngày?",
+    "Tại sao đa số người bị hen chỉ cần dùng thuốc xịt hen liều thấp?",
+    "Khi nào thì tôi cần bắt đầu điều trị hen ở bước 3?",
+    "Nếu tôi bị hen nặng hoặc có cơn hen cấp tính thì bắt đầu điều trị thế nào?",
+    "Sau bao lâu thì có thể giảm liều thuốc hen nếu bệnh đã ổn định?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P19-038",
+   "questions": [
+    "Bác sĩ cần ghi lại những gì về bệnh hen của tôi?",
+    "Làm sao để biết bệnh hen của tôi có được kiểm soát tốt không?",
+    "Khi nào tôi cần đi khám lại bác sĩ?",
+    "Nếu bệnh hen của tôi đã ổn định thì có thể giảm thuốc không?",
+    "Bác sĩ sẽ kiểm tra cách tôi dùng bình xịt hen như thế nào?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P20-039",
+   "questions": [
+    "Nếu tôi bị lên cơn hen, tôi nên dùng thuốc gì để giảm triệu chứng?",
+    "Tại sao cách dùng thuốc ICS-formoterol khi cần lại được ưu tiên hơn?",
+    "Khi nào tôi cần dùng thuốc ICS-formoterol hàng ngày, ngoài lúc lên cơn?",
+    "Liệu pháp 'duy trì và cắt cơn' (MART) là gì và khi nào tôi áp dụng nó?",
+    "Cách điều trị này có giúp tôi giảm nguy cơ bị cơn hen nặng không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P20-040",
+   "questions": [
+    "Tôi có thể dùng bình xịt cắt cơn có chứa formoterol khi đang dùng thuốc hen khác không?",
+    "Nếu tôi bị hen ổn định, tôi có thể dùng thuốc cắt cơn nào thay thế?",
+    "Ở bậc điều trị hen ban đầu, tôi nên dùng thuốc cắt cơn và thuốc kiểm soát hen như thế nào?",
+    "Nếu tôi chỉ dùng thuốc cắt cơn SABA, có nguy cơ gì không?",
+    "Việc điều trị hen của tôi có thể thay đổi theo thời gian không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P20-041",
+   "questions": []
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P21-042",
+   "questions": []
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P22-043",
+   "questions": []
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P23-044",
+   "questions": []
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P24-045",
+   "questions": []
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P25-046",
+   "questions": [
+    "Bác sĩ ơi, thuốc xịt hen có mấy loại liều thấp, trung bình, cao ạ?",
+    "Nếu dùng thuốc xịt liều thấp mà hen không đỡ thì có thể tăng liều lên trung bình không ạ?",
+    "Dùng thuốc xịt hen liều cao có nguy hiểm gì không ạ?",
+    "Thuốc xịt hen loại nào thì dùng liều thấp, trung bình, cao khác nhau ạ?",
+    "Liều thuốc xịt hen cho người lớn và trẻ em có giống nhau không ạ?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P26-047",
+   "questions": [
+    "Tôi nên dùng thuốc cắt cơn loại nào để kiểm soát cơn hen tốt hơn?",
+    "Tại sao GINA lại khuyên dùng thuốc cắt cơn ICS-formoterol liều thấp?",
+    "Sau khi bắt đầu điều trị hen, tôi cần làm gì tiếp theo để điều chỉnh thuốc?",
+    "Bác sĩ có thể tăng hoặc giảm bậc điều trị hen cho tôi không?",
+    "Tôi có thể đổi sang phương thức điều trị khác nếu cần không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P26-048",
+   "questions": [
+    "Tôi bị hen, khi nào thì nên dùng thuốc cắt cơn?",
+    "Nếu tôi đang dùng thuốc xịt hen mà triệu chứng không đỡ thì phải làm sao?",
+    "Bác sĩ nói tôi bị hen, vậy thuốc xịt nào là tốt nhất cho tôi lúc này?",
+    "Tôi có cần phải đi khám lại nếu đang dùng thuốc xịt hen mà vẫn thấy khó thở không?",
+    "Tôi nghe nói có nhiều cách điều trị hen, vậy cách nào là ưu tiên cho người lớn?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P26-049",
+   "questions": [
+    "Tôi bị hen phế quản nhẹ, có cần dùng thuốc xịt không?",
+    "Dùng thuốc xịt ICS-formoterol khi cần có tốt hơn thuốc cắt cơn thông thường không?",
+    "Thuốc xịt ICS-formoterol có giúp tôi tránh được cơn hen nặng không?",
+    "Dùng thuốc cắt cơn ít hơn 2 lần một tuần có cần dùng ICS-formoterol không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P27-050",
+   "questions": [
+    "Tại sao việc chỉ dùng thuốc cắt cơn (SABA) lại không tốt cho người hen?",
+    "Nếu tôi dùng bình xịt cắt cơn nhiều lần trong năm thì có nguy hiểm không?",
+    "Tại sao trước đây bác sĩ bảo dùng thuốc cắt cơn khi khó thở, giờ lại bảo phải dùng thuốc ICS hàng ngày?",
+    "Nếu tôi chỉ dùng thuốc cắt cơn thì có phải đó là cách điều trị chính cho bệnh hen không?",
+    "Loại thuốc nào có thể dùng khi cần để giảm cơn hen, ngoài thuốc cắt cơn thông thường?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P27-051",
+   "questions": [
+    "Khi nào thì tôi nên dùng bình xịt budesonide-formoterol nếu tôi bị hen?",
+    "Tôi có thể xịt bình xịt này bao nhiêu lần một ngày?",
+    "Liều lượng cụ thể của thuốc trong bình xịt này là bao nhiêu?",
+    "Tôi có cần dùng thuốc này trước khi tập thể dục không?",
+    "Trung bình một tuần tôi cần dùng thuốc này bao nhiêu lần?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P27-052",
+   "questions": [
+    "Khi nào thì tôi nên cho con tôi dùng thuốc xịt hen (ICS) cùng với thuốc cắt cơn (SABA)?",
+    "Nếu không có thuốc xịt hen kết hợp với thuốc cắt cơn, tôi có thể dùng hai loại thuốc xịt riêng biệt cho con tôi không?",
+    "Tại sao việc dùng thuốc xịt hen hàng ngày lại không được khuyến cáo cho trẻ có triệu chứng ít hơn hai lần một tháng?",
+    "Việc dùng thuốc xịt hen cùng thuốc cắt cơn có an toàn và hiệu quả cho trẻ không?",
+    "Có bằng chứng nào cho thấy việc dùng thuốc xịt hen cùng thuốc cắt cơn tốt hơn không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P28-053",
+   "questions": [
+    "Dùng thuốc xịt ICS-formoterol khi nào thì tốt hơn chỉ dùng thuốc cắt cơn?",
+    "Thuốc xịt ICS-formoterol có giúp giảm số lần phải đi cấp cứu hay nhập viện vì hen không?",
+    "So với việc xịt thuốc hen hàng ngày, dùng ICS-formoterol khi cần có đỡ hơn không?",
+    "Dùng thuốc xịt ICS-formoterol tăng liều trong một ngày có giúp tránh cơn hen nặng không?",
+    "Hiệu quả của thuốc xịt ICS-formoterol khi cần có phụ thuộc vào tình trạng viêm trong máu hay hơi thở không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P28-054",
+   "questions": [
+    "Tôi bị hen nhẹ thì dùng thuốc cắt cơn bao nhiêu lần một tuần là vừa ạ?",
+    "Nếu tôi dùng bình xịt loại định liều thì mỗi lần hít bao nhiêu là đủ?",
+    "Tôi có cần dùng thuốc cắt cơn trước khi tập thể dục không ạ?",
+    "Liều tối đa thuốc cắt cơn tôi có thể dùng trong một ngày là bao nhiêu?",
+    "Thuốc cắt cơn dạng hít có loại nào dùng được khi cần không ạ?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P28-055",
+   "questions": [
+    "Dùng thuốc xịt cắt cơn (SABA) kèm với thuốc xịt ngừa cơn (ICS) liều thấp hàng ngày có giúp giảm nguy cơ bị hen nặng hay không?",
+    "Việc dùng thuốc xịt ngừa cơn (ICS) liều thấp hàng ngày cùng với thuốc xịt cắt cơn (SABA) khi cần có làm giảm triệu chứng hen không?",
+    "Dùng thuốc xịt ngừa cơn (ICS) liều thấp hàng ngày có giúp giảm tình trạng khó thở khi tập thể dục không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P29-056",
+   "questions": [
+    "Tôi có nên dùng thuốc xịt hen mỗi khi thấy khó thở không, hay có cách nào khác tốt hơn để tránh cơn hen nặng?",
+    "Nếu tôi dùng thuốc xịt hen thường xuyên, thì có nên dùng thêm thuốc xịt có corticoid (ICS) không, dù là dạng riêng hay kết hợp?",
+    "Dùng thuốc xịt có corticoid (ICS) kết hợp với thuốc cắt cơn (SABA) có giúp tôi ít bị lên cơn hen nặng hơn không?",
+    "Thuốc kháng thụ thể Leukotriene (LTRA) có hiệu quả bằng thuốc xịt có corticoid (ICS) trong việc ngăn ngừa cơn hen không?",
+    "Tôi có cần lo lắng về tác dụng phụ lên tâm thần khi dùng thuốc montelukast không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P29-057",
+   "questions": [
+    "Dùng thuốc xịt hen loại nào thì tốt hơn cho người lớn và trẻ vị thành niên?",
+    "Khi nào thì nên dùng thuốc xịt hen ICS-formoterol liều thấp để cắt cơn?",
+    "Nếu bị hen dị ứng theo mùa thì dùng thuốc hen như thế nào?",
+    "Người lớn bị viêm mũi dị ứng với mạt nhà thì có nên dùng phương pháp trị liệu miễn dịch không?",
+    "Trẻ em 6-11 tuổi bị hen thì nên dùng thuốc xịt hen loại nào là tốt nhất?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P29-058",
+   "questions": [
+    "Tôi nên làm gì trước khi nghĩ đến việc thay đổi thuốc điều trị hen?",
+    "Nếu tôi đang dùng thuốc ICS-formoterol liều thấp, nó có giúp tôi giảm nguy cơ lên cơn hen nặng không?",
+    "So với các cách điều trị khác, dùng ICS-formoterol liều thấp có giúp kiểm soát triệu chứng hen của tôi tốt hơn không?",
+    "Thuốc ICS-formoterol liều thấp có dùng được cho cả điều trị duy trì và cắt cơn không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P30-059",
+   "questions": [
+    "Tôi đang dùng thuốc xịt hen kết hợp budesonide-formoterol, vậy mỗi lần xịt bao nhiêu là đúng?",
+    "Nếu tôi dùng thuốc cắt cơn hen là SABA thì có khác gì so với dùng thuốc cắt cơn là ICS-SABA không?",
+    "Tôi có thể dùng thuốc cắt cơn hen nhiều nhất bao nhiêu lần trong ngày?",
+    "Khi nào thì bác sĩ sẽ cân nhắc cho tôi dùng thuốc hen ở Bậc 3?",
+    "Thuốc hen kết hợp ICS-LABA có giúp tôi giảm cơn hen cấp tính không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P30-060",
+   "questions": [
+    "Nếu tôi là người lớn hoặc thanh thiếu niên, có những lựa chọn điều trị nào khác ngoài thuốc xịt chính?",
+    "Tôi có thể dùng thuốc kháng leukotriene (LTRA) cùng với thuốc xịt chính không?",
+    "Nếu tôi bị viêm mũi dị ứng do mạt bụi nhà và phổi tốt, có phương pháp điều trị nào khác không?",
+    "Đối với trẻ 6-11 tuổi, lựa chọn nào tốt nhất để kiểm soát cơn hen?",
+    "Dùng thuốc xịt kết hợp ICS-LABA có tốt hơn dùng thuốc xịt ICS không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P30-061",
+   "questions": []
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P31-062",
+   "questions": [
+    "Nếu tôi đang dùng thuốc hen theo phương pháp MART mà bệnh vẫn chưa kiểm soát tốt, tôi có thể làm gì thêm?",
+    "Khi nào thì tôi nên tăng liều thuốc duy trì ICS-formoterol của mình lên mức trung bình?",
+    "Trong liệu pháp MART, tôi có thể tăng số lần hít thuốc duy trì lên bao nhiêu lần?",
+    "Nếu tôi dùng ICS-LABA liều thấp mà bệnh hen vẫn không ổn định, có phương án nào khác không?",
+    "Liều thuốc cắt cơn ICS-formoterol trong liệu pháp MART có khác với liều duy trì không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P31-063",
+   "questions": [
+    "Nếu tôi đang dùng thuốc ICS-LABA liều cao, có cách nào để điều trị hen phế quản tốt hơn không?",
+    "Tôi có thể dùng thuốc budesonidesalbutamol bao nhiêu lần một ngày?",
+    "Ngoài thuốc ICS-LABA, còn có loại thuốc nào khác có thể giúp tôi kiểm soát hen phế quản ở bậc điều trị này không?",
+    "Thuốc LAMA có giúp tôi giảm khó thở hay chỉ giảm cơn hen thôi?",
+    "Nếu tôi bị viêm mũi và hen dị ứng với mạt nhà, có phương pháp điều trị nào khác không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P31-064",
+   "questions": [
+    "Khi nào thì tôi cần dùng thuốc cắt cơn hen?",
+    "Nếu dùng thuốc theo bậc 4 mà hen vẫn không đỡ thì phải làm sao?",
+    "Liều thuốc duy trì ICS-LABA có thể tăng lên bao nhiêu?",
+    "Bác sĩ có thể giải thích rõ hơn về cách dùng thuốc duy trì và thuốc cắt cơn không?",
+    "Tôi nên làm gì nếu hen không kiểm soát tốt dù đã dùng thuốc bậc 4?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P32-065",
+   "questions": [
+    "Nếu dùng thuốc hen theo Bậc 4 mà vẫn không đỡ, tôi cần làm gì tiếp theo?",
+    "Khi nào thì tôi cần đi khám chuyên gia về hen?",
+    "Xét nghiệm bạch cầu ái toan trong đàm có giúp ích gì cho tôi không?",
+    "Tôi có thể dùng thuốc LAMA khi nào và bằng cách nào?",
+    "Thuốc kháng IgE có tác dụng gì và dùng cho ai?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P32-066",
+   "questions": [
+    "Tôi bị hen nặng, có những loại thuốc xịt nào có thể giúp tôi?",
+    "Thuốc kháng TSLP có dùng được cho người lớn không?",
+    "Tôi có thể dùng azithromycin để giảm cơn hen không, có tác dụng phụ gì không?",
+    "Khi nào thì bác sĩ mới xem xét cho tôi dùng thuốc corticoid uống?",
+    "Bao lâu thì tôi cần đi tái khám bác sĩ?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P32-067",
+   "questions": [
+    "Bao lâu thì tôi cần đi khám lại bác sĩ sau khi bắt đầu điều trị hen?",
+    "Nếu tôi bị lên cơn hen cấp, khi nào tôi cần đi tái khám?",
+    "Tần suất đi khám lại của tôi có thay đổi không tùy thuộc vào tình trạng bệnh?",
+    "Có trường hợp nào cần đi khám lại thường xuyên hơn không?",
+    "Việc tôi tự chăm sóc bệnh hen có ảnh hưởng đến lịch tái khám không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P33-068",
+   "questions": [
+    "Khi nào tôi cần điều chỉnh thuốc hen của mình?",
+    "Tôi nên dùng thuốc cắt cơn loại nào khi bị hen?",
+    "Có cách nào để giảm cơn hen cấp nặng hiệu quả hơn không?",
+    "Tôi có thể tự tăng thuốc hen khi bị bệnh nhẹ không?",
+    "Khi nào tôi cần gặp bác sĩ để điều chỉnh thuốc hen?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P33-069",
+   "questions": [
+    "Khi nào thì tôi có thể giảm liều thuốc hen?",
+    "Nếu hen đã kiểm soát tốt rồi, tôi có thể giảm thuốc ngay không?",
+    "Làm sao biết hen đã kiểm soát tốt để giảm thuốc?",
+    "Có cần lưu ý gì khi giảm thuốc hen không?",
+    "Nếu tôi bị cảm cúm thì có giảm thuốc hen được không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P33-070",
+   "questions": [
+    "Khi nào thì tôi có thể giảm liều thuốc hen của mình?",
+    "Nếu tôi dùng thuốc xịt có corticoid (ICS) liều thấp mà hen đã ổn, thì có cách nào để giảm bậc điều trị không?",
+    "Tôi có nên ngừng hẳn thuốc xịt corticoid (ICS) không?",
+    "Làm sao để biết khi nào cần tái khám lại bác sĩ?",
+    "Nếu tôi đang dùng thuốc cắt cơn (SABA) thì có cách nào để giảm bậc điều trị hen hiệu quả hơn không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P34-071",
+   "questions": [
+    "Tại sao nhiều người dùng bình xịt hen không hiệu quả?",
+    "Làm sao để chọn được bình xịt hen phù hợp nhất cho tôi?",
+    "Bác sĩ cần kiểm tra kỹ thuật dùng bình xịt của tôi như thế nào?",
+    "Nếu tôi dùng sai cách, bác sĩ sẽ sửa lỗi cho tôi ra sao?",
+    "Có bảng hướng dẫn chi tiết cho từng loại bình xịt không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P35-072",
+   "questions": [
+    "Tại sao nhiều người bị hen lại không dùng thuốc theo đúng chỉ dẫn của bác sĩ?",
+    "Việc dùng thuốc cắt cơn (SABA) thay vì thuốc chứa ICS có ảnh hưởng gì đến bệnh hen không?",
+    "Làm sao để biết mình có đang dùng thuốc hen không đủ hay không?",
+    "Bác sĩ có thể giúp tôi nhớ uống thuốc hen như thế nào?",
+    "Có những cách nào để cải thiện việc dùng thuốc hen hàng ngày?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P35-073",
+   "questions": [
+    "Làm sao để tôi được hướng dẫn đầy đủ về bệnh hen của mình?",
+    "Làm sao để tôi biết khi nào cần lấy thuốc hen lại?",
+    "Làm sao để tôi được hỗ trợ chăm sóc hen khi đang ở trường?",
+    "Làm sao để tôi biết cách tự xử lý khi bệnh hen trở nặng?",
+    "Làm sao để tôi biết cách theo dõi triệu chứng hen của mình?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P35-074",
+   "questions": [
+    "Tôi nên dùng thuốc gì để giảm cơn hen cấp ạ?",
+    "Làm sao để tránh bị lên cơn hen ạ?",
+    "Nếu tôi bị dị ứng thức ăn thì cần chuẩn bị gì ạ?",
+    "Có cách nào để tôi tự chăm sóc bệnh hen tốt hơn không ạ?",
+    "Khi nào thì tôi cần đi khám ở trung tâm chuyên khoa ạ?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P36-075",
+   "questions": [
+    "Bỏ thuốc lá có giúp ích gì cho người bị hen không?",
+    "Tôi có nên tập thể dục khi bị hen không?",
+    "Làm sao để biết hen của tôi có liên quan đến nghề nghiệp không?",
+    "Nếu tôi bị hen, tôi có nên dùng thuốc giảm đau như aspirin không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P36-076",
+   "questions": [
+    "Tôi có cần tránh xa những thứ gây dị ứng để kiểm soát bệnh hen không?",
+    "Có những hoạt động nào tôi không cần tránh dù có thể gây ra triệu chứng hen?",
+    "Làm thế nào để xử lý khi bị hen do nhiễm siêu vi hoặc căng thẳng?",
+    "Việc đeo khẩu trang và rửa tay có giúp giảm cơn hen không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P36-077",
+   "questions": [
+    "Tôi đang mang thai, tôi có cần đi khám hen thường xuyên không?",
+    "Điều trị hen khi mang thai có ảnh hưởng gì đến em bé không?",
+    "Tôi có nên dùng thuốc xịt có chứa ICS khi mang thai không?",
+    "Nếu tôi bị lên cơn hen khi mang thai thì phải làm sao?",
+    "Tôi có thể giảm liều thuốc hen khi đang mang thai không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P37-078",
+   "questions": [
+    "Tôi bị viêm mũi, viêm xoang thì có ảnh hưởng gì đến bệnh hen không ạ?",
+    "Bác sĩ ơi, tôi bị béo phì có cần giảm cân để kiểm soát hen tốt hơn không?",
+    "Tôi lớn tuổi rồi, khi dùng thuốc hen có cần lưu ý gì đặc biệt không ạ?",
+    "Bệnh trào ngược dạ dày có liên quan gì đến hen suyễn không bác sĩ?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P37-079",
+   "questions": [
+    "Tôi bị hen mà hay lo lắng, trầm cảm thì có ảnh hưởng gì không ạ?",
+    "Làm sao để phân biệt giữa triệu chứng lo âu và triệu chứng khó thở do hen?",
+    "Nếu tôi bị hen mà uống thuốc giảm đau như aspirin hay NSAID bị lên cơn hen thì có phải là bệnh hô hấp kịch phát do aspirin không?",
+    "Tôi bị hen nặng kèm polyp mũi thì có cần đi khám ở trung tâm chuyên khoa không?",
+    "Ngoài thuốc xịt hen, tôi có thể dùng thuốc gì khác nếu bị hen nặng và có polyp mũi?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P37-080",
+   "questions": [
+    "Bị dị ứng thức ăn có làm bệnh hen nặng hơn không ạ?",
+    "Nếu sắp phẫu thuật thì có cần chú ý gì về bệnh hen không?",
+    "Tôi đang dùng thuốc xịt hen liều cao, có cần lưu ý gì khi phẫu thuật không?",
+    "Bệnh hen có liên quan đến phản vệ không ạ?",
+    "Làm sao để kiểm soát tốt bệnh hen trước khi phẫu thuật?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P38-081",
+   "questions": [
+    "Tôi bị hen thì có dễ bị COVID-19 nặng hơn người thường không?",
+    "Nếu hen của tôi được kiểm soát tốt thì có ảnh hưởng gì đến nguy cơ COVID-19 không?",
+    "Tôi có cần ngừng thuốc hen trong mùa dịch COVID-19 không?",
+    "Tôi có nên tiếp tục dùng thuốc xịt có chứa corticoid (ICS) không?",
+    "Thuốc hen nào tôi cần đặc biệt chú ý dùng đều đặn trong mùa dịch?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P38-082",
+   "questions": [
+    "Tôi có được tự ý ngưng thuốc hen không, nhất là thuốc corticoid?",
+    "Kế hoạch hành động hen là gì và nó giúp ích gì cho tôi?",
+    "Khi nào thì tôi cần dùng thuốc corticoid uống?",
+    "Nếu tôi bị COVID-19 hoặc nghi ngờ bị, thì có được dùng máy phun khí dung không?",
+    "Thay vì máy phun khí dung, tôi có thể dùng bình xịt và buồng đệm để cắt cơn hen không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P38-083",
+   "questions": [
+    "Khi nào thì không nên đo hô hấp ký cho người bệnh?",
+    "Nếu cần đo hô hấp ký, cần làm gì để tránh lây nhiễm COVID-19?",
+    "Sau khi đo hô hấp ký, người bệnh có thể bị ho không?",
+    "Nếu người bệnh ho sau khi đo hô hấp ký, cần làm gì?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P39-084",
+   "questions": [
+    "Tôi bị hen có cần chú ý gì khi làm các thủ thuật có dùng khí dung không?",
+    "Tôi có cần làm theo hướng dẫn vệ sinh của y tế địa phương khi bị hen không?",
+    "Người bị hen có nguy cơ bị dị ứng với vắc-xin COVID-19 không?",
+    "Nếu tôi từng bị dị ứng nặng với một loại vắc-xin COVID-19 thì có nên tiêm loại khác không?",
+    "Tôi bị dị ứng với thức ăn hoặc nọc côn trùng thì có tiêm được vắc-xin COVID-19 không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P39-085",
+   "questions": [
+    "Tôi bị hen, có cần tiêm phòng cúm không?",
+    "Nếu tôi đang dùng thuốc sinh học trị hen thì có tiêm vắc-xin COVID-19 cùng ngày được không?",
+    "Tôi bị sốt có tiêm vắc-xin được không?",
+    "Tiêm vắc-xin cúm và vắc-xin COVID-19 có tiêm cùng lúc được không?",
+    "Tôi có tiền sử dị ứng vắc-xin thì có tiêm được không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P39-086",
+   "questions": [
+    "Tôi có cần tiếp tục xịt thuốc hen như mọi khi không?",
+    "Khi nào thì tôi cần đi khám gấp vì bệnh hen?",
+    "Tôi có nên dùng máy phun khí dung không?",
+    "Nếu tôi đang dùng thuốc hen, có thuốc nào tôi cần tránh khi bị bệnh khác không?",
+    "Tôi có thể tìm thêm thông tin về COVID-19 ở đâu?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P40-087",
+   "questions": [
+    "Thế nào là cơn hen bùng phát ạ?",
+    "Khi nào thì cơn hen được coi là bùng phát?",
+    "Bác sĩ ơi, có những dấu hiệu nào cho thấy người bệnh hen có nguy cơ tử vong cao không ạ?",
+    "Nếu đã từng bị hen nặng đến mức phải đặt ống thở thì có cần đi khám thường xuyên hơn không ạ?",
+    "Việc nhập viện cấp cứu vì hen trong năm qua có phải là dấu hiệu nguy hiểm không ạ?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P40-088",
+   "questions": [
+    "Khi nào thì tôi cần phải tăng thuốc hít lên ạ?",
+    "Nếu triệu chứng hen không đỡ thì tôi phải làm sao?",
+    "Bác sĩ ơi, tôi dùng bình xịt cắt cơn nhiều quá thì có sao không ạ?",
+    "Bản kế hoạch hành động hen của tôi cần có những gì ạ?",
+    "Tôi có cần phải uống thuốc corticoid khi nào ạ?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P41-089",
+   "questions": [
+    "Khi nào tôi cần tăng thuốc điều trị duy trì hen?",
+    "Nếu tôi dùng thuốc cắt cơn SABA thì phải làm gì khi triệu chứng hen tăng lên?",
+    "Khi nào tôi cần đi khám bác sĩ nếu dùng bình xịt cắt cơn?",
+    "Tôi có thể dùng bao nhiêu lần bình xịt budesonide-formoterol mỗi ngày?",
+    "Có ví dụ về kế hoạch hành động hen cho Phương thức 1 không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P41-090",
+   "questions": [
+    "Khi nào tôi cần đi khám bác sĩ nếu bệnh hen trở nặng?",
+    "Nếu tôi cần xịt thuốc cắt cơn nhiều lần trong ngày thì có sao không?",
+    "Tôi có thể tăng liều thuốc xịt hen của mình lên bao nhiêu lần?",
+    "Nếu tôi đang dùng thuốc xịt hen có chứa ICS và LABA, tôi nên làm gì khi bệnh trở nặng?",
+    "Tôi nên dùng thuốc cắt cơn bao nhiêu lần một ngày là hợp lý?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P41-091",
+   "questions": [
+    "Khi nào thì tôi cần uống thuốc corticoid?",
+    "Nếu tôi dùng thuốc cắt cơn mà không đỡ thì phải làm sao?",
+    "Khi nào thì bác sĩ sẽ cho tôi uống corticoid?",
+    "Nếu tôi bị khó thở đột ngột thì có cần uống corticoid không?",
+    "Người có tiền sử hen nặng có cần uống corticoid khi bệnh nặng hơn không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P42-092",
+   "questions": [
+    "Khi bị hen nặng lên, tôi nên uống thuốc corticoid vào lúc nào trong ngày?",
+    "Nếu tôi là người lớn và bác sĩ cho uống corticoid, thì uống bao nhiêu mg và trong bao lâu?",
+    "Tôi có cần giảm liều thuốc corticoid từ từ nếu chỉ uống dưới 2 tuần không?",
+    "Nếu tôi bắt đầu uống thuốc corticoid, tôi cần làm gì và cần biết những tác dụng phụ nào?",
+    "Làm sao để giảm bớt việc phải dùng thuốc corticoid khi bị hen nặng?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P42-093",
+   "questions": [
+    "Khi lên cơn hen cấp, tôi cần làm gì đầu tiên?",
+    "Làm sao biết cơn hen của mình đang nặng hay nhẹ?",
+    "Ngoài hen suyễn, còn bệnh gì khác có thể gây khó thở đột ngột không?",
+    "Khi nào thì cần đưa người bệnh hen đi cấp cứu ngay lập tức?",
+    "Nếu người bệnh hen bị nặng, cần dùng những loại thuốc nào?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P42-094",
+   "questions": [
+    "Khi bị hen nặng, tôi cần làm gì ngay lập tức?",
+    "Ở bệnh viện, bác sĩ có thể cho tôi dùng thêm thuốc gì nếu thuốc ban đầu không hiệu quả?",
+    "Tôi có cần chụp X-quang hay xét nghiệm máu khi lên cơn hen không?",
+    "Bác sĩ có dùng thuốc an thần cho người bị hen không?",
+    "Có bảng tóm tắt nào về cách xử lý cơn hen không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P43-095",
+   "questions": [
+    "Thuốc nào hay được dùng để cắt cơn hen cấp?",
+    "Ngoài thuốc cắt cơn thông thường, còn có thuốc nào khác hiệu quả tương tự không?",
+    "Khi nào thì có thể dùng thuốc budesonide-formoterol để cắt cơn hen?",
+    "Thuốc SABA là thuốc gì vậy ạ?",
+    "Salbutamol có phải là thuốc giãn phế quản không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P44-096",
+   "questions": [
+    "Khi nào thì cần đưa người bệnh hen đến bệnh viện cấp cao hơn?",
+    "Làm sao để biết người bệnh hen đã đỡ hơn chưa?",
+    "Khi xuất viện, người bệnh hen cần dùng thuốc gì để duy trì?",
+    "Nếu đang dùng thuốc cắt cơn, có cần đổi sang thuốc khác không?",
+    "Cần kiểm tra những gì trước khi người bệnh hen xuất viện?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P44-097",
+   "questions": [
+    "Sau cơn hen nặng, tôi cần đi khám lại sớm không, và khi nào thì tốt nhất?",
+    "Tại sao đợt hen nặng lại xảy ra và làm sao để tránh tái phát?",
+    "Tôi nên xem lại những gì về cách điều trị hen của mình sau cơn kịch phát?",
+    "Việc dùng thuốc xịt có đúng cách không và làm sao để chắc chắn tôi dùng thuốc đều đặn?",
+    "Có cần thay đổi kế hoạch xử lý hen của tôi sau khi bị cơn nặng không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P44-098",
+   "questions": [
+    "Sau khi bị hen cấp, tôi cần làm gì để điều trị tốt hơn?",
+    "Khi nào tôi nên đi khám chuyên gia về hen?",
+    "Nếu tôi bị hen cấp nhiều lần trong năm dù đã dùng thuốc, tôi có cần đi khám chuyên gia không?",
+    "Việc theo dõi sau đợt hen cấp có giúp tôi cải thiện bệnh không?",
+    "Tôi có cần xem xét lại chi phí điều trị hen của mình không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P45-099",
+   "questions": [
+    "Bình xịt có chứa corticoid hít (ICS) có tác dụng gì cho người bị hen?",
+    "Những loại thuốc nào thuộc nhóm corticoid hít (ICS)?",
+    "Có những loại dụng cụ nào để dùng thuốc corticoid hít (ICS)?",
+    "Thuốc corticoid hít (ICS) có giúp giảm triệu chứng hen không?",
+    "Tại sao việc dùng thuốc corticoid hít (ICS) đều đặn lại quan trọng?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P45-100",
+   "questions": [
+    "Dùng thuốc xịt hen có bị nấm miệng hay khàn tiếng không ạ?",
+    "Làm sao để tránh bị nấm miệng khi dùng bình xịt hen?",
+    "Dùng thuốc hen lâu ngày có bị loãng xương hay đục thủy tinh thể không?",
+    "Có những loại thuốc hen nào kết hợp hai loại thuốc trong một bình xịt không?",
+    "Thuốc hen dạng bình xịt hay dạng bột khô thì tốt hơn ạ?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P45-101",
+   "questions": [
+    "Nếu dùng thuốc xịt có corticoid liều thấp mà hen vẫn chưa ổn thì có thể làm gì thêm ạ?",
+    "Khi nào thì nên dùng thuốc xịt phối hợp cả hai loại thuốc để vừa duy trì, vừa cắt cơn hen?",
+    "Dùng thuốc xịt có corticoid và thuốc giãn phế quản loại dài tác dụng (LABA) chung với nhau có an toàn không ạ?",
+    "Tại sao không nên dùng thuốc giãn phế quản loại dài tác dụng (LABA) một mình mà không có thuốc xịt corticoid ạ?",
+    "Có những loại thuốc viên nào giúp kiểm soát hen bằng cách thay đổi chất gây viêm leukotriene ạ?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P45-102",
+   "questions": [
+    "Thuốc này có tác dụng gì trong bệnh hen?",
+    "Khi nào thì bác sĩ thường cho dùng thuốc này?",
+    "Dùng thuốc này một mình có hiệu quả không?",
+    "Nếu dùng chung với thuốc xịt khác thì sao?",
+    "Thuốc này có phải là thuốc cắt cơn không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P46-103",
+   "questions": [
+    "Tôi nghe nói có thuốc mới thêm vào để điều trị hen, loại thuốc đó là gì ạ?",
+    "Bình xịt hen có loại nào kết hợp nhiều thuốc trong một bình không ạ?",
+    "Thuốc hen mới này có tác dụng phụ gì đáng lo không ạ?",
+    "Khi nào thì bác sĩ sẽ cân nhắc cho tôi dùng thêm thuốc hen mới này ạ?",
+    "Thuốc hen mới này có giúp tôi dễ thở hơn không ạ?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P46-104",
+   "questions": [
+    "Thuốc Omalizumab dùng cho người bao nhiêu tuổi trở lên và khi nào thì bác sĩ sẽ cho dùng?",
+    "Tôi có thể tự tiêm thuốc Omalizumab tại nhà được không?",
+    "Thuốc kháng IL5 như mepolizumab hay reslizumab dùng cho trường hợp hen như thế nào?",
+    "Thuốc benralizumab có thể giúp giảm liều thuốc uống corticoid không?",
+    "Những tác dụng phụ thường gặp của thuốc kháng IL5 và kháng thụ thể IL5 là gì?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P46-105",
+   "questions": [
+    "Thuốc này dùng cho người lớn bị hen nặng hay sao ạ?",
+    "Thuốc này có tác dụng gì và dùng như thế nào?",
+    "Khi nào thì bác sĩ sẽ cho dùng thuốc này ạ?",
+    "Thuốc này có tác dụng phụ gì không ạ?",
+    "Có trường hợp nào hiếm gặp khi dùng thuốc này không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P47-106",
+   "questions": [
+    "Thuốc kháng TSLP dùng cho người lớn hay trẻ em ạ?",
+    "Thuốc kháng TSLP có giúp giảm liều thuốc uống corticoid không?",
+    "Tác dụng phụ của thuốc kháng TSLP là gì?",
+    "Khi nào thì bác sĩ sẽ cân nhắc dùng thuốc kháng TSLP cho người hen nặng?",
+    "Các loại thuốc corticoid đường toàn thân thường dùng là gì ạ?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P47-107",
+   "questions": [
+    "Khi nào thì tôi cần dùng thuốc corticoid đường toàn thân để trị hen?",
+    "Thuốc corticoid đường toàn thân có tác dụng nhanh không?",
+    "Nếu cơn hen nặng thì nên dùng corticoid đường uống hay tiêm?",
+    "Tôi có cần giảm liều thuốc corticoid từ từ không, và khi nào?",
+    "Dùng corticoid đường toàn thân lâu dài có hại không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P47-108",
+   "questions": [
+    "Dùng thuốc hen này ngắn hạn có bị sao không ạ?",
+    "Nếu dùng thuốc hen này lâu dài thì có những nguy cơ gì?",
+    "Dùng thuốc hen này để điều trị duy trì có những rủi ro gì cần lưu ý?",
+    "Thuốc hen này có những dạng nào để xịt ạ?",
+    "Thuốc hen này có tên là gì vậy bác sĩ?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P47-109",
+   "questions": [
+    "Thuốc cắt cơn này có tác dụng gì khác với thuốc cắt cơn thông thường?",
+    "Khi nào thì tôi có thể dùng thuốc cắt cơn này?",
+    "Thuốc này có giúp tôi đỡ bị lên cơn hen đột ngột không?",
+    "Tôi có thể dùng thuốc này trước khi tập thể dục để tránh bị khó thở không?",
+    "Nếu tôi bị hen nhẹ, dùng thuốc này khi cần có tốt hơn là dùng thuốc xịt hàng ngày không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P47-110",
+   "questions": [
+    "Tôi có thể xịt thuốc cắt cơn tối đa bao nhiêu lần một ngày ạ?",
+    "Nếu tôi dùng thuốc beclometasone-formoterol, thì tổng liều formoterol trong một ngày là bao nhiêu mcg?",
+    "Với thuốc budesonide-formoterol, liều formoterol tối đa một ngày là bao nhiêu mcg?",
+    "Tôi đang dùng liệu pháp MART, vậy liều formoterol tối đa một ngày cho người lớn là bao nhiêu mcg?",
+    "Liều formoterol tối đa một ngày cho trẻ em từ 6-11 tuổi khi dùng liệu pháp MART là bao nhiêu mcg?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P48-111",
+   "questions": [
+    "Tôi có thể dùng bình xịt budesonide-salbutamol để cắt cơn hen khi nào?",
+    "Nếu tôi đang dùng thuốc ICS hoặc ICS LABA, dùng budesonide-salbutamol có giúp giảm đợt hen nặng không?",
+    "Bình xịt budesonide-salbutamol có dùng để điều trị duy trì và cắt cơn cùng lúc được không?",
+    "Liều tối đa budesonide-salbutamol 100/100 mcg tôi có thể dùng trong một ngày là bao nhiêu?",
+    "Những loại thuốc nào thuộc nhóm giãn phế quản tác dụng ngắn để cắt cơn hen?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P48-112",
+   "questions": [
+    "Thuốc xịt cắt cơn hen có tác dụng gì và dùng khi nào?",
+    "Tại sao không nên chỉ dùng thuốc cắt cơn hen để điều trị hen?",
+    "Thuốc cắt cơn hen có thể gây ra những tác dụng phụ gì?",
+    "Dùng nhiều bình xịt cắt cơn hen có nguy hiểm không?",
+    "Có thể dùng thuốc cắt cơn hen chung với thuốc nào khác không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P48-113",
+   "questions": [
+    "Thuốc ipratropium có tác dụng nhanh như thuốc cắt cơn khác không?",
+    "Khi nào thì nên dùng thuốc ipratropium?",
+    "Dùng ipratropium chung với thuốc cắt cơn khác có lợi gì không?",
+    "Dùng thuốc ipratropium có bị khô miệng không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P49-114",
+   "questions": [
+    "Tôi bị hen suyễn, bao nhiêu lần xịt thuốc cắt cơn là tối đa trong một ngày ạ?",
+    "Thuốc xịt của tôi có loại BUD-formoterol DPI, vậy liều dùng cho người lớn là bao nhiêu lần xịt ạ?",
+    "Nếu tôi dùng thuốc xịt loại BDP-formoterol pMDI thì mỗi ngày có thể xịt tối đa bao nhiêu lần?",
+    "Trẻ 6-11 tuổi dùng thuốc BUD-formoterol DPI thì mỗi ngày được xịt bao nhiêu lần ạ?",
+    "Tôi thấy có ghi 'liều hít khi cần', vậy khi nào thì tôi được phép dùng thêm thuốc ạ?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P50-115",
+   "questions": []
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P50-116",
+   "questions": [
+    "Tài liệu GINA có bản cập nhật mới nhất về quản lý và phòng ngừa hen không ạ?",
+    "GINA có hướng dẫn riêng cho trường hợp hen khó trị hoặc hen nặng ở người lớn không?",
+    "Trong tài liệu GINA có hướng dẫn cách xử lý khi dùng thuốc hen mà bệnh vẫn không kiểm soát không ạ?",
+    "Tài liệu GINA có những bảng biểu hay sơ đồ nào giúp bác sĩ dễ dàng áp dụng trong thực tế không?"
+   ]
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P50-117",
+   "questions": []
+  },
+  {
+   "chunk_id": "S1-GINA_2023-P51-118",
+   "questions": []
+  }
+ ]
+}

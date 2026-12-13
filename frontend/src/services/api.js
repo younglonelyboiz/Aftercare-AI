@@ -147,6 +147,12 @@ export const uploadKnowledgeDocument = ({ file, khoa_tai_lieu, nhan_phien_ban, t
   return apiClient.post('/admin/knowledge/documents', form, { headers: { 'Content-Type': 'multipart/form-data' } }).then(data);
 };
 export const setKnowledgeDocumentVisible = (id, hien) => apiClient.patch(`/admin/knowledge/documents/${id}`, { hien }).then(data);
+export const setKnowledgeChunkQuestions = (chunkId, questions) =>
+  apiClient.put(`/admin/knowledge/chunks/${encodeURIComponent(chunkId)}/questions`, { questions }).then(data);
+export const approveKnowledgeDocument = id => apiClient.post(`/admin/knowledge/documents/${id}/approve`).then(data);
+export const rollbackKnowledgeDocument = khoa_tai_lieu => apiClient.post('/admin/knowledge/rollback', { khoa_tai_lieu }).then(data);
+export const editKnowledgeChunkContent = (chunkId, content) =>
+  apiClient.put(`/admin/knowledge/chunks/${encodeURIComponent(chunkId)}/content`, { content }).then(data);
 export const deleteKnowledgeDocument = id => apiClient.delete(`/admin/knowledge/documents/${id}`);
 export const getKnowledgeChunks = id => get(`/admin/knowledge/documents/${id}/chunks`);
 export const relabelKnowledgeChunk = (chunkId, knowledge_store, safety_tier) =>
