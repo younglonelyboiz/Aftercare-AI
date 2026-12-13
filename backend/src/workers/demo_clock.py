@@ -57,6 +57,10 @@ def _out(label: str | None = None, created: int = 0) -> ClockOut:
 def _next_slot(db: Session, after: datetime) -> tuple[datetime, str]:
     best: tuple[datetime, str] | None = None
     for ep in care_service.list_active_episodes(db):
+        tk = [(at.astimezone(TZ), "Nhắc tái khám") for _, at in schedule.follow_up_reminders(ep.get("tai_kham_luc"))
+              if at > after]
+        if tk and (best is None or tk[0][0] < best[0]):
+            best = tk[0]
         plan = care_service.get_active_plan_internal(db, ep["ma"])
         if plan is None:
             continue
@@ -76,7 +80,7 @@ def _next_slot(db: Session, after: datetime) -> tuple[datetime, str]:
                     best = c
                 break
     if best is None:
-        raise NotFound("Không có lịch uống thuốc / check-in nào trong 7 ngày tới.")
+        raise NotFound("Không có lịch uống thuốc / check-in / nhắc tái khám nào sắp tới.")
     return best
 
 

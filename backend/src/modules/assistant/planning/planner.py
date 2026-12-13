@@ -32,30 +32,43 @@ class Planner:
         self._gateway = gateway
         self._timeout = timeout_s
         self.last_used_llm = False  # để đo/trace
+        self.last_raw_empty = False  # LLM trả đúng danh sách bước rỗng (khác với lỗi)
 
-    def plan(self, text: str, intent: Intent, ctx: AuthContext, tools: list[ToolSpec]) -> ExecutionPlan:
+    def plan(self, text: str, intent: Intent, ctx: AuthContext, tools: list[ToolSpec],
+             today: str | None = None) -> ExecutionPlan:
+        """today: ngày hiện tại (YYYY-MM-DD, đồng hồ demo) để LLM tính "hôm qua", "hôm kia"."""
         self.last_used_llm = False
         if self._gateway is None:
             return rule_plan(text, intent, ctx, tools)
+        self.last_raw_empty = False
         try:
-            steps = self._llm_steps(text, intent, ctx, tools)
+            steps = self._llm_steps(text, intent, ctx, tools, today)
         except Exception:
             steps = ()
-        if not steps:
+        if not steps and self.last_raw_empty:
+            # LLM trả đúng {"steps": []}: không tool nào có dữ liệu câu hỏi cần (tên bác sĩ, xét nghiệm...).
+            # Không rơi về rule_plan, vì rule_plan luôn chạy get_active_plan rồi để LLM soạn câu từ dữ liệu không
+            # liên quan (đo: tests/eval/run_planner_eval.py). Kế hoạch rỗng -> node trả canned_reply + menu.
+            self.last_used_llm = True
+            return ExecutionPlan(steps=(), source="PLANNER")
+        if not steps:  # LLM lỗi / JSON hỏng / mọi bước ngoài allowlist
             return rule_plan(text, intent, ctx, tools)
         self.last_used_llm = True
         return ExecutionPlan(steps=steps, source="PLANNER")
 
-    def _llm_steps(self, text: str, intent: Intent, ctx: AuthContext, tools: list[ToolSpec]) -> tuple[PlanStep, ...]:
+    def _llm_steps(self, text: str, intent: Intent, ctx: AuthContext, tools: list[ToolSpec],
+                   today: str | None = None) -> tuple[PlanStep, ...]:
         from src.modules.assistant.guards.input_guard import _wrap, parse_json_object
 
         spec = "\n".join(f"- {t.name}: {t.description} args={json.dumps(t.args_schema.get('properties', {}), ensure_ascii=False)}"
                          for t in tools)
         system = (prompts.load("planner").replace("{tools}", spec).replace("{intent}", intent.value)
-                  .replace("{has_episode}", "có" if ctx.ma_dot else "không"))
+                  .replace("{has_episode}", "có" if ctx.ma_dot else "không")
+                  .replace("{today}", today or "không rõ"))
         obj = parse_json_object(self._gateway.generate(_wrap(text), system=system, max_tokens=300,
                                                        timeout_s=self._timeout).text)
         allowed = {t.name for t in tools}
+        self.last_raw_empty = isinstance(obj.get("steps"), list) and not obj["steps"]
         out, seen = [], set()
         for raw in (obj.get("steps") or [])[:MAX_STEPS]:
             if not isinstance(raw, dict) or raw.get("tool") not in allowed or raw["tool"] in seen:

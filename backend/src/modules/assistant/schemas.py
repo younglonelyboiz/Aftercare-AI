@@ -159,6 +159,7 @@ class GuardResult:
 class ChatTurn:
     conversation_id: UUID | None
     text: str
+    action: str | None = None  # action_type do nút thao tác gửi thẳng (không qua classify), chỉ trong whitelist
 
 
 @dataclass(frozen=True)
@@ -172,3 +173,6 @@ class ChatReply:
     safety_status: SafetyStatus = SafetyStatus.DUOC_PHEP
     latency_ms: int = 0
     ai_trace_id: str | None = None
+    # Trường có cấu trúc cho khung chat (không lưu DB): nút gợi ý {label, text | action_type} và thẻ thao tác.
+    suggestions: tuple[dict[str, Any], ...] = ()
+    action_card: dict[str, Any] | None = None

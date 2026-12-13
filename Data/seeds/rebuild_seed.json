@@ -205,6 +205,15 @@
             "den_ngay": null
           },
           {
+            "med_key": "montelukast",
+            "ten": "Montelukast 10mg",
+            "lieu": "1 viên uống buổi tối",
+            "cach_dung": "theo_lich",
+            "gio": ["21:00"],
+            "tu_ngay": "2026-09-15",
+            "den_ngay": null
+          },
+          {
             "med_key": "ventolin",
             "ten": "Ventolin (Salbutamol) 100mcg",
             "lieu": "2 nhát (vùng đỏ 2-4 nhát)",

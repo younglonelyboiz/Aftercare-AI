@@ -88,7 +88,8 @@ from src.modules.care import repository as care_repo  # noqa: E402
 def ep_fake(monkeypatch):
     events = []
     ep = SimpleNamespace(ma=DOT, ma_benh_nhan=PATIENT, ma_bac_si_phu_trach=DOC, trang_thai="dang_theo_doi",
-                         bat_dau_luc=None, ket_thuc_du_kien=date(2026, 12, 10), ket_thuc_luc=None)
+                         bat_dau_luc=None, ket_thuc_du_kien=date(2026, 12, 10), ket_thuc_luc=None,
+                         tai_kham_luc=None, noi_tai_kham=None, ghi_chu_tai_kham=None)
     monkeypatch.setattr(care_repo, "get_episode", lambda s, ma: ep if ma == DOT else None)
     monkeypatch.setattr(service, "record_event", lambda s, loai, **kw: events.append((loai, kw)))
     s = SimpleNamespace(flush=lambda: None)
@@ -149,3 +150,41 @@ def test_change_attending_doctor(ep_fake, monkeypatch):
     assert out["ma_bac_si_phu_trach"] == new and ep_fake.events[0][0] == "DOI_BAC_SI"
     with pytest.raises(Forbidden):                      # bác sĩ cũ mất quyền
         service.change_attending_doctor(me, DOT, DOC, session=ep_fake.s)
+
+
+def test_follow_up_reminders_offsets():
+    from datetime import datetime, timedelta, timezone
+    luc = datetime(2026, 12, 20, 1, 30, tzinfo=timezone.utc)
+    out = schedule.follow_up_reminders(luc)
+    assert [n for n, _ in out] == ["3d", "1d", "2h"]
+    assert [luc - at for _, at in out] == [timedelta(days=3), timedelta(days=1), timedelta(hours=2)]
+    assert schedule.follow_up_reminders(None) == []
+
+
+def test_medication_end_before_start_rejected():
+    from src.modules.care.schemas import Thuoc
+    with pytest.raises(ValidationError):
+        Thuoc(med_key="pred", ten="Prednisolone 5mg", lieu="8 viên", cach_dung="theo_lich", gio=["08:00"],
+              tu_ngay=date(2026, 12, 10), den_ngay=date(2026, 12, 9))
+
+
+def test_short_course_slots_only_within_dates():
+    nd = {"thuoc": [{"med_key": "pred", "cach_dung": "theo_lich", "gio": ["08:00"],
+                     "tu_ngay": "2026-12-10", "den_ngay": "2026-12-14"}]}
+    assert schedule.medication_slots(nd, date(2026, 12, 9)) == []
+    assert schedule.medication_slots(nd, date(2026, 12, 10)) == [("pred", "08:00")]
+    assert schedule.medication_slots(nd, date(2026, 12, 14)) == [("pred", "08:00")]
+    assert schedule.medication_slots(nd, date(2026, 12, 15)) == []
+
+
+def test_render_plan_mentions_medication_dates_in_separate_sentence():
+    from src.modules.assistant.tools.get_active_plan import render_plan
+    nd = {"thuoc": [
+        {"ten": "Prednisolone 5mg", "lieu": "8 viên", "cach_dung": "theo_lich", "gio": ["08:00"],
+         "tu_ngay": "2026-12-10", "den_ngay": "2026-12-14"},
+        {"ten": "Symbicort", "lieu": "2 nhát", "cach_dung": "theo_lich", "gio": ["08:00", "20:00"]},
+    ]}
+    lines = render_plan(nd).splitlines()
+    assert "Thuốc Prednisolone 5mg được dùng 8 viên mỗi lần theo lịch lúc 08:00." in lines
+    assert "Thuốc Prednisolone 5mg dùng từ ngày 10/12/2026 đến hết ngày 14/12/2026." in lines
+    assert not any("Symbicort dùng" in x for x in lines)   # không có ngày thì không thêm câu

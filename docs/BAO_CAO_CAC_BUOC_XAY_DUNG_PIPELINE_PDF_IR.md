@@ -392,7 +392,7 @@ Không lấy điểm của các nhánh này để gán cho bản cuối `final_p
 
 - [Báo cáo kết quả PDF → IR](BAO_CAO_PDF_IR_20261210.md).
 - [Hướng dẫn chạy pipeline](PIPELINE_PDF_IR.md).
-- Kế hoạch thực hiện (`plans/2026-12-10-pdf-ir-pipeline.md` — artifact local ngoài gói bàn giao).
+- [Kế hoạch thực hiện](plans/2026-12-10-pdf-ir-pipeline.md).
 - [Kết quả benchmark cuối](../Data/ir_pipeline_eval/20261210/final_eval/comparison.json).
 
 Báo cáo mô tả công việc và số đo của phiên triển khai; việc tạo tài liệu này không chạy lại

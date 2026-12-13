@@ -65,6 +65,7 @@ export default function PatientOverviewBento({
   const nextAppointment = profile?.follow_up?.next_appointment;
   const followUpHospital = profile?.follow_up?.hospital;
   const doctorInCharge = profile?.follow_up?.doctor_in_charge;
+  const followUpNote = profile?.follow_up?.note;
 
   const sortedAsc = useMemo(() => getSortedHistoryAsc(history), [history]);
   const latestSaved = useMemo(() => getLatestCheckin(sortedAsc), [sortedAsc]);
@@ -99,7 +100,7 @@ export default function PatientOverviewBento({
       };
     }
 
-    const items = carePlan?.items;
+    const items = carePlan?.items?.filter((it) => it.active_today !== false);
     if (Array.isArray(items) && items.length > 0) {
       const scheduledItem = items.find(
         (item) => Array.isArray(item?.schedule_times) && item.schedule_times.length > 0
@@ -186,7 +187,7 @@ export default function PatientOverviewBento({
             <>
               <p className="ui-muted pw-today-note">Lịch theo kế hoạch cá nhân. Hiện không có nhắc nhở đang chờ.</p>
               <ul className="ui-list ui-card-list pw-today-schedule">
-                {carePlan.items.map((item) => (
+                {carePlan.items.filter((item) => item.active_today !== false).map((item) => (
                   <li key={item.id}>
                     <div className="ui-list-row pw-plan-reference">
                       <span className="pw-time ui-num">
@@ -277,7 +278,7 @@ export default function PatientOverviewBento({
             <dl className="ui-kv">
               {nextAppointment && (
                 <>
-                  <dt>Lịch dự kiến</dt>
+                  <dt>Lịch hẹn</dt>
                   <dd>{nextAppointment}</dd>
                 </>
               )}
@@ -291,6 +292,12 @@ export default function PatientOverviewBento({
                 <>
                   <dt>Nơi khám</dt>
                   <dd>{followUpHospital}</dd>
+                </>
+              )}
+              {followUpNote && (
+                <>
+                  <dt>Dặn dò</dt>
+                  <dd>{followUpNote}</dd>
                 </>
               )}
             </dl>

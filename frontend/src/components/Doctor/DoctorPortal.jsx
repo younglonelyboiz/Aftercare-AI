@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Plus, Trash2 } from 'lucide-react';
 import {
-  decideCase, dischargePatient, endEpisode, errorMessage, extendEpisode, getDoctorCases, getMyEpisodes, getPatientRecords,
+  cancelFollowUp, decideCase, dischargePatient, endEpisode, errorMessage, extendEpisode, formatVisit, getDoctorCases,
+  getMyEpisodes, getPatientRecords, setFollowUp,
 } from '../../services/api';
 import './doctor.css';
 import CaseChat from '../Common/CaseChat';
+
+const plusDays = n => new Date(Date.now() + n * 86400000).toLocaleDateString('en-CA', { timeZone: 'Asia/Ho_Chi_Minh' });
 
 // Bác sĩ chỉ làm 2 việc trong phạm vi demo:
 // 1) Xuất viện: chốt chỉ số nền, ngưỡng, thuốc, hướng dẫn vùng -> kế hoạch có hiệu lực ngay, cấp tài khoản bệnh nhân.
@@ -15,23 +18,26 @@ const TABS = [
   { id: 'cases', label: 'Hồ sơ chờ quyết định' },
 ];
 
-const plusDays = n => new Date(Date.now() + n * 86400000).toISOString().slice(0, 10);
 
 const slug = text => text.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/gi, 'd')
   .toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') || 'thuoc';
 
-const EMPTY_MED = { ten: '', lieu: '', cach_dung: 'theo_lich', gio: '08:00, 20:00', dieu_kien: '' };
+const today = () => plusDays(0);
+// tu_ngay mặc định hôm nay; den_ngay để trống = dùng suốt đợt (đợt thuốc ngắn như Prednisolone 5 ngày thì ghi ngày kết thúc).
+const EMPTY_MED = () => ({ ten: '', lieu: '', cach_dung: 'theo_lich', gio: '08:00, 20:00', dieu_kien: '', tu_ngay: today(), den_ngay: '' });
 
 const initialForm = () => ({
   mode: 'new',
   patientId: '',
   code: '', fullName: '', dob: '', phone: '',
   endDate: plusDays(30),
+  visitAt: '', visitPlace: '', visitNote: '',
   pef: '', spo2: '',
   pefRed: 60, pefYellow: 80, spo2Red: 90, spo2Yellow: 95,
   meds: [
-    { ...EMPTY_MED, ten: 'Symbicort 160/4.5mcg', lieu: '2 nhát' },
-    { ...EMPTY_MED, ten: 'Ventolin 100mcg', lieu: '2 nhát', cach_dung: 'khi_can', gio: '', dieu_kien: 'Khi khó thở, ho, khò khè' },
+    { ...EMPTY_MED(), ten: 'Symbicort 160/4.5mcg', lieu: '2 nhát' },
+    { ...EMPTY_MED(), ten: 'Montelukast 10mg', lieu: '1 viên uống', gio: '21:00' },
+    { ...EMPTY_MED(), ten: 'Ventolin 100mcg', lieu: '2 nhát', cach_dung: 'khi_can', gio: '', dieu_kien: 'Khi khó thở, ho, khò khè' },
   ],
   followTime: '19:00',
   green: 'PEF ≥ 80% trị số tốt nhất. Tiếp tục thuốc duy trì, sinh hoạt bình thường.',
@@ -48,11 +54,12 @@ function buildPayload(f) {
     let key = slug(m.ten);
     while (usedKeys.has(key)) key += '_2';
     usedKeys.add(key);
+    const han = { tu_ngay: m.tu_ngay || null, den_ngay: m.den_ngay || null };
     return m.cach_dung === 'theo_lich'
       ? { med_key: key, ten: m.ten.trim(), lieu: m.lieu.trim() || '-', cach_dung: 'theo_lich',
-          gio: m.gio.split(',').map(g => g.trim()).filter(Boolean) }
+          gio: m.gio.split(',').map(g => g.trim()).filter(Boolean), ...han }
       : { med_key: key, ten: m.ten.trim(), lieu: m.lieu.trim() || '-', cach_dung: 'khi_can',
-          dieu_kien: m.dieu_kien.trim() || null };
+          dieu_kien: m.dieu_kien.trim() || null, ...han };
   });
   return {
     ...(f.mode === 'new'
@@ -60,6 +67,9 @@ function buildPayload(f) {
                            so_dien_thoai: f.phone.trim() || null } }
       : { ma_benh_nhan: f.patientId }),
     ket_thuc_du_kien: f.endDate || null,
+    tai_kham: f.visitAt
+      ? { tai_kham_luc: f.visitAt, noi_tai_kham: f.visitPlace.trim() || null, ghi_chu: f.visitNote.trim() || null }
+      : null,
     ten_dang_nhap: f.username.trim() || null,
     noi_dung: {
       chi_so_nen: { pef: num(f.pef), spo2: num(f.spo2) },
@@ -162,7 +172,11 @@ function DischargeForm({ onDone }) {
         )}
         <div className="ui-form-grid">
           <label className="ui-field"><span className="ui-label">Theo dõi đến ngày</span><input className="ui-input" type="date" {...set('endDate')} /></label>
+          <label className="ui-field"><span className="ui-label">Hẹn tái khám (tùy chọn)</span><input className="ui-input" type="datetime-local" {...set('visitAt')} /></label>
+          <label className="ui-field"><span className="ui-label">Nơi tái khám</span><input className="ui-input" {...set('visitPlace')} placeholder="VD: Phòng khám Hô hấp, tầng 2" /></label>
+          <label className="ui-field"><span className="ui-label">Dặn khi đi tái khám</span><input className="ui-input" {...set('visitNote')} placeholder="VD: Mang theo sổ PEF và thuốc đang dùng" /></label>
         </div>
+        <p className="ui-help">Có lịch hẹn thì bệnh nhân được nhắc trước 3 ngày, 1 ngày và 2 giờ.</p>
       </fieldset>
 
       <fieldset className="ui-section">
@@ -192,6 +206,8 @@ function DischargeForm({ onDone }) {
             <span className="ui-label">Liều</span>
             <span className="ui-label">Cách dùng</span>
             <span className="ui-label">Giờ/ghi chú</span>
+            <span className="ui-label">Từ ngày</span>
+            <span className="ui-label">Đến ngày</span>
             <span />
           </div>
           {f.meds.map((m, i) => (
@@ -205,6 +221,9 @@ function DischargeForm({ onDone }) {
               {m.cach_dung === 'theo_lich'
                 ? <input className="ui-input" aria-label="Giờ dùng" placeholder="08:00, 20:00" value={m.gio} onChange={e => setMed(i, 'gio', e.target.value)} />
                 : <input className="ui-input" aria-label="Điều kiện dùng" placeholder="Khi khó thở" value={m.dieu_kien} onChange={e => setMed(i, 'dieu_kien', e.target.value)} />}
+              <input className="ui-input" type="date" aria-label="Dùng từ ngày" value={m.tu_ngay} onChange={e => setMed(i, 'tu_ngay', e.target.value)} />
+              <input className="ui-input" type="date" aria-label="Dùng đến ngày" title="Để trống nếu dùng suốt đợt theo dõi"
+                     min={m.tu_ngay || undefined} value={m.den_ngay} onChange={e => setMed(i, 'den_ngay', e.target.value)} />
               <button
                 type="button"
                 className="ui-btn ui-btn-ghost ui-btn-icon"
@@ -217,12 +236,13 @@ function DischargeForm({ onDone }) {
           ))}
         </div>
         <div>
-          <button type="button" className="ui-btn ui-btn-sm" onClick={() => setF(p => ({ ...p, meds: [...p.meds, { ...EMPTY_MED }] }))}>
+          <button type="button" className="ui-btn ui-btn-sm" onClick={() => setF(p => ({ ...p, meds: [...p.meds, EMPTY_MED()] }))}>
             <Plus size={14} aria-hidden="true" />
             <span>Thêm thuốc</span>
           </button>
         </div>
-        <p className="ui-help">Cần ít nhất một thuốc cắt cơn: tên thuốc này được điền vào thông điệp khẩn cấp.</p>
+        <p className="ui-help">Cần ít nhất một thuốc cắt cơn: tên thuốc này được điền vào thông điệp khẩn cấp.
+          Để trống "Đến ngày" nếu thuốc dùng suốt đợt; thuốc đợt ngắn (ví dụ Prednisolone 5 ngày) thì ghi ngày kết thúc để hệ thống ngừng nhắc.</p>
       </fieldset>
 
       <fieldset className="ui-section">
@@ -262,8 +282,9 @@ function DischargeForm({ onDone }) {
 }
 
 function EpisodeActions({ ep, onChanged }) {
-  const [mode, setMode] = useState(null); // 'extend' | 'end'
+  const [mode, setMode] = useState(null); // 'extend' | 'end' | 'visit' | 'cancel_visit'
   const [date, setDate] = useState('');
+  const [visit, setVisit] = useState({ at: '', place: '', note: '' });
   const [reason, setReason] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -274,19 +295,36 @@ function EpisodeActions({ ep, onChanged }) {
     setError('');
     try {
       if (mode === 'extend') await extendEpisode(ep.ma, date, reason);
+      else if (mode === 'visit') await setFollowUp(ep.ma, { taiKhamLuc: visit.at, noiTaiKham: visit.place.trim(), ghiChu: visit.note.trim(), lyDo: reason.trim() });
+      else if (mode === 'cancel_visit') await cancelFollowUp(ep.ma, reason);
       else await endEpisode(ep.ma, reason);
       setMode(null);
       setReason('');
-      onChanged(mode === 'extend' ? 'Đã gia hạn đợt theo dõi.' : 'Đã kết thúc đợt theo dõi. Kết thúc theo dõi không có nghĩa là ngừng thuốc.');
+      onChanged({
+        extend: 'Đã gia hạn đợt theo dõi.',
+        visit: 'Đã lưu lịch tái khám. Bệnh nhân sẽ được nhắc trước 3 ngày, 1 ngày và 2 giờ.',
+        cancel_visit: 'Đã hủy lịch tái khám và các nhắc chưa gửi.',
+        end: 'Đã kết thúc đợt theo dõi. Kết thúc theo dõi không có nghĩa là ngừng thuốc.',
+      }[mode]);
     } catch (err) {
       setError(errorMessage(err));
     } finally {
       setBusy(false);
     }
   };
+  const openVisit = () => {
+    // datetime-local cần "YYYY-MM-DDTHH:MM" theo giờ VN
+    const cur = ep.tai_kham_luc
+      ? new Date(new Date(ep.tai_kham_luc).getTime() + 7 * 3600000).toISOString().slice(0, 16) : '';
+    setVisit({ at: cur, place: ep.noi_tai_kham || '', note: ep.ghi_chu_tai_kham || '' });
+    setMode('visit');
+  };
+  const needReason = mode !== 'visit' || Boolean(ep.tai_kham_luc);
   if (!mode) {
     return (
       <div className="doctor-row-actions">
+        <button type="button" className="ui-btn ui-btn-sm" onClick={openVisit}>{ep.tai_kham_luc ? 'Đổi lịch tái khám' : 'Hẹn tái khám'}</button>
+        {ep.tai_kham_luc && <button type="button" className="ui-btn ui-btn-sm" onClick={() => setMode('cancel_visit')}>Hủy lịch</button>}
         <button type="button" className="ui-btn ui-btn-sm" onClick={() => setMode('extend')}>Gia hạn</button>
         <button type="button" className="ui-btn ui-btn-sm" onClick={() => setMode('end')}>Kết thúc đợt</button>
       </div>
@@ -299,15 +337,30 @@ function EpisodeActions({ ep, onChanged }) {
           <input className="ui-input" type="date" required value={date} min={ep.ket_thuc_du_kien || undefined} onChange={e => setDate(e.target.value)} />
         </label>
       )}
-      <label className="ui-field"><span className="ui-label">Lý do</span>
-        <input className="ui-input" required value={reason} onChange={e => setReason(e.target.value)}
-               placeholder={mode === 'extend' ? 'VD: PEF chưa ổn định' : 'VD: ổn định sau tái khám'} />
-      </label>
+      {mode === 'visit' && (
+        <>
+          <label className="ui-field"><span className="ui-label">Thời gian tái khám</span>
+            <input className="ui-input" type="datetime-local" required value={visit.at} onChange={e => setVisit(v => ({ ...v, at: e.target.value }))} />
+          </label>
+          <label className="ui-field"><span className="ui-label">Nơi khám</span>
+            <input className="ui-input" value={visit.place} onChange={e => setVisit(v => ({ ...v, place: e.target.value }))} placeholder="VD: Phòng khám Hô hấp" />
+          </label>
+          <label className="ui-field"><span className="ui-label">Dặn dò</span>
+            <input className="ui-input" value={visit.note} onChange={e => setVisit(v => ({ ...v, note: e.target.value }))} placeholder="VD: Mang theo sổ PEF" />
+          </label>
+        </>
+      )}
+      {needReason && (
+        <label className="ui-field"><span className="ui-label">Lý do</span>
+          <input className="ui-input" required value={reason} onChange={e => setReason(e.target.value)}
+                 placeholder={{ extend: 'VD: PEF chưa ổn định', visit: 'VD: Bệnh nhân xin đổi ngày', cancel_visit: 'VD: Đã khám sớm', end: 'VD: ổn định sau tái khám' }[mode]} />
+        </label>
+      )}
       {mode === 'end' && <p className="ui-help">Hồ sơ còn mở sẽ được đóng và các nhắc nhở chưa gửi sẽ bị hủy.</p>}
       {error && <p className="ui-error" role="alert">{error}</p>}
       <div className="doctor-row-actions">
         <button className="ui-btn ui-btn-sm ui-btn-primary" disabled={busy}>
-          {busy ? 'Đang lưu…' : mode === 'extend' ? 'Xác nhận gia hạn' : 'Xác nhận kết thúc'}
+          {busy ? 'Đang lưu…' : { extend: 'Xác nhận gia hạn', visit: 'Lưu lịch tái khám', cancel_visit: 'Xác nhận hủy lịch', end: 'Xác nhận kết thúc' }[mode]}
         </button>
         <button type="button" className="ui-btn ui-btn-sm" onClick={() => setMode(null)} disabled={busy}>Hủy</button>
       </div>
@@ -346,6 +399,7 @@ function MyEpisodes({ reloadKey }) {
               <th>Trạng thái</th>
               <th>Bắt đầu</th>
               <th>Đến</th>
+              <th>Tái khám</th>
               <th>Tài khoản</th>
               <th>Thao tác</th>
             </tr>
@@ -360,6 +414,7 @@ function MyEpisodes({ reloadKey }) {
                   <td><span className={`ui-status ${st.cls}`}>{st.label}</span></td>
                   <td className="ui-num">{r.bat_dau_luc ? new Date(r.bat_dau_luc).toLocaleDateString('vi-VN') : '-'}</td>
                   <td className="ui-num">{r.ket_thuc_du_kien ? new Date(r.ket_thuc_du_kien).toLocaleDateString('vi-VN') : '-'}</td>
+                  <td className="ui-num">{r.tai_kham_luc ? formatVisit(r.tai_kham_luc) : '-'}</td>
                   <td>{r.benh_nhan?.co_tai_khoan ? 'Có' : 'Chưa'}</td>
                   <td><EpisodeActions ep={r} onChanged={changed} /></td>
                 </tr>

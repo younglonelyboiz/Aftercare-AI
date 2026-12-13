@@ -98,10 +98,13 @@ class InputGuard:
 
     # ---------- intent ----------
 
-    def classify(self, text: str, ctx: AuthContext) -> IntentResult:
-        hits = self._policy.check(text)
-        flags = red_flags.detect(text)
+    def local_signals(self, text: str) -> tuple[tuple, tuple[str, ...], bool]:
+        """Tín hiệu tất định, không gọi LLM: (policy hits, cờ đỏ, chỉ dấu cá nhân)."""
         personal, _ = personal_reference.detect(text)
+        return tuple(self._policy.check(text)), tuple(red_flags.detect(text)), personal
+
+    def classify(self, text: str, ctx: AuthContext) -> IntentResult:
+        hits, flags, personal = self.local_signals(text)
         degraded = False
         try:
             intent, keywords, reason = self.classify_intent(text, ctx)

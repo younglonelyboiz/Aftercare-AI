@@ -8,6 +8,7 @@ export default function MedicationReminderBanner({ reminders = [], onAcknowledge
       {reminders.map((rem) => {
         const isOverdue = rem.status === 'OVERDUE' || Boolean(rem.is_overdue);
         const isMed = rem.reminder_type === 'MEDICATION';
+        const isVisit = rem.reminder_type === 'FOLLOW_UP';
 
         return (
           <div
@@ -17,9 +18,9 @@ export default function MedicationReminderBanner({ reminders = [], onAcknowledge
             <div className="reminder-body">
               <div className="reminder-header-row">
                 <span className={`ui-status ${isOverdue ? 'ui-status-warn' : 'ui-status-info'} reminder-badge ${isOverdue ? 'overdue' : 'pending'}`}>
-                  {isOverdue ? 'Đã quá hạn' : 'Đến giờ nhắc'}
+                  {isOverdue ? 'Đã quá hạn' : isVisit ? 'Lịch tái khám' : 'Đến giờ nhắc'}
                 </span>
-                {rem.scheduled_time && (
+                {rem.scheduled_time && !isVisit && (
                   <span className="reminder-time">
                     Giờ hẹn: {String(rem.scheduled_time).slice(0, 5)}
                   </span>
@@ -33,19 +34,19 @@ export default function MedicationReminderBanner({ reminders = [], onAcknowledge
               <button
                 type="button"
                 className="ui-btn ui-btn-primary ui-btn-sm btn-ack"
-                onClick={() => !isMed && onMeasure ? onMeasure() : onAcknowledge?.(rem.id)}
-                title="Xác nhận đã dùng thuốc hoặc đã đo"
+                onClick={() => !isMed && !isVisit && onMeasure ? onMeasure() : onAcknowledge?.(rem.id)}
+                title={isVisit ? 'Đã biết lịch tái khám' : 'Xác nhận đã dùng thuốc hoặc đã đo'}
               >
-                <span>{!isMed && onMeasure ? 'Nhập chỉ số' : 'Đã thực hiện'}</span>
+                <span>{isVisit ? 'Đã biết' : !isMed && onMeasure ? 'Nhập chỉ số' : 'Đã thực hiện'}</span>
               </button>
-              <button
+              {!isVisit && <button
                 type="button"
                 className="ui-btn ui-btn-sm btn-snooze"
                 onClick={() => onSnooze?.(rem.id)}
                 title="Nhắc lại sau 15 phút nữa"
               >
                 <span>Nhắc sau 15p</span>
-              </button>
+              </button>}
             </div>
           </div>
         );

@@ -1,0 +1,334 @@
+{
+  "_note": "Seed cache (DỮ LIỆU ĐÃ DUYỆT, không tự sinh). ANSWER lấy từ Data/cache_benchmark_v2/seed_pool.jsonl (canonical_query + sample_cached_answer + ground_truth_chunk_ids); TEMPLATE/PLAN/ACTION lấy từ docs/DANH_SACH_CAU_CACHE.md (= Data/routing_eval/cases.py::SEEDS). ACTION không nạp vào L1.",
+  "version": "seed-v1",
+  "answers": [
+    {
+      "code": "SEED-01",
+      "question": "Sau khi hít thuốc chứa corticoid có cần súc miệng không?",
+      "answer": "Sau khi hít thuốc chứa corticosteroid (ICS), người bệnh cần súc miệng bằng nước sạch và nhổ bỏ để giảm nguy cơ nấm miệng và khàn tiếng.",
+      "chunk_ids": [
+        "CHK-GINA_2023-P45-02"
+      ]
+    },
+    {
+      "code": "SEED-02",
+      "question": "Cách vệ sinh buồng đệm (spacer) đúng cách như thế nào?",
+      "answer": "Tháo rời buồng đệm, rửa bằng nước ấm pha xà phòng nhẹ, tráng sạch và để khô tự nhiên trong không khí (không dùng khăn vải lau mạnh bên trong để tránh tĩnh điện).",
+      "chunk_ids": [
+        "CHK-GINA_2023-P34-01"
+      ]
+    },
+    {
+      "code": "SEED-03",
+      "question": "Các bước sử dụng bình xịt định liều (MDI) chuẩn xác là gì?",
+      "answer": "Lắc đều bình xịt, thở ra hết trước khi ngậm kín đầu ngậm, ấn xịt đồng thời hít vào chậm và sâu, sau đó nín thở khoảng 10 giây rồi thở ra nhẹ nhàng.",
+      "chunk_ids": [
+        "CHK-GINA_2023-P34-01"
+      ]
+    },
+    {
+      "code": "SEED-04",
+      "question": "Sự khác biệt giữa thuốc duy trì hàng ngày và thuốc cắt cơn nhanh là gì?",
+      "answer": "Thuốc duy trì dùng đều đặn hàng ngày để kiểm soát viêm đường thở lâu dài, còn thuốc cắt cơn dùng khi có triệu chứng cấp để giãn phế quản nhanh.",
+      "chunk_ids": [
+        "CHK-BYT_1851-P33-02"
+      ]
+    },
+    {
+      "code": "SEED-05",
+      "question": "Tại sao không được tự ý ngưng thuốc dự phòng hen ngay cả khi thấy hết triệu chứng?",
+      "answer": "Hen là bệnh viêm đường thở mạn tính; tự ý ngưng thuốc dự phòng khi thấy đỡ có thể làm viêm tái phát và bùng phát cơn hen cấp nguy hiểm.",
+      "chunk_ids": [
+        "CHK-BYT_1851-P33-02"
+      ]
+    },
+    {
+      "code": "SEED-06",
+      "question": "Cách đo lưu lượng đỉnh PEF tại nhà như thế nào cho đúng?",
+      "answer": "Đứng thẳng, kéo con trỏ về 0, hít thật sâu, ngậm kín ống thổi và thổi ra thật nhanh và mạnh một hơi; lặp lại 3 lần và ghi lại giá trị cao nhất.",
+      "chunk_ids": [
+        "CHK-BYT_1851-P10-01"
+      ]
+    },
+    {
+      "code": "SEED-07",
+      "question": "Làm thế nào để phòng tránh các yếu tố kích phát cơn hen như mạt bụi nhà và khói thuốc?",
+      "answer": "Giữ nhà cửa thông thoáng, giặt ga gối bằng nước nóng định kỳ để giảm mạt bụi và tránh tuyệt đối khói thuốc lá chủ động lẫn thụ động.",
+      "chunk_ids": [
+        "CHK-BYT_1851-P23-02"
+      ]
+    },
+    {
+      "code": "SEED-08",
+      "question": "Người bệnh hen phế quản có nên tiêm phòng vắc xin cúm hàng năm không?",
+      "answer": "Người bệnh hen phế quản nên tiêm phòng vắc xin cúm hàng năm theo khuyến cáo để giảm nguy cơ nhiễm trùng hô hấp kích phát đợt cấp.",
+      "chunk_ids": [
+        "CHK-BYT_1851-P23-02"
+      ]
+    },
+    {
+      "code": "SEED-09",
+      "question": "Người bị hen phế quản có được uống Aspirin hoặc Ibuprofen không?",
+      "answer": "Một số người bệnh hen nhạy cảm với Aspirin hoặc NSAID (như Ibuprofen) có thể bị kích phát cơn hen; cần thận trọng và hỏi ý kiến bác sĩ trước khi dùng.",
+      "chunk_ids": [
+        "CHK-BYT_1851-P08-01"
+      ]
+    },
+    {
+      "code": "SEED-10",
+      "question": "Người bị hen phế quản cần chuẩn bị gì trước khi tập thể dục?",
+      "answer": "Cần khởi động nhẹ nhàng trước khi tập, tránh tập nơi quá lạnh/khô và mang theo thuốc cắt cơn theo hướng dẫn của bác sĩ nếu có hen gắng sức.",
+      "chunk_ids": [
+        "CHK-BYT_1851-P15-01"
+      ]
+    },
+    {
+      "code": "SEED-11",
+      "question": "Cách bảo quản ống hít Symbicort và Ventolin ở nhiệt độ phòng như thế nào?",
+      "answer": "Bảo quản ống hít ở nơi khô ráo, thoáng mát ở nhiệt độ phòng, tránh ánh nắng trực tiếp và không để trong cốp xe hoặc nơi quá nóng.",
+      "chunk_ids": [
+        "CHK-GINA_2023-P34-01"
+      ]
+    },
+    {
+      "code": "SEED-12",
+      "question": "Ý nghĩa của 3 vùng Xanh, Vàng, Đỏ trong Kế hoạch hành động hen phế quản là gì?",
+      "answer": "Vùng Xanh là kiểm soát tốt (tiếp tục thuốc duy trì), Vùng Vàng là dấu hiệu hen trở nặng (tăng theo dõi/liên hệ nhân viên y tế), Vùng Đỏ là cấp cứu cần gọi 115 hoặc đi viện ngay.",
+      "chunk_ids": [
+        "CHK-BYT_1851-P14-01"
+      ]
+    },
+    {
+      "code": "SEED-13",
+      "question": "Cách sử dụng bình hít bột khô Turbuhaler đúng kỹ thuật như thế nào?",
+      "answer": "Mở nắp, giữ bình thẳng đứng, vặn đế xoay qua lại đến khi nghe tiếng tách, thở ra hết (không thổi vào bình), ngậm kín và hít vào thật mạnh và sâu.",
+      "chunk_ids": [
+        "CHK-GINA_2023-P34-01"
+      ]
+    },
+    {
+      "code": "SEED-14",
+      "question": "Nếu quên một liều thuốc hít duy trì hàng ngày thì người bệnh cần xử trí thế nào?",
+      "answer": "Nếu quên một liều duy trì, dùng ngay khi nhớ ra; nếu gần đến giờ liều kế tiếp thì bỏ qua liều đã quên và không tự ý hít gấp đôi liều.",
+      "chunk_ids": [
+        "CHK-BYT_1851-P33-02"
+      ]
+    },
+    {
+      "code": "SEED-15",
+      "question": "Làm sao để nhận biết bình xịt định liều sắp hết thuốc?",
+      "answer": "Kiểm tra bộ đếm liều trên thân bình nếu có, hoặc theo dõi số ngày đã dùng theo tổng số nhát ghi trên nhãn; không thả bình vào nước để thử.",
+      "chunk_ids": [
+        "CHK-GINA_2023-P34-01"
+      ]
+    },
+    {
+      "code": "SEED-16",
+      "question": "Bệnh trào ngược dạ dày thực quản có làm bệnh hen nặng thêm không?",
+      "answer": "Trào ngược dạ dày thực quản có thể kích thích đường thở và làm triệu chứng hen khó kiểm soát hơn nếu không được điều trị song song.",
+      "chunk_ids": [
+        "CHK-BYT_1851-P23-02"
+      ]
+    },
+    {
+      "code": "SEED-17",
+      "question": "Viêm mũi dị ứng đi kèm có ảnh hưởng tới kiểm soát hen không?",
+      "answer": "Viêm mũi dị ứng thường đi kèm với hen và có thể làm nặng triệu chứng hô hấp; điều trị tốt viêm mũi dị ứng giúp kiểm soát hen hiệu quả hơn.",
+      "chunk_ids": [
+        "CHK-BYT_1851-P23-02"
+      ]
+    },
+    {
+      "code": "SEED-18",
+      "question": "Khi thời tiết chuyển lạnh đột ngột, người bệnh hen cần giữ ấm đường thở thế nào?",
+      "answer": "Đeo khẩu trang hoặc quàng khăn che mũi miệng khi ra ngoài trời lạnh để làm ấm và ẩm không khí hít vào, tránh kích thích co thắt phế quản.",
+      "chunk_ids": [
+        "CHK-BYT_1851-P23-02"
+      ]
+    },
+    {
+      "code": "SEED-19",
+      "question": "Tác dụng phụ thường gặp khi dùng thuốc cắt cơn SABA (Salbutamol) là gì?",
+      "answer": "Thuốc cắt cơn SABA có thể gây run tay nhẹ hoặc tim đập nhanh tạm thời; nếu triệu chứng kéo dài hoặc kèm đau ngực/khó thở tăng cần liên hệ nhân viên y tế.",
+      "chunk_ids": [
+        "CHK-GINA_2023-P45-02"
+      ]
+    },
+    {
+      "code": "SEED-20",
+      "question": "Làm thế nào để đánh giá mức độ kiểm soát hen trong 4 tuần vừa qua?",
+      "answer": "Đánh giá dựa trên 4 tiêu chí trong 4 tuần: triệu chứng ban ngày >2 lần/tuần, thức giấc ban đêm do hen, cần dùng thuốc cắt cơn >2 lần/tuần và giới hạn vận động.",
+      "chunk_ids": [
+        "CHK-BYT_1851-P15-01"
+      ]
+    },
+    {
+      "code": "SEED-21",
+      "question": "Khi đi tái khám hen định kỳ cần mang theo những gì?",
+      "answer": "Nên mang theo các bình thuốc xịt đang dùng để bác sĩ kiểm tra kỹ thuật hít, cùng sổ/nhật ký theo dõi triệu chứng và chỉ số PEF nếu có.",
+      "chunk_ids": [
+        "CHK-GINA_2023-P34-01"
+      ]
+    },
+    {
+      "code": "SEED-22",
+      "question": "Vì sao người bệnh hen nên cai thuốc lá và tránh khói thuốc thụ động?",
+      "answer": "Khói thuốc lá làm tăng viêm đường thở, giảm đáp ứng với corticosteroid dạng hít và làm tăng nguy cơ đợt cấp nặng.",
+      "chunk_ids": [
+        "CHK-BYT_1851-P23-02"
+      ]
+    }
+  ],
+  "personal": [
+    {
+      "kind": "TEMPLATE",
+      "code": "doi_chieu_thuoc_hom_nay",
+      "label": "Hôm nay đã uống đủ thuốc chưa",
+      "questions": [
+        "Hôm nay tôi đã uống thuốc đủ chưa?",
+        "Hôm nay tôi uống thuốc đủ chưa",
+        "Tôi đã uống hết thuốc hôm nay chưa"
+      ]
+    },
+    {
+      "kind": "TEMPLATE",
+      "code": "thuoc_con_thieu_hom_nay",
+      "label": "Liều thuốc còn thiếu hôm nay",
+      "questions": [
+        "Hôm nay tôi còn thiếu liều thuốc nào?",
+        "Còn thuốc nào hôm nay tôi chưa uống",
+        "Liều nào hôm nay tôi chưa dùng"
+      ]
+    },
+    {
+      "kind": "TEMPLATE",
+      "code": "danh_sach_thuoc_ke_hoach",
+      "label": "Thuốc tôi đang được kê",
+      "questions": [
+        "Tôi đang được kê những thuốc gì?",
+        "Đơn thuốc của tôi gồm những gì",
+        "Tôi phải dùng thuốc gì mỗi ngày"
+      ]
+    },
+    {
+      "kind": "TEMPLATE",
+      "code": "lich_tai_kham_tiep_theo",
+      "label": "Lịch tái khám",
+      "questions": [
+        "Khi nào tôi tái khám?",
+        "Lịch tái khám của tôi là ngày nào",
+        "Tôi tái khám ở đâu"
+      ]
+    },
+    {
+      "kind": "PLAN",
+      "code": "bao_cao_tuan_thu_tuan",
+      "label": "Tuần này uống thuốc có đều không",
+      "questions": [
+        "Tuần này tôi uống thuốc có đều không?",
+        "Tóm tắt việc dùng thuốc 7 ngày qua của tôi",
+        "Tuần này tôi bỏ sót bao nhiêu liều"
+      ]
+    },
+    {
+      "kind": "PLAN",
+      "code": "tom_tat_tai_kham",
+      "label": "Tóm tắt kế hoạch điều trị",
+      "questions": [
+        "Tóm tắt kế hoạch điều trị của tôi",
+        "Bác sĩ dặn tôi những gì khi ra viện",
+        "Kế hoạch điều trị của tôi thế nào"
+      ]
+    },
+    {
+      "kind": "PLAN",
+      "code": "chuan_bi_tai_kham",
+      "label": "Chuẩn bị cho buổi tái khám",
+      "questions": [
+        "Tôi cần chuẩn bị gì cho buổi tái khám tới?",
+        "Đi tái khám tôi cần mang gì, báo gì với bác sĩ"
+      ]
+    },
+    {
+      "kind": "PLAN",
+      "code": "huong_dan_dung_thuoc",
+      "label": "Bác sĩ dặn dùng thuốc thế nào",
+      "questions": [
+        "Bác sĩ dặn tôi dùng thuốc thế nào?",
+        "Ghi chú cách dùng thuốc trong kế hoạch của tôi"
+      ]
+    },
+    {
+      "kind": "ACTION",
+      "code": "navigate:plan",
+      "label": "Mở Kế hoạch điều trị",
+      "questions": [
+        "Mở kế hoạch điều trị",
+        "Xem kế hoạch của tôi",
+        "Cho tôi xem đơn thuốc",
+        "Mở trang kế hoạch",
+        "Chuyển tới kế hoạch điều trị"
+      ]
+    },
+    {
+      "kind": "ACTION",
+      "code": "navigate:history",
+      "label": "Mở Lịch sử",
+      "questions": [
+        "Mở lịch sử",
+        "Xem lịch sử uống thuốc",
+        "Xem các lần check-in trước",
+        "Mở trang lịch sử",
+        "Xem lại lịch sử dùng thuốc"
+      ]
+    },
+    {
+      "kind": "ACTION",
+      "code": "navigate:checkin",
+      "label": "Mở Check-in",
+      "questions": [
+        "Tôi muốn check-in",
+        "Mở trang check-in",
+        "Ghi chỉ số hôm nay",
+        "Mở form check-in",
+        "Nhập chỉ số PEF hôm nay",
+        "Làm check-in hôm nay"
+      ]
+    },
+    {
+      "kind": "ACTION",
+      "code": "navigate:overview",
+      "label": "Về Tổng quan",
+      "questions": [
+        "Về trang tổng quan",
+        "Mở trang chính",
+        "Quay lại trang chủ",
+        "Về trang chủ",
+        "Mở màn hình tổng quan"
+      ]
+    },
+    {
+      "kind": "ACTION",
+      "code": "xac_nhan_uong_thuoc",
+      "label": "Ghi nhận đã uống thuốc",
+      "questions": [
+        "Tôi uống thuốc rồi",
+        "Ghi nhận tôi đã uống thuốc",
+        "Đánh dấu đã dùng thuốc",
+        "Tôi vừa uống thuốc xong",
+        "Tôi đã xịt thuốc rồi",
+        "Tôi dùng thuốc rồi"
+      ]
+    }
+  ],
+  "menu": [
+    "doi_chieu_thuoc_hom_nay",
+    "thuoc_con_thieu_hom_nay",
+    "danh_sach_thuoc_ke_hoach",
+    "lich_tai_kham_tiep_theo",
+    "bao_cao_tuan_thu_tuan",
+    "xac_nhan_uong_thuoc",
+    "navigate:plan",
+    "navigate:checkin"
+  ]
+}

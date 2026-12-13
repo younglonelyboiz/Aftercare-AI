@@ -359,6 +359,8 @@
 .pw-symptom-row:hover { background: var(--ds-bg-hover); }
 .pw-symptom-row.is-danger:has(input:checked) .pw-row-main strong { color: var(--ds-danger-text); }
 .pw-meds-check { margin-top: var(--ds-space-4); padding-top: var(--ds-space-3); border-top: var(--ds-border); }
+.pw-meds-check { display: flex; flex-direction: column; gap: var(--ds-space-3); }
+.pw-meds-check .pw-choice { display: flex; width: 100%; }
 
 .pw-save-state { padding-block: var(--ds-space-4); border-top: var(--ds-border); }
 .pw-zone-stack { display: flex; flex-direction: column; gap: var(--ds-space-3); }

@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { documentViewUrl } from '../../services/api';
 
 export default function PdfViewerModal({ isOpen, onClose, documentTag, documentName, pdfPage }) {
   useEffect(() => {
@@ -10,7 +11,7 @@ export default function PdfViewerModal({ isOpen, onClose, documentTag, documentN
 
   if (!isOpen) return null;
 
-  const pdfUrl = `http://localhost:8000/api/v1/documents/view/${documentTag}#page=${pdfPage || 1}`;
+  const pdfUrl = documentViewUrl(documentTag, pdfPage);
 
   return (
     <div className="ui-scrim pdf-modal-overlay">
