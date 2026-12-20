@@ -38,6 +38,9 @@ Table care_episodes {
   bat_dau_luc timestamptz [null]
   ket_thuc_du_kien date [null]
   ket_thuc_luc timestamptz [null]
+  tai_kham_luc timestamptz [null, note: 'lịch tái khám sắp tới (UC-FU-01)']
+  noi_tai_kham text [null]
+  ghi_chu_tai_kham text [null]
   tao_luc timestamptz [not null, default: `now()`]
 
   Note: 'Partial unique (ma_benh_nhan) WHERE trang_thai <> da_ket_thuc'
@@ -288,7 +291,7 @@ Table notifications {
   nguoi_nhan uuid [not null, ref: > users.ma]
   ma_dot uuid [null, ref: > care_episodes.ma]
   ma_ho_so uuid [null, ref: > care_cases.ma]
-  loai varchar [not null, note: 'nhac_thuoc | nhac_theo_doi | ho_so_moi | ket_thuc_dot']
+  loai varchar [not null, note: 'nhac_thuoc | nhac_theo_doi | nhac_tai_kham | ho_so_moi | ket_thuc_dot | tin_nhan_moi']
   noi_dung text [not null]
   du_kien_gui timestamptz [not null]
   khoa_chong_trung varchar [unique, not null]

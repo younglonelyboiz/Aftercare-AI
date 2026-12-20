@@ -69,6 +69,24 @@ Cập nhật: 05/12/2026 · nhánh `feat/rebuild-backend-src`
 - [x] Bảng duyệt 12 ca `UNSURE`: `tests/eval/holdout/REVIEW_UNSURE.md`: đã chốt, đổi 3 nhãn (HP-007, HP-060, HP-093); số liệu policy holdout không đổi
 - [x] Liều thuốc seed đã duyệt (An, Long): hết `TODO(review)`
 
+## 7. Lịch tái khám và thuốc uống (09/12/2026)
+
+- [x] Lịch tái khám trên `care_episodes` (`tai_kham_luc`, `noi_tai_kham`, `ghi_chu_tai_kham`, migration `0004`, vẫn 18 bảng); API đặt/đổi/hủy cho bác sĩ phụ trách; `care_events` `DAT_LICH_TAI_KHAM` / `HUY_LICH_TAI_KHAM`
+- [x] W01 nhắc tái khám trước 3 ngày, 1 ngày, 2 giờ (`nhac_tai_kham`); đồng hồ demo nhảy được tới mốc nhắc tái khám
+- [x] Giao diện: form xuất viện có lịch hẹn; bảng "Bệnh nhân tôi phụ trách" có cột và nút tái khám; trang tổng quan bệnh nhân hiện lịch, nơi khám, dặn dò
+- [x] Mỗi thuốc có "Từ ngày" / "Đến ngày" trong form xuất viện; ngoài khoảng này không nhắc và không nhận ghi liều; chatbot đọc được ngày dùng thuốc
+- [x] Output Guard `OUT-STOP-MED` và `POL-MED-STOP` bắt thêm thuốc uống (prednisolone, methylprednisolone, medrol, montelukast, singulair, theophylline). Đo lại: Output Guard 60/60, 0/60 chặn oan; PolicyChecker holdout 0,92 / 0,16 (không đổi)
+- [x] Seed Mai có Montelukast 10mg 21:00; `DEMO_SCRIPT.md` cập nhật
+- [ ] Seed lại DB dev để có Montelukast (`python -m scripts.seed_rebuild`)
+- [x] Báo cáo: đưa tái khám (`UC-FU-01`) vào Mở đầu, Chương I, 3.1, Hình 0.1, 3.1, 4.3, Bảng 4.2, 4.4, 5.4, 6.1, B.1
+- [ ] Báo cáo: chưa có ngày bắt đầu/kết thúc thuốc và thuốc uống
+- [x] Cache Guard v4: thêm `populations`, `conditions`; log lý do chặn; tập gài bẫy 40 câu (B1 lọt 18/40 → 1/40, lạc quan); kết quả `benchmarks/cache/results/2026-12-16-guard-v4/`
+- [x] output_guard tối giản: còn 4 luật; trích dẫn tính lại theo tài liệu thực sự dùng; lưu ý y tế ra frontend; prompt cho phép diễn đạt lại
+- [x] Trích dẫn có `document_tag` / `document_name` / `pdf_page` từ backend (mọi nhánh); xem PDF cả tài liệu tải lên đã duyệt; kiểm bằng Playwright `citations-live`
+- [x] OUT-GROUNDING bỏ qua dòng tiêu đề và câu "không đề cập / tham vấn bác sĩ" (có điều kiện)
+- [ ] Chạy lại eval RAG, agent, e2e sau khi đổi prompt / output_guard (E2E-16 lỗi `AGENT:llm_error` chưa rõ nguyên nhân)
+- [ ] Cập nhật phần viết đồ án về cache Guard v4 và output_guard
+
 ## Còn chờ
 
 - [x] Commit `258dc05` (backend) + `a21ee7a` (frontend); phần tải tri thức / đồng hồ demo của phiên khác để nguyên chưa commit

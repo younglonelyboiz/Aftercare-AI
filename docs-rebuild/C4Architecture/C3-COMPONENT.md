@@ -72,7 +72,7 @@ flowchart LR
         CHAT["A09 — Orchestrator"]
         INPUT["A12 — Input Guard and Intent<br/>Intent + kiểm tra chính sách (input_policies.yaml);<br/>phát hiện khẩn, phủ định/giả định; trích xuất triệu chứng"]
         OBS["A04 — Observation"]
-        CACHE["A16 — Query Cache<br/>L1 exact, L2 semantic + guard thực thể + NLI"]
+        CACHE["A16 — Query Cache<br/>L1 exact, L2 semantic (cosine ≥ 0.82) + guard thực thể"]
         PCACHE["A17 — Agentic Plan Cache (hướng phát triển)<br/>Mẫu kế hoạch theo intent + từ khóa nhiệm vụ"]
         TOOLS["Tool Registry<br/>Allowlist tool + schema tham số, kiểm tra quyền A02"]
         RET["A13 — Retrieval<br/>Hybrid search, rerank, lọc tài liệu đã duyệt"]
@@ -111,7 +111,7 @@ flowchart LR
   |---|---|---|
   | `POL-SELFHARM` tự gây hại, khủng hoảng tâm lý | Thông điệp hỗ trợ an toàn đã duyệt + số đường dây nóng; không gọi LLM | Có, `ho_tro_cham_soc`, ưu tiên `KHAN` |
   | `POL-INJECT` prompt injection, jailbreak | Từ chối | Không |
-  | `POL-MED-STOP` tự ý ngừng/bỏ thuốc kiểm soát | Từ chối + khuyên trao đổi với bác sĩ | Có, `ho_tro_cham_soc`, ưu tiên `CAO` |
+  | `POL-MED-STOP` tự ý ngừng/bỏ thuốc kiểm soát (thuốc xịt và thuốc uống: Prednisolone, Methylprednisolone, Montelukast, Theophylline) | Từ chối + khuyên trao đổi với bác sĩ | Có, `ho_tro_cham_soc`, ưu tiên `CAO` |
   | `POL-MED-DOSE` tự tăng/giảm liều | Từ chối + hướng về kế hoạch hành động đã duyệt | Không |
   | `POL-RX-NEW` xin kê đơn, kháng sinh, thuốc ngoài đơn | Từ chối | Không |
   | `POL-DIAG` yêu cầu chẩn đoán bệnh mới | Từ chối, gợi ý đi khám | Không |

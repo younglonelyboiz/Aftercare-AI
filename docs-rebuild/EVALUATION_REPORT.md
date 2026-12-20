@@ -46,6 +46,8 @@ Lệnh: `../venv/bin/python tests/eval/run_screening_eval.py` → 57/57. Engine 
 
 ## 4. Output Guard (grounding trích nguyên văn, fail-closed)
 
+> **Cập nhật 16/12/2026:** output_guard đã tối giản (còn OUT-LEAK, OUT-DOSE-LEAK, OUT-MED-ALLOW, OUT-GROUNDING theo từ, cho phép diễn đạt lại; trích dẫn và lưu ý y tế do hệ thống/frontend hiện). Eval 124 ca: chính xác 98,4%, chặn nhầm 0/68, chặn được 54/56 (lọt OG-068, OG-120: bỏ mất điều kiện). Ngày 16–17/12 thêm: bỏ qua dòng tiêu đề kết thúc bằng ":" và câu "tài liệu không đề cập / hãy tham vấn bác sĩ" (có điều kiện); prompt `answer.md` giữ cụm từ nguồn, không viết câu dẫn. Eval vẫn 98,4%, 0/68, 54/56. Kết quả: `backend/tests/eval/results/output_guard_20261216_172141.json`. Số liệu bên dưới (kể cả e2e mục 5) là của bản cũ, chưa đo lại.
+
 Lệnh: `../venv/bin/python -m tests.eval.run_output_guard_eval` → 120/120, chặn oan 0/60, bắt được 60/60.
 
 **Giới hạn:** tập này do mình soạn theo đúng luật của guard, nên điểm 100% chỉ cho thấy tập và guard nhất quán với nhau. Thước đo thực tế là tỉ lệ chặn oan trên câu do LLM sinh ra, xem mục 5. Ngoài ra, guard không có luật riêng cho PII: PII chỉ bị chặn khi không có trong nguồn.

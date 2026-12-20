@@ -1,6 +1,6 @@
 # 01 — Phạm vi Aftercare-AI
 
-> Cập nhật đã chốt ngày 29/11/2026 (bản rút gọn 18 bảng MVP Đồ án): hệ thống dùng **một đội điều dưỡng chung** và gắn **bác sĩ phụ trách trực tiếp trên từng đợt theo dõi (`care_episodes`)**. Quản lý ca trực 24/7 và bàn giao ca (`UC-SH-01` / `F-11`) được chuyển sang **Hướng phát triển sau đồ án** cùng với `UC-FU-01` (`F-13`) để tập trung nguồn lực vào lõi sàng lọc lâm sàng, quy tắc an toàn, guardrails và đánh giá. Quyền dựa trên vai trò (`benh_nhan`, `dieu_duong`, `bac_si`, `quan_tri_vien`) và phạm vi đợt theo dõi.
+> Cập nhật đã chốt ngày 29/11/2026 (bản rút gọn 18 bảng MVP Đồ án): hệ thống dùng **một đội điều dưỡng chung** và gắn **bác sĩ phụ trách trực tiếp trên từng đợt theo dõi (`care_episodes`)**. Quản lý ca trực 24/7 và bàn giao ca (`UC-SH-01` / `F-11`) được chuyển sang **Hướng phát triển sau đồ án** để tập trung nguồn lực vào lõi sàng lọc lâm sàng, quy tắc an toàn, guardrails và đánh giá. Quyền dựa trên vai trò (`benh_nhan`, `dieu_duong`, `bac_si`, `quan_tri_vien`) và phạm vi đợt theo dõi.
 
 Ngày tổng hợp: 29/11/2026 (Asia/Ho_Chi_Minh).
 
@@ -51,20 +51,20 @@ Các lựa chọn đã thống nhất:
 - Báo triệu chứng bằng form hoặc chat; cùng luồng xử lý, không nhập lại dữ liệu đã đủ.
 - Nhắc thuốc độc lập với check-in. Thiếu tick là chưa xác nhận, cho tick bù đúng lần dùng của ngày trước; không tạo cảnh báo bỏ thuốc chỉ vì thiếu tick.
 - Bỏ lỡ một check-in được nhắc tự động. Mất phản hồi kéo dài có thể tạo yêu cầu liên hệ, không tự kết luận nguy cơ lâm sàng.
-- Quản lý tái khám nằm ngoài phạm vi: không lịch hẹn, đổi lịch, nhắc hẹn hoặc xác nhận đi khám. Sau tái khám nếu có chỉ định theo dõi tiếp, tạo đợt chăm sóc mới cho cùng bệnh nhân theo quy trình tiếp nhận/gắn bác sĩ phụ trách/duyệt kế hoạch; không tự đóng đợt cũ hoặc sao chép chỉ định.
+- Lịch tái khám ở mức tối thiểu (`UC-FU-01` / `F-13`, cập nhật 09/12/2026): mỗi đợt có một lịch hẹn sắp tới (giờ, nơi khám, dặn dò) do bác sĩ phụ trách đặt, đổi hoặc hủy; bệnh nhân được nhắc trước 3 ngày, 1 ngày và 2 giờ. Không xác nhận đi khám, không ghi kết quả khám, không kết nối hệ thống đặt lịch của bệnh viện. Sau tái khám nếu có chỉ định theo dõi tiếp, tạo đợt chăm sóc mới cho cùng bệnh nhân theo quy trình tiếp nhận/gắn bác sĩ phụ trách/duyệt kế hoạch; không tự đóng đợt cũ hoặc sao chép chỉ định.
 - Hết thời gian dự kiến không tự đóng đợt. Bác sĩ xác nhận kết thúc hoặc gia hạn; kết thúc theo dõi không đồng nghĩa ngừng thuốc.
 
 ## Đầu ra đợt này
 
-Bộ tài liệu phạm vi, chức năng, ma trận quyền, quy tắc nghiệp vụ và **9 use case cốt lõi** (MVP đồ án, tương ứng kiến trúc DB 18 bảng) cho bản xây lại. Có đối chiếu mã nguồn và kết quả kiểm thử chọn lọc để xác định phần có thể giữ lại. Đợt chỉnh tài liệu này không triển khai chức năng mới.
+Bộ tài liệu phạm vi, chức năng, ma trận quyền, quy tắc nghiệp vụ và **10 use case cốt lõi** (MVP đồ án, tương ứng kiến trúc DB 18 bảng) cho bản xây lại. Có đối chiếu mã nguồn và kết quả kiểm thử chọn lọc để xác định phần có thể giữ lại. Đợt chỉnh tài liệu này không triển khai chức năng mới.
 
 ## Không làm và phân kỳ
 
 | Giai đoạn | Phạm vi |
 |---|---|
-| Hiện tại | Chuẩn hóa yêu cầu, 9 use case và thiết kế 18 bảng MVP đồ án; đối chiếu phần mềm đang có. |
-| MVP mục tiêu | Quy trình theo dõi hen hoàn chỉnh trên dữ liệu mô phỏng: bác sĩ xác nhận kế hoạch, các nhiệm vụ bệnh nhân, sàng lọc tự động, xử lý cảnh báo, đánh giá bác sĩ và hỏi đáp RAG + Cache. |
-| Hướng phát triển sau đồ án | Quản lý ca trực 24/7 và bàn giao ca (`UC-SH-01` / `F-11`), quản lý tái khám (`UC-FU-01` / `F-13`), trích xuất giấy xuất viện, tích hợp hệ thống bệnh viện, thiết bị đo và kênh thông báo bổ sung. |
+| Hiện tại | Chuẩn hóa yêu cầu, 10 use case và thiết kế 18 bảng MVP đồ án; đối chiếu phần mềm đang có. |
+| MVP mục tiêu | Quy trình theo dõi hen hoàn chỉnh trên dữ liệu mô phỏng: bác sĩ xác nhận kế hoạch, các nhiệm vụ bệnh nhân, sàng lọc tự động, xử lý cảnh báo, đánh giá bác sĩ, lịch tái khám có nhắc hẹn và hỏi đáp RAG + Cache. |
+| Hướng phát triển sau đồ án | Quản lý ca trực 24/7 và bàn giao ca (`UC-SH-01` / `F-11`), quản lý tái khám đầy đủ (xác nhận đi khám, kết quả khám, nhiều lịch hẹn, kết nối lịch bệnh viện), trích xuất giấy xuất viện, tích hợp hệ thống bệnh viện, thiết bị đo và kênh thông báo bổ sung. |
 | Ngoài phạm vi bản đầu | Toàn bộ bệnh án bệnh viện, hệ thống đặt lịch khám đầy đủ, dữ liệu bệnh nhân thật, hỗ trợ nhiều bệnh lý. |
 | Ngoài quyền của AI | Chẩn đoán, kê đơn, tự thay đổi điều trị, tự kết luận bệnh nhân ổn định hoặc tự đóng đợt theo dõi. |
 

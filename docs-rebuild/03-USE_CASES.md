@@ -1,8 +1,8 @@
 # 03 — Use cases và quy tắc nghiệp vụ
 
-> Cập nhật đã chốt ngày 29/11/2026 (bản 18 bảng MVP Đồ án): giữ **một đội điều dưỡng chung** và **bác sĩ phụ trách trực tiếp trên đợt theo dõi (`care_episodes`)**. Quản lý ca trực 24/7 và bàn giao ca (`UC-SH-01` / `F-11`) được hoãn sang **Hướng phát triển sau đồ án** cùng với `UC-FU-01` (`F-13`). Quyền dựa trên vai trò và phạm vi đợt theo dõi.
+> Cập nhật đã chốt ngày 29/11/2026 (bản 18 bảng MVP Đồ án): giữ **một đội điều dưỡng chung** và **bác sĩ phụ trách trực tiếp trên đợt theo dõi (`care_episodes`)**. Quản lý ca trực 24/7 và bàn giao ca (`UC-SH-01` / `F-11`) được hoãn sang **Hướng phát triển sau đồ án**. `UC-FU-01` (`F-13`) được đưa lại ở mức lịch hẹn và nhắc hẹn (09/12/2026). Quyền dựa trên vai trò và phạm vi đợt theo dõi.
 
-Trạng thái: đặc tả nghiệp vụ mục tiêu cho bản xây lại (9 use case MVP đồ án); giữ mã use case để truy vết. Quyền và quy tắc dưới đây mô tả hành vi cần đạt, không khẳng định code hiện tại đã thực thi đầy đủ.
+Trạng thái: đặc tả nghiệp vụ mục tiêu cho bản xây lại (10 use case MVP đồ án); giữ mã use case để truy vết. Quyền và quy tắc dưới đây mô tả hành vi cần đạt, không khẳng định code hiện tại đã thực thi đầy đủ.
 
 ## Vai trò và quyền mục tiêu
 
@@ -15,6 +15,7 @@ Trạng thái: đặc tả nghiệp vụ mục tiêu cho bản xây lại (9 use
 | Nhận, liên hệ và xử lý cảnh báo | Xem phản hồi liên quan mình | Có (danh sách chung, nhận độc quyền) | Đánh giá trường hợp được chuyển | Không |
 | Chuyển trường hợp cần bác sĩ | Không | Có | Theo quy trình chuyên môn (quyết định trên `care_cases`) | Không |
 | Kết thúc/gia hạn đợt theo dõi | Không | Hỗ trợ rà soát | Có (bác sĩ phụ trách đợt) | Không |
+| Đặt, đổi, hủy lịch tái khám | Xem lịch và nhận nhắc của mình | Xem | Có (bác sĩ phụ trách đợt) | Không |
 | Quản lý tài khoản và cấp quyền | Không | Không | Không | Có |
 | Duyệt nguồn RAG và bộ quy tắc | Không | Chưa chốt người có quyền | Chưa chốt người có quyền | Chưa chốt người có quyền |
 
@@ -42,7 +43,7 @@ Chỉ có bốn vai trò (`benh_nhan`, `dieu_duong`, `bac_si`, `quan_tri_vien`).
 | BR-16 | MVP đồ án dùng một đội điều dưỡng chung (nhận việc độc quyền qua `nguoi_xu_ly_id`), không tách ca trực hay loại điều dưỡng phụ. |
 | BR-17 | Trường hợp chuyển bác sĩ (`CHO_BAC_SI`) vẫn giữ nguyên điều dưỡng điều phối và tiếp tục được theo dõi; ghi rõ hướng dẫn và bằng chứng hoàn tất trên `care_cases`. *(Bàn giao ca `UC-SH-01` hoãn sang Hướng phát triển.)* |
 | BR-18 | Check-in mới có vẻ tốt hơn không tự đóng cảnh báo đang cần đánh giá; không liên hệ được cũng không phải lý do tự động đóng. |
-| BR-19 | Quản lý tái khám ngoài phạm vi. Sau tái khám, tiếp nhận chỉ định theo dõi tiếp bằng đợt nháp mới và kế hoạch mới; bác sĩ duyệt trước kích hoạt. Không tự đóng đợt cũ hoặc sao chép chỉ định. |
+| BR-19 | Mỗi đợt có tối đa một lịch tái khám sắp tới, chỉ bác sĩ phụ trách đặt/đổi/hủy; lịch phải ở tương lai; đổi lịch đã có hoặc hủy lịch cần lý do và ghi `care_events`. Đổi/hủy thì bỏ các nhắc hẹn chưa gửi của lịch cũ. Hệ thống không xác nhận bệnh nhân đã đi khám. Sau tái khám, tiếp nhận chỉ định theo dõi tiếp bằng đợt nháp mới và kế hoạch mới; bác sĩ duyệt trước kích hoạt. Không tự đóng đợt cũ hoặc sao chép chỉ định. |
 | BR-20 | Bác sĩ xác nhận kết thúc hoặc gia hạn; không tự đóng khi hết ngày/thiếu dữ liệu. Kết thúc theo dõi không đồng nghĩa ngừng thuốc. |
 | BR-21 | Tóm tắt AI giữ nguồn (`source_refs`) và phân biệt tự khai/đã xác nhận; nhân viên y tế kiểm tra trước khi dùng cho quyết định lâm sàng. |
 | BR-22 | Gửi lại do lỗi không tạo trùng (`UNIQUE (nguoi_gui, khoa_chong_trung)` + `ma_bam_noi_dung`); phân biệt đã lưu, đã phát hành thông báo, đã nhận và hoàn tất. Lỗi phát hành không được quy thành bệnh nhân không tuân thủ. |
@@ -60,6 +61,8 @@ flowchart LR
     D["Bác sĩ phụ trách"] --> CP["UC-CP-01 Lập kế hoạch"]
     D --> DR["UC-DR-01 Đánh giá và quyết định"]
     D --> EP["UC-EP-01 Kết thúc hoặc gia hạn"]
+    D --> FU["UC-FU-01 Lịch tái khám"]
+    FU -->|"Nhắc trước 3 ngày, 1 ngày, 2 giờ"| P
     N["Đội điều dưỡng chung"] --> AL["UC-AL-01 Xử lý cảnh báo"]
     N --> NR["UC-NR-01 Liên hệ khi mất phản hồi"]
     CP --> TASK["Nhiệm vụ theo kế hoạch"]
@@ -88,13 +91,15 @@ flowchart LR
 
 **Luồng chính:** chọn bệnh nhân → tạo đợt → nhập/chỉnh mẫu → lưu nháp → kiểm tra dữ liệu và lịch dự kiến → bác sĩ xác nhận → lưu phiên bản → tạo nhiệm vụ và thông báo bệnh nhân.
 
+**Thuốc:** mỗi thuốc có ngày bắt đầu và ngày kết thúc (`tu_ngay`, `den_ngay`); để trống ngày kết thúc nghĩa là dùng suốt đợt. Thuốc uống đợt ngắn (ví dụ Prednisolone 5 ngày sau cơn kịch phát) ghi ngày kết thúc để hệ thống ngừng nhắc. Ngày kết thúc trước ngày bắt đầu bị từ chối. Lúc xuất viện, bác sĩ có thể đặt luôn lịch tái khám (UC-FU-01).
+
 **Ngoại lệ:** thiếu dữ liệu thì giữ nháp; không tự điền chỉ số chuẩn giả định; tạo lịch lỗi phải hiển thị chưa hoàn tất và cho thử lại không tạo trùng. Đề xuất bản đầu chỉ có một đợt hoạt động trên một bệnh nhân, cần chốt trước triển khai.
 
 **Nghiệm thu:** nháp không sinh nhắc hoạt động; mỗi nhiệm vụ truy về phiên bản kế hoạch; thay đổi giữ lịch sử cũ, cập nhật nhiệm vụ tương lai; phân biệt thuốc theo giờ với thuốc dùng khi cần.
 
 **Hậu điều kiện:** Kế hoạch có phiên bản được bác sĩ xác nhận; đợt theo dõi và nhân viên phụ trách được xác định; nhiệm vụ được tạo hoặc báo rõ thiết lập chưa hoàn tất.
 
-**Biến thể tiếp nhận sau tái khám:** dùng cùng luồng UC-CP-01, tạo đợt nháp mới cho bệnh nhân đã có với lý do `SAU_TAI_KHAM`; gắn `ma_bac_si_phu_trach` và duyệt kế hoạch mới. Kết thúc/xử lý xong việc đợt cũ theo UC-EP-01, không tự hoàn tất. Không tạo lịch hẹn hoặc phiếu xác nhận đi khám.
+**Biến thể tiếp nhận sau tái khám:** dùng cùng luồng UC-CP-01, tạo đợt nháp mới cho bệnh nhân đã có với lý do `SAU_TAI_KHAM`; gắn `ma_bac_si_phu_trach` và duyệt kế hoạch mới. Kết thúc/xử lý xong việc đợt cũ theo UC-EP-01, không tự hoàn tất. Lịch hẹn của lần tái khám kế tiếp đặt theo UC-FU-01; không có phiếu xác nhận đi khám.
 
 ### UC-CI-01 — Thực hiện check-in
 
@@ -118,7 +123,7 @@ flowchart LR
 
 **Quy tắc đã điều chỉnh theo người dùng:** thiếu tick chỉ là chưa xác nhận; không tạo cảnh báo bỏ thuốc chỉ vì thiếu tick. Cho tick bù ngày trước, lưu thời điểm xác nhận và lần dùng được xác nhận riêng biệt. Tick bù không phải dùng bù thuốc. Nhắc thuốc không phụ thuộc đã check-in hay chưa.
 
-**Nghiệm thu:** xác nhận từ check-in hoặc thông báo cập nhật cùng một nhiệm vụ; không tạo lần dùng trùng; kế hoạch mới ngừng nhắc mục đã hết hiệu lực; lỗi gửi thông báo không bị tính là bệnh nhân không tuân thủ. Hành động chủ động báo bỏ liều và nhắc lại sau là chi tiết giao diện chưa chốt.
+**Nghiệm thu:** xác nhận từ check-in hoặc thông báo cập nhật cùng một nhiệm vụ; không tạo lần dùng trùng; kế hoạch mới ngừng nhắc mục đã hết hiệu lực; ngoài khoảng `tu_ngay`/`den_ngay` của thuốc thì không nhắc và không nhận ghi liều; lỗi gửi thông báo không bị tính là bệnh nhân không tuân thủ. Hành động chủ động báo bỏ liều và nhắc lại sau là chi tiết giao diện chưa chốt.
 
 **Hậu điều kiện:** Phản hồi gắn đúng lần dùng thuốc, giữ được ngày/lần dùng và thời điểm xác nhận thực tế.
 
@@ -196,10 +201,28 @@ flowchart LR
 
 **Hậu điều kiện:** Đợt theo dõi được kết thúc/gia hạn có lý do và bác sĩ xác nhận, lịch sử được giữ và nhiệm vụ tương lai được cập nhật.
 
+### UC-FU-01 — Đặt lịch và nhắc tái khám
+
+**Tác nhân:** bác sĩ phụ trách đợt; bệnh nhân nhận nhắc; hệ thống (W01) sinh nhắc. **Tiền điều kiện:** đợt chưa kết thúc.
+
+**Dữ liệu:** thời điểm tái khám, nơi khám, dặn dò (ví dụ mang theo sổ PEF). Lưu trên `care_episodes` (`tai_kham_luc`, `noi_tai_kham`, `ghi_chu_tai_kham`).
+
+**Luồng chính:** bác sĩ đặt lịch lúc xuất viện hoặc trong danh sách đợt phụ trách → hệ thống kiểm tra lịch ở tương lai → lưu và ghi `care_events(DAT_LICH_TAI_KHAM)` → bệnh nhân thấy lịch ở trang tổng quan → W01 tạo nhắc trước 3 ngày, 1 ngày và 2 giờ → bệnh nhân bấm "Đã biết".
+
+**Biến thể:** đổi lịch (cần lý do) bỏ các nhắc chưa gửi của lịch cũ, W01 sinh nhắc theo lịch mới; hủy lịch (cần lý do) ghi `care_events(HUY_LICH_TAI_KHAM)`. Kết thúc đợt hủy mọi nhắc chưa gửi.
+
+**Ngoại lệ:** lịch ở quá khứ bị từ chối; người không phải bác sĩ phụ trách bị từ chối; mốc nhắc đã qua lúc đặt lịch thì bỏ qua mốc đó.
+
+**Nghiệm thu:** chạy W01 nhiều lần không tạo nhắc trùng; đổi lịch A → B → A vẫn sinh lại nhắc của A; nhắc tái khám không bị tính quá hạn như nhắc thuốc.
+
+**Hậu điều kiện:** đợt có một lịch tái khám hiện hành (hoặc không có), lịch sử đặt/đổi/hủy nằm trong `care_events`.
+
+**Ngoài phạm vi:** xác nhận đã đi khám, kết quả khám, nhiều lịch hẹn song song, đồng bộ với lịch của bệnh viện.
+
 ## Điểm chưa chốt và phạm vi đặc tả tiếp theo
 
 Quyền đóng từng mức cảnh báo, thời hạn phản hồi, ngưỡng mất liên lạc, số đợt hoạt động đồng thời và quản trị nguồn/rule còn mở. Danh sách chi tiết nằm trong [Scope](01-SCOPE.md#các-điểm-cần-chốt-trước-triển-khai). Không tự coi các ngưỡng của code cũ là yêu cầu đã duyệt.
 
-**9 use case** ở trên bao phủ quy trình chăm sóc MVP đồ án (tương ứng DB 18 bảng); quản trị tài khoản và duyệt nguồn/rule cần đặc tả riêng. Hai use case **`UC-SH-01` (Bàn giao ca)** và **`UC-FU-01` (Quản lý tái khám)** đã hoãn/bỏ khỏi phạm vi MVP đồ án và giữ nguyên mã các use case còn lại để không đổi ID. Thiết kế DB nằm trong [DATABASE_DESIGN.md](DATABASE_DESIGN.md).
+**10 use case** ở trên bao phủ quy trình chăm sóc MVP đồ án (tương ứng DB 18 bảng); quản trị tài khoản và duyệt nguồn/rule cần đặc tả riêng. **`UC-SH-01` (Bàn giao ca)** đã hoãn khỏi phạm vi MVP đồ án; giữ nguyên mã các use case còn lại để không đổi ID. Thiết kế DB nằm trong [DATABASE_DESIGN.md](DATABASE_DESIGN.md).
 
 Tham chiếu: [Scope](01-SCOPE.md), [Features và đối chiếu hiện trạng](02-FEATURES.md).
