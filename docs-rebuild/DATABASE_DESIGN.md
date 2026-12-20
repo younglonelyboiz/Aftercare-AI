@@ -4,7 +4,7 @@ Ngày 03/12/2026. **Bản thiết kế để triển khai đồ án; chưa tạo
 
 ## 0. Định hướng: DB gọn, trọng tâm AI
 
-Đồ án tập trung vào **AI an toàn cho chăm sóc sau xuất viện**: RAG có trích dẫn, guardrails, trích xuất triệu chứng từ hội thoại, sàng lọc theo quy tắc, Two-Layer Query Cache ([ADR-001](decisions/ADR-001-TWO-LAYER-QUERY-CACHING.md)) và Agentic Plan Cache ([ADR-002](decisions/ADR-002-AGENTIC-PLAN-CACHING.md)). Phần nghiệp vụ chỉ giữ mức đủ để AI có ngữ cảnh và để demo đủ 9 use case.
+Đồ án tập trung vào **AI an toàn cho chăm sóc sau xuất viện**: RAG có trích dẫn, guardrails, trích xuất triệu chứng từ hội thoại, sàng lọc theo quy tắc, Two-Layer Query Cache ([ADR-001](decisions/ADR-001-TWO-LAYER-QUERY-CACHING.md)) và Agentic Plan Cache ([ADR-002](decisions/ADR-002-AGENTIC-PLAN-CACHING.md)). Phần nghiệp vụ chỉ giữ mức đủ để AI có ngữ cảnh và để demo đủ 10 use case.
 
 | Nhóm | Bảng | Số |
 |---|---|---|
@@ -78,6 +78,9 @@ erDiagram
         timestamptz bat_dau_luc "có thể trống"
         date ket_thuc_du_kien "có thể trống"
         timestamptz ket_thuc_luc "có thể trống"
+        timestamptz tai_kham_luc "có thể trống"
+        text noi_tai_kham "có thể trống"
+        text ghi_chu_tai_kham "có thể trống"
     }
     care_plans {
         uuid ma PK
@@ -167,13 +170,13 @@ erDiagram
 |---|---|
 | **Tài khoản** (`users`) | `vai_tro`: `benh_nhan` / `dieu_duong` / `bac_si` / `quan_tri_vien`. `quyen_bo_sung` là mảng quyền cấp riêng, MVP gồm `tiep_nhan` (tạo đợt) và `duyet_nguon` (duyệt tài liệu RAG); mặc định `[]`. Không lưu mật khẩu thô. Admin không mặc nhiên đọc hồ sơ y tế. Phiên đăng nhập dùng JWT ngắn hạn; khóa tài khoản có hiệu lực khi token hết hạn. |
 | **Bệnh nhân** (`patients`) | Hồ sơ mô phỏng có thể tạo trước khi liên kết tài khoản; tài khoản liên kết phải có vai trò `benh_nhan`. |
-| **Đợt theo dõi** (`care_episodes`) | `trang_thai`: `nhap` → `dang_theo_doi` → `da_ket_thuc`. `ly_do_bat_dau`: `SAU_XUAT_VIEN` / `SAU_TAI_KHAM`. `ma_bac_si_phu_trach` phải là `bac_si`. **Partial unique:** tối đa một đợt chưa kết thúc cho mỗi bệnh nhân (`WHERE trang_thai <> 'da_ket_thuc'`). Gia hạn, kết thúc, đổi bác sĩ đều ghi `care_events`. Hết `ket_thuc_du_kien` không tự đóng đợt. |
+| **Đợt theo dõi** (`care_episodes`) | `trang_thai`: `nhap` → `dang_theo_doi` → `da_ket_thuc`. `ly_do_bat_dau`: `SAU_XUAT_VIEN` / `SAU_TAI_KHAM`. `ma_bac_si_phu_trach` phải là `bac_si`. **Partial unique:** tối đa một đợt chưa kết thúc cho mỗi bệnh nhân (`WHERE trang_thai <> 'da_ket_thuc'`). Gia hạn, kết thúc, đổi bác sĩ đều ghi `care_events`. Hết `ket_thuc_du_kien` không tự đóng đợt. **Lịch tái khám** (`UC-FU-01`, migration `0004`): `tai_kham_luc`, `noi_tai_kham`, `ghi_chu_tai_kham` giữ một lịch hẹn sắp tới; không tách bảng vì mỗi đợt chỉ cần một lịch. Đặt/đổi ghi `care_events(DAT_LICH_TAI_KHAM)`, hủy ghi `HUY_LICH_TAI_KHAM`. `ket_thuc_du_kien` là ngày dự kiến kết thúc theo dõi, không phải ngày tái khám. |
 | **Kế hoạch** (`care_plans`) | Duy nhất `(ma_dot, phien_ban)`. `trang_thai`: `nhap` → `da_duyet` → `da_thay_the`. **Partial unique:** tối đa một bản `da_duyet` mỗi đợt. Bản đã duyệt bất biến; thay đổi tạo bản mới và chuyển bản cũ sang `da_thay_the` trong cùng giao dịch. Chỉ bác sĩ phụ trách đợt được duyệt. `noi_dung` theo schema ở mục 2.1. |
 | **Quan sát** (`observations`) | `loai`: `checkin` / `symptom`. `nguon`: `form` / `chat`. `ma_ke_hoach` có thể NULL để bệnh nhân **vẫn báo triệu chứng được khi đợt chưa có kế hoạch duyệt**. `du_lieu` theo schema mục 2.2. Báo qua chat bắt buộc `ma_tin_nhan_goc`; `du_lieu` ghi rõ trường nào do `benh_nhan_khai` hay `ai_trich_xuat`. Bổ sung khi làm rõ tạo bản mới trỏ `ma_ban_truoc`, không ghi đè bản đã sàng lọc. `ngay_lich` gắn phiếu check-in với ngày theo lịch (dùng cho mất phản hồi). Duy nhất `(nguoi_gui, khoa_chong_trung)`: cùng khóa + cùng hash trả bản cũ, khác hash báo xung đột. |
 | **Ghi nhận thuốc** (`medication_logs`) | `med_key` trỏ thuốc trong `care_plans.noi_dung`. `cach_dung = theo_lich` bắt buộc `ngay_du_kien` + `gio_du_kien`; `khi_can` thì để trống hai cột này. **Partial unique** `(ma_dot, med_key, ngay_du_kien, gio_du_kien) WHERE cach_dung = 'theo_lich'`: một lần dùng chỉ một ghi nhận, nên tick bù ngày trước vẫn gắn đúng lần. Sửa ghi nhận là cập nhật bản ghi và ghi `care_events`. Tick kèm phiếu: cùng giao dịch với `observations`, gắn `ma_observation`. Thiếu tick chỉ là chưa xác nhận. |
 | **Kết quả sàng lọc** (`screening_results`) | Duy nhất `(ma_observation, lan_danh_gia)`, lần đầu là 0. `ket_qua`: `XANH` / `VANG` / `DO` / `CHUA_DU_DU_LIEU`. `ly_do` lưu các quy tắc đã khớp và giá trị đầu vào đã dùng (đủ để giải thích). `rule_version` là version của file quy tắc YAML. Không có bản ghi nghĩa là chưa sàng lọc xong; worker W03 chạy bù. LLM không quyết định `ket_qua`. |
 | **Hồ sơ xử lý** (`care_cases`) | `loai_viec`: `canh_bao` / `yeu_cau_lien_he` / `ho_tro_cham_soc`. `trang_thai`: `CHO_NHAN` → `DANG_XU_LY` ↔ `CHO_BAC_SI` → `HOAN_TAT`; `DANG_XU_LY` → `CHO_NHAN` khi trả việc; `DA_HUY` khi mở nhầm. `khoa_chuyen_ho_tro` UK chống tạo trùng khi retry: `screen:{ma_sang_loc}`, `nr:{ma_dot}:{ngay}`, `chat:{ma_tin_nhan}` (dùng cho cả hồ sơ mở do chính sách `POL-SELFHARM`, `POL-MED-STOP`). Tối đa một trong `ma_sang_loc` / `ma_tin_nhan` (mất phản hồi để trống cả hai). Nhận việc: `UPDATE ... SET nguoi_xu_ly_id = :me WHERE ma = :id AND trang_thai = 'CHO_NHAN' AND nguoi_xu_ly_id IS NULL`, chỉ một người thành công. Bác sĩ quyết định ghi `quyet_dinh_bac_si`; đính chính ghi đè và lưu bản cũ trong `care_events`. `ma_ke_hoach_moi` phải cùng đợt. Đóng cần `ket_qua_dong`. |
-| **Nhật ký** (`care_events`) | Chỉ thêm. `loai_tac_nhan`: `nguoi_dung` / `he_thong`. `loai_su_kien` ví dụ: `TAO_DOT`, `DUYET_KE_HOACH`, `GIA_HAN`, `KET_THUC_DOT`, `DOI_BAC_SI`, `NHAN_VIEC`, `TRA_VIEC`, `CHUYEN_BAC_SI`, `BAC_SI_QUYET_DINH`, `DONG_HO_SO`, `SUA_GHI_NHAN_THUOC`, `TU_CHOI_QUYEN`. `chi_tiet` lưu trạng thái trước/sau và dữ liệu liên quan. |
+| **Nhật ký** (`care_events`) | Chỉ thêm. `loai_tac_nhan`: `nguoi_dung` / `he_thong`. `loai_su_kien` ví dụ: `TAO_DOT`, `DUYET_KE_HOACH`, `GIA_HAN`, `KET_THUC_DOT`, `DOI_BAC_SI`, `DAT_LICH_TAI_KHAM`, `HUY_LICH_TAI_KHAM`, `NHAN_VIEC`, `TRA_VIEC`, `CHUYEN_BAC_SI`, `BAC_SI_QUYET_DINH`, `DONG_HO_SO`, `SUA_GHI_NHAN_THUOC`, `TU_CHOI_QUYEN`. `chi_tiet` lưu trạng thái trước/sau và dữ liệu liên quan. |
 
 ### 2.1. Schema `care_plans.noi_dung`
 
@@ -185,6 +188,9 @@ erDiagram
     {"med_key": "symbicort", "ten": "Budesonide/Formoterol", "lieu": "2 nhát",
      "cach_dung": "theo_lich", "gio": ["08:00", "20:00"],
      "tu_ngay": "2026-12-01", "den_ngay": null},
+    {"med_key": "prednisolone", "ten": "Prednisolone 5mg", "lieu": "8 viên uống",
+     "cach_dung": "theo_lich", "gio": ["08:00"],
+     "tu_ngay": "2026-12-01", "den_ngay": "2026-12-05"},
     {"med_key": "ventolin", "ten": "Salbutamol", "lieu": "2 nhát",
      "cach_dung": "khi_can", "dieu_kien": "Khó thở, khò khè"}
   ],
@@ -195,7 +201,7 @@ erDiagram
 }
 ```
 
-`med_key` giữ nguyên qua các phiên bản để log thuốc cũ vẫn gắn được. `den_ngay = null` nghĩa là theo đợt (đến khi đợt kết thúc). Thiếu chỉ số nền để `null`, không mặc định 500/98. `nguong` (tùy chọn) là ngưỡng sàng lọc riêng do bác sĩ ghi, ghi đè mặc định trong [screening/asthma_v1.yaml](screening/asthma_v1.yaml) mục `params`, chỉ nhận giá trị trong khoảng `cho_phep`. `huong_dan_hanh_dong` theo ba vùng, dùng để điền `{huong_dan_vung}` trong thông điệp sàng lọc.
+`med_key` giữ nguyên qua các phiên bản để log thuốc cũ vẫn gắn được. `tu_ngay`/`den_ngay` áp dụng cho cả thuốc xịt và thuốc uống; `den_ngay = null` nghĩa là theo đợt (đến khi đợt kết thúc), `den_ngay < tu_ngay` bị từ chối. Ngoài khoảng này W01 không nhắc và API không nhận ghi liều. Thuốc uống đợt ngắn như Prednisolone sau cơn kịch phát dùng `den_ngay`. Khi có ngày, kế hoạch đưa cho chatbot thêm một câu riêng, ví dụ "Thuốc Prednisolone 5mg dùng từ ngày 01/12/2026 đến hết ngày 05/12/2026." Thiếu chỉ số nền để `null`, không mặc định 500/98. `nguong` (tùy chọn) là ngưỡng sàng lọc riêng do bác sĩ ghi, ghi đè mặc định trong [screening/asthma_v1.yaml](screening/asthma_v1.yaml) mục `params`, chỉ nhận giá trị trong khoảng `cho_phep`. `huong_dan_hanh_dong` theo ba vùng, dùng để điền `{huong_dan_vung}` trong thông điệp sàng lọc.
 
 ### 2.2. Schema `observations.du_lieu`
 
@@ -336,7 +342,7 @@ erDiagram
 | **Cache kiến thức chung** (`query_cache_entries`) | L2 theo ADR-001. `versions` = `{guard, prompt, whitelist, embedding, nli}`; `khoa_exact` = hash(câu chuẩn hóa + intent + ngôn ngữ + `versions`), nên đổi phiên bản prompt không trùng khóa với mục cũ. `embedding vector(1024)` có index **HNSW** (`vector_cosine_ops`). `source_snapshot` = `[{chunk_id, ma_tai_lieu, phien_duyet, content_hash}]`, GIN `jsonb_path_ops`. Chỉ lưu câu trả lời kiến thức chung sinh trong ngữ cảnh cô lập (không hồ sơ/kế hoạch/lịch sử). Hit hợp lệ khi `vo_hieu_luc IS NULL`, `het_han_luc > now()`, mọi tài liệu trong snapshot còn `DA_DUYET` đúng `phien_duyet`, và Output Guard đạt lại. |
 | **Mẫu kế hoạch agent** (`agent_plan_templates`) | Theo [ADR-002](decisions/ADR-002-AGENTIC-PLAN-CACHING.md). `khoa_plan` = hash(intent + `task_keywords` chuẩn hóa + `versions`); `versions` = `{tool_registry, planner_prompt, template_schema}`. `embedding vector(1024)` của `task_keywords` (HNSW) cho tra gần đúng cùng intent. `plan_template` = `{steps: [{tool, args}], slots}`; mọi tham số là placeholder `{ctx.*}`/`{slot.*}`, **không chứa dữ liệu bệnh nhân** (validator bắt buộc trước khi ghi), mọi `tool` thuộc allowlist. Chỉ cho intent `kien_thuc_chung` / `ca_nhan_ke_hoach`. Tỉ lệ `so_lan_thanh_cong / so_lan_dung` dưới ngưỡng thì đặt `vo_hieu_luc`. |
 | **Tóm tắt AI** (`ai_summaries`) | `muc_dich`: `tom_tat_ho_so` / `tom_tat_dot`. `source_refs` = `[{type, id}]` các quan sát, tin nhắn, kết quả sàng lọc, sự kiện đã dùng. Tách `noi_dung_ai` và `noi_dung_da_kiem_tra`; tóm tắt không phải nguồn sự thật. |
-| **Thông báo** (`notifications`) | MVP chỉ trong ứng dụng. `loai`: `nhac_thuoc` / `nhac_theo_doi` / `ho_so_moi` / `ket_thuc_dot`. `khoa_chong_trung` ví dụ `nhac:{ma_dot}:{med_key}:{ngay}:{gio}`, worker ghi `ON CONFLICT DO NOTHING`. `trang_thai`: `CHO_GUI` → `DA_GUI` / `DA_HUY`. `da_doc_luc` chỉ ghi khi người nhận mở. |
+| **Thông báo** (`notifications`) | MVP chỉ trong ứng dụng. `loai`: `nhac_thuoc` / `nhac_theo_doi` / `nhac_tai_kham` / `ho_so_moi` / `ket_thuc_dot` / `tin_nhan_moi`. `khoa_chong_trung` ví dụ `nhac:{ma_dot}:{med_key}:{ngay}:{gio}`, `taikham:{ma_dot}:{tai_kham_luc}:{3d|1d|2h}`; trùng khóa thì không tạo thêm. Đổi/hủy lịch tái khám xóa các nhắc `taikham:{ma_dot}:` còn `CHO_GUI` (bệnh nhân chưa thấy) để đổi về lịch cũ vẫn sinh lại được nhắc. `trang_thai`: `CHO_GUI` → `DA_GUI` / `DA_HUY`. `da_doc_luc` chỉ ghi khi người nhận mở. |
 
 ## 4. Ràng buộc và giao dịch chính
 
@@ -359,7 +365,7 @@ erDiagram
 | `knowledge_documents` | `NHAP` → `DA_DUYET` → `THU_HOI` / `HET_HIEU_LUC` |
 | `notifications` | `CHO_GUI` → `DA_GUI` / `DA_HUY` |
 
-## 5. Truy vết 9 use case
+## 5. Truy vết 10 use case
 
 | Use case | Bảng |
 |---|---|
@@ -372,8 +378,9 @@ erDiagram
 | `UC-AL-01` Điều dưỡng xử lý | `care_cases`, `care_events`, `ai_summaries` |
 | `UC-DR-01` Bác sĩ đánh giá | `care_cases`, `care_plans`, `care_events`, `ai_summaries` |
 | `UC-EP-01` Kết thúc/gia hạn | `care_episodes`, `care_cases`, `notifications`, `care_events` |
+| `UC-FU-01` Lịch tái khám | `care_episodes`, `notifications`, `care_events` |
 
-`UC-SH-01` (bàn giao ca) và `UC-FU-01` (quản lý tái khám) nằm ở Hướng phát triển.
+`UC-SH-01` (bàn giao ca) nằm ở Hướng phát triển.
 
 ## 6. Index chính
 
@@ -400,4 +407,4 @@ erDiagram
 
 ## 8. Hướng phát triển
 
-Khi đưa vào môi trường thật: tách `task_occurrences` và `screening_jobs` có lease; thêm `audit_events` tổng quát (kể cả truy cập đọc); `clinical_reviews` nhiều vòng; `ruleset_versions` có duyệt; ca trực và bàn giao (`UC-SH-01`); kênh SMS/push có retry; quản lý tái khám (`UC-FU-01`).
+Khi đưa vào môi trường thật: tách `task_occurrences` và `screening_jobs` có lease; thêm `audit_events` tổng quát (kể cả truy cập đọc); `clinical_reviews` nhiều vòng; `ruleset_versions` có duyệt; ca trực và bàn giao (`UC-SH-01`); kênh SMS/push có retry; quản lý tái khám đầy đủ (bảng lịch hẹn riêng, xác nhận đi khám, kết quả khám).

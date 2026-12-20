@@ -1,230 +1,169 @@
-# HƯỚNG DẪN CÀI ĐẶT, SEED DATABASE & KHỞI CHẠY HỆ THỐNG
-## (Hỗ trợ đầy đủ Linux Ubuntu/Debian & Windows PowerShell / CMD)
+# Hướng dẫn chạy Aftercare-AI khi phát triển
 
-Dự án **Aftercare-AI** bao gồm 3 thành phần chính:
-1. **Database:** PostgreSQL kèm extension `pgvector` (chạy Docker hoặc cài trực tiếp).
-2. **Backend API:** Python FastAPI + PgVector Retriever (BGE-M3 + Reranker) + Triage Agent.
-3. **Frontend Web:** React 19 + Vite + Tailwind/CSS.
+Tài liệu này dành cho người muốn chạy backend và frontend riêng để sửa code (có hot reload).
+Chỉ cần chạy thử toàn hệ thống thì dùng Docker Compose, xem mục "Cách chạy" trong `README.md` và `docs/DEPLOY.md`.
 
----
-
-## 1. YÊU CẦU TIỀN ĐỀ (PREREQUISITES)
-
-| Thành phần | Phiên bản tối thiểu khuyến nghị | Ghi chú |
-| :--- | :--- | :--- |
-| **Python** | `3.10` hoặc `3.11` | Cần thiết lập `python` / `python3` trong PATH |
-| **Node.js & npm** | `Node 18+` / `npm 9+` | Dùng để chạy Frontend React Vite |
-| **Docker & Docker Compose** | Docker Desktop (Win) / Docker Engine (Linux) | Khuyến nghị dùng để dựng PostgreSQL PgVector nhanh |
-| **GPU (Tùy chọn)** | NVIDIA CUDA 11.8+ / 12+ | Giúp embed BGE-M3 cực nhanh (không có vẫn chạy mượt trên CPU) |
+Thành phần:
+1. **PostgreSQL 16 + pgvector**: dữ liệu nghiệp vụ (18 bảng) và kho vector tri thức.
+2. **Redis 7** (không bắt buộc): cache L1, chỉ cần khi bật `CACHE_ENABLED=true`.
+3. **Backend**: FastAPI, đồ thị chat LangGraph, embedding BAAI/bge-m3, reranker bge-reranker-v2-m3.
+4. **Frontend**: React 19 + Vite 8 + Tailwind 4.
+5. **Langfuse** (không bắt buộc): xem trace của các lời gọi LLM.
 
 ---
 
-## 2. THIẾT LẬP FILE CẤU HÌNH (.env)
+## 1. Yêu cầu
 
-Tạo file `.env` tại thư mục gốc của dự án (`Aftercare-AI/`):
+| Thành phần | Phiên bản đã kiểm thử | Ghi chú |
+|---|---|---|
+| Python | 3.10.12 | |
+| Node.js | 22 | Vite 8 cần Node 20.19 trở lên |
+| Docker, Docker Compose | 29.8, v5.5 | Để chạy PostgreSQL, Redis, Langfuse |
+| GPU NVIDIA | Không bắt buộc | Không có GPU thì đặt `EMBEDDING_DEVICE=cpu`, `RERANKER_DEVICE=cpu` |
+
+Cần ít nhất một khoá LLM: `OPENROUTER_API_KEY` hoặc `GEMINI_API_KEY`.
+
+---
+
+## 2. File cấu hình `.env` (thư mục gốc repo)
 
 ```bash
-# ------------------------------------------------------------------------------
-# 1. MÔ HÌNH NGÔN NGỮ (LLM)
-# ------------------------------------------------------------------------------
-OPENROUTER_API_KEY=sk-or-v1-your-key-here
-OPENROUTER_MODEL=openai/gpt-4o          # model viết câu trả lời (phải trích nguyên văn nguồn)
-LLM_FAST_MODEL=openai/gpt-4o-mini       # model nhỏ cho bước dễ: phân loại intent, trích triệu chứng
-OPENROUTER_BASE_URL=https://openrouter.ai/api/v1
-OPENROUTER_MAX_TOKENS=1500
+# LLM: OpenRouter là chính, Gemini là dự phòng
+OPENROUTER_API_KEY=sk-or-v1-...
+OPENROUTER_MODEL=google/gemini-3.7-flash   # model sinh câu trả lời
+LLM_FAST_MODEL=openai/gpt-4o-mini          # model nhỏ: phân loại intent, trích triệu chứng
+GEMINI_API_KEY=...
+GEMINI_MODEL=gemini-3.5-flash
 
-GEMINI_API_KEY=your-gemini-api-key-here
-GEMINI_MODEL=gemini-2.5-flash
-
-# ------------------------------------------------------------------------------
-# 2. EMBEDDING MODEL (Dense Vector 1024 dims)
-# ------------------------------------------------------------------------------
+# Embedding, reranker
 EMBEDDING_MODEL=BAAI/bge-m3
 EMBEDDING_DIM=1024
-EMBEDDING_DEVICE=cuda   # hoặc đặt là 'cpu' nếu máy không có card NVIDIA
+EMBEDDING_DEVICE=cuda          # cpu nếu không có GPU
+RERANKER_DEVICE=cuda           # cpu nếu không có GPU
 
-# ------------------------------------------------------------------------------
-# 3. POSTGRESQL & PGVECTOR DATABASE
-# ------------------------------------------------------------------------------
+# PostgreSQL: backend dùng DB REBUILD_POSTGRES_DB
 POSTGRES_HOST=localhost
 POSTGRES_PORT=5432
-POSTGRES_DB=aftercare_db
 POSTGRES_USER=postgres
-POSTGRES_PASSWORD=postgrespassword
+POSTGRES_PASSWORD=postgres
+REBUILD_POSTGRES_DB=aftercare_rebuild
 
-PGVECTOR_TABLE_NAME=medical_knowledge_chunks
+# Bảo mật
+JWT_SECRET=chuoi-ngau-nhien-dai
+
+# Không bắt buộc
+CACHE_ENABLED=false            # true thì cần REDIS_URL
+# REDIS_URL=redis://localhost:6379/0
+# LANGFUSE_PUBLIC_KEY=... LANGFUSE_SECRET_KEY=... LANGFUSE_HOST=http://localhost:3000
+```
+
+Danh sách đầy đủ và giá trị mặc định: `backend/src/core/config.py`.
+
+---
+
+## 3. Dựng PostgreSQL (và Redis nếu dùng cache)
+
+```bash
+docker run -d --name aftercare-postgres \
+  -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=aftercare_rebuild \
+  -p 5432:5432 pgvector/pgvector:pg16
+
+# chỉ khi CACHE_ENABLED=true
+docker run -d --name aftercare-redis -p 6379:6379 redis:7-alpine
 ```
 
 ---
 
-## 3. KHỞI TẠO CƠ SỞ DỮ LIỆU POSTGRESQL & PGVECTOR
+## 4. Cài backend
 
-### Cách 1: Sử dụng Docker (Khuyến nghị cho cả Linux & Windows)
-
-Chạy lệnh Docker để dựng nhanh container PostgreSQL có sẵn extension `pgvector`:
-
-#### Trên Linux (Terminal):
 ```bash
-docker run -d \
-  --name aftercare-postgres \
-  -e POSTGRES_DB=aftercare_db \
-  -e POSTGRES_USER=postgres \
-  -e POSTGRES_PASSWORD=postgrespassword \
-  -p 5432:5432 \
-  pgvector/pgvector:pg16
-```
-
-#### Trên Windows (PowerShell / CMD):
-```powershell
-docker run -d `
-  --name aftercare-postgres `
-  -e POSTGRES_DB=aftercare_db `
-  -e POSTGRES_USER=postgres `
-  -e POSTGRES_PASSWORD=postgrespassword `
-  -p 5432:5432 `
-  pgvector/pgvector:pg16
-```
-
----
-
-## 4. CÀI ĐẶT MÔI TRƯỜNG BACKEND & SEED DỮ LIỆU
-
-### Bước 4.1: Tạo môi trường ảo Python
-
-#### 👉 Dành cho Linux:
-```bash
-# Di chuyển vào thư mục dự án
-cd Aftercare-AI
-
-# Tạo virtualenv
 python3 -m venv venv
-source venv/bin/activate
-
-# Cài đặt thư viện phụ thuộc
+source venv/bin/activate                 # Windows: .\venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install -r requirements.txt
+pip install -r requirements.txt -c requirements.lock
 ```
 
-#### 👉 Dành cho Windows (PowerShell):
-```powershell
-# Di chuyển vào thư mục dự án
-cd Aftercare-AI
-
-# Tạo virtualenv
-python -m venv venv
-.\venv\Scripts\Activate.ps1
-
-# (Nếu PowerShell chặn script, chạy: Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser)
-
-# Cài đặt thư viện phụ thuộc
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-```
+`requirements.lock` khoá đúng phiên bản đã kiểm thử. Bỏ `-c requirements.lock` nếu muốn lấy bản mới nhất thoả `requirements.txt`.
 
 ---
 
-### Bước 4.2: Chạy SEED Dữ Liệu vào PgVector (192 Chunks Tri Thức Y Khoa)
+## 5. Tạo bảng và nạp dữ liệu
 
-Hệ thống đã chuẩn bị sẵn file seed nhúng vector đầy đủ metadata: `Data/embedded_rag_chunks_bge_m3.json`. Quá trình seed sẽ tự động:
-1. Kích hoạt `CREATE EXTENSION IF NOT EXISTS vector;`
-2. Tạo bảng `medical_knowledge_chunks` với chỉ mục `HNSW` Cosine Distance.
-3. Nạp toàn bộ 192 chunks kèm nhãn phân kho (`KHO_1_CANH_BAO_CO_DO_CAP_CUU`, `KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI`), trích dẫn và số trang PDF.
+Chạy theo thứ tự:
 
-#### 👉 Lệnh Seed trên Linux:
 ```bash
-# Đảm bảo virtualenv đang bật
-python3 pipeline/ingest_to_pgvector.py
-```
+# 5.1 Tạo bảng bằng Alembic (bật extension vector, tạo 18 bảng và bảng chunk)
+cd backend && alembic upgrade head && cd ..
 
-#### 👉 Lệnh Seed trên Windows:
-```powershell
-# Đảm bảo virtualenv đang bật
-python pipeline/ingest_to_pgvector.py
-```
+# 5.2 Nạp 192 chunk tri thức đã embedding (Data/embedded_rag_chunks_bge_m3.json), chạy dạng module từ thư mục gốc
+POSTGRES_DB=aftercare_rebuild python3 -m pipeline.ingest_to_pgvector
 
-> **Kết quả thành công sẽ hiển thị:**
-> `✓ THÀNH CÔNG! Đã nạp toàn bộ 192 chunks (1024 dims) vào PostgreSQL PgVector!`  
-> `✓ Tổng số bản ghi thực tế trong bảng 'medical_knowledge_chunks': 192`
-
----
-
-### Bước 4.3: Chạy MIGRATION & SEED dữ liệu mô phỏng (backend mới `backend/src`)
-
-Schema do Alembic quản lý (`backend/migrations`); DB của backend mới là `REBUILD_POSTGRES_DB` (mặc định `aftercare_rebuild`, cấu hình trong `.env`).
-
-#### 1. Khởi tạo cấu trúc bảng (Migration):
-```bash
-cd backend && alembic upgrade head
-```
-
-#### 2. Nạp dữ liệu mô phỏng (`Data/seeds/rebuild_seed.json`):
-```bash
+# 5.3 Nạp dữ liệu mô phỏng (tài khoản, bệnh nhân, đợt theo dõi) và đăng ký chunk thành tài liệu đã duyệt
 cd backend && python -m scripts.seed_rebuild
 ```
-> Chạy từ thư mục `backend/` để `src` nằm trên `sys.path` (chạy trực tiếp `python backend/scripts/seed_rebuild.py` sẽ lỗi `No module named 'src'`). Mật khẩu dev mặc định `Demo@123` (đổi bằng biến `SEED_PASSWORD`).
+
+- Phải chạy migration trước: trên DB trống, ingest chạy trước sẽ lỗi `vector type not found`.
+- Script ingest đọc DB từ biến `POSTGRES_DB`, nên phải đặt `POSTGRES_DB=aftercare_rebuild` như trên.
+- Chạy `seed_rebuild` từ thư mục `backend/`; chạy `python backend/scripts/seed_rebuild.py` sẽ lỗi `No module named 'src'`.
+- Mật khẩu mặc định của tài khoản demo: `Demo@123` (đổi bằng biến `SEED_PASSWORD`).
+- Cả hai script đều chạy lại được, không tạo bản ghi trùng.
 
 ---
 
-## 5. KHỞI CHẠY BACKEND API (FastAPI)
-
-Backend chạy tại cổng mặc định: `http://localhost:8000` (Tài liệu API Swagger tại `http://localhost:8000/docs`).
+## 6. Chạy backend
 
 ```bash
-source venv/bin/activate          # Windows: .\venv\Scripts\Activate.ps1
 cd backend
 uvicorn src.main:app --host 0.0.0.0 --port 8000 --reload
 ```
 
+- API: `http://localhost:8000/api/v1`, Swagger: `http://localhost:8000/docs`.
+- Lần tìm kiếm đầu tiên tải bge-m3 và reranker từ Hugging Face, mất vài phút.
+- Chỉ chạy 1 worker: scheduler W01–W04 chạy trong tiến trình API, nhiều worker sẽ chạy trùng.
+
 ---
 
-## 6. CÀI ĐẶT & KHỞI CHẠY FRONTEND (React + Vite)
+## 7. Chạy frontend
 
-Frontend chạy tại cổng mặc định: `http://localhost:5173`.
-
-#### 👉 Khởi chạy trên Linux / Windows:
 ```bash
-# Mở một cửa sổ Terminal / PowerShell mới
-cd Aftercare-AI/frontend
-
-# Cài đặt packages
-npm install
-
-# Khởi chạy dev server
+cd frontend
+npm ci              # cài đúng phiên bản trong package-lock.json
 npm run dev
 ```
 
-Truy cập trình duyệt tại: **`http://localhost:5173`**
+Mở `http://localhost:5173`. Frontend gọi `http://localhost:8000/api/v1`; đổi bằng biến `VITE_API_URL`.
 
 ---
 
-## 7. CHẠY KIỂM THỬ BENCHMARK IR TRÊN DATASET CHUẨN
+## 8. Langfuse (không bắt buộc)
 
-Để chạy kiểm thử so sánh độ chính xác của 4 cấu hình tìm kiếm (Baseline Dense, Phân hệ Router, Hybrid RRF, và Hybrid + Reranker BAAI):
-
-#### 👉 Trên Linux:
 ```bash
-python3 scripts/benchmark_2_stores_configurations.py
+docker compose -f infra/langfuse/docker-compose.yml up -d
 ```
 
-#### 👉 Trên Windows:
-```powershell
-python scripts/benchmark_2_stores_configurations.py
-```
-
-Báo cáo kết quả chi tiết sẽ được tự động xuất ra file `reports/IR_BENCHMARK_REPORT.md`.
+Mở `http://localhost:3000`, tạo project, chép khoá vào `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY` trong `.env`.
 
 ---
 
-## 8. CÁC LỖI THƯỜNG GẶP & CÁCH XỬ LÝ (TROUBLESHOOTING)
+## 9. Kiểm thử và đánh giá
 
-1. **Lỗi `ModuleNotFoundError: No module named 'psycopg2'`**:
-   - Chạy `pip install psycopg2-binary`.
-2. **Lỗi `Connection refused` tới PostgreSQL cổng 5432**:
-   - Kiểm tra xem Docker container đã chạy chưa bằng lệnh: `docker ps`. Nếu chưa, chạy `docker start aftercare-postgres`.
-3. **Lỗi `CUDA out of memory` khi nạp BGE-M3 trên máy GPU yếu**:
-   - Chuyển `EMBEDDING_DEVICE=cpu` trong file `.env`.
-4. **Lỗi PowerShell không cho kích hoạt `venv` trên Windows**:
-   - Mở PowerShell với quyền Administrator và chạy lệnh:
-     ```powershell
-     Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
-     ```
+```bash
+cd backend
+pytest                                   # test đơn vị; test integration tự bỏ qua nếu không có DB aftercare_rebuild_test
+python -m tests.eval.run_screening_eval  # ví dụ một script đánh giá; kết quả ghi vào tests/eval/results/
+```
+
+Benchmark truy xuất RAG (4 cấu hình): `python3 scripts/benchmark_2_stores_configurations.py`, kết quả ở `reports/IR_BENCHMARK_REPORT.md`.
+Tổng hợp mọi chỉ số đánh giá: `reports/TONG_HOP_DANH_GIA.md`.
+
+---
+
+## 10. Lỗi thường gặp
+
+| Lỗi | Cách xử lý |
+|---|---|
+| `Connection refused` cổng 5432 | `docker ps`; container dừng thì `docker start aftercare-postgres` |
+| `relation "medical_knowledge_chunks" does not exist` hoặc chat luôn trả "không có bằng chứng" | Chưa chạy bước 5.2 vào đúng DB `aftercare_rebuild` |
+| `CUDA out of memory` khi nạp bge-m3 | Đặt `EMBEDDING_DEVICE=cpu`, `RERANKER_DEVICE=cpu` |
+| Chat trả thông điệp dự phòng liên tục | Kiểm tra khoá LLM; OpenRouter hết hạn mức thì hệ thống chuyển sang Gemini |
+| PowerShell chặn kích hoạt venv | `Set-ExecutionPolicy RemoteSigned -Scope CurrentUser` |

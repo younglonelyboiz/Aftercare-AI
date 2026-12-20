@@ -13,7 +13,7 @@ Sơ đồ dùng Mermaid flowchart với ngữ nghĩa C4. "Container" là đơn v
 
 ## Quyết định thiết kế
 
-- **DB gọn 18 bảng** (17 mới + 1 vector cũ), xem [DATABASE_DESIGN.md](../DATABASE_DESIGN.md). Nghiệp vụ chỉ giữ mức đủ cho 9 use case; công sức dồn vào pipeline AI.
+- **DB gọn 18 bảng** (17 mới + 1 vector cũ), xem [DATABASE_DESIGN.md](../DATABASE_DESIGN.md). Nghiệp vụ chỉ giữ mức đủ cho 10 use case; công sức dồn vào pipeline AI.
 - Một đội điều dưỡng chung; bác sĩ phụ trách gắn trên `care_episodes`.
 - React/Vite + FastAPI (một ứng dụng chia module) + worker Python cron. Không microservice.
 - PostgreSQL cho nghiệp vụ và cache L2; kho vector `medical_knowledge_chunks` giữ nguyên, chỉ đọc; Redis cho cache L1 ([ADR-001](../decisions/ADR-001-TWO-LAYER-QUERY-CACHING.md), mặc định tắt đến khi đạt gate).
@@ -34,7 +34,7 @@ Sơ đồ dùng Mermaid flowchart với ngữ nghĩa C4. "Container" là đơn v
 
 ## Điểm mở
 
-Ngưỡng sàng lọc và mất phản hồi cụ thể; nhà cung cấp/model AI; hạ tầng triển khai; chính sách sau khi đợt kết thúc. Ca trực/bàn giao (`UC-SH-01`) và quản lý tái khám (`UC-FU-01`) thuộc Hướng phát triển.
+Ngưỡng sàng lọc và mất phản hồi cụ thể; nhà cung cấp/model AI; hạ tầng triển khai; chính sách sau khi đợt kết thúc. Ca trực/bàn giao (`UC-SH-01`) và quản lý tái khám đầy đủ (xác nhận đi khám, kết quả khám) thuộc Hướng phát triển.
 
 ## Liên hệ arc42
 

@@ -8,7 +8,7 @@ Kịch bản đi theo **một tuần sau xuất viện của bệnh nhân Trần
 
 1. Reset DB dev và seed lại theo `HOW_TO_RUN_AND_SEED_DB.md`. Liều thuốc trong `Data/seeds/rebuild_seed.json` đã được duyệt (không còn `TODO(review)`).
 2. Chạy backend, frontend và Langfuse (`infra/langfuse`, cổng 3000).
-3. Nhắc thuốc chỉ hiện đúng giờ trong kế hoạch (08:00 và 20:00, check-in 19:00). Có hai cách:
+3. Nhắc thuốc chỉ hiện đúng giờ trong kế hoạch (Symbicort 08:00 và 20:00, Montelukast 21:00, check-in 19:00). Có hai cách:
    - Demo gần các mốc giờ đó.
    - Dùng đồng hồ demo ở trang Quản trị để đặt giờ giả 07:58.
 4. Gửi trước 1 câu kiến thức chung, để lần hỏi lại trong demo trúng query cache.
@@ -19,10 +19,12 @@ Kịch bản đi theo **một tuần sau xuất viện của bệnh nhân Trần
 
 - Mở kế hoạch đã duyệt của Mai:
   - PEF nền 280 L/phút
-  - Thuốc duy trì: **Symbicort 160/4.5, 2 nhát lúc 08:00 và 20:00**
+  - Thuốc duy trì dạng xịt: **Symbicort 160/4.5, 2 nhát lúc 08:00 và 20:00**
+  - Thuốc duy trì dạng uống: **Montelukast 10mg, 1 viên lúc 21:00**
   - Thuốc cắt cơn: **Ventolin (Salbutamol), dùng khi cần**
   - Ngưỡng: vàng < 80%, đỏ < 60% PEF nền
   - Hướng dẫn hành động cho từng vùng
+- Mỗi thuốc có ngày bắt đầu và ngày kết thúc. Thuốc uống đợt ngắn (ví dụ Prednisolone 5 ngày) thì ghi ngày kết thúc, hết ngày đó hệ thống ngừng nhắc.
 - Ý chính: **ngưỡng, thuốc và liều do bác sĩ chốt**. AI và điều dưỡng chỉ đọc, không sửa được.
 
 ## Màn 2 — Ngày ổn định: xịt thuốc và đo PEF (Bệnh nhân · Trần Thị Mai), 2 phút
@@ -64,6 +66,7 @@ Kịch bản đi theo **một tuần sau xuất viện của bệnh nhân Trần
 
 1. Điều dưỡng **chuyển bác sĩ** với ghi chú "PEF 71% → khó thở nặng, đã xịt 4 nhát, đỡ một phần".
 2. Bác sĩ thấy hồ sơ chờ quyết định, có thể nhắn trực tiếp cho bệnh nhân. Bác sĩ ghi quyết định, ví dụ: *"Đến khám lại sáng mai, tiếp tục Symbicort 2 nhát × 2 lần/ngày."*
+   Sau đó, ở tab *Bệnh nhân tôi phụ trách*, bác sĩ bấm **Hẹn tái khám** cho Mai (giờ, nơi khám, dặn dò). Mai thấy lịch ở trang tổng quan và được nhắc trước 3 ngày, 1 ngày, 2 giờ.
 3. Điều dưỡng **ký biên bản đóng hồ sơ**. Khung nhắn khóa lại, bệnh nhân quay về nói chuyện với trợ lý.
 4. Ý chính: mọi bước đều ghi nhật ký kiểm toán. AI hướng dẫn và cảnh báo; **quyết định điều trị luôn do bác sĩ**.
 
