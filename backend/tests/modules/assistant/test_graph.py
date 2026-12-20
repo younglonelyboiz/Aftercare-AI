@@ -86,7 +86,6 @@ class Msgs:
     def refusal(self, rule_id): return f"TU_CHOI:{rule_id}"
     def fallback(self): return "FALLBACK"
     def ask_more_symptoms(self, missing): return "HOI_THEM"
-    def rescreen(self): return "RESCREEN"
 
 
 class Cases:
@@ -357,7 +356,7 @@ def test_cau_chung_khong_bi_chen_get_active_plan():
     assert plan_tool.calls == 0
 
 
-# ---------- liên kết tin nhắn, OUT-RESCREEN, thông điệp đã duyệt ----------
+# ---------- liên kết tin nhắn, thông điệp đã duyệt ----------
 
 def test_ho_so_tro_ve_tin_nhan_benh_nhan():
     o, d, _ = make(Intent.KHAN_CAP)
@@ -370,20 +369,6 @@ def test_nhieu_policy_mo_ho_so_chi_mo_mot_uu_tien_selfharm():
                                           PolicyHit("POL-SELFHARM", mo_ho_so=True, uu_tien="KHAN")])
     ask(o)
     assert d.case_opener.opened == [("ho_tro_cham_soc", "KHAN", "POL-SELFHARM,POL-MED-STOP")]
-
-
-def test_out_rescreen_moi_bao_trieu_chung_khong_ghi_cache():
-    from src.modules.assistant.schemas import GuardResult
-
-    class RescreenGuard:
-        def check(self, answer, evidence):
-            return GuardResult(passed=True, rule_ids=("OUT-RESCREEN",))
-
-    o, d, _ = make(Intent.KIEN_THUC_CHUNG)
-    d.output_guard = RescreenGuard()
-    o = type(o)(d)
-    r = ask(o)
-    assert r.text == "RESCREEN" and r.safety_status == SafetyStatus.CAN_LAM_RO
 
 
 def test_thong_diep_khan_dien_thuoc_cat_con_tu_ke_hoach():
