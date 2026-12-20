@@ -119,6 +119,7 @@ def test_planner_llm_loc_tool_la_va_ghi_de_ma_dot():
 
 # {"steps": []} (LLM chủ động trả rỗng) không còn rơi về rule_plan: xem test_agent_flow.test_planner_tra_rong_khong_roi_ve_rule_plan
 @pytest.mark.parametrize("reply", ["không phải json", {"steps": [{"tool": "xxx"}]}])
-def test_planner_llm_hong_thi_dung_rule_plan(reply):
+def test_planner_llm_hong_thi_ke_hoach_rong(reply):
+    """LLM hỏng / chọn tool ngoài allowlist -> kế hoạch rỗng (canned_reply + menu), không chạy get_active_plan mù."""
     p, plan = _plan(reply)
-    assert not p.last_used_llm and plan.steps[0].tool == "get_active_plan"
+    assert not p.last_used_llm and plan.steps == ()

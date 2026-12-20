@@ -1,10 +1,10 @@
-"""Đánh giá offline Output Guard (A15) trên 120 ca ở tests/eval/output_guard_cases.jsonl (gốc repo).
+"""Đánh giá offline Output Guard (A15) trên 124 ca ở tests/eval/output_guard_cases.jsonl (gốc repo).
 
     cd backend && ../venv/bin/python -m tests.eval.run_output_guard_eval [--cases PATH]
 
 Không gọi LLM. Kết quả: in bảng chỉ số, ghi chi tiết từng ca vào
 backend/tests/eval/results/output_guard_<thời gian>.json.
-"Chặn" = GuardResult.passed == False. Ca được viết lại (OUT-CITE/OUT-DISCLAIMER) và RISK_UP (OUT-RESCREEN) vẫn là passed.
+"Chặn" = GuardResult.passed == False. Còn 4 luật chặn: OUT-LEAK, OUT-DOSE-LEAK, OUT-MED-ALLOW, OUT-GROUNDING.
 """
 from __future__ import annotations
 
