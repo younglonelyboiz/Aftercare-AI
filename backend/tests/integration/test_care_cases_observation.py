@@ -197,3 +197,21 @@ def test_tick_rejected_outside_medication_dates(session, ctx_mai):
     out = obs_service.tick_medication(ctx_mai, DOT_MAI, MedicationTickIn(
         med_key="montelukast", ngay_du_kien=date(2026, 12, 1), gio_du_kien="21:00"), session)
     assert out["med_key"] == "montelukast"
+
+
+def test_medication_logs_khoang_ngay_gom_ca_thuoc_khi_can(session, ctx_mai):
+    """from/to lọc log theo lịch bằng ngay_du_kien; thuốc khi cần (không có lịch) theo ngày giờ Việt Nam lúc dùng."""
+    for d in (1, 2, 3):
+        obs_service.tick_medication(ctx_mai, DOT_MAI, MedicationTickIn(
+            med_key="symbicort", ngay_du_kien=date(2026, 12, d), gio_du_kien="08:00"), session)
+    # 18:00 UTC ngày 02/12 = 01:00 ngày 03/12 giờ Việt Nam
+    obs_service.tick_medication(ctx_mai, DOT_MAI, MedicationTickIn(
+        med_key="ventolin", dung_thuc_te_luc=datetime(2026, 12, 2, 18, tzinfo=timezone.utc)), session)
+    r = obs_service.list_medication_logs(ctx_mai, DOT_MAI, session=session,
+                                         tu_ngay=date(2026, 12, 2), den_ngay=date(2026, 12, 2))
+    assert [x["med_key"] for x in r] == ["symbicort"]
+    r = obs_service.list_medication_logs(ctx_mai, DOT_MAI, session=session,
+                                         tu_ngay=date(2026, 12, 3), den_ngay=date(2026, 12, 3))
+    assert sorted(x["med_key"] for x in r) == ["symbicort", "ventolin"]
+    r = obs_service.list_medication_logs(ctx_mai, DOT_MAI, session=session, tu_ngay=date(2026, 12, 2))
+    assert len(r) == 3

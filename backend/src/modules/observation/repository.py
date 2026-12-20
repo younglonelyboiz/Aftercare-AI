@@ -3,7 +3,7 @@ from __future__ import annotations
 from datetime import date
 from uuid import UUID
 
-from sqlalchemy import select
+from sqlalchemy import Date, and_, cast, func, select
 from sqlalchemy.orm import Session
 
 from src.modules.observation.models import MedicationLog, Observation
@@ -58,10 +58,19 @@ def add_log(session: Session, **kw) -> MedicationLog:
     return log
 
 
-def list_logs(session: Session, ma_dot: UUID, ngay: date | None = None) -> list[MedicationLog]:
+def list_logs(session: Session, ma_dot: UUID, ngay: date | None = None,
+              tu_ngay: date | None = None, den_ngay: date | None = None) -> list[MedicationLog]:
     q = select(MedicationLog).where(MedicationLog.ma_dot == ma_dot)
     if ngay is not None:
         q = q.where(MedicationLog.ngay_du_kien == ngay)
+    if tu_ngay is not None or den_ngay is not None:
+        # Thuốc khi cần không có ngay_du_kien: lấy ngày (giờ Việt Nam) của lúc dùng thực tế.
+        day = func.coalesce(MedicationLog.ngay_du_kien,
+                            cast(func.timezone("Asia/Ho_Chi_Minh", MedicationLog.dung_thuc_te_luc), Date))
+        conds = [day >= tu_ngay] if tu_ngay is not None else []
+        if den_ngay is not None:
+            conds.append(day <= den_ngay)
+        q = q.where(and_(*conds))
     return list(session.scalars(q.order_by(MedicationLog.ngay_du_kien, MedicationLog.gio_du_kien, MedicationLog.tao_luc)))
 
 
