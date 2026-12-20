@@ -1,5 +1,5 @@
 {
-  "_source": "benchmarks/cache/config.json (sections whitelist + guard, copied verbatim; rule_version benchmark-rules-v3)",
+  "_source": "benchmarks/cache/config.json (sections whitelist + guard, copied verbatim; rule_version benchmark-rules-v4)",
   "whitelist": {
     "max_tokens": 200,
     "margin": 0.0,
@@ -237,6 +237,73 @@
       ],
       "yes_no": [
         "\\bco\\b.{1,70}\\bkhong\\b"
+      ]
+    },
+    "populations": {
+      "children": [
+        "trẻ em",
+        "trẻ nhỏ",
+        "trẻ sơ sinh",
+        "em bé",
+        "cho trẻ"
+      ],
+      "pregnant": [
+        "mang thai",
+        "có thai",
+        "có bầu",
+        "phụ nữ có thai",
+        "thai phụ"
+      ],
+      "breastfeeding": [
+        "cho con bú"
+      ],
+      "elderly": [
+        "người già",
+        "người cao tuổi",
+        "cao tuổi",
+        "người lớn tuổi"
+      ]
+    },
+    "conditions": {
+      "fever": [
+        "đang sốt",
+        "sốt cao",
+        "bị sốt"
+      ],
+      "peptic_ulcer": [
+        "loét dạ dày",
+        "viêm loét dạ dày"
+      ],
+      "kidney": [
+        "suy thận",
+        "bệnh thận"
+      ],
+      "heart": [
+        "bệnh tim",
+        "tim mạch",
+        "suy tim"
+      ],
+      "oral_thrush": [
+        "nấm miệng"
+      ],
+      "acute_attack": [
+        "đang lên cơn",
+        "lúc lên cơn",
+        "khi lên cơn"
+      ],
+      "cold_flu": [
+        "cảm cúm",
+        "bị cảm"
+      ],
+      "egg_allergy": [
+        "dị ứng trứng"
+      ],
+      "dentures": [
+        "răng giả"
+      ],
+      "oral_steroid": [
+        "corticoid đường uống",
+        "corticoid uống"
       ]
     }
   }
