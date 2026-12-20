@@ -62,6 +62,8 @@ class Settings(BaseSettings):
     # Feature flags (ADR-001, ADR-002)
     CACHE_ENABLED: bool = False
     PLAN_CACHE_ENABLED: bool = False  # chưa dùng ở v1: Plan Cache (ADR-002) là hướng phát triển
+    # Câu cá nhân L2 MISS: "loop" = agent loop (quan sát kết quả tool rồi quyết định), "single" = planner một lượt.
+    AGENT_MODE: str = "loop"
     CACHE_L2_THRESHOLD: float = Field(default=0.82, ge=0.0, le=1.0)  # B1 tuned, benchmarks/cache/.../dev/lock.json
 
     @property

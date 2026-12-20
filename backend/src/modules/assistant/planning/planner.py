@@ -1,7 +1,8 @@
 """Planner: lập kế hoạch các bước tool khi plan cache MISS (bước mà A17 tiết kiệm được).
 
 - Có gateway: gọi LLM với prompts/planner.md, parse JSON, chỉ giữ bước có tool trong allowlist.
-- LLM lỗi / JSON hỏng / không bước hợp lệ / không có gateway: kế hoạch theo luật (rule_plan).
+- Không có gateway (dev/test): kế hoạch theo luật (rule_plan).
+- LLM lỗi / JSON hỏng / không bước hợp lệ: kế hoạch rỗng -> canned_reply + menu (không chạy get_active_plan mù).
 Tham số vẫn được PlanExecutor validate theo args_schema và mỗi tool tự kiểm tra quyền.
 """
 from __future__ import annotations
@@ -51,8 +52,8 @@ class Planner:
             # liên quan (đo: tests/eval/run_planner_eval.py). Kế hoạch rỗng -> node trả canned_reply + menu.
             self.last_used_llm = True
             return ExecutionPlan(steps=(), source="PLANNER")
-        if not steps:  # LLM lỗi / JSON hỏng / mọi bước ngoài allowlist
-            return rule_plan(text, intent, ctx, tools)
+        if not steps:  # LLM lỗi / JSON hỏng / mọi bước ngoài allowlist -> canned_reply + menu, không chạy tool mù
+            return ExecutionPlan(steps=(), source="PLANNER")
         self.last_used_llm = True
         return ExecutionPlan(steps=steps, source="PLANNER")
 
