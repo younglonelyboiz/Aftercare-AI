@@ -144,6 +144,10 @@ class Citation:
     ref_id: str
     kind: Literal["tai_lieu", "ke_hoach"]
     snippet: str = ""
+    # Thông tin để frontend mở đúng PDF / trang (lấy từ bảng chunk); None với kế hoạch hoặc khi không tra được.
+    document_tag: str | None = None
+    document_name: str | None = None
+    pdf_page: int | None = None
 
 
 @dataclass(frozen=True)
@@ -151,6 +155,7 @@ class GuardResult:
     passed: bool
     rule_ids: tuple[str, ...] = ()
     rewritten_text: str | None = None
+    used_ref_ids: tuple[str, ...] = ()  # evidence thực sự đỡ câu trả lời; rỗng = không xác định (dùng tất cả)
 
 
 # ---------- vào / ra của một lượt ----------

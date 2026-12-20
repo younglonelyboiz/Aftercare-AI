@@ -146,6 +146,35 @@ def evidence_for(chunk_ids: list[str], session=None) -> list[Evidence]:
         return [Evidence(kind="tai_lieu", ref_id=cid, text=t, hash=content_hash(t)) for cid, t in rows]
 
 
+def citation_meta(chunk_ids: list[str], session=None) -> dict[str, dict]:
+    """document_tag / document_name / pdf_page của các chunk, để trích dẫn mở đúng PDF và trang."""
+    from sqlalchemy import select
+
+    from src.modules.knowledge.models import MedicalKnowledgeChunk as C
+
+    if not chunk_ids:
+        return {}
+    with _scope(session) as s:
+        rows = s.execute(select(C.chunk_id, C.document_tag, C.document_name, C.pdf_page)
+                         .where(C.chunk_id.in_(chunk_ids)))
+        return {cid: {"document_tag": tag, "document_name": name, "pdf_page": page}
+                for cid, tag, name, page in rows}
+
+
+def approved_pdf_path(document_tag: str, session=None) -> str | None:
+    """File PDF của tài liệu tải lên đang DA_DUYET có slug(khoá) = document_tag (chunk của tài liệu tải lên mang tag này)."""
+    from src.modules.knowledge import repository
+    from src.modules.knowledge.ingest.pipeline import slug
+    from src.modules.knowledge.models import KnowledgeDocument
+    from sqlalchemy import select
+
+    with _scope(session) as s:
+        for d in s.execute(select(KnowledgeDocument).where(KnowledgeDocument.trang_thai == "DA_DUYET")).scalars():
+            if d.dia_chi_nguon and slug(d.khoa_tai_lieu) == document_tag:
+                return d.dia_chi_nguon
+    return None
+
+
 # ---- Quản lý tài liệu (admin): tải PDF -> vector, phiên bản, ẩn/hiện ----
 #
 # Trạng thái (cột có sẵn trang_thai):
