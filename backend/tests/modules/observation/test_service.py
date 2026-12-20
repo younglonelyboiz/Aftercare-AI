@@ -98,7 +98,7 @@ def test_list_medication_logs_permissions(monkeypatch):
     monkeypatch.setattr(service.care_service, "get_episode_info", lambda s, ma: EP)
     log = SimpleNamespace(ma=uuid4(), ma_dot=DOT, med_key="s", cach_dung="theo_lich", ngay_du_kien=date(2026, 12, 4),
                           gio_du_kien="08:00", dung_thuc_te_luc=None, ma_observation=None)
-    monkeypatch.setattr(repo, "list_logs", lambda s, d, n=None: [log])
+    monkeypatch.setattr(repo, "list_logs", lambda s, d, n=None, tu=None, den=None: [log])
     for ok in (ctx(patient_id=PATIENT), ctx("dieu_duong"), ctx("bac_si", user_id=DOC)):
         assert service.list_medication_logs(ok, DOT, None, session=object())[0]["med_key"] == "s"
     for bad in (ctx(patient_id=uuid4()), ctx("bac_si"), ctx("quan_tri_vien")):
