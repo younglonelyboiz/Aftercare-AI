@@ -1,6 +1,6 @@
 """Guard tất định + tiền lọc + Whitelist margin gate cho L2 cache (ADR-001, A16).
 
-Port NGUYÊN VĂN từ `benchmarks/cache/rules.py` (VERSION `benchmark-rules-v3`) và logic
+Port NGUYÊN VĂN từ `benchmarks/cache/rules.py` (VERSION `benchmark-rules-v4`) và logic
 `Engine._check_whitelist` trong `benchmarks/cache/engine.py`. Không thay đổi hành vi.
 Cấu hình (ví dụ whitelist, thực thể, mẫu cá nhân) nằm trong `whitelist.json`, sao chép từ
 `benchmarks/cache/config.json`. Không phụ thuộc torch/numpy khi import.
@@ -9,7 +9,7 @@ import re
 import unicodedata
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = 'benchmark-rules-v3'  # nguồn: benchmarks/cache/rules.py
+VERSION = 'benchmark-rules-v4'  # nguồn: benchmarks/cache/rules.py
 
 _WORD_NUMBERS = {
     'mot': '1', 'hai': '2', 'ba': '3', 'bon': '4', 'nam': '5',
@@ -147,6 +147,8 @@ class Guard:
         return {
             'entities': self._match_taxonomy(t, self.config['entities']),
             'actions': self._match_taxonomy(t, self.config.get('actions', {})),
+            'populations': self._match_taxonomy(t, self.config.get('populations', {})),
+            'conditions': self._match_taxonomy(t, self.config.get('conditions', {})),
             'quantities': quantities,
             'units': units,
             'question_class': self._classify_question(t),

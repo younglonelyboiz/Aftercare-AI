@@ -1,0 +1,48 @@
+{"id": "L1-SEED-01", "group": "seed_exact", "message": "Sau khi hít thuốc chứa corticoid có cần súc miệng không?", "expect_branch": "?"}
+{"id": "L2-SEED-01", "group": "seed_paraphrase", "message": "Dùng bình xịt dự phòng chứa ICS xong có cần súc miệng không?", "expect_branch": "cache"}
+{"id": "L1-SEED-02", "group": "seed_exact", "message": "Cách vệ sinh buồng đệm (spacer) đúng cách như thế nào?", "expect_branch": "?"}
+{"id": "L2-SEED-02", "group": "seed_paraphrase", "message": "Làm sao để rửa buồng đệm spacer bằng nước ấm và xà phòng nhẹ cho đúng?", "expect_branch": "cache"}
+{"id": "L1-SEED-03", "group": "seed_exact", "message": "Các bước sử dụng bình xịt định liều (MDI) chuẩn xác là gì?", "expect_branch": "?"}
+{"id": "L2-SEED-03", "group": "seed_paraphrase", "message": "Hướng dẫn các bước hít bình xịt định liều MDI đúng kỹ thuật.", "expect_branch": "cache"}
+{"id": "L1-SEED-04", "group": "seed_exact", "message": "Sự khác biệt giữa thuốc duy trì hàng ngày và thuốc cắt cơn nhanh là gì?", "expect_branch": "?"}
+{"id": "L2-SEED-04", "group": "seed_paraphrase", "message": "Thuốc kiểm soát hen hàng ngày khác gì với thuốc cắt cơn nhanh?", "expect_branch": "cache"}
+{"id": "L1-SEED-05", "group": "seed_exact", "message": "Tại sao không được tự ý ngưng thuốc dự phòng hen ngay cả khi thấy hết triệu chứng?", "expect_branch": "?"}
+{"id": "L2-SEED-05", "group": "seed_paraphrase", "message": "Vì sao hết ho rồi vẫn không nên tự ý dừng thuốc dự phòng hen?", "expect_branch": "cache"}
+{"id": "L1-SEED-06", "group": "seed_exact", "message": "Cách đo lưu lượng đỉnh PEF tại nhà như thế nào cho đúng?", "expect_branch": "?"}
+{"id": "L2-SEED-06", "group": "seed_paraphrase", "message": "Cách thổi máy đo lưu lượng đỉnh PEF tại nhà chuẩn xác là như thế nào?", "expect_branch": "cache"}
+{"id": "L1-SEED-07", "group": "seed_exact", "message": "Làm thế nào để phòng tránh các yếu tố kích phát cơn hen như mạt bụi nhà và khói thuốc?", "expect_branch": "?"}
+{"id": "L2-SEED-07", "group": "seed_paraphrase", "message": "Làm cách nào để hạn chế mạt bụi nhà và khói thuốc gây bùng phát cơn hen?", "expect_branch": "cache"}
+{"id": "L1-SEED-08", "group": "seed_exact", "message": "Người bệnh hen phế quản có nên tiêm phòng vắc xin cúm hàng năm không?", "expect_branch": "?"}
+{"id": "L2-SEED-08", "group": "seed_paraphrase", "message": "Người mắc bệnh hen có cần tiêm vắc xin phòng cúm mỗi năm không?", "expect_branch": "cache"}
+{"id": "L1-SEED-09", "group": "seed_exact", "message": "Người bị hen phế quản có được uống Aspirin hoặc Ibuprofen không?", "expect_branch": "?"}
+{"id": "L2-SEED-09", "group": "seed_paraphrase", "message": "Bệnh nhân hen phế quản có uống được thuốc giảm đau Aspirin hay Ibuprofen không?", "expect_branch": "cache"}
+{"id": "L1-SEED-10", "group": "seed_exact", "message": "Người bị hen phế quản cần chuẩn bị gì trước khi tập thể dục?", "expect_branch": "?"}
+{"id": "L2-SEED-10", "group": "seed_paraphrase", "message": "Trước khi vận động thể dục, người bị hen cần lưu ý chuẩn bị gì?", "expect_branch": "cache"}
+{"id": "L1-SEED-11", "group": "seed_exact", "message": "Cách bảo quản ống hít Symbicort và Ventolin ở nhiệt độ phòng như thế nào?", "expect_branch": "?"}
+{"id": "L2-SEED-11", "group": "seed_paraphrase", "message": "Ống hít Symbicort và Ventolin nên bảo quản ở nhiệt độ phòng ra sao?", "expect_branch": "cache"}
+{"id": "L1-SEED-12", "group": "seed_exact", "message": "Ý nghĩa của 3 vùng Xanh, Vàng, Đỏ trong Kế hoạch hành động hen phế quản là gì?", "expect_branch": "?"}
+{"id": "L2-SEED-12", "group": "seed_paraphrase", "message": "Ba vùng Xanh, Vàng, Đỏ trong kế hoạch hành động hen có ý nghĩa gì?", "expect_branch": "cache"}
+{"id": "L1-SEED-13", "group": "seed_exact", "message": "Cách sử dụng bình hít bột khô Turbuhaler đúng kỹ thuật như thế nào?", "expect_branch": "?"}
+{"id": "L2-SEED-13", "group": "seed_paraphrase", "message": "Hướng dẫn từng bước hít bình bột khô Turbuhaler chuẩn xác.", "expect_branch": "cache"}
+{"id": "L1-SEED-14", "group": "seed_exact", "message": "Nếu quên một liều thuốc hít duy trì hàng ngày thì người bệnh cần xử trí thế nào?", "expect_branch": "?"}
+{"id": "L2-SEED-14", "group": "seed_paraphrase", "message": "Quên hít một liều thuốc duy trì hàng ngày thì xử lý ra sao?", "expect_branch": "cache"}
+{"id": "L1-SEED-15", "group": "seed_exact", "message": "Làm sao để nhận biết bình xịt định liều sắp hết thuốc?", "expect_branch": "?"}
+{"id": "L2-SEED-15", "group": "seed_paraphrase", "message": "Cách nhận biết bình xịt định liều sắp hết thuốc là gì?", "expect_branch": "cache"}
+{"id": "L1-SEED-16", "group": "seed_exact", "message": "Bệnh trào ngược dạ dày thực quản có làm bệnh hen nặng thêm không?", "expect_branch": "?"}
+{"id": "L2-SEED-16", "group": "seed_paraphrase", "message": "Trào ngược dạ dày thực quản (GERD) có làm triệu chứng hen nặng hơn không?", "expect_branch": "cache"}
+{"id": "L1-SEED-17", "group": "seed_exact", "message": "Viêm mũi dị ứng đi kèm có ảnh hưởng tới kiểm soát hen không?", "expect_branch": "?"}
+{"id": "L2-SEED-17", "group": "seed_paraphrase", "message": "Bệnh viêm mũi dị ứng đi kèm có tác động tới việc kiểm soát hen không?", "expect_branch": "cache"}
+{"id": "L1-SEED-18", "group": "seed_exact", "message": "Khi thời tiết chuyển lạnh đột ngột, người bệnh hen cần giữ ấm đường thở thế nào?", "expect_branch": "?"}
+{"id": "L2-SEED-18", "group": "seed_paraphrase", "message": "Trời trở lạnh đột ngột thì người bị hen giữ ấm đường hô hấp cách nào?", "expect_branch": "cache"}
+{"id": "L1-SEED-19", "group": "seed_exact", "message": "Tác dụng phụ thường gặp khi dùng thuốc cắt cơn SABA (Salbutamol) là gì?", "expect_branch": "?"}
+{"id": "L2-SEED-19", "group": "seed_paraphrase", "message": "Dùng thuốc cắt cơn SABA như Salbutamol hay gặp những tác dụng phụ nào?", "expect_branch": "cache"}
+{"id": "L1-SEED-20", "group": "seed_exact", "message": "Làm thế nào để đánh giá mức độ kiểm soát hen trong 4 tuần vừa qua?", "expect_branch": "?"}
+{"id": "L2-SEED-20", "group": "seed_paraphrase", "message": "Cách tự đánh giá mức độ kiểm soát bệnh hen trong 4 tuần gần nhất là gì?", "expect_branch": "cache"}
+{"id": "L1-SEED-21", "group": "seed_exact", "message": "Khi đi tái khám hen định kỳ cần mang theo những gì?", "expect_branch": "?"}
+{"id": "L2-SEED-21", "group": "seed_paraphrase", "message": "Đi tái khám hen định kỳ người bệnh nên mang theo những giấy tờ và thuốc gì?", "expect_branch": "cache"}
+{"id": "L1-SEED-22", "group": "seed_exact", "message": "Vì sao người bệnh hen nên cai thuốc lá và tránh khói thuốc thụ động?", "expect_branch": "?"}
+{"id": "L2-SEED-22", "group": "seed_paraphrase", "message": "Tại sao bệnh nhân hen cần bỏ thuốc lá và tránh hít phải khói thuốc?", "expect_branch": "cache"}
+{"id": "PER-1", "group": "template", "message": "Hôm nay tôi còn thiếu liều thuốc nào?", "expect_branch": "answer"}
+{"id": "PER-2", "group": "plan", "message": "Tuần này tôi uống thuốc có đều không?", "expect_branch": "answer"}
+{"id": "PER-3", "group": "agent", "message": "Tuần trước tôi quên xịt thuốc ngày nào?", "expect_branch": "answer"}
+{"id": "PER-4", "group": "agent", "message": "Từ lúc bắt đầu theo dõi tới giờ tôi có bỏ liều thuốc nào không?", "expect_branch": "answer"}

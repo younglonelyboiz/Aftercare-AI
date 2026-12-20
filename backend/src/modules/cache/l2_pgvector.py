@@ -1,12 +1,12 @@
 """L2 — semantic cache trên pgvector, bảng `query_cache_entries` (ADR-001).
 
-Cấu hình sản xuất = B1 tuned của benchmark: cosine >= 0.82 + Guard v3, KHÔNG NLI, cộng
+Cấu hình sản xuất = B1 tuned của benchmark: cosine >= 0.82 + Guard v4, KHÔNG NLI, cộng
 prefilter và whitelist margin gate. Ngưỡng 0.82 lấy từ
 `benchmarks/cache/results/2026-12-01-dev-gpu-v5-whitelist-guard/dev/lock.json` (selected.B1.cosine);
 thứ tự quyết định theo `benchmarks/cache/engine.py::Engine.decide`:
 prefilter -> embed -> whitelist margin -> top-3 cosine -> (cosine >= ngưỡng) -> Guard.
 
-Lưu ý: cột `cau_hoi_chuan_hoa` giữ câu gốc (đã gộp khoảng trắng, còn dấu) vì Guard v3 và embedding
+Lưu ý: cột `cau_hoi_chuan_hoa` giữ câu gốc (đã gộp khoảng trắng, còn dấu) vì Guard v4 và embedding
 bge-m3 của benchmark chạy trên câu gốc. Trích dẫn nằm trong `source_snapshot["citations"]`.
 Mọi lỗi hạ tầng -> None / bỏ qua, không raise.
 """
@@ -119,8 +119,10 @@ class PgSemanticCache:
                     score = float(score)
                     if score < self._threshold:
                         continue
-                    ok, _reasons = self._guard.compare(raw, row.cau_hoi_chuan_hoa)
+                    ok, reasons = self._guard.compare(raw, row.cau_hoi_chuan_hoa)
                     if not ok:
+                        # Không log câu người dùng (dữ liệu sức khỏe); chỉ log entry + trường lệch.
+                        log.info("cache L2: guard chặn entry=%s score=%.3f lệch=%s", row.ma, score, reasons)
                         continue
                     row.so_lan_hit = (row.so_lan_hit or 0) + 1
                     snap = row.source_snapshot
