@@ -215,7 +215,7 @@ export default function PatientDashboard({
           <div className="pw-notice-strip info ui-callout ui-callout-info" role="status">
             <p>
               {reminders.length > 0
-                ? `Bạn có ${reminders.length} nhắc nhở uống thuốc / đo PEF đang chờ xác nhận trong tab Kế hoạch.`
+                ? `Bạn có ${reminders.length} nhắc nhở (uống thuốc, đo PEF, tái khám) đang chờ xác nhận trong tab Kế hoạch.`
                 : 'Hiện không có nhắc nhở uống thuốc hoặc đo PEF nào đang chờ.'}
             </p>
             <div className="pw-notice-actions">

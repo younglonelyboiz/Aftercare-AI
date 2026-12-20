@@ -1,8 +1,10 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { errorMessage, getCaseMessages, sendCaseMessage } from '../../services/api';
+import { caseRealtimePath, errorMessage, getCaseMessages, sendCaseMessage } from '../../services/api';
+import useRealtime from '../../hooks/useRealtime';
 
 // Trao đổi với bệnh nhân theo hồ sơ ca. Hiện cả phần bệnh nhân hỏi trợ lý trước đó để nhân viên có ngữ cảnh.
 // Quyền nhắn do backend quyết định (co_the_nhan): điều dưỡng đang giữ ca, hoặc bác sĩ phụ trách khi ca chờ bác sĩ.
+// Tin mới: WebSocket /ws/cases/{ma} báo thì tải lại; WS lỗi/đóng thì poll định kỳ như cũ.
 const POLL_MS = 15000;
 
 export default function CaseChat({ caseId, caseStatus }) {
@@ -21,12 +23,19 @@ export default function CaseChat({ caseId, caseStatus }) {
     }
   }, [caseId]);
 
+  // Nối được (cả nối lại) cũng tải lại để bù tin có thể đã lỡ khi mất kết nối.
+  const live = useRealtime(caseId ? caseRealtimePath(caseId) : null, { onEvent: load, onOpen: load });
+
   useEffect(() => {
     setState({ canSend: false, messages: [] });
     load();
+  }, [load, caseStatus]);
+
+  useEffect(() => {
+    if (live) return undefined;
     const timer = setInterval(load, POLL_MS);
     return () => clearInterval(timer);
-  }, [load, caseStatus]);
+  }, [live, load]);
 
   useEffect(() => { endRef.current?.scrollIntoView({ block: 'nearest' }); }, [state.messages.length]);
 

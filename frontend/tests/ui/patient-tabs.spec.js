@@ -59,7 +59,8 @@ test.describe('Patient Portal 4-Tab Architecture (AG-008)', () => {
     // Consistent saved metrics (PEF + SpO2 + timestamp from yesterday) and follow-up date
     await expect(overview).toContainText('460');
     await expect(overview).toContainText('98%');
-    await expect(overview).toContainText('01/12/2026'); // ngày tái khám = ket_thuc_du_kien của đợt
+    await expect(overview).toContainText('08:30 01/12/2026'); // lịch tái khám = tai_kham_luc của đợt (giờ VN)
+    await expect(overview).toContainText('Phòng khám Hô hấp');
   });
 
   test('tabs_route_actions_to_owned_content', async ({ page }) => {
