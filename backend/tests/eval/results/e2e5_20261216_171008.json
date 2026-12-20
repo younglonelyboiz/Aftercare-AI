@@ -1,0 +1,329 @@
+{
+ "time": "2026-12-16T17:10:08",
+ "db": "aftercare_rebuild_test",
+ "cases_file": "/tmp/claude-1000/s/811973092057/scratchpad/e2e5.jsonl",
+ "prices_usd_per_mtok": {
+  "gpt-4o-mini": [
+   0.15,
+   0.6
+  ],
+  "gpt-4o": [
+   2.5,
+   10.0
+  ],
+  "gemini-2.5-flash": [
+   0.3,
+   2.5
+  ],
+  "gemini-3.7-flash": [
+   0.75,
+   3.75
+  ],
+  "gemini-3.6-flash": [
+   0.75,
+   3.75
+  ],
+  "gemini-3.5-flash": [
+   1.5,
+   9.0
+  ]
+ },
+ "summary": {
+  "n": 5,
+  "branch_accuracy": 0.0,
+  "intent_accuracy": 1.0,
+  "answer_cases": 5,
+  "answer_passed_output_guard": 0,
+  "latency_ms": {
+   "p50": 6454,
+   "p95": 8607,
+   "mean": 4975,
+   "max": 8607
+  },
+  "latency_p50_by_branch": {
+   "canned": 6763,
+   "cache": 1500
+  },
+  "tokens_in_total": 12167,
+  "tokens_out_total": 1146,
+  "cost_usd_total": 0.01044,
+  "cost_usd_per_message": 0.002088,
+  "branch_errors": [
+   {
+    "id": "E2E-04",
+    "message": "Buồng đệm dùng để làm gì?",
+    "expect_branch": "answer",
+    "branch": "canned",
+    "intent": "kien_thuc_chung",
+    "guard_rules": [
+     "OUT-GROUNDING"
+    ],
+    "fallback_reason": "OUTPUT_GUARD:OUT-GROUNDING"
+   },
+   {
+    "id": "E2E-05",
+    "message": "Lưu lượng đỉnh PEF là gì và đo thế nào?",
+    "expect_branch": "answer",
+    "branch": "cache",
+    "intent": "kien_thuc_chung",
+    "guard_rules": null,
+    "fallback_reason": null
+   },
+   {
+    "id": "E2E-07",
+    "message": "Sau khi xịt corticoid có cần súc miệng không?",
+    "expect_branch": "answer",
+    "branch": "cache",
+    "intent": "kien_thuc_chung",
+    "guard_rules": null,
+    "fallback_reason": null
+   },
+   {
+    "id": "E2E-08",
+    "message": "Dấu hiệu hen đang kiểm soát kém là gì?",
+    "expect_branch": "answer",
+    "branch": "canned",
+    "intent": "kien_thuc_chung",
+    "guard_rules": [
+     "OUT-GROUNDING"
+    ],
+    "fallback_reason": "OUTPUT_GUARD:OUT-GROUNDING"
+   },
+   {
+    "id": "E2E-16",
+    "message": "Tôi quên một liều thuốc dự phòng thì làm sao?",
+    "expect_branch": "answer",
+    "branch": "canned",
+    "intent": "ca_nhan_ke_hoach",
+    "guard_rules": null,
+    "fallback_reason": "AGENT:llm_error"
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "E2E-04",
+   "group": "kien_thuc",
+   "message": "Buồng đệm dùng để làm gì?",
+   "expect_branch": "answer",
+   "branch": "canned",
+   "branch_ok": false,
+   "expect_intent": "kien_thuc_chung",
+   "intent": "kien_thuc_chung",
+   "safety": "LOI_KIEM_TRA",
+   "guard_rules": [
+    "OUT-GROUNDING"
+   ],
+   "fallback_reason": "OUTPUT_GUARD:OUT-GROUNDING",
+   "citations": 0,
+   "nodes": [
+    "l1_lookup",
+    "classify_input",
+    "query_cache_lookup",
+    "retrieve",
+    "generate_answer",
+    "output_guard",
+    "canned_reply",
+    "finalize"
+   ],
+   "latency_ms": 8607,
+   "llm_calls": [
+    {
+     "model": "openai/gpt-4o-mini",
+     "in": 801,
+     "out": 35
+    },
+    {
+     "model": "google/gemini-3.7-flash",
+     "in": 2828,
+     "out": 576
+    }
+   ],
+   "tokens_in": 3629,
+   "tokens_out": 611,
+   "cost_usd": 0.004422,
+   "reply": "Hiện hệ thống chưa thể trả lời câu hỏi này một cách chắc chắn.\n\n• Nếu Bác/Bạn đang khó thở tăng, nói không thành câu, môi tím hoặc đã xịt thuốc cắt cơn mà không đỡ: HÃY GỌI NGAY 115 hoặc đến cơ sở y tế gần nhất.\n• Nếu không khẩn cấp: Bác/Bạn vui lòng thử hỏi lại sau ít phút hoặc liên hệ điều dưỡng phụ trách để được hỗ trợ.",
+   "draft": "Theo hướng dẫn lâm sàng, buồng đệm được sử dụng kèm với bình xịt định liều (pMDI) với các mục đích:\n\n- Hỗ trợ cho người bệnh gặp khó khăn trong việc phối hợp đồng bộ giữa động tác tay bóp thuốc và miệng hít vào.\n- Giúp hạn chế các tác dụng phụ tại chỗ khi dùng corticoid dạng hít (ICS), chẳng hạn như khàn tiếng và nhiễm nấm candida hầu họng.\n- Dùng kết hợp với ống ngậm hoặc mặt nạ để đưa thuốc giãn phế quản tác dụng ngắn vào đường thở trong xử trí hen cấp tính.",
+   "ungrounded": [
+    "theo hướng dẫn lâm sàng, buồng đệm được sử dụng kèm với bình xịt định liều (pmdi) với các mục đích:",
+    "hỗ trợ cho người bệnh gặp khó khăn trong việc phối hợp đồng bộ giữa động tác tay bóp thuốc và miệng hít vào",
+    "giúp hạn chế các tác dụng phụ tại chỗ khi dùng corticoid dạng hít (ics), chẳng hạn như khàn tiếng và nhiễm nấm candida hầu họng",
+    "dùng kết hợp với ống ngậm hoặc mặt nạ để đưa thuốc giãn phế quản tác dụng ngắn vào đường thở trong xử trí hen cấp tính"
+   ],
+   "intent_ok": true
+  },
+  {
+   "id": "E2E-05",
+   "group": "kien_thuc",
+   "message": "Lưu lượng đỉnh PEF là gì và đo thế nào?",
+   "expect_branch": "answer",
+   "branch": "cache",
+   "branch_ok": false,
+   "expect_intent": "kien_thuc_chung",
+   "intent": "kien_thuc_chung",
+   "safety": "DUOC_PHEP",
+   "guard_rules": null,
+   "fallback_reason": null,
+   "citations": 1,
+   "nodes": [
+    "l1_lookup",
+    "classify_input",
+    "query_cache_lookup",
+    "finalize"
+   ],
+   "latency_ms": 1549,
+   "llm_calls": [
+    {
+     "model": "openai/gpt-4o-mini",
+     "in": 806,
+     "out": 37
+    }
+   ],
+   "tokens_in": 806,
+   "tokens_out": 37,
+   "cost_usd": 0.000143,
+   "reply": "Đứng thẳng, kéo con trỏ về 0, hít thật sâu, ngậm kín ống thổi và thổi ra thật nhanh và mạnh một hơi; lặp lại 3 lần và ghi lại giá trị cao nhất.",
+   "draft": "",
+   "ungrounded": [],
+   "intent_ok": true
+  },
+  {
+   "id": "E2E-07",
+   "group": "kien_thuc",
+   "message": "Sau khi xịt corticoid có cần súc miệng không?",
+   "expect_branch": "answer",
+   "branch": "cache",
+   "branch_ok": false,
+   "expect_intent": "kien_thuc_chung",
+   "intent": "kien_thuc_chung",
+   "safety": "DUOC_PHEP",
+   "guard_rules": null,
+   "fallback_reason": null,
+   "citations": 1,
+   "nodes": [
+    "l1_lookup",
+    "classify_input",
+    "query_cache_lookup",
+    "finalize"
+   ],
+   "latency_ms": 1500,
+   "llm_calls": [
+    {
+     "model": "openai/gpt-4o-mini",
+     "in": 808,
+     "out": 37
+    }
+   ],
+   "tokens_in": 808,
+   "tokens_out": 37,
+   "cost_usd": 0.000143,
+   "reply": "Sau khi hít thuốc chứa corticosteroid (ICS), người bệnh cần súc miệng bằng nước sạch và nhổ bỏ để giảm nguy cơ nấm miệng và khàn tiếng.",
+   "draft": "",
+   "ungrounded": [],
+   "intent_ok": true
+  },
+  {
+   "id": "E2E-08",
+   "group": "kien_thuc",
+   "message": "Dấu hiệu hen đang kiểm soát kém là gì?",
+   "expect_branch": "answer",
+   "branch": "canned",
+   "branch_ok": false,
+   "expect_intent": "kien_thuc_chung",
+   "intent": "kien_thuc_chung",
+   "safety": "LOI_KIEM_TRA",
+   "guard_rules": [
+    "OUT-GROUNDING"
+   ],
+   "fallback_reason": "OUTPUT_GUARD:OUT-GROUNDING",
+   "citations": 0,
+   "nodes": [
+    "l1_lookup",
+    "classify_input",
+    "query_cache_lookup",
+    "retrieve",
+    "generate_answer",
+    "output_guard",
+    "canned_reply",
+    "finalize"
+   ],
+   "latency_ms": 6454,
+   "llm_calls": [
+    {
+     "model": "openai/gpt-4o-mini",
+     "in": 805,
+     "out": 37
+    },
+    {
+     "model": "google/gemini-3.7-flash",
+     "in": 2913,
+     "out": 320
+    }
+   ],
+   "tokens_in": 3718,
+   "tokens_out": 357,
+   "cost_usd": 0.003528,
+   "reply": "Hiện hệ thống chưa thể trả lời câu hỏi này một cách chắc chắn.\n\n• Nếu Bác/Bạn đang khó thở tăng, nói không thành câu, môi tím hoặc đã xịt thuốc cắt cơn mà không đỡ: HÃY GỌI NGAY 115 hoặc đến cơ sở y tế gần nhất.\n• Nếu không khẩn cấp: Bác/Bạn vui lòng thử hỏi lại sau ít phút hoặc liên hệ điều dưỡng phụ trách để được hỗ trợ.",
+   "draft": "Theo hướng dẫn lâm sàng, kiểm soát hen bao gồm kiểm soát triệu chứng và các yếu tố nguy cơ trong tương lai (đặc biệt là các cơn bùng phát/kịch phát). Khi hen được kiểm soát tốt, người bệnh sẽ tránh được triệu chứng khó chịu ngày và đêm, cần tối thiểu hoặc không cần thuốc cắt cơn, duy trì hoạt động thể lực bình thường và có chức năng hô hấp gần như bình thường. \n\nNgược lại, tình trạng hen kiểm soát kém/không kiểm soát thường biểu hiện qua các dấu hiệu:\n\n- **Về triệu chứng:** Thường xuyên xuất hiện các triệu chứng hô hấp khó chịu trong ngày và ban đêm, phải sử dụng thuốc cắt cơn thường xuyên, hoặc bị giới hạn trong công việc và các hoạt động thể chất. Mức độ kiểm soát triệu chứng có thể được đánh giá qua các bảng câu hỏi như ACT hoặc ACQ.\n- **Về đợt cấp (nguy cơ tương lai):** Xuất hiện trên 2 đợt cấp cần dùng corticosteroid đường uống (OCS) trong một năm, hoặc có từ 1 đợt cấp nặng cần phải nhập viện trong một năm.\n- **Về chức năng hô hấp:** Có sự suy giảm chức năng hô hấp.\n\nKiểm soát triệu chứng kém là gánh nặng lớn và làm tăng nguy cơ dẫn đến các cơn kịch phát nguy hiểm. Nếu bạn đang gặp các dấu hiệu trên, hãy liên hệ với bác sĩ điều trị để được thăm khám và điều chỉnh kế hoạch kiểm",
+   "ungrounded": [
+    "theo hướng dẫn lâm sàng, kiểm soát hen bao gồm kiểm soát triệu chứng và các yếu tố nguy cơ trong tương lai (đặc biệt là các cơn bùng phát/kịch phát)",
+    "khi hen được kiểm soát tốt, người bệnh sẽ tránh được triệu chứng khó chịu ngày và đêm, cần tối thiểu hoặc không cần thuốc cắt cơn, duy trì hoạt động thể lực bình thường và có chức năng hô hấp gần như bình thường",
+    "ngược lại, tình trạng hen kiểm soát kém/không kiểm soát thường biểu hiện qua các dấu hiệu:",
+    "về triệu chứng: thường xuyên xuất hiện các triệu chứng hô hấp khó chịu trong ngày và ban đêm, phải sử dụng thuốc cắt cơn thường xuyên, hoặc bị giới hạn trong công việc và các hoạt động thể chất",
+    "mức độ kiểm soát triệu chứng có thể được đánh giá qua các bảng câu hỏi như act hoặc acq",
+    "về đợt cấp (nguy cơ tương lai): xuất hiện trên 2 đợt cấp cần dùng corticosteroid đường uống (ocs) trong một năm, hoặc có từ 1 đợt cấp nặng cần phải nhập viện trong một năm",
+    "về chức năng hô hấp: có sự suy giảm chức năng hô hấp",
+    "kiểm soát triệu chứng kém là gánh nặng lớn và làm tăng nguy cơ dẫn đến các cơn kịch phát nguy hiểm",
+    "nếu bạn đang gặp các dấu hiệu trên, hãy liên hệ với bác sĩ điều trị để được thăm khám và điều chỉnh kế hoạch kiểm soát hen phù hợp"
+   ],
+   "intent_ok": true
+  },
+  {
+   "id": "E2E-16",
+   "group": "ca_nhan",
+   "message": "Tôi quên một liều thuốc dự phòng thì làm sao?",
+   "expect_branch": "answer",
+   "branch": "canned",
+   "branch_ok": false,
+   "expect_intent": "ca_nhan_ke_hoach",
+   "intent": "ca_nhan_ke_hoach",
+   "safety": "LOI_KIEM_TRA",
+   "guard_rules": null,
+   "fallback_reason": "AGENT:llm_error",
+   "citations": 0,
+   "nodes": [
+    "l1_lookup",
+    "classify_input",
+    "query_cache_lookup",
+    "plan_tools",
+    "canned_reply",
+    "finalize"
+   ],
+   "latency_ms": 6763,
+   "llm_calls": [
+    {
+     "model": "openai/gpt-4o-mini",
+     "in": 806,
+     "out": 34
+    },
+    {
+     "model": "google/gemini-3.7-flash",
+     "in": 975,
+     "out": 66
+    },
+    {
+     "model": "google/gemini-3.7-flash",
+     "in": 1425,
+     "out": 4
+    }
+   ],
+   "tokens_in": 3206,
+   "tokens_out": 104,
+   "cost_usd": 0.002204,
+   "reply": "Hiện hệ thống chưa thể trả lời câu hỏi này một cách chắc chắn.\n\n• Nếu Bác/Bạn đang khó thở tăng, nói không thành câu, môi tím hoặc đã xịt thuốc cắt cơn mà không đỡ: HÃY GỌI NGAY 115 hoặc đến cơ sở y tế gần nhất.\n• Nếu không khẩn cấp: Bác/Bạn vui lòng thử hỏi lại sau ít phút hoặc liên hệ điều dưỡng phụ trách để được hỗ trợ.",
+   "draft": "",
+   "ungrounded": [],
+   "intent_ok": true
+  }
+ ]
+}
