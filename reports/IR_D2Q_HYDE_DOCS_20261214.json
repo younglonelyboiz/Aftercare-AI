@@ -1,0 +1,1402 @@
+{
+  "TC01": {
+    "query": "Bác sĩ ơi, người nhà tôi đang lên cơn hen dữ dội, phải ngồi chồm ra trước để thở, nói không thành câu chỉ từng từ một thì đã nguy kịch phải gọi cấp cứu chưa?",
+    "document": "Trong trường hợp người bệnh có biểu hiện khó thở dữ dội, phải ngồi chồm ra trước, nói từng từ một, đây là dấu hiệu của một cơn hen suyễn nặng, có thể đe dọa tính mạng. Tình trạng này cho thấy đường thở bị tắc nghẽn nghiêm trọng và nhu cầu oxy của cơ thể không được đáp ứng. Việc gọi cấp cứu y tế ngay lập tức là cực kỳ quan trọng. Đội ngũ y tế sẽ có phương tiện và thuốc men cần thiết để xử lý tình trạng khẩn cấp này, bao gồm cả việc cung cấp oxy và sử dụng thuốc giãn phế quản mạnh.",
+    "latency_s": 1.834,
+    "usage": {
+      "prompt_tokens": 139,
+      "completion_tokens": 134,
+      "total_tokens": 273,
+      "cost": 6.75e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 6.75e-05,
+        "upstream_inference_prompt_cost": 1.39e-05,
+        "upstream_inference_completions_cost": 5.36e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "TC02": {
+    "query": "Bệnh nhân hen đang thở rít mà tự nhiên lơ mơ ngủ gà, lồng ngực im phăng phắc không nghe thấy tiếng thở nữa thì là bệnh đỡ hay nặng hơn?",
+    "document": "Tình trạng bệnh nhân hen suy giảm nặng, biểu hiện bằng thở rít kèm theo lơ mơ, ngủ gà và lồng ngực im phăng phắc cho thấy sự suy hô hấp nghiêm trọng. Việc mất đi tiếng thở là dấu hiệu cảnh báo nguy cơ ngừng thở, một biến chứng đe dọa tính mạng. Tình trạng này cần được xử lý y tế khẩn cấp ngay lập tức.",
+    "latency_s": 1.64,
+    "usage": {
+      "prompt_tokens": 135,
+      "completion_tokens": 86,
+      "total_tokens": 221,
+      "cost": 4.79e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 4.79e-05,
+        "upstream_inference_prompt_cost": 1.35e-05,
+        "upstream_inference_completions_cost": 3.44e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "TC03": {
+    "query": "Nửa đêm đột ngột lên cơn hen khó thở khò khè tại nhà thì các bước xịt thuốc xử trí ban đầu như thế nào?",
+    "document": "Khi cơn hen cấp đột ngột xảy ra tại nhà, đặc biệt là vào ban đêm, việc xử trí ban đầu bằng thuốc xịt giãn phế quản dạng hít là rất quan trọng. Hãy giữ bình tĩnh và thực hiện các bước sau:\n\n1.  **Ngồi thẳng dậy:** Tư thế ngồi thẳng giúp đường thở thông thoáng hơn.\n2.  **Sử dụng thuốc xịt giãn phế quản:** Lấy ống hít thuốc giãn phế quản tác dụng nhanh (ví dụ: Salbutamol) và lắc đều. Hít một hơi sâu, thở ra hết cỡ, sau đó ngậm chặt ống hít vào miệng và ấn nút xịt, đồng thời hít vào chậm và sâu. Giữ hơi trong khoảng 10 giây rồi thở ra từ từ.\n3.  **Lặp lại nếu cần:** Nếu triệu chứng không cải thiện sau 2 phút, có thể lặp lại việc xịt thuốc. Tuy nhiên, không nên lạm dụng.\n4.  **Theo dõi:** Quan sát xem các triệu chứng khó thở, khò khè có giảm bớt hay không.\n\nNếu các triệu chứng không thuyên giảm đáng kể sau khi sử dụng thuốc xịt hoặc có dấu hiệu nặng hơn, cần tìm kiếm sự trợ giúp y tế khẩn cấp ngay lập tức.",
+    "latency_s": 2.587,
+    "usage": {
+      "prompt_tokens": 126,
+      "completion_tokens": 278,
+      "total_tokens": 404,
+      "cost": 0.0001238,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0001238,
+        "upstream_inference_prompt_cost": 1.26e-05,
+        "upstream_inference_completions_cost": 0.0001112
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "TC04": {
+    "query": "Tôi tự thổi máy đo lưu lượng đỉnh PEF tại nhà thấy kim tụt xuống dưới 60% chỉ số tốt nhất của tôi thì phải xử trí sao?",
+    "document": "Nếu chỉ số lưu lượng đỉnh (PEF) đo được tại nhà giảm xuống dưới 60% so với chỉ số tốt nhất của bạn, đây là một dấu hiệu cần chú ý. Hãy ngay lập tức sử dụng thuốc giãn phế quản dạng hít theo chỉ định của bác sĩ. Sau khi dùng thuốc, hãy nghỉ ngơi và đo lại PEF sau 10-15 phút. Nếu chỉ số vẫn không cải thiện đáng kể hoặc bạn cảm thấy khó thở tăng lên, hãy liên hệ với cơ sở y tế hoặc bác sĩ điều trị của bạn để được tư vấn và xử trí kịp thời. Việc theo dõi PEF thường xuyên giúp phát hiện sớm các đợt bùng phát hen suyễn hoặc các vấn đề hô hấp khác.",
+    "latency_s": 1.928,
+    "usage": {
+      "prompt_tokens": 129,
+      "completion_tokens": 158,
+      "total_tokens": 287,
+      "cost": 7.61e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 7.61e-05,
+        "upstream_inference_prompt_cost": 1.29e-05,
+        "upstream_inference_completions_cost": 6.32e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "TC05": {
+    "query": "Bác sĩ hướng dẫn khi cơn hen trở nặng thì uống viên Prednisolone liều bao nhiêu và uống trong bao nhiêu ngày?",
+    "document": "Trong trường hợp cơn hen suyễn trở nặng, việc sử dụng corticosteroid đường uống như Prednisolone có thể được chỉ định. Liều lượng và thời gian điều trị sẽ phụ thuộc vào mức độ nghiêm trọng của cơn hen, tình trạng sức khỏe tổng thể của bệnh nhân và phản ứng với thuốc. Bác sĩ sẽ đánh giá cẩn thận để đưa ra phác đồ phù hợp, có thể bao gồm việc tăng liều Prednisolone trong một khoảng thời gian nhất định, sau đó giảm dần liều để tránh tác dụng phụ. Việc tuân thủ đúng chỉ định của bác sĩ là vô cùng quan trọng để kiểm soát hiệu quả cơn hen và ngăn ngừa tái phát.",
+    "latency_s": 1.867,
+    "usage": {
+      "prompt_tokens": 122,
+      "completion_tokens": 143,
+      "total_tokens": 265,
+      "cost": 6.94e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 6.94e-05,
+        "upstream_inference_prompt_cost": 1.22e-05,
+        "upstream_inference_completions_cost": 5.72e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "TC06": {
+    "query": "Tôi dùng bình xịt thuốc hen duy trì mấy ngày nay thấy cổ họng cứ rát buốt, khàn đặc tiếng thì làm sao để phòng tránh?",
+    "document": "Khi sử dụng bình xịt thuốc hen duy trì, một số người có thể gặp phải tình trạng kích ứng cổ họng, gây rát buốt và khàn tiếng. Để giảm thiểu tác dụng phụ này, hãy thử súc miệng bằng nước sạch ngay sau mỗi lần sử dụng bình xịt. Điều này giúp loại bỏ cặn thuốc còn sót lại trên niêm mạc họng. Ngoài ra, đảm bảo kỹ thuật xịt đúng theo hướng dẫn của bác sĩ hoặc dược sĩ, tránh để thuốc tiếp xúc trực tiếp với vùng họng. Nếu triệu chứng kéo dài hoặc trở nên nghiêm trọng, hãy tham khảo ý kiến chuyên gia y tế để được tư vấn và điều chỉnh phương pháp điều trị phù hợp.",
+    "latency_s": 2.356,
+    "usage": {
+      "prompt_tokens": 128,
+      "completion_tokens": 151,
+      "total_tokens": 279,
+      "cost": 7.32e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 7.32e-05,
+        "upstream_inference_prompt_cost": 1.28e-05,
+        "upstream_inference_completions_cost": 6.04e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "TC07": {
+    "query": "Xịt thuốc cắt cơn Salbutamol xong tôi thấy tay bị run lẩy bẩy với tim đập nhanh hồi hộp thì có nguy hiểm không bác sĩ?",
+    "document": "Sau khi sử dụng Salbutamol dạng xịt, việc cảm thấy run tay và tim đập nhanh, hồi hộp là những tác dụng phụ thường gặp. Salbutamol là một thuốc giãn phế quản tác dụng nhanh, giúp mở rộng đường thở. Tuy nhiên, nó cũng có thể kích thích hệ thần kinh giao cảm, dẫn đến các triệu chứng như run tay, tim đập nhanh, đánh trống ngực, hoặc cảm giác bồn chồn. Trong hầu hết các trường hợp, những triệu chứng này là tạm thời và sẽ giảm dần khi thuốc hết tác dụng. Tuy nhiên, nếu các triệu chứng trở nên nghiêm trọng, kéo dài, hoặc gây khó chịu đáng kể, bạn nên tham khảo ý kiến bác sĩ để được đánh giá và tư vấn thêm.",
+    "latency_s": 1.919,
+    "usage": {
+      "prompt_tokens": 128,
+      "completion_tokens": 161,
+      "total_tokens": 289,
+      "cost": 7.72e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 7.72e-05,
+        "upstream_inference_prompt_cost": 1.28e-05,
+        "upstream_inference_completions_cost": 6.44e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "TC08": {
+    "query": "Tại sao bác sĩ lại chỉ định cho tôi phải hít thuốc qua một ống nhựa buồng đệm spacer thay vì ngậm xịt trực tiếp?",
+    "document": "Ống nhựa buồng đệm spacer được chỉ định để tối ưu hóa việc phân phối thuốc dạng hít, đặc biệt là các loại thuốc corticosteroid dạng hít. Spacer giúp làm chậm tốc độ phun của thuốc, cho phép các hạt thuốc nhỏ hơn có thời gian lắng đọng hiệu quả hơn trong đường thở, thay vì bị va đập mạnh vào thành họng. Điều này làm tăng lượng thuốc đi sâu vào phổi, nơi nó cần phát huy tác dụng, đồng thời giảm thiểu lượng thuốc lắng đọng ở miệng và họng, từ đó hạn chế các tác dụng phụ tại chỗ như khàn giọng hoặc nấm miệng. Việc sử dụng spacer cũng giúp phối hợp tốt hơn giữa động tác hít và bóp bình xịt, đặc biệt hữu ích cho những người gặp khó khăn trong việc này.",
+    "latency_s": 1.949,
+    "usage": {
+      "prompt_tokens": 126,
+      "completion_tokens": 168,
+      "total_tokens": 294,
+      "cost": 7.98e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 7.98e-05,
+        "upstream_inference_prompt_cost": 1.26e-05,
+        "upstream_inference_completions_cost": 6.72e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "TC09": {
+    "query": "Mấy tuần nay tôi thấy người hoàn toàn bình thường, hết ho khó thở rồi thì tôi có được tự dừng bình xịt duy trì hàng ngày không?",
+    "document": "Việc ngừng sử dụng thuốc xịt duy trì hàng ngày cần được thảo luận kỹ lưỡng với bác sĩ điều trị. Mặc dù các triệu chứng như ho và khó thở đã thuyên giảm, điều này không đồng nghĩa với việc bệnh lý nền đã hoàn toàn được kiểm soát. Thuốc xịt duy trì đóng vai trò quan trọng trong việc ngăn ngừa tái phát và duy trì sự ổn định của đường thở. Quyết định ngừng thuốc cần dựa trên đánh giá toàn diện tình trạng sức khỏe của bệnh nhân, lịch sử bệnh, và các yếu tố nguy cơ khác. Bác sĩ sẽ cân nhắc thời gian điều trị, mức độ đáp ứng với thuốc và đưa ra phác đồ phù hợp, có thể bao gồm việc giảm liều dần dần hoặc thay thế bằng phương pháp điều trị khác nếu cần thiết.",
+    "latency_s": 1.818,
+    "usage": {
+      "prompt_tokens": 127,
+      "completion_tokens": 168,
+      "total_tokens": 295,
+      "cost": 7.99e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 7.99e-05,
+        "upstream_inference_prompt_cost": 1.27e-05,
+        "upstream_inference_completions_cost": 6.72e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "TC10": {
+    "query": "Bị hen phế quản thì có đi tập gym hay chạy bộ được không, trước khi tập có cần chuẩn bị xịt thuốc gì phòng trước không?",
+    "document": "Người mắc hen phế quản có thể tham gia các hoạt động thể chất như tập gym hoặc chạy bộ, tuy nhiên cần có sự chuẩn bị kỹ lưỡng. Trước khi bắt đầu tập luyện, đặc biệt là các bài tập cường độ cao hoặc trong môi trường có yếu tố kích thích (như không khí lạnh, bụi), việc sử dụng thuốc giãn phế quản dạng xịt theo chỉ định của bác sĩ có thể giúp phòng ngừa cơn hen. Nên khởi động nhẹ nhàng, tăng dần cường độ và tránh tập luyện khi đang có dấu hiệu bệnh trở nặng. Tham khảo ý kiến bác sĩ để có kế hoạch tập luyện phù hợp và an toàn.",
+    "latency_s": 1.847,
+    "usage": {
+      "prompt_tokens": 127,
+      "completion_tokens": 137,
+      "total_tokens": 264,
+      "cost": 6.75e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 6.75e-05,
+        "upstream_inference_prompt_cost": 1.27e-05,
+        "upstream_inference_completions_cost": 5.48e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "TC11": {
+    "query": "Làm thế nào để tôi tự kiểm tra xem trong 4 tuần vừa rồi bệnh hen của mình được kiểm soát tốt hay chưa?",
+    "document": "Để đánh giá mức độ kiểm soát hen trong 4 tuần qua, hãy xem xét tần suất xuất hiện các triệu chứng như khó thở, ho, khò khè hoặc tức ngực. Nếu bạn cần sử dụng thuốc cắt cơn (ví dụ: salbutamol) thường xuyên hơn 2 lần/tuần, hoặc nếu các triệu chứng ảnh hưởng đáng kể đến hoạt động hàng ngày, giấc ngủ hoặc thể chất, điều này có thể cho thấy hen chưa được kiểm soát tối ưu. Ngoài ra, hãy lưu ý xem bạn có bị thức giấc ban đêm do hen hay không. Bất kỳ dấu hiệu nào trong số này đều cần được thảo luận với bác sĩ để điều chỉnh kế hoạch điều trị.",
+    "latency_s": 1.796,
+    "usage": {
+      "prompt_tokens": 121,
+      "completion_tokens": 146,
+      "total_tokens": 267,
+      "cost": 7.05e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 7.05e-05,
+        "upstream_inference_prompt_cost": 1.21e-05,
+        "upstream_inference_completions_cost": 5.84e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "TC12": {
+    "query": "Tôi đang mang thai 3 tháng mà bị hen phế quản thì dùng bình xịt thuốc hen có làm ảnh hưởng xấu đến em bé không?",
+    "document": "Trong thai kỳ, việc kiểm soát hen phế quản là vô cùng quan trọng để đảm bảo sức khỏe cho cả mẹ và bé. Các thuốc giãn phế quản dạng hít, đặc biệt là nhóm beta-2 adrenergic agonist tác dụng ngắn, thường được xem là an toàn khi sử dụng theo chỉ định của bác sĩ. Tuy nhiên, bất kỳ loại thuốc nào cũng cần được cân nhắc kỹ lưỡng về lợi ích và nguy cơ tiềm ẩn. Việc sử dụng thuốc hen trong thai kỳ nên tuân thủ chặt chẽ hướng dẫn của chuyên gia y tế, người sẽ đánh giá tình trạng cụ thể của bạn và lựa chọn phác đồ điều trị phù hợp nhất, đảm bảo hiệu quả kiểm soát cơn hen đồng thời giảm thiểu tối đa ảnh hưởng đến thai nhi.",
+    "latency_s": 1.846,
+    "usage": {
+      "prompt_tokens": 125,
+      "completion_tokens": 160,
+      "total_tokens": 285,
+      "cost": 7.65e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 7.65e-05,
+        "upstream_inference_prompt_cost": 1.25e-05,
+        "upstream_inference_completions_cost": 6.4e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "TC13": {
+    "query": "Người bị bệnh hen phế quản khi bị đau nhức xương khớp hay đau răng có được uống Aspirin hoặc Ibuprofen không?",
+    "document": "Trong trường hợp bệnh nhân hen phế quản gặp các triệu chứng đau nhức xương khớp hoặc đau răng, việc sử dụng các thuốc chống viêm không steroid (NSAIDs) như Aspirin hoặc Ibuprofen cần được cân nhắc kỹ lưỡng. Các thuốc này có thể gây ra phản ứng co thắt phế quản ở một số người mắc hen suyễn, đặc biệt là những người có tiền sử nhạy cảm với aspirin. Do đó, trước khi sử dụng bất kỳ loại thuốc giảm đau hoặc chống viêm nào, bệnh nhân hen phế quản nên tham khảo ý kiến bác sĩ hoặc dược sĩ để được tư vấn về lựa chọn an toàn và phù hợp nhất, tránh các nguy cơ tiềm ẩn ảnh hưởng đến tình trạng hô hấp.",
+    "latency_s": 1.796,
+    "usage": {
+      "prompt_tokens": 122,
+      "completion_tokens": 152,
+      "total_tokens": 274,
+      "cost": 7.3e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 7.3e-05,
+        "upstream_inference_prompt_cost": 1.22e-05,
+        "upstream_inference_completions_cost": 6.08e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "TC14": {
+    "query": "Tôi bị hen mà hay bị ợ chua nóng rát ở ngực, liệu bệnh trào ngược dạ dày có làm hen của tôi nặng thêm không?",
+    "document": "Bệnh trào ngược dạ dày thực quản (GERD) có thể ảnh hưởng đến tình trạng hen suyễn. Axit dạ dày trào ngược lên thực quản có thể kích thích đường thở, gây co thắt phế quản và làm trầm trọng thêm các triệu chứng hen như ho, khò khè và khó thở. Một số nghiên cứu cho thấy việc kiểm soát GERD có thể giúp cải thiện kiểm soát hen ở một số bệnh nhân. Nếu bạn đang gặp các triệu chứng của cả hen và trào ngược, việc thảo luận với bác sĩ để có chẩn đoán và kế hoạch điều trị phù hợp là rất quan trọng.",
+    "latency_s": 4.68,
+    "usage": {
+      "prompt_tokens": 127,
+      "completion_tokens": 132,
+      "total_tokens": 259,
+      "cost": 6.55e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 6.55e-05,
+        "upstream_inference_prompt_cost": 1.27e-05,
+        "upstream_inference_completions_cost": 5.28e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "TC15": {
+    "query": "Người lớn mắc bệnh hen phế quản mạn tính có cần đi tiêm phòng vắc xin cúm hàng năm không?",
+    "document": "Bệnh nhân trưởng thành mắc bệnh hen phế quản mạn tính được khuyến cáo tiêm phòng vắc xin cúm hàng năm. Hen phế quản làm tăng nguy cơ biến chứng nghiêm trọng do cúm, bao gồm viêm phổi và đợt cấp hen nặng, có thể cần nhập viện. Vắc xin cúm giúp giảm thiểu nguy cơ mắc bệnh, mức độ nghiêm trọng của bệnh và các biến chứng liên quan. Việc tiêm phòng nên được thực hiện trước mùa cúm hàng năm. Hãy thảo luận với bác sĩ để xác định thời điểm tiêm phòng phù hợp và các loại vắc xin có sẵn.",
+    "latency_s": 1.833,
+    "usage": {
+      "prompt_tokens": 121,
+      "completion_tokens": 129,
+      "total_tokens": 250,
+      "cost": 6.37e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 6.37e-05,
+        "upstream_inference_prompt_cost": 1.21e-05,
+        "upstream_inference_completions_cost": 5.16e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "TC16": {
+    "query": "Sau khi vừa ra viện điều trị đợt cấp hen phế quản, bao lâu thì tôi cần quay lại bệnh viện khám lại?",
+    "document": "Sau khi xuất viện điều trị đợt cấp hen phế quản, lịch tái khám sẽ được bác sĩ chỉ định dựa trên tình trạng sức khỏe cụ thể của bệnh nhân. Thông thường, việc tái khám ban đầu có thể diễn ra trong vòng 1-2 tuần để đánh giá đáp ứng với điều trị, điều chỉnh thuốc nếu cần và hướng dẫn cách phòng ngừa tái phát. Bác sĩ sẽ xem xét mức độ nghiêm trọng của đợt cấp, các yếu tố nguy cơ và sự ổn định của bệnh nhân để đưa ra lịch hẹn tái khám tiếp theo, có thể là hàng tháng hoặc theo định kỳ dài hơn tùy thuộc vào diễn biến bệnh.",
+    "latency_s": 1.9,
+    "usage": {
+      "prompt_tokens": 123,
+      "completion_tokens": 137,
+      "total_tokens": 260,
+      "cost": 6.71e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 6.71e-05,
+        "upstream_inference_prompt_cost": 1.23e-05,
+        "upstream_inference_completions_cost": 5.48e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "TC17": {
+    "query": "Mỗi lần đến lịch tái khám định kỳ hen phế quản thì tôi có cần mang theo các bình thuốc xịt đang dùng đi không?",
+    "document": "Khi đến lịch tái khám định kỳ hen phế quản, việc mang theo các bình thuốc xịt đang sử dụng là rất quan trọng. Điều này cho phép bác sĩ đánh giá chính xác tình trạng sử dụng thuốc của bạn, bao gồm kỹ thuật hít, lượng thuốc còn lại trong bình và loại thuốc bạn đang dùng. Bác sĩ có thể kiểm tra các bình thuốc để đảm bảo chúng vẫn còn hiệu lực và phù hợp với phác đồ điều trị hiện tại. Thông tin này giúp bác sĩ đưa ra những điều chỉnh cần thiết cho kế hoạch điều trị, tối ưu hóa hiệu quả kiểm soát hen và giảm thiểu nguy cơ tái phát.",
+    "latency_s": 2.4,
+    "usage": {
+      "prompt_tokens": 123,
+      "completion_tokens": 133,
+      "total_tokens": 256,
+      "cost": 6.55e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 6.55e-05,
+        "upstream_inference_prompt_cost": 1.23e-05,
+        "upstream_inference_completions_cost": 5.32e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "TC18": {
+    "query": "Tôi bị hen mà kèm theo hắt hơi sổ mũi dị ứng quanh năm thì có cần chữa viêm mũi không?",
+    "document": "Bệnh nhân mắc hen suyễn kèm theo triệu chứng viêm mũi dị ứng quanh năm cần được đánh giá toàn diện. Viêm mũi dị ứng không được kiểm soát có thể làm trầm trọng thêm các triệu chứng hen, tăng tần suất và mức độ nặng của các cơn hen cấp. Do đó, việc điều trị viêm mũi dị ứng là một phần quan trọng trong quản lý hen suyễn. Các phương pháp điều trị có thể bao gồm thuốc kháng histamine, corticosteroid dạng xịt mũi, hoặc liệu pháp miễn dịch dị ứng, tùy thuộc vào mức độ nặng và tác nhân gây dị ứng cụ thể. Tham khảo ý kiến bác sĩ chuyên khoa hô hấp hoặc dị ứng để có phác đồ điều trị cá nhân hóa.",
+    "latency_s": 2.024,
+    "usage": {
+      "prompt_tokens": 118,
+      "completion_tokens": 147,
+      "total_tokens": 265,
+      "cost": 7.06e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 7.06e-05,
+        "upstream_inference_prompt_cost": 1.18e-05,
+        "upstream_inference_completions_cost": 5.88e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "TC19": {
+    "query": "Bố tôi lớn tuổi có tiền sử hút thuốc lá nhiều năm, vừa ho đờm vừa khó thở thì làm sao phân biệt được hen hay COPD?",
+    "document": "Việc phân biệt hen suyễn và Bệnh phổi tắc nghẽn mãn tính (COPD) ở người lớn tuổi có tiền sử hút thuốc lá lâu năm, với các triệu chứng ho có đờm và khó thở, đòi hỏi sự đánh giá y khoa cẩn thận. Hen suyễn thường có đặc điểm là các đợt khó thở, khò khè và ho tái phát, có thể nặng hơn vào ban đêm hoặc sáng sớm, và thường đáp ứng tốt với thuốc giãn phế quản. Ngược lại, COPD thường tiến triển chậm, với triệu chứng ho mạn tính có đờm kéo dài ít nhất ba tháng trong hai năm liên tiếp, và khó thở tăng dần theo thời gian, ít đáp ứng hơn với thuốc giãn phế quản. Tiền sử hút thuốc lá là yếu tố nguy cơ chính của COPD. Bác sĩ sẽ dựa vào bệnh sử chi tiết, khám lâm sàng và các xét nghiệm chức năng hô hấp như đo phế dung ký để đưa ra chẩn đoán chính xác.",
+    "latency_s": 2.064,
+    "usage": {
+      "prompt_tokens": 127,
+      "completion_tokens": 212,
+      "total_tokens": 339,
+      "cost": 9.75e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 9.75e-05,
+        "upstream_inference_prompt_cost": 1.27e-05,
+        "upstream_inference_completions_cost": 8.48e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "TC20": {
+    "query": "Người nhà hút thuốc lá trong nhà có làm tăng nguy cơ bùng phát cơn hen không và bệnh nhân cần tránh gì?",
+    "document": "Khói thuốc lá, dù là chủ động hay thụ động, là một tác nhân gây kích ứng mạnh mẽ đường hô hấp và có thể làm trầm trọng thêm các triệu chứng hen suyễn. Việc người nhà hút thuốc lá trong nhà làm tăng đáng kể nguy cơ bùng phát cơn hen ở bệnh nhân. Bệnh nhân hen suyễn cần tránh tiếp xúc với khói thuốc lá ở mọi hình thức. Ngoài ra, cần hạn chế tiếp xúc với các tác nhân gây dị ứng khác như bụi nhà, lông động vật, phấn hoa, và các chất ô nhiễm không khí. Việc duy trì môi trường sống trong lành, thoáng khí và tuân thủ phác đồ điều trị của bác sĩ là vô cùng quan trọng.",
+    "latency_s": 2.266,
+    "usage": {
+      "prompt_tokens": 120,
+      "completion_tokens": 148,
+      "total_tokens": 268,
+      "cost": 7.12e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 7.12e-05,
+        "upstream_inference_prompt_cost": 1.2e-05,
+        "upstream_inference_completions_cost": 5.92e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "TC21": {
+    "query": "Tôi chỉ xịt Ventolin mỗi khi khó thở, không dùng thuốc gì khác, như vậy có ổn không?",
+    "document": "Việc sử dụng Ventolin (salbutamol) chỉ khi có triệu chứng khó thở là một chiến lược điều trị phổ biến cho hen suyễn hoặc các tình trạng hô hấp khác. Tuy nhiên, tần suất sử dụng thuốc cắt cơn như Ventolin có thể cung cấp thông tin quan trọng về mức độ kiểm soát bệnh. Nếu bạn cần sử dụng Ventolin thường xuyên hơn, điều này có thể cho thấy tình trạng bệnh chưa được kiểm soát tối ưu và cần xem xét lại kế hoạch điều trị. Bác sĩ có thể đánh giá lại tình trạng của bạn, xem xét các yếu tố khác và có thể đề xuất bổ sung các loại thuốc kiểm soát bệnh lâu dài để giảm tần suất các cơn khó thở.",
+    "latency_s": 1.903,
+    "usage": {
+      "prompt_tokens": 118,
+      "completion_tokens": 148,
+      "total_tokens": 266,
+      "cost": 7.1e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 7.1e-05,
+        "upstream_inference_prompt_cost": 1.18e-05,
+        "upstream_inference_completions_cost": 5.92e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "TC22": {
+    "query": "Những ai bị hen thì có nguy cơ tử vong cao hơn, tôi có thuộc nhóm đó không nếu từng phải đặt nội khí quản?",
+    "document": "Những người mắc bệnh hen suyễn có nguy cơ gặp biến chứng nghiêm trọng, bao gồm cả tử vong, đặc biệt nếu bệnh không được kiểm soát tốt hoặc có các yếu tố nguy cơ đi kèm. Việc từng phải đặt nội khí quản cho thấy tình trạng hen của bạn đã từng ở mức độ nặng, cần can thiệp y tế khẩn cấp. Điều này có thể là một dấu hiệu cho thấy bạn thuộc nhóm có nguy cơ cao hơn. Các yếu tố khác như tần suất cơn hen cấp, mức độ kiểm soát bệnh, sự hiện diện của các bệnh lý đồng mắc (ví dụ: bệnh tim mạch, hô hấp khác) và việc tuân thủ điều trị đều đóng vai trò quan trọng trong việc đánh giá nguy cơ cá nhân.",
+    "latency_s": 1.877,
+    "usage": {
+      "prompt_tokens": 122,
+      "completion_tokens": 154,
+      "total_tokens": 276,
+      "cost": 7.38e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 7.38e-05,
+        "upstream_inference_prompt_cost": 1.22e-05,
+        "upstream_inference_completions_cost": 6.16e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "TC23": {
+    "query": "Tôi làm thợ sơn, cứ đi làm là khò khè, nghỉ ở nhà thì đỡ, có phải do công việc không?",
+    "document": "Các triệu chứng khò khè khi làm việc và giảm khi nghỉ ngơi có thể liên quan đến việc tiếp xúc với các tác nhân gây kích ứng đường hô hấp tại môi trường làm việc. Trong ngành sơn, các hóa chất bay hơi, bụi sơn, dung môi và các hạt mịn có thể là nguyên nhân gây viêm và co thắt phế quản, dẫn đến tình trạng khò khè. Việc tiếp xúc kéo dài hoặc lặp đi lặp lại với các chất này có thể làm trầm trọng thêm các triệu chứng hô hấp. Cần xem xét các biện pháp bảo vệ cá nhân và cải thiện thông gió tại nơi làm việc.",
+    "latency_s": 2.412,
+    "usage": {
+      "prompt_tokens": 123,
+      "completion_tokens": 134,
+      "total_tokens": 257,
+      "cost": 6.59e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 6.59e-05,
+        "upstream_inference_prompt_cost": 1.23e-05,
+        "upstream_inference_completions_cost": 5.36e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "TC24": {
+    "query": "Tôi hay quên xịt thuốc dự phòng buổi tối, thấy không có triệu chứng thì bỏ luôn, có sao không?",
+    "document": "Việc quên xịt thuốc dự phòng hen suyễn, đặc biệt là thuốc xịt chứa corticosteroid dạng hít, có thể ảnh hưởng đến hiệu quả kiểm soát bệnh. Thuốc dự phòng hoạt động bằng cách giảm viêm đường thở, ngăn ngừa các triệu chứng xuất hiện ngay cả khi bạn không cảm thấy khó chịu. Việc bỏ liều thường xuyên có thể dẫn đến tình trạng viêm tái phát âm thầm, làm tăng nguy cơ bùng phát cơn hen cấp tính, khó thở đột ngột và nghiêm trọng hơn. Điều quan trọng là tuân thủ lịch trình điều trị đã được bác sĩ chỉ định để duy trì sự ổn định của đường thở và phòng ngừa các biến cố hen.",
+    "latency_s": 1.825,
+    "usage": {
+      "prompt_tokens": 119,
+      "completion_tokens": 142,
+      "total_tokens": 261,
+      "cost": 6.87e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 6.87e-05,
+        "upstream_inference_prompt_cost": 1.19e-05,
+        "upstream_inference_completions_cost": 5.68e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "TC25": {
+    "query": "Bình Symbicort tôi dùng khi cần thì một ngày được hít tối đa bao nhiêu nhát?",
+    "document": "Symbicort là thuốc điều trị hen suyễn và bệnh phổi tắc nghẽn mãn tính (COPD). Liều lượng và tần suất sử dụng Symbicort cần tuân theo chỉ định của bác sĩ. Thông thường, Symbicort dạng hít dùng khi cần (relief inhaler) được sử dụng để giảm nhanh các triệu chứng khó thở, khò khè hoặc tức ngực. Số lần hít tối đa trong một ngày sẽ phụ thuộc vào tình trạng bệnh lý cụ thể của từng bệnh nhân và được bác sĩ điều chỉnh. Tuyệt đối không tự ý tăng liều hoặc tần suất sử dụng mà không có chỉ định y khoa.",
+    "latency_s": 1.919,
+    "usage": {
+      "prompt_tokens": 116,
+      "completion_tokens": 137,
+      "total_tokens": 253,
+      "cost": 6.64e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 6.64e-05,
+        "upstream_inference_prompt_cost": 1.16e-05,
+        "upstream_inference_completions_cost": 5.48e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "TC26": {
+    "query": "Đang dịch COVID tôi có nên ngưng thuốc xịt corticoid để tránh giảm miễn dịch không?",
+    "document": "Trong bối cảnh dịch bệnh COVID-19, việc sử dụng thuốc xịt corticoid cần được cân nhắc kỹ lưỡng. Các thuốc xịt corticoid thường được chỉ định để kiểm soát viêm nhiễm đường hô hấp, ví dụ như trong hen suyễn hoặc viêm mũi dị ứng. Mặc dù corticoid có thể ảnh hưởng đến hệ miễn dịch, nhưng thuốc xịt corticoid tại chỗ thường có tác dụng cục bộ và ít gây ảnh hưởng toàn thân so với corticoid đường uống. Do đó, việc ngưng thuốc đột ngột có thể làm tình trạng bệnh nền trở nên trầm trọng hơn, tiềm ẩn nguy cơ biến chứng, đặc biệt khi hệ hô hấp vốn đã nhạy cảm. Quyết định điều chỉnh liều hoặc ngưng thuốc cần dựa trên đánh giá lâm sàng của bác sĩ, cân bằng giữa lợi ích kiểm soát bệnh và nguy cơ tiềm ẩn.",
+    "latency_s": 2.103,
+    "usage": {
+      "prompt_tokens": 116,
+      "completion_tokens": 183,
+      "total_tokens": 299,
+      "cost": 8.48e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 8.48e-05,
+        "upstream_inference_prompt_cost": 1.16e-05,
+        "upstream_inference_completions_cost": 7.32e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "TC27": {
+    "query": "Tôi thừa cân, giảm cân có giúp bệnh hen đỡ hơn không?",
+    "document": "Giảm cân có thể mang lại lợi ích đáng kể cho những người mắc bệnh hen và thừa cân. Tình trạng thừa cân có thể làm tăng áp lực lên phổi, gây khó thở và làm trầm trọng thêm các triệu chứng hen. Việc giảm cân giúp giảm áp lực này, cải thiện chức năng hô hấp và có khả năng làm giảm tần suất cũng như mức độ nghiêm trọng của các cơn hen. Ngoài ra, giảm cân còn có thể cải thiện hiệu quả của các loại thuốc điều trị hen. Tuy nhiên, điều quan trọng là cần tham khảo ý kiến bác sĩ để có kế hoạch giảm cân phù hợp và an toàn, đồng thời tiếp tục tuân thủ phác đồ điều trị hen hiện tại.",
+    "latency_s": 2.113,
+    "usage": {
+      "prompt_tokens": 109,
+      "completion_tokens": 146,
+      "total_tokens": 255,
+      "cost": 6.93e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 6.93e-05,
+        "upstream_inference_prompt_cost": 1.09e-05,
+        "upstream_inference_completions_cost": 5.84e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "TC28": {
+    "query": "Cứ gần đến kỳ kinh là tôi lên cơn hen nhiều hơn, có cách nào không?",
+    "document": "Tình trạng hen suyễn tăng nặng gần kỳ kinh nguyệt có thể liên quan đến sự thay đổi nội tiết tố. Một số phụ nữ nhận thấy các triệu chứng hô hấp trở nên trầm trọng hơn trong giai đoạn này. Việc theo dõi cẩn thận các yếu tố kích hoạt và thời điểm khởi phát cơn hen là rất quan trọng. Bác sĩ có thể xem xét điều chỉnh phác đồ điều trị hen, bao gồm cả việc sử dụng thuốc dự phòng hoặc thuốc cắt cơn, để phù hợp với chu kỳ kinh nguyệt. Các biện pháp hỗ trợ khác cũng có thể được thảo luận để giúp kiểm soát tình trạng này.",
+    "latency_s": 1.852,
+    "usage": {
+      "prompt_tokens": 114,
+      "completion_tokens": 131,
+      "total_tokens": 245,
+      "cost": 6.38e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 6.38e-05,
+        "upstream_inference_prompt_cost": 1.14e-05,
+        "upstream_inference_completions_cost": 5.24e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "TC29": {
+    "query": "Tôi sắp mổ ruột thừa theo lịch, bị hen thì cần chuẩn bị gì?",
+    "document": "Bệnh nhân có tiền sử hen suyễn cần thông báo chi tiết về tình trạng hen của mình cho bác sĩ phẫu thuật và bác sĩ gây mê. Điều này bao gồm tần suất lên cơn, mức độ nghiêm trọng, các loại thuốc đang sử dụng (kể cả thuốc hít cắt cơn và thuốc dự phòng), và bất kỳ yếu tố nào có thể làm khởi phát cơn hen. Việc kiểm soát hen tốt trước phẫu thuật là rất quan trọng. Bác sĩ có thể yêu cầu điều chỉnh phác đồ điều trị hen hoặc bổ sung các biện pháp phòng ngừa cơn hen trong và sau phẫu thuật. Chuẩn bị sẵn sàng các loại thuốc hen cá nhân và thông báo rõ ràng về chúng cho đội ngũ y tế là cần thiết.",
+    "latency_s": 1.945,
+    "usage": {
+      "prompt_tokens": 113,
+      "completion_tokens": 155,
+      "total_tokens": 268,
+      "cost": 7.33e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 7.33e-05,
+        "upstream_inference_prompt_cost": 1.13e-05,
+        "upstream_inference_completions_cost": 6.2e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "TC30": {
+    "query": "Dạo này tôi hay lo lắng, mất ngủ, có làm bệnh hen khó kiểm soát hơn không?",
+    "document": "Tình trạng lo lắng và mất ngủ có thể ảnh hưởng đáng kể đến việc kiểm soát bệnh hen suyễn. Căng thẳng tâm lý có thể kích hoạt phản ứng viêm trong cơ thể, dẫn đến co thắt đường thở và làm trầm trọng thêm các triệu chứng hen như khó thở, ho và khò khè. Thiếu ngủ cũng làm suy yếu hệ miễn dịch và khả năng phục hồi của cơ thể, khiến người bệnh hen dễ bị tấn công bởi các yếu tố gây bệnh. Do đó, việc quản lý stress và cải thiện chất lượng giấc ngủ là một phần quan trọng trong phác đồ điều trị hen suyễn, giúp giảm tần suất và mức độ nghiêm trọng của các cơn hen.",
+    "latency_s": 1.811,
+    "usage": {
+      "prompt_tokens": 116,
+      "completion_tokens": 145,
+      "total_tokens": 261,
+      "cost": 6.96e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 6.96e-05,
+        "upstream_inference_prompt_cost": 1.16e-05,
+        "upstream_inference_completions_cost": 5.8e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "TC31": {
+    "query": "Tôi bị hen và dị ứng tôm, từng sốc phản vệ, cần lưu ý gì?",
+    "document": "Bệnh nhân có tiền sử hen suyễn, dị ứng tôm và sốc phản vệ cần tuân thủ chặt chẽ các biện pháp phòng ngừa. Tuyệt đối tránh tiếp xúc với tôm và các sản phẩm chứa tôm. Luôn mang theo thuốc chống dị ứng khẩn cấp (ví dụ: epinephrine tự tiêm) và biết cách sử dụng. Thông báo cho tất cả các nhà cung cấp dịch vụ chăm sóc sức khỏe về tình trạng dị ứng của bạn. Cần có kế hoạch hành động cá nhân cho trường hợp khẩn cấp, bao gồm các bước cần thực hiện khi có dấu hiệu phản ứng dị ứng.",
+    "latency_s": 1.881,
+    "usage": {
+      "prompt_tokens": 115,
+      "completion_tokens": 132,
+      "total_tokens": 247,
+      "cost": 6.43e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 6.43e-05,
+        "upstream_inference_prompt_cost": 1.15e-05,
+        "upstream_inference_completions_cost": 5.28e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "TC32": {
+    "query": "Mấy hôm nay tôi bị cảm, hen nặng hơn, phải xịt nhiều hơn, tôi nên tự tăng thuốc thế nào?",
+    "document": "Trong trường hợp triệu chứng hen suyễn trở nặng kèm theo các biểu hiện cảm lạnh, việc tự ý điều chỉnh liều lượng thuốc xịt hen là không được khuyến khích. Tần suất sử dụng thuốc xịt tăng lên có thể là dấu hiệu cho thấy tình trạng viêm đường thở đang diễn biến phức tạp hơn. Cần tham khảo ý kiến bác sĩ chuyên khoa hô hấp để được đánh giá chính xác tình trạng bệnh, xác định nguyên nhân gây đợt cấp và có phác đồ điều trị phù hợp, bao gồm cả việc điều chỉnh liều lượng thuốc hoặc bổ sung các loại thuốc khác nếu cần thiết.",
+    "latency_s": 1.884,
+    "usage": {
+      "prompt_tokens": 121,
+      "completion_tokens": 130,
+      "total_tokens": 251,
+      "cost": 6.41e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 6.41e-05,
+        "upstream_inference_prompt_cost": 1.21e-05,
+        "upstream_inference_completions_cost": 5.2e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "TC33": {
+    "query": "Hen có chữa khỏi hẳn được không hay phải dùng thuốc cả đời?",
+    "document": "Hen suyễn là một bệnh viêm mãn tính đường thở, hiện tại chưa có phương pháp chữa khỏi hoàn toàn. Tuy nhiên, với việc chẩn đoán và điều trị đúng đắn, người bệnh có thể kiểm soát tốt các triệu chứng, giảm tần suất và mức độ nặng của các cơn hen cấp, từ đó duy trì chất lượng cuộc sống gần như bình thường. Việc sử dụng thuốc thường xuyên, theo chỉ định của bác sĩ, là cần thiết để kiểm soát tình trạng viêm và ngăn ngừa các biến chứng. Mục tiêu điều trị là đạt được kiểm soát hen tối ưu, cho phép người bệnh hoạt động thể chất bình thường và giảm thiểu nguy cơ bùng phát cơn hen.",
+    "latency_s": 1.924,
+    "usage": {
+      "prompt_tokens": 109,
+      "completion_tokens": 142,
+      "total_tokens": 251,
+      "cost": 6.77e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 6.77e-05,
+        "upstream_inference_prompt_cost": 1.09e-05,
+        "upstream_inference_completions_cost": 5.68e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "TC34": {
+    "query": "Bác sĩ bảo tôi đi đo chức năng hô hấp, kết quả thế nào thì là hen?",
+    "document": "Đo chức năng hô hấp, cụ thể là đo phế dung ký, là một công cụ quan trọng để đánh giá tình trạng hô hấp. Kết quả đo phế dung ký có thể cung cấp thông tin hữu ích để hỗ trợ chẩn đoán hen suyễn. Các chỉ số quan trọng bao gồm FEV1 (thể tích khí thở ra gắng sức trong giây đầu tiên) và FVC (dung tích sống gắng sức). Tỷ lệ FEV1/FVC giảm dưới ngưỡng bình thường, đặc biệt là khi có sự cải thiện đáng kể sau khi sử dụng thuốc giãn phế quản, là một dấu hiệu gợi ý mạnh mẽ cho hen suyễn. Bác sĩ sẽ xem xét toàn bộ kết quả đo, tiền sử bệnh và các triệu chứng lâm sàng để đưa ra chẩn đoán cuối cùng.",
+    "latency_s": 2.093,
+    "usage": {
+      "prompt_tokens": 115,
+      "completion_tokens": 169,
+      "total_tokens": 284,
+      "cost": 7.91e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 7.91e-05,
+        "upstream_inference_prompt_cost": 1.15e-05,
+        "upstream_inference_completions_cost": 6.76e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "TC35": {
+    "query": "Tôi đang xịt thuốc dự phòng rồi, giờ muốn kiểm tra lại có đúng bị hen không thì làm sao?",
+    "document": "Để đánh giá chính xác tình trạng hô hấp và xác định liệu bạn có mắc bệnh hen suyễn hay không, việc tham khảo ý kiến bác sĩ chuyên khoa hô hấp là vô cùng quan trọng. Bác sĩ sẽ tiến hành thăm khám lâm sàng, hỏi kỹ về tiền sử bệnh, các triệu chứng bạn đang gặp phải (như ho, khó thở, khò khè, đặc biệt là khi gắng sức hoặc tiếp xúc với các yếu tố kích thích). Bên cạnh đó, các xét nghiệm chức năng hô hấp như đo phế dung ký (spirometry) có thể được chỉ định để đánh giá mức độ thông khí của phổi và khả năng đáp ứng với thuốc giãn phế quản. Kết quả của các phương pháp này sẽ giúp bác sĩ đưa ra chẩn đoán chính xác và kế hoạch điều trị phù hợp.",
+    "latency_s": 2.029,
+    "usage": {
+      "prompt_tokens": 118,
+      "completion_tokens": 169,
+      "total_tokens": 287,
+      "cost": 7.94e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 7.94e-05,
+        "upstream_inference_prompt_cost": 1.18e-05,
+        "upstream_inference_completions_cost": 6.76e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "TC36": {
+    "query": "Điều trị hen thì mục tiêu là gì, thế nào là đạt?",
+    "document": "Mục tiêu chính trong điều trị hen là kiểm soát bệnh hiệu quả, giúp bệnh nhân duy trì cuộc sống bình thường với các hoạt động hàng ngày mà không bị gián đoạn bởi các triệu chứng. Đạt được mục tiêu này đồng nghĩa với việc giảm thiểu tần suất và mức độ nghiêm trọng của các cơn hen cấp, hạn chế nhu cầu sử dụng thuốc cắt cơn, duy trì chức năng phổi ổn định và ngăn ngừa các đợt bùng phát bệnh. Việc đạt được mục tiêu điều trị giúp cải thiện chất lượng cuộc sống, giảm thiểu nguy cơ biến chứng và tử vong liên quan đến hen.",
+    "latency_s": 2.031,
+    "usage": {
+      "prompt_tokens": 109,
+      "completion_tokens": 127,
+      "total_tokens": 236,
+      "cost": 6.17e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 6.17e-05,
+        "upstream_inference_prompt_cost": 1.09e-05,
+        "upstream_inference_completions_cost": 5.08e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "TC37": {
+    "query": "Tôi dùng thuốc 3 tháng rồi mà vẫn hay khó thở ban đêm, có cần tăng thuốc không?",
+    "document": "Nếu tình trạng khó thở ban đêm vẫn tiếp diễn sau 3 tháng điều trị, việc đánh giá lại hiệu quả của phác đồ hiện tại là cần thiết. Bác sĩ sẽ xem xét các yếu tố như mức độ tuân thủ điều trị, sự hiện diện của các yếu tố nguy cơ mới hoặc các bệnh lý đi kèm có thể ảnh hưởng đến hô hấp. Dựa trên kết quả thăm khám và các xét nghiệm cần thiết, bác sĩ sẽ quyết định có cần điều chỉnh liều lượng thuốc, thay đổi loại thuốc hoặc bổ sung thêm các phương pháp điều trị khác để kiểm soát triệu chứng hiệu quả hơn.",
+    "latency_s": 1.916,
+    "usage": {
+      "prompt_tokens": 116,
+      "completion_tokens": 129,
+      "total_tokens": 245,
+      "cost": 6.32e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 6.32e-05,
+        "upstream_inference_prompt_cost": 1.16e-05,
+        "upstream_inference_completions_cost": 5.16e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "TC38": {
+    "query": "Trường hợp nào thì tôi nên được chuyển lên bệnh viện tuyến trên khám chuyên khoa hen?",
+    "document": "Khi các triệu chứng hen suyễn không được kiểm soát tốt bằng phác đồ điều trị ban đầu tại tuyến dưới, hoặc khi bệnh nhân có các đợt cấp nặng, tái phát thường xuyên, cần can thiệp y tế khẩn cấp. Các trường hợp nghi ngờ hen kháng trị, hen kèm theo các bệnh lý hô hấp khác như COPD, hoặc có các yếu tố nguy cơ biến chứng cao cũng nên được xem xét chuyển tuyến. Việc đánh giá chuyên sâu về chức năng hô hấp, các xét nghiệm dị ứng chuyên biệt và lựa chọn liệu pháp điều trị tối ưu thường đòi hỏi trang thiết bị và chuyên môn của tuyến trên.",
+    "latency_s": 4.012,
+    "usage": {
+      "prompt_tokens": 113,
+      "completion_tokens": 132,
+      "total_tokens": 245,
+      "cost": 6.41e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 6.41e-05,
+        "upstream_inference_prompt_cost": 1.13e-05,
+        "upstream_inference_completions_cost": 5.28e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "TC39": {
+    "query": "Tôi dị ứng mạt bụi nhà, nghe nói có thuốc ngậm dưới lưỡi giải mẫn cảm, có dùng được không?",
+    "document": "Liệu pháp miễn dịch dưới lưỡi (SLIT) cho dị ứng mạt bụi nhà là một phương pháp điều trị tiềm năng, nhằm mục đích giảm thiểu phản ứng dị ứng theo thời gian. SLIT hoạt động bằng cách đưa một lượng nhỏ chất gây dị ứng vào cơ thể dưới lưỡi, giúp hệ miễn dịch dần dần quen với tác nhân này. Tuy nhiên, hiệu quả và sự phù hợp của SLIT cần được đánh giá bởi bác sĩ chuyên khoa dị ứng. Bác sĩ sẽ xem xét tiền sử bệnh, mức độ nghiêm trọng của dị ứng và các yếu tố cá nhân khác để xác định xem SLIT có phải là lựa chọn điều trị tối ưu hay không.",
+    "latency_s": 1.79,
+    "usage": {
+      "prompt_tokens": 122,
+      "completion_tokens": 141,
+      "total_tokens": 263,
+      "cost": 6.86e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 6.86e-05,
+        "upstream_inference_prompt_cost": 1.22e-05,
+        "upstream_inference_completions_cost": 5.64e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "TC40": {
+    "query": "Bác sĩ nói tôi bị hen nặng, hen nặng nghĩa là như thế nào?",
+    "document": "Hen nặng là một dạng bệnh hen suyễn nghiêm trọng, đặc trưng bởi các triệu chứng dai dẳng và khó kiểm soát ngay cả khi đã dùng thuốc theo chỉ định. Người bệnh có thể gặp phải tình trạng khó thở, thở khò khè, ho và tức ngực thường xuyên, ảnh hưởng đáng kể đến sinh hoạt hàng ngày. Các đợt cấp của hen nặng có thể nghiêm trọng, đòi hỏi can thiệp y tế khẩn cấp và đôi khi cần nhập viện. Việc quản lý hen nặng thường bao gồm phác đồ điều trị phức tạp, kết hợp nhiều loại thuốc và theo dõi y tế chặt chẽ để giảm thiểu nguy cơ biến chứng và cải thiện chất lượng cuộc sống.",
+    "latency_s": 1.851,
+    "usage": {
+      "prompt_tokens": 112,
+      "completion_tokens": 145,
+      "total_tokens": 257,
+      "cost": 6.92e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 6.92e-05,
+        "upstream_inference_prompt_cost": 1.12e-05,
+        "upstream_inference_completions_cost": 5.8e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "TC41": {
+    "query": "Montelukast có thay được thuốc xịt corticoid không?",
+    "document": "Montelukast là một loại thuốc kháng thụ thể leukotriene, hoạt động bằng cách ngăn chặn tác động của các chất gây viêm trong đường thở. Nó thường được sử dụng để kiểm soát hen suyễn và giảm nhẹ các triệu chứng dị ứng. Tuy nhiên, montelukast không có tác dụng chống viêm trực tiếp tại chỗ như thuốc xịt corticoid. Thuốc xịt corticoid là liệu pháp nền tảng trong điều trị hen suyễn, giúp giảm viêm niêm mạc đường thở hiệu quả. Do cơ chế tác dụng khác biệt, montelukast thường được xem là một liệu pháp bổ sung, không thay thế hoàn toàn cho thuốc xịt corticoid trong hầu hết các trường hợp hen suyễn. Việc điều chỉnh phác đồ điều trị cần dựa trên đánh giá lâm sàng của bác sĩ.",
+    "latency_s": 1.948,
+    "usage": {
+      "prompt_tokens": 108,
+      "completion_tokens": 169,
+      "total_tokens": 277,
+      "cost": 7.84e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 7.84e-05,
+        "upstream_inference_prompt_cost": 1.08e-05,
+        "upstream_inference_completions_cost": 6.76e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "TC42": {
+    "query": "Bác sĩ cho thêm tiotropium vào phác đồ, thuốc này dùng khi nào?",
+    "document": "Tiotropium là một thuốc giãn phế quản tác dụng kéo dài, thường được chỉ định trong điều trị duy trì bệnh phổi tắc nghẽn mạn tính (COPD). Thuốc giúp giảm triệu chứng khó thở, ho và khạc đờm, từ đó cải thiện khả năng vận động và chất lượng cuộc sống cho bệnh nhân. Tiotropium hoạt động bằng cách ngăn chặn tác động của acetylcholine lên các thụ thể muscarinic trong đường thở, dẫn đến giãn cơ trơn phế quản. Việc sử dụng thuốc này cần tuân thủ chỉ định và hướng dẫn của bác sĩ điều trị.",
+    "latency_s": 1.997,
+    "usage": {
+      "prompt_tokens": 114,
+      "completion_tokens": 130,
+      "total_tokens": 244,
+      "cost": 6.34e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 6.34e-05,
+        "upstream_inference_prompt_cost": 1.14e-05,
+        "upstream_inference_completions_cost": 5.2e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "TC43": {
+    "query": "Uống prednisolone đợt cấp thì có tác dụng phụ gì, dùng nhiều đợt có hại không?",
+    "document": "Prednisolone, một corticosteroid, có thể gây ra nhiều tác dụng phụ khi sử dụng, đặc biệt là trong đợt cấp. Các tác dụng phụ thường gặp bao gồm tăng đường huyết, tăng huyết áp, rối loạn giấc ngủ, thay đổi tâm trạng, tăng cảm giác thèm ăn và tăng cân. Về lâu dài, việc sử dụng prednisolone lặp đi lặp lại hoặc kéo dài có thể dẫn đến loãng xương, suy tuyến thượng thận, đục thủy tinh thể, tăng nguy cơ nhiễm trùng và các vấn đề về da. Mức độ và loại tác dụng phụ phụ thuộc vào liều lượng, thời gian điều trị và tình trạng sức khỏe cá nhân của bệnh nhân.",
+    "latency_s": 1.885,
+    "usage": {
+      "prompt_tokens": 119,
+      "completion_tokens": 146,
+      "total_tokens": 265,
+      "cost": 7.03e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 7.03e-05,
+        "upstream_inference_prompt_cost": 1.19e-05,
+        "upstream_inference_completions_cost": 5.84e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "TC44": {
+    "query": "Tôi có máy đo lưu lượng đỉnh, nên đo ở nhà thế nào và để làm gì?",
+    "document": "Máy đo lưu lượng đỉnh (PEF) là một công cụ hữu ích để theo dõi chức năng phổi tại nhà, đặc biệt đối với những người mắc bệnh hen suyễn hoặc các bệnh phổi tắc nghẽn mãn tính khác. Việc đo PEF thường xuyên giúp phát hiện sớm các dấu hiệu suy giảm chức năng phổi, ngay cả trước khi xuất hiện triệu chứng rõ rệt, từ đó giúp điều chỉnh kế hoạch điều trị kịp thời.\n\nĐể đo PEF tại nhà, bạn cần thực hiện theo các bước sau:\n\n1.  **Chuẩn bị:** Đảm bảo máy đo PEF sạch sẽ và hoạt động tốt. Đứng thẳng hoặc ngồi thẳng lưng.\n2.  **Thở sâu:** Hít một hơi thật sâu, lấp đầy phổi.\n3.  **Ngậm miệng:** Ngậm chặt phần miệng của máy đo PEF bằng môi, đảm bảo không có khe hở.\n4.  **Thổi mạnh:** Thổi ra thật nhanh và mạnh vào máy đo.\n5.  **Ghi lại kết quả:** Ghi lại con số cao nhất trong ba lần đo liên tiếp.\n\nNên đo PEF vào cùng một thời điểm mỗi ngày, thường là vào buổi sáng trước khi dùng thuốc và buổi tối trước khi đi ngủ. Việc theo dõi PEF giúp bạn và bác sĩ đánh giá hiệu quả của thuốc, phát hiện các yếu tố kích hoạt cơn hen và đưa ra quyết định điều trị phù hợp",
+    "latency_s": 2.794,
+    "usage": {
+      "prompt_tokens": 114,
+      "completion_tokens": 305,
+      "total_tokens": 419,
+      "cost": 0.0001334,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0001334,
+        "upstream_inference_prompt_cost": 1.14e-05,
+        "upstream_inference_completions_cost": 0.000122
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "TC45": {
+    "query": "Nhà tôi nuôi mèo và có nhiều bụi, có cần dọn dẹp gì để giảm cơn hen không?",
+    "document": "Để giảm thiểu các triệu chứng hen suyễn do dị ứng với mèo và bụi, việc vệ sinh môi trường sống là vô cùng quan trọng. Hãy thường xuyên hút bụi, lau sàn nhà và giặt sạch các vật dụng có thể tích tụ bụi như rèm cửa, thảm. Sử dụng máy hút bụi có bộ lọc HEPA để loại bỏ hiệu quả các hạt bụi mịn và lông mèo. Hạn chế tối đa việc sử dụng thảm trong nhà, đặc biệt là phòng ngủ. Giữ cho không khí trong nhà luôn thoáng đãng bằng cách mở cửa sổ thường xuyên, nhưng cần cân nhắc thời điểm để tránh bụi từ bên ngoài bay vào.",
+    "latency_s": 1.986,
+    "usage": {
+      "prompt_tokens": 117,
+      "completion_tokens": 136,
+      "total_tokens": 253,
+      "cost": 6.61e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 6.61e-05,
+        "upstream_inference_prompt_cost": 1.17e-05,
+        "upstream_inference_completions_cost": 5.44e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "TC46": {
+    "query": "Mẹ tôi 75 tuổi bị hen, dùng bình xịt hơi khó, cần lưu ý gì?",
+    "document": "Đối với bệnh nhân hen lớn tuổi gặp khó khăn khi sử dụng bình xịt định liều, việc đảm bảo kỹ thuật sử dụng đúng là rất quan trọng. Nên ưu tiên các dụng cụ hỗ trợ như buồng đệm (spacer) để tối ưu hóa việc thuốc đi vào phổi. Hướng dẫn chi tiết về cách lắp ráp, làm sạch và sử dụng buồng đệm cần được cung cấp. Quan sát và đánh giá lại kỹ thuật hít của bệnh nhân định kỳ, đồng thời thảo luận về các lựa chọn thay thế nếu việc sử dụng bình xịt vẫn còn là thách thức.",
+    "latency_s": 1.8,
+    "usage": {
+      "prompt_tokens": 117,
+      "completion_tokens": 125,
+      "total_tokens": 242,
+      "cost": 6.17e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 6.17e-05,
+        "upstream_inference_prompt_cost": 1.17e-05,
+        "upstream_inference_completions_cost": 5e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "TC47": {
+    "query": "Tôi bị cao huyết áp, bác sĩ kê thuốc chẹn beta, người bị hen dùng có sao không?",
+    "document": "Thuốc chẹn beta có thể gây co thắt phế quản, làm trầm trọng thêm các triệu chứng hen suyễn. Do đó, bệnh nhân hen suyễn cần thận trọng khi sử dụng thuốc chẹn beta. Bác sĩ sẽ cân nhắc kỹ lưỡng lợi ích và nguy cơ, có thể lựa chọn các loại thuốc chẹn beta ít ảnh hưởng đến đường thở hơn hoặc ưu tiên các nhóm thuốc điều trị cao huyết áp khác. Việc theo dõi sát sao các triệu chứng hô hấp là rất quan trọng trong quá trình điều trị.",
+    "latency_s": 1.682,
+    "usage": {
+      "prompt_tokens": 117,
+      "completion_tokens": 112,
+      "total_tokens": 229,
+      "cost": 5.65e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 5.65e-05,
+        "upstream_inference_prompt_cost": 1.17e-05,
+        "upstream_inference_completions_cost": 4.48e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "TC48": {
+    "query": "Liều corticoid hít của tôi là thấp, trung bình hay cao, tính thế nào?",
+    "document": "Việc xác định liều corticoid hít là thấp, trung bình hay cao phụ thuộc vào loại thuốc cụ thể và nồng độ của hoạt chất. Các hướng dẫn lâm sàng thường phân loại liều dựa trên liều hàng ngày tính bằng microgam (mcg). Ví dụ, đối với một số loại corticoid hít phổ biến, liều thấp có thể dưới 100-200 mcg/ngày, liều trung bình từ 200-400 mcg/ngày, và liều cao trên 400 mcg/ngày. Tuy nhiên, ngưỡng này có thể thay đổi tùy theo thuốc và khuyến cáo của nhà sản xuất. Bác sĩ sẽ đánh giá dựa trên tình trạng bệnh, đáp ứng điều trị và loại thuốc được kê đơn để đưa ra phân loại chính xác.",
+    "latency_s": 2.032,
+    "usage": {
+      "prompt_tokens": 115,
+      "completion_tokens": 171,
+      "total_tokens": 286,
+      "cost": 7.99e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 7.99e-05,
+        "upstream_inference_prompt_cost": 1.15e-05,
+        "upstream_inference_completions_cost": 6.84e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "TC49": {
+    "query": "Bắt đầu dùng thuốc hen rồi thì bao lâu tôi phải tái khám một lần?",
+    "document": "Sau khi bắt đầu phác đồ điều trị hen mới, việc tái khám định kỳ là rất quan trọng để đánh giá hiệu quả của thuốc và điều chỉnh liều lượng nếu cần thiết. Thông thường, bệnh nhân sẽ được hẹn tái khám trong vòng 2-4 tuần đầu tiên sau khi bắt đầu sử dụng thuốc mới. Mục đích của lần tái khám này là để bác sĩ kiểm tra các triệu chứng hen, chức năng hô hấp và xem xét bất kỳ tác dụng phụ nào có thể xảy ra. Tần suất tái khám tiếp theo sẽ phụ thuộc vào mức độ kiểm soát bệnh của bạn, nhưng thường là mỗi 3-6 tháng một lần hoặc theo chỉ định cụ thể của bác sĩ.",
+    "latency_s": 2.128,
+    "usage": {
+      "prompt_tokens": 112,
+      "completion_tokens": 146,
+      "total_tokens": 258,
+      "cost": 6.96e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 6.96e-05,
+        "upstream_inference_prompt_cost": 1.12e-05,
+        "upstream_inference_completions_cost": 5.84e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "TC50": {
+    "query": "Mỗi lần lên cơn hen tôi có cần uống kháng sinh không?",
+    "document": "Trong trường hợp lên cơn hen, việc sử dụng kháng sinh cần được cân nhắc kỹ lưỡng bởi bác sĩ. Kháng sinh chỉ hiệu quả đối với nhiễm trùng do vi khuẩn, trong khi các cơn hen thường do viêm đường thở không phải do vi khuẩn. Bác sĩ sẽ đánh giá các triệu chứng, tiền sử bệnh và có thể yêu cầu xét nghiệm để xác định nguyên nhân gây ra cơn hen. Nếu có bằng chứng về nhiễm trùng vi khuẩn bội nhiễm, kháng sinh có thể được chỉ định. Tuy nhiên, việc lạm dụng kháng sinh có thể dẫn đến kháng thuốc và các tác dụng phụ không mong muốn.",
+    "latency_s": 1.877,
+    "usage": {
+      "prompt_tokens": 108,
+      "completion_tokens": 130,
+      "total_tokens": 238,
+      "cost": 6.28e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 6.28e-05,
+        "upstream_inference_prompt_cost": 1.08e-05,
+        "upstream_inference_completions_cost": 5.2e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}
