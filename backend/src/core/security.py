@@ -17,6 +17,7 @@ from uuid import UUID
 
 import jwt
 from fastapi import HTTPException, Request
+from starlette.requests import HTTPConnection
 
 from src.core.config import get_settings
 
@@ -77,11 +78,13 @@ def set_ctx_resolver(fn) -> None:
     _resolver = fn
 
 
-def _token(request: Request) -> str | None:
-    header = request.headers.get("authorization", "")
+def _token(conn: HTTPConnection) -> str | None:
+    """Bearer token ở header hoặc cookie phiên. Dùng chung cho HTTP và WebSocket (trình duyệt gửi cookie
+    khi bắt tay WebSocket nhưng không đặt được header Authorization)."""
+    header = conn.headers.get("authorization", "")
     if header.lower().startswith("bearer "):
         return header[7:]
-    return request.cookies.get(SESSION_COOKIE)
+    return conn.cookies.get(SESSION_COOKIE)
 
 
 def ctx_from_claims(c: dict) -> AuthContext:
@@ -94,14 +97,23 @@ def ctx_from_claims(c: dict) -> AuthContext:
     )
 
 
-def get_ctx(request: Request) -> AuthContext:
-    """Dựng AuthContext từ Bearer token hoặc cookie phiên.
+def ctx_from_connection(conn: HTTPConnection) -> AuthContext:
+    """Dựng AuthContext từ Bearer token hoặc cookie phiên của request HTTP hay WebSocket.
 
     Nếu đã đăng ký resolver (identity), tra DB: tài khoản còn hoạt động, quyền và đợt đang mở
-    lấy theo DB chứ không tin claims cũ trong token.
+    lấy theo DB chứ không tin claims cũ trong token. Sai/thiếu phiên: raise HTTPException 401
+    (hoặc lỗi Unauthorized của resolver). Hàm sync (resolver tra DB): từ code async hãy chạy trong threadpool.
     """
-    token = _token(request)
+    token = _token(conn)
     if not token:
         raise HTTPException(401, "Vui lòng đăng nhập.")
-    ctx = ctx_from_claims(decode_jwt(token))
+    try:
+        ctx = ctx_from_claims(decode_jwt(token))
+    except (KeyError, ValueError, TypeError) as exc:  # token ký đúng nhưng thiếu/sai claims
+        raise HTTPException(401, "Phiên đăng nhập không hợp lệ.") from exc
     return _resolver(ctx) if _resolver is not None else ctx
+
+
+def get_ctx(request: Request) -> AuthContext:
+    """Dependency FastAPI cho route HTTP (xem ctx_from_connection)."""
+    return ctx_from_connection(request)

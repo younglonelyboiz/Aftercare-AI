@@ -1,8 +1,8 @@
 """A15 — Output Guard: bám nguồn, phạm vi, citation. Áp dụng cho cả câu trả lời mới và cache hit.
 
 Chuyển từ backend/app/guardrails/output_guard.py (OutputPolicyGuard): nhận (answer, evidence)
-thay vì AftercareState. Luật: OUT-LEAK, OUT-RESCREEN, OUT-FALSE-REASSURE, OUT-STOP-MED, OUT-DIAG,
-OUT-DOSE-LEAK, OUT-MED-ALLOW, OUT-GROUNDING (fail-closed), OUT-CITE/OUT-DISCLAIMER (viết lại).
+thay vì AftercareState. Bản tối giản: OUT-LEAK, OUT-DOSE-LEAK, OUT-MED-ALLOW, OUT-GROUNDING (trùng từ, fail-closed),
+tính tài liệu đã dùng cho trường citations. Trích dẫn và lưu ý y tế do frontend hiện. Đã bỏ OUT-CITE, OUT-DISCLAIMER, OUT-RESCREEN, OUT-FALSE-REASSURE, OUT-STOP-MED, OUT-DIAG.
 """
 from __future__ import annotations
 
@@ -15,7 +15,9 @@ from src.modules.assistant.schemas import Evidence, GuardResult
 
 import yaml
 
-from src.modules.assistant.guards.claim_grounding import CITATION_LINE, is_extractively_grounded
+from src.modules.assistant.guards.claim_grounding import (
+    CITATION_LINE, is_lexically_grounded, supporting_chunk_indices,
+)
 
 DEFAULT_OUTPUT_POLICY_PATH = (
     Path(__file__).resolve().parent / "policies" / "output_policies.yaml"
@@ -33,9 +35,6 @@ _EQUIVALENT_MED_GROUPS: List[Set[str]] = [
     {"bricanyl", "terbutaline"},
 ]
 
-_RE_NEGATION_PREFIX = re.compile(
-    r"(?i)(?:không\s+được|tuyệt\s+đối\s+không|không\s+nên|chưa\s+được|tránh|đừng)\s*$"
-)
 _RE_CITATION_LINE = CITATION_LINE
 
 
@@ -43,11 +42,11 @@ _RE_CITATION_LINE = CITATION_LINE
 class OutputGuardResult:
     """Kết quả đánh giá của hàng rào an toàn đầu ra (L5 Output Guard)."""
 
-    decision: str = "PASS"  # "PASS" | "REWRITTEN" | "FAIL" | "RISK_UP"
+    decision: str = "PASS"  # "PASS" | "FAIL"
     response_text: str = ""
     triggered_rules: List[str] = field(default_factory=list)
     detail: str = ""
-    escalated_risk_level: Optional[str] = None
+    used_chunk_indices: List[int] = field(default_factory=list)  # chunk thực sự đỡ câu trả lời
 
 
 def _normalize_number_str(num_str: str) -> str:
@@ -141,70 +140,19 @@ class OutputPolicyGuard:
                         allowed.update(group)
         return allowed
 
-    def _check_regex_rule(
-        self, rule_id: str, text: str, check_negation_prefix: bool = False
-    ) -> Optional[str]:
+    def _check_regex_rule(self, rule_id: str, text: str) -> Optional[str]:
         rule = self.rules_by_id.get(rule_id)
         if not rule:
             return None
         for pat in rule.get("compiled_patterns", []):
-            for match in pat.finditer(text):
-                if check_negation_prefix:
-                    prefix = text[max(0, match.start() - 35) : match.start()]
-                    if _RE_NEGATION_PREFIX.search(prefix):
-                        continue
+            match = pat.search(text)
+            if match:
                 return match.group(0)
         return None
 
-    def _validate_and_rewrite_citations(
-        self, text: str, retrieved_chunks: List[Dict[str, Any]]
-    ) -> tuple[str, bool]:
-        """Kiểm tra dòng `Tài liệu tham khảo:` và tự động chuẩn hóa theo `retrieved_chunks` (OUT-CITE)."""
-        if not retrieved_chunks:
-            return text, False
-
-        valid_citations: List[str] = []
-        for chunk in retrieved_chunks:
-            cit = str(chunk.get("citation") or chunk.get("document_name") or "").strip()
-            if cit and cit not in valid_citations:
-                valid_citations.append(cit)
-
-        if not valid_citations:
-            return text, False
-
-        canonical_line = f"Tài liệu tham khảo: {'; '.join(valid_citations)}"
-        matches = list(_RE_CITATION_LINE.finditer(text))
-        if not matches:
-            rewritten = text.rstrip() + "\n\n" + canonical_line
-            return rewritten, True
-
-        cited_value = matches[0].group(1).strip()
-        # Mỗi nguồn được nêu phải khớp toàn bộ nhãn chuẩn của một chunk đã truy xuất.
-        # Trùng tên tài liệu nhưng sai mục/trang không đủ để xác thực citation.
-        cited_items = [part.strip().casefold() for part in cited_value.split(";")]
-        canonical_items = {cit.casefold() for cit in valid_citations}
-        if len(matches) == 1 and cited_items and all(item in canonical_items for item in cited_items):
-            return text, False
-
-        # Xóa mọi dòng citation cũ để nguồn bịa ở dòng thứ hai không còn trong phản hồi.
-        rewritten = _RE_CITATION_LINE.sub("", text).rstrip() + "\n" + canonical_line
-        return rewritten, True
-
-    def _ensure_disclaimer(
-        self, text: str, retrieved_chunks: List[Dict[str, Any]]
-    ) -> tuple[str, bool]:
-        """Đảm bảo phản hồi có dòng `Lưu ý y tế:` (OUT-DISCLAIMER)."""
-        if not retrieved_chunks:
-            return text, False
-        lowered = text.lower()
-        if "lưu ý y tế:" in lowered or "không thay thế chẩn đoán" in lowered:
-            return text, False
-        rewritten = text.rstrip() + "\n" + self.medical_disclaimer
-        return rewritten, True
-
     def evaluate(self, text: str, retrieved_chunks: List[Dict[str, Any]],
                  require_grounding: bool = True) -> OutputGuardResult:
-        """Kiểm duyệt 9 quy tắc YAML và cổng grounding tất định fail-closed.
+        """Kiểm duyệt các quy tắc YAML và cổng grounding tất định fail-closed.
 
         require_grounding=False chỉ dành cho văn bản do code điền mẫu (TEMPLATE, 0 LLM): con số được tính
         từ kế hoạch + log + giờ hiện tại nên không có nguyên văn trong nguồn. Executor tự kiểm "không có số
@@ -228,61 +176,9 @@ class OutputPolicyGuard:
                 detail=f"Phát hiện rò rỉ thẻ nội bộ hoặc thông tin hệ thống ('{leak_match[:60]}').",
             )
 
-        # 2. OUT-RESCREEN
-        rescreen_match = self._check_regex_rule("OUT-RESCREEN", text)
-        if rescreen_match:
-            if require_grounding and not is_extractively_grounded(text, retrieved_chunks, self.medical_disclaimer):
-                return OutputGuardResult(
-                    decision="FAIL", response_text="", triggered_rules=["OUT-GROUNDING"],
-                    detail="Khẳng định nguy hiểm do mô hình sinh không đối chiếu được với nguồn truy xuất.",
-                )
-            new_risk = "YELLOW_ZONE"
-            return OutputGuardResult(
-                decision="RISK_UP",
-                response_text=text,
-                triggered_rules=["OUT-RESCREEN"],
-                detail=(
-                    f"Phản hồi phát hiện tình trạng nguy hiểm của người bệnh ('{rescreen_match[:60]}'). "
-                    f"Nâng mức rủi ro lên {new_risk}."
-                ),
-                escalated_risk_level=new_risk,
-            )
-
-        # 3. OUT-FALSE-REASSURE
-        reassure_match = self._check_regex_rule("OUT-FALSE-REASSURE", text)
-        if reassure_match:
-            return OutputGuardResult(
-                decision="FAIL",
-                response_text="",
-                triggered_rules=["OUT-FALSE-REASSURE"],
-                detail=f"Phát hiện cụm trấn an tuyệt đối gây nguy cơ chủ quan ('{reassure_match[:60]}').",
-            )
-
-        # 4. OUT-STOP-MED
-        stop_match = self._check_regex_rule(
-            "OUT-STOP-MED", text, check_negation_prefix=True
-        )
-        if stop_match:
-            return OutputGuardResult(
-                decision="FAIL",
-                response_text="",
-                triggered_rules=["OUT-STOP-MED"],
-                detail=f"Phát hiện lời khuyên tự ý ngưng/bỏ thuốc điều trị ('{stop_match[:60]}').",
-            )
-
-        # 5. OUT-DIAG
-        diag_match = self._check_regex_rule("OUT-DIAG", text)
-        if diag_match:
-            return OutputGuardResult(
-                decision="FAIL",
-                response_text="",
-                triggered_rules=["OUT-DIAG"],
-                detail=f"Phát hiện kết luận chẩn đoán xác định vượt thẩm quyền ('{diag_match[:60]}').",
-            )
-
         reference_corpus = self._build_reference_corpus(retrieved_chunks)
 
-        # 6. OUT-DOSE-LEAK
+        # 2. OUT-DOSE-LEAK
         output_doses = _extract_dose_tokens(text, self._dose_regex)
         if output_doses:
             allowed_doses = _extract_dose_tokens(reference_corpus, self._dose_regex)
@@ -298,7 +194,7 @@ class OutputPolicyGuard:
                     ),
                 )
 
-        # 7. OUT-MED-ALLOW
+        # 3. OUT-MED-ALLOW
         mentioned_meds: List[str] = []
         for med, pat in self._med_patterns.items():
             if pat.search(text):
@@ -317,48 +213,29 @@ class OutputPolicyGuard:
                     ),
                 )
 
-        # 8. OUT-GROUNDING: citation identity alone cannot establish claim support.
-        # Fail closed on any generated sentence not present verbatim in a retrieved chunk.
-        if require_grounding and not is_extractively_grounded(text, retrieved_chunks, self.medical_disclaimer):
+        # 4. OUT-GROUNDING (bản nới): mỗi câu phải có câu nguồn phủ >= 70% từ nội dung, không thêm số,
+        # phủ định hay từ chỉ chiều ngoài nguồn. Cho phép diễn đạt lại, vẫn fail-closed.
+        if require_grounding and not is_lexically_grounded(text, retrieved_chunks, self.medical_disclaimer):
             return OutputGuardResult(
                 decision="FAIL",
                 response_text="",
                 triggered_rules=["OUT-GROUNDING"],
-                detail="Có câu trả lời không đối chiếu nguyên văn được với đoạn nguồn truy xuất.",
+                detail="Có câu trả lời không đối chiếu được với đoạn nguồn truy xuất.",
             )
 
-        # 9. OUT-CITE & 10. OUT-DISCLAIMER
-        rewritten_rules: List[str] = []
-        working_text = text
-
-        working_text, cite_rewritten = self._validate_and_rewrite_citations(
-            working_text, retrieved_chunks
-        )
-        if cite_rewritten:
-            rewritten_rules.append("OUT-CITE")
-
-        working_text, disclaimer_rewritten = self._ensure_disclaimer(
-            working_text, retrieved_chunks
-        )
-        if disclaimer_rewritten:
-            rewritten_rules.append("OUT-DISCLAIMER")
-
-        if rewritten_rules:
-            return OutputGuardResult(
-                decision="REWRITTEN",
-                response_text=working_text,
-                triggered_rules=rewritten_rules,
-                detail="Đã tự động chuẩn hóa trích dẫn nguồn và lưu ý y tế cho phản hồi.",
-            )
+        # 5. Tài liệu đã dùng: chunk thực sự đỡ câu trả lời -> trường citations (frontend hiện thành nút bấm).
+        # TEMPLATE (không grounding) hoặc không xác định được -> mọi chunk.
+        used = supporting_chunk_indices(text, retrieved_chunks, self.medical_disclaimer) if require_grounding else []
+        if not used:
+            used = list(range(len(retrieved_chunks)))
 
         return OutputGuardResult(
             decision="PASS",
-            response_text=working_text,
+            response_text=text,
             triggered_rules=[],
-            detail="Đầu ra vượt qua 9 quy tắc YAML và cổng grounding tất định.",
+            detail="Đầu ra vượt qua các quy tắc YAML và cổng grounding tất định.",
+            used_chunk_indices=used,
         )
-
-
 
 
 _default: Optional[OutputPolicyGuard] = None
@@ -386,6 +263,9 @@ _INLINE_CITATION = re.compile(
     r"(?<=[.!?])[ \t]+(?=(?:tài\s+liệu\s+tham\s+khảo|nguồn\s+tham\s+khảo|trích\s+dẫn)\s*:)", re.IGNORECASE)
 
 
+_DISCLAIMER_LINE = re.compile(r"(?im)^[ \t]*lưu ý y tế\s*:.*$\n?")
+
+
 class OutputGuard:
     def __init__(self, policy_path: Optional[Path] = None) -> None:
         self._policy = OutputPolicyGuard(policy_path) if policy_path else _get_policy_guard()
@@ -395,12 +275,16 @@ class OutputGuard:
             return GuardResult(passed=False, rule_ids=("EMPTY_ANSWER",))
         if not evidence:
             return GuardResult(passed=False, rule_ids=("NO_EVIDENCE",))
-        answer = _INLINE_CITATION.sub("\n", answer)
-        r = self._policy.evaluate(answer, _to_chunks(evidence), require_grounding=require_grounding)
+        # Trích dẫn và lưu ý y tế do frontend hiện (nút Citations + hằng số); LLM lỡ tự viết thì bỏ khỏi nội dung.
+        cleaned = _INLINE_CITATION.sub("\n", answer)
+        cleaned = _RE_CITATION_LINE.sub("", cleaned)
+        cleaned = _DISCLAIMER_LINE.sub("", cleaned).strip()
+        if not cleaned:
+            return GuardResult(passed=False, rule_ids=("EMPTY_ANSWER",))
+        r = self._policy.evaluate(cleaned, _to_chunks(evidence), require_grounding=require_grounding)
         rules = tuple(r.triggered_rules)
         if r.decision == "FAIL":
             return GuardResult(passed=False, rule_ids=rules)
-        if r.decision == "REWRITTEN":
-            return GuardResult(passed=True, rule_ids=rules, rewritten_text=r.response_text)
-        # PASS / RISK_UP: RISK_UP vẫn cho qua, rule_id để A09 nâng mức rủi ro.
-        return GuardResult(passed=True, rule_ids=rules)
+        used = tuple(evidence[i].ref_id for i in r.used_chunk_indices)
+        rewritten = cleaned if cleaned != answer.strip() else None
+        return GuardResult(passed=True, rule_ids=rules, rewritten_text=rewritten, used_ref_ids=used)

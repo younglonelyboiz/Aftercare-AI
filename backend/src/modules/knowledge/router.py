@@ -181,6 +181,9 @@ def _resolve_pdf(path: Path) -> Path | None:
 def view_document(document_tag: str, ctx: AuthContext = Depends(get_ctx)):
     """PDF gốc của tài liệu được trích dẫn, để người dùng đối chiếu câu trả lời của trợ lý."""
     path = _resolve_pdf(SOURCE_PDFS[document_tag]) if document_tag in SOURCE_PDFS else None
+    if path is None:  # tài liệu do admin tải lên và đã duyệt
+        src = service.approved_pdf_path(document_tag)
+        path = Path(src) if src and Path(src).is_file() else None
     if path is None:
         raise HTTPException(status_code=404, detail="Không tìm thấy tài liệu")
     return FileResponse(path, media_type="application/pdf",

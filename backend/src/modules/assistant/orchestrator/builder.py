@@ -4,7 +4,7 @@ Hai kiểu đường đi:
 - Đường cố định cho câu phổ biến: seed đã duyệt trong L1 (khớp nguyên văn) / L2 (ngữ nghĩa) ánh xạ thẳng tới câu
   trả lời (ANSWER) hoặc mã task (TEMPLATE / PLAN / ACTION), không để LLM chọn thao tác.
 - Agent tự chọn tool: câu cá nhân ngoài danh sách seed -> Planner (LLM) chọn tối đa 3 tool CHỈ-ĐỌC trong allowlist
-  (get_active_plan, get_medication_logs, get_episode_info), ma_dot lấy từ phiên; lỗi -> rule_plan.
+  (get_active_plan, get_medication_logs, get_episode_info), ma_dot lấy từ phiên; AGENT_MODE=loop: agent loop (planning/agent.py); lỗi -> canned_reply + menu.
 
     START → l1_lookup ① khớp nguyên văn seed (0 LLM, không qua guard; ACTION không có trong L1)
       ├─ ANSWER ───────────────────────────────────────────────── trả câu đã duyệt ──┐
@@ -20,7 +20,7 @@ Hai kiểu đường đi:
                 ├─ HIT TEMPLATE / ACTION → run_task ; HIT PLAN → plan_tools          │
                 ├─ MISS kiến thức chung → retrieve → generate_answer → output_guard ─┤
                 └─ MISS cá nhân → plan_tools (Planner chọn tool chỉ-đọc, kèm menu nút gợi ý)
-    run_task (executors, 0 LLM): TEMPLATE → output_guard(require_grounding=False) ; ACTION → thẻ thao tác ─┤
+    run_task (executors, 0 LLM): TEMPLATE → văn bản điền mẫu ; ACTION → thẻ thao tác (cả hai tới thẳng finalize) ─┤
     plan_tools → generate_answer (LLM soạn câu từ dữ liệu tool) → output_guard đầy đủ (giữ OUT-GROUNDING) ─┤
     (lỗi executor / thiếu kế hoạch / tool / LLM / guard không đạt) → canned_reply ────────────────────────┤
                                  finalize (lưu chat, KHÔNG ghi cache) → END
@@ -53,8 +53,8 @@ def build_chat_graph(d: Deps):
                             [C, "symptom_intake", "query_cache_lookup", "retrieve"])
     g.add_conditional_edges("query_cache_lookup", edges.after_query_cache,
                             ["finalize", "run_task", "plan_tools", "retrieve"])
-    g.add_conditional_edges("run_task", edges.after_run_task, ["output_guard", "finalize", C])
-    g.add_conditional_edges("plan_tools", edges.after_plan_tools, ["generate_answer", C])
+    g.add_conditional_edges("run_task", edges.after_run_task, ["finalize", C])
+    g.add_conditional_edges("plan_tools", edges.after_plan_tools, ["generate_answer", "output_guard", "finalize", C])
     g.add_conditional_edges("retrieve", edges.after_retrieve, ["generate_answer", C])
     g.add_conditional_edges("generate_answer", edges.after_generate, ["output_guard", C])
     g.add_conditional_edges("output_guard", edges.after_output_guard, ["finalize", C])

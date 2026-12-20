@@ -173,11 +173,12 @@ def tick_medication(ctx: AuthContext, ma_dot: UUID, tick: MedicationTickIn, sess
         return _tick(s, ctx, ma_dot, plan, tick)
 
 
-def list_medication_logs(ctx: AuthContext, ma_dot: UUID, ngay: date | None = None, session: Session | None = None) -> list[dict]:
+def list_medication_logs(ctx: AuthContext, ma_dot: UUID, ngay: date | None = None, session: Session | None = None,
+                         tu_ngay: date | None = None, den_ngay: date | None = None) -> list[dict]:
     with _scope(session) as s:
         ep = care_service.get_episode_info(s, ma_dot)
         policy.ensure_can_read_episode(ctx, ma_benh_nhan=ep["ma_benh_nhan"], ma_bac_si_phu_trach=ep["ma_bac_si_phu_trach"])
-        return [_log_dict(x) for x in repo.list_logs(s, ma_dot, ngay)]
+        return [_log_dict(x) for x in repo.list_logs(s, ma_dot, ngay, tu_ngay, den_ngay)]
 
 
 def list_observations(ctx: AuthContext, ma_dot: UUID, limit: int = 50, session: Session | None = None) -> list[dict]:

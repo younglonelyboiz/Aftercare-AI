@@ -47,3 +47,19 @@ def test_all_cache_layers_and_plan_cache_accepted(session):
     for cl in CacheLayerUsed:
         for pc in PlanCacheStatus:
             repo.add_reply(session, conv.ma, ChatReply(text="r", intent=Intent.KIEN_THUC_CHUNG, cache_layer=cl, plan_cache=pc))
+
+
+def test_citation_document_meta_is_saved(session):
+    conv = repo.get_or_create_conversation(session, None, PATIENT_AN, DOT_AN, "t")
+    repo.add_user_message(session, conv.ma, "hỏi")
+    repo.add_reply(session, conv.ma, ChatReply(
+        text="đáp", intent=Intent.KIEN_THUC_CHUNG, safety_status=SafetyStatus.DUOC_PHEP,
+        cache_layer=CacheLayerUsed.MISS, plan_cache=PlanCacheStatus.BO_QUA,
+        citations=(Citation("CHK-X-P007-001", "tai_lieu", "sn", document_tag="tai_lieu_moi",
+                            document_name="Tài liệu mới", pdf_page=7),
+                   Citation("PLAN-1", "ke_hoach", "kh")),
+        guard_result={}, latency_ms=1, ai_trace_id="tr"))
+    saved = repo.list_messages(session, conv.ma)[1].citations
+    assert saved == [{"ref_id": "CHK-X-P007-001", "kind": "tai_lieu", "snippet": "sn", "document_tag": "tai_lieu_moi",
+                      "document_name": "Tài liệu mới", "pdf_page": 7},
+                     {"ref_id": "PLAN-1", "kind": "ke_hoach", "snippet": "kh"}]  # trường None không ghi

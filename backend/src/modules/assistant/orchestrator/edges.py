@@ -41,11 +41,15 @@ def after_query_cache(s: ChatState) -> str:
 def after_run_task(s: ChatState) -> str:
     if s.get("fallback_reason"):
         return CANNED
-    return "finalize" if s.get("action_card") is not None else "output_guard"
+    return "finalize"  # TEMPLATE / ACTION không gọi LLM: không qua output_guard
 
 
 def after_plan_tools(s: ChatState) -> str:
-    return CANNED if s.get("fallback_reason") else "generate_answer"
+    if s.get("fallback_reason"):
+        return CANNED
+    if s.get("action_card") is not None:
+        return "finalize"  # agent đề xuất thao tác web: câu viết sẵn + thẻ, không qua output_guard
+    return "output_guard" if s.get("generation") is not None else "generate_answer"  # agent loop đã soạn câu
 
 
 def after_retrieve(s: ChatState) -> str:

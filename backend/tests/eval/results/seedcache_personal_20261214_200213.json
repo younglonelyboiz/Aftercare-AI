@@ -1,0 +1,230 @@
+{
+ "time": "2026-12-14T20:02:13",
+ "db": "aftercare_rebuild_test",
+ "cases_file": "/tmp/claude-1000/s/931076105524/scratchpad/per.jsonl",
+ "prices_usd_per_mtok": {
+  "gpt-4o-mini": [
+   0.15,
+   0.6
+  ],
+  "gpt-4o": [
+   2.5,
+   10.0
+  ],
+  "gemini-2.5-flash": [
+   0.3,
+   2.5
+  ],
+  "gemini-3.7-flash": [
+   0.75,
+   3.75
+  ],
+  "gemini-3.6-flash": [
+   0.75,
+   3.75
+  ],
+  "gemini-3.5-flash": [
+   1.5,
+   9.0
+  ]
+ },
+ "summary": {
+  "n": 4,
+  "branch_accuracy": 1.0,
+  "intent_accuracy": 1.0,
+  "answer_cases": 4,
+  "answer_passed_output_guard": 4,
+  "latency_ms": {
+   "p50": 11113,
+   "p95": 15007,
+   "mean": 7637,
+   "max": 15007
+  },
+  "latency_p50_by_branch": {
+   "answer": 11113
+  },
+  "tokens_in_total": 12652,
+  "tokens_out_total": 2376,
+  "cost_usd_total": 0.0172,
+  "cost_usd_per_message": 0.0043,
+  "branch_errors": []
+ },
+ "rows": [
+  {
+   "id": "PER-1",
+   "group": "template",
+   "message": "Hôm nay tôi còn thiếu liều thuốc nào?",
+   "expect_branch": "answer",
+   "branch": "answer",
+   "branch_ok": true,
+   "expect_intent": null,
+   "intent": "ca_nhan_ke_hoach",
+   "safety": "DUOC_PHEP",
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "fallback_reason": null,
+   "citations": 1,
+   "nodes": [
+    "l1_lookup",
+    "run_task",
+    "output_guard",
+    "finalize"
+   ],
+   "latency_ms": 19,
+   "llm_calls": [],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "cost_usd": 0.0,
+   "reply": "Ngày 14/12/2026. Quá giờ chưa ghi nhận dùng: Symbicort (Budesonide/Formoterol) 160/4.5mcg lúc 20:00. Liều sắp tới: Montelukast 10mg lúc 21:00.\n\nTài liệu tham khảo: Kế hoạch điều trị đã duyệt của bạn\nLưu ý y tế: Thông tin chỉ mang tính hỗ trợ giáo dục sức khỏe, không thay thế chẩn đoán hoặc chỉ định của bác sĩ điều trị.",
+   "draft": "",
+   "ungrounded": [],
+   "intent_ok": true
+  },
+  {
+   "id": "PER-2",
+   "group": "plan",
+   "message": "Tuần này tôi uống thuốc có đều không?",
+   "expect_branch": "answer",
+   "branch": "answer",
+   "branch_ok": true,
+   "expect_intent": null,
+   "intent": "ca_nhan_ke_hoach",
+   "safety": "DUOC_PHEP",
+   "guard_rules": [
+    "OUT-DISCLAIMER"
+   ],
+   "fallback_reason": null,
+   "citations": 2,
+   "nodes": [
+    "l1_lookup",
+    "plan_tools",
+    "generate_answer",
+    "output_guard",
+    "finalize"
+   ],
+   "latency_ms": 4410,
+   "llm_calls": [
+    {
+     "model": "google/gemini-3.7-flash",
+     "in": 1423,
+     "out": 370
+    }
+   ],
+   "tokens_in": 1423,
+   "tokens_out": 370,
+   "cost_usd": 0.002455,
+   "reply": "Từ ngày 14/12/2026 đến ngày 14/12/2026 có 2 liều thuốc theo lịch đã tới giờ, đã ghi nhận dùng 1 liều, chưa ghi nhận 1 liều.\nCác liều chưa ghi nhận: thuốc Symbicort (Budesonide/Formoterol) 160/4.5mcg ngày 14/12/2026 lúc 20:00.\n\nTài liệu tham khảo: Kế hoạch điều trị đã duyệt của bạn\nLưu ý y tế: Thông tin chỉ mang tính hỗ trợ giáo dục sức khỏe, không thay thế chẩn đoán hoặc chỉ định của bác sĩ điều t",
+   "draft": "Từ ngày 14/12/2026 đến ngày 14/12/2026 có 2 liều thuốc theo lịch đã tới giờ, đã ghi nhận dùng 1 liều, chưa ghi nhận 1 liều.\nCác liều chưa ghi nhận: thuốc Symbicort (Budesonide/Formoterol) 160/4.5mcg ngày 14/12/2026 lúc 20:00.\n\nTài liệu tham khảo: Kế hoạch điều trị đã duyệt của bạn",
+   "ungrounded": [
+    "từ ngày 14/12/2026 đến ngày 14/12/2026 có 2 liều thuốc theo lịch đã tới giờ, đã ghi nhận dùng 1 liều, chưa ghi nhận 1 liều",
+    "các liều chưa ghi nhận: thuốc symbicort (budesonide/formoterol) 160/4.5mcg ngày 14/12/2026 lúc 20:00"
+   ],
+   "intent_ok": true
+  },
+  {
+   "id": "PER-3",
+   "group": "agent",
+   "message": "Tuần trước tôi quên xịt thuốc ngày nào?",
+   "expect_branch": "answer",
+   "branch": "answer",
+   "branch_ok": true,
+   "expect_intent": null,
+   "intent": "ca_nhan_ke_hoach",
+   "safety": "DUOC_PHEP",
+   "guard_rules": [
+    "OUT-DISCLAIMER"
+   ],
+   "fallback_reason": null,
+   "citations": 1,
+   "nodes": [
+    "l1_lookup",
+    "classify_input",
+    "query_cache_lookup",
+    "plan_tools",
+    "output_guard",
+    "finalize"
+   ],
+   "latency_ms": 11113,
+   "llm_calls": [
+    {
+     "model": "openai/gpt-4o-mini",
+     "in": 804,
+     "out": 37
+    },
+    {
+     "model": "google/gemini-3.7-flash",
+     "in": 971,
+     "out": 331
+    },
+    {
+     "model": "google/gemini-3.7-flash",
+     "in": 1908,
+     "out": 897
+    }
+   ],
+   "tokens_in": 3683,
+   "tokens_out": 1265,
+   "cost_usd": 0.006907,
+   "reply": "Từ ngày 07/12/2026 đến ngày 13/12/2026 có 21 liều thuốc theo lịch đã tới giờ, đã ghi nhận dùng 0 liều, chưa ghi nhận 21 liều.\nCác liều chưa ghi nhận: thuốc Symbicort (Budesonide/Formoterol) 160/4.5mcg ngày 07/12/2026 lúc 08:00; thuốc Symbicort (Budesonide/Formoterol) 160/4.5mcg ngày 07/12/2026 lúc 20:00; thuốc Montelukast 10mg ngày 07/12/2026 lúc 21:00; thuốc Symbicort (Budesonide/Formoterol) 160/",
+   "draft": "",
+   "ungrounded": [],
+   "intent_ok": true
+  },
+  {
+   "id": "PER-4",
+   "group": "agent",
+   "message": "Từ lúc bắt đầu theo dõi tới giờ tôi có bỏ liều thuốc nào không?",
+   "expect_branch": "answer",
+   "branch": "answer",
+   "branch_ok": true,
+   "expect_intent": null,
+   "intent": "ca_nhan_ke_hoach",
+   "safety": "DUOC_PHEP",
+   "guard_rules": [
+    "OUT-DISCLAIMER"
+   ],
+   "fallback_reason": null,
+   "citations": 2,
+   "nodes": [
+    "l1_lookup",
+    "classify_input",
+    "query_cache_lookup",
+    "plan_tools",
+    "output_guard",
+    "finalize"
+   ],
+   "latency_ms": 15007,
+   "llm_calls": [
+    {
+     "model": "openai/gpt-4o-mini",
+     "in": 811,
+     "out": 36
+    },
+    {
+     "model": "google/gemini-3.7-flash",
+     "in": 977,
+     "out": 87
+    },
+    {
+     "model": "google/gemini-3.7-flash",
+     "in": 1048,
+     "out": 241
+    },
+    {
+     "model": "google/gemini-3.7-flash",
+     "in": 4710,
+     "out": 377
+    }
+   ],
+   "tokens_in": 7546,
+   "tokens_out": 741,
+   "cost_usd": 0.007838,
+   "reply": "Bắt đầu theo dõi: 2026-09-15 00:00:00+00:00.\nHệ thống chỉ tra tối đa 31 ngày gần nhất.\nTừ ngày 14/11/2026 đến ngày 14/12/2026 có 92 liều thuốc theo lịch đã tới giờ, đã ghi nhận dùng 1 liều, chưa ghi nhận 91 liều.\nTài liệu tham khảo: Kế hoạch điều trị đã duyệt của bạn\nLưu ý y tế: Thông tin chỉ mang tính hỗ trợ giáo dục sức khỏe, không thay thế chẩn đoán hoặc chỉ định của bác sĩ điều trị.",
+   "draft": "",
+   "ungrounded": [],
+   "intent_ok": true
+  }
+ ]
+}

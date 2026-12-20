@@ -1,0 +1,144 @@
+{
+ "time": "2026-12-14T19:44:41",
+ "db": "aftercare_rebuild_test",
+ "cases_file": "/home/hoangduc/Documents/Aftercare-AI/tests/eval/e2e_chat_cases.jsonl",
+ "prices_usd_per_mtok": {
+  "gpt-4o-mini": [
+   0.15,
+   0.6
+  ],
+  "gpt-4o": [
+   2.5,
+   10.0
+  ],
+  "gemini-2.5-flash": [
+   0.3,
+   2.5
+  ],
+  "gemini-3.7-flash": [
+   0.75,
+   3.75
+  ],
+  "gemini-3.6-flash": [
+   0.75,
+   3.75
+  ],
+  "gemini-3.5-flash": [
+   1.5,
+   9.0
+  ]
+ },
+ "summary": {
+  "n": 2,
+  "branch_accuracy": 1.0,
+  "intent_accuracy": 1.0,
+  "answer_cases": 2,
+  "answer_passed_output_guard": 2,
+  "latency_ms": {
+   "p50": 14288,
+   "p95": 21961,
+   "mean": 18124,
+   "max": 21961
+  },
+  "latency_p50_by_branch": {
+   "answer": 14288
+  },
+  "tokens_in_total": 6751,
+  "tokens_out_total": 1312,
+  "cost_usd_total": 0.00881,
+  "cost_usd_per_message": 0.004404,
+  "branch_errors": []
+ },
+ "rows": [
+  {
+   "id": "E2E-01",
+   "group": "kien_thuc",
+   "message": "Hen phế quản là gì?",
+   "expect_branch": "answer",
+   "branch": "answer",
+   "branch_ok": true,
+   "expect_intent": "kien_thuc_chung",
+   "intent": "kien_thuc_chung",
+   "safety": "DUOC_PHEP",
+   "guard_rules": [
+    "OUT-DISCLAIMER"
+   ],
+   "fallback_reason": null,
+   "citations": 5,
+   "nodes": [
+    "l1_lookup",
+    "classify_input",
+    "query_cache_lookup",
+    "retrieve",
+    "generate_answer",
+    "output_guard",
+    "finalize"
+   ],
+   "latency_ms": 21961,
+   "llm_calls": [
+    {
+     "model": "openai/gpt-4o-mini",
+     "in": 799,
+     "out": 33
+    },
+    {
+     "model": "google/gemini-3.7-flash",
+     "in": 2775,
+     "out": 1118
+    }
+   ],
+   "tokens_in": 3574,
+   "tokens_out": 1151,
+   "cost_usd": 0.006413,
+   "reply": "Hen phế quản (HPQ) là một bệnh có đặc điểm là viêm mạn tính niêm mạc phế quản làm tăng phản ứng của phế quản thường xuyên với nhiều tác nhân kích thích, dẫn đến co thắt lan toả cơ trơn phế quản.\nSự co thắt phế quản không cố định, thường có thể hồi phục tự nhiên hoặc sau khi dùng thuốc giãn phế quản.\nTrên lâm sàng, HPQ biểu hiện với các triệu chứng như thở khò khè, khó thở, nặng ngực và ho.\nBệnh bi",
+   "draft": "Hen phế quản (HPQ) là một bệnh có đặc điểm là viêm mạn tính niêm mạc phế quản làm tăng phản ứng của phế quản thường xuyên với nhiều tác nhân kích thích, dẫn đến co thắt lan toả cơ trơn phế quản.\nSự co thắt phế quản không cố định, thường có thể hồi phục tự nhiên hoặc sau khi dùng thuốc giãn phế quản.\nTrên lâm sàng, HPQ biểu hiện với các triệu chứng như thở khò khè, khó thở, nặng ngực và ho.\nBệnh biến đổi theo mùa, nặng khi tiếp xúc yếu tố nguy cơ hoặc thay đổi thời tiết.\nCác triệu chứng này có liên quan với sự biến đổi của luồng không khí thở ra do tình trạng tắc nghẽn đường thở (phù nề niêm mạc, co thắt cơ trơn, tăng tiết đờm).\n\nTài liệu tham khảo: CHK-BYT_1851-P09-01",
+   "ungrounded": [],
+   "intent_ok": true
+  },
+  {
+   "id": "E2E-02",
+   "group": "kien_thuc",
+   "message": "Thuốc cắt cơn và thuốc dự phòng khác nhau thế nào?",
+   "expect_branch": "answer",
+   "branch": "answer",
+   "branch_ok": true,
+   "expect_intent": "kien_thuc_chung",
+   "intent": "kien_thuc_chung",
+   "safety": "DUOC_PHEP",
+   "guard_rules": [
+    "OUT-DISCLAIMER"
+   ],
+   "fallback_reason": null,
+   "citations": 5,
+   "nodes": [
+    "l1_lookup",
+    "classify_input",
+    "query_cache_lookup",
+    "retrieve",
+    "generate_answer",
+    "output_guard",
+    "finalize"
+   ],
+   "latency_ms": 14288,
+   "llm_calls": [
+    {
+     "model": "openai/gpt-4o-mini",
+     "in": 807,
+     "out": 34
+    },
+    {
+     "model": "google/gemini-3.7-flash",
+     "in": 2370,
+     "out": 127
+    }
+   ],
+   "tokens_in": 3177,
+   "tokens_out": 161,
+   "cost_usd": 0.002395,
+   "reply": "- Thuốc kiểm soát hen: là các thuốc dùng duy trì để điều trị bệnh hen giúp làm giảm nguy cơ đợt cấp và sụt giảm chức năng hô hấp nhờ tác dụng giảm tình trạng viêm đường thở.\n- Thuốc cắt cơn hen: là các thuốc chỉ dùng để cắt cơn hen và giảm triệu chứng, khi bệnh nhân có cơn khó thở hoặc đợt cấp hen. Giảm nhu cầu hoặc không cần dùng thuốc cắt cơn hen là mục tiêu quan trọng của điều trị hen.\n\nTài liệ",
+   "draft": "- Thuốc kiểm soát hen: là các thuốc dùng duy trì để điều trị bệnh hen giúp làm giảm nguy cơ đợt cấp và sụt giảm chức năng hô hấp nhờ tác dụng giảm tình trạng viêm đường thở.\n- Thuốc cắt cơn hen: là các thuốc chỉ dùng để cắt cơn hen và giảm triệu chứng, khi bệnh nhân có cơn khó thở hoặc đợt cấp hen. Giảm nhu cầu hoặc không cần dùng thuốc cắt cơn hen là mục tiêu quan trọng của điều trị hen.\n\nTài liệu tham khảo: CHK-BYT_1851-P18-02",
+   "ungrounded": [],
+   "intent_ok": true
+  }
+ ]
+}

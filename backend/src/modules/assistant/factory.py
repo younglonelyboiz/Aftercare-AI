@@ -45,9 +45,6 @@ class ApprovedMessages:
     def ask_more_symptoms(self, missing: tuple[str, ...]) -> str:
         return msg.ask_more_message(missing or msg.SCREEN_MIN_FIELDS)
 
-    def rescreen(self) -> str:
-        return msg.RESCREEN_MESSAGE
-
 
 class ServiceCaseOpener:
     """A07 qua cases.service (module khác chỉ gọi service)."""
@@ -88,8 +85,13 @@ class DbChatStore:
         from src.modules.assistant import repository as repo
         if turn.conversation_id is None:
             return
+        from src.modules.assistant import realtime, staff_chat
         with UnitOfWork() as uow:
             repo.add_reply(uow.session, turn.conversation_id, reply)
+            # Tab khác của bệnh nhân (và nhân viên nếu hội thoại đang trao đổi theo hồ sơ) tải lại sau khi commit.
+            realtime.notify_new_message(uow.session, ma_hoi_thoai=turn.conversation_id,
+                                        ma_ho_so=staff_chat.active_case_for_conversation(uow.session,
+                                                                                         turn.conversation_id))
 
 
 def _cache_output_check(output_guard: OutputGuard):
@@ -104,7 +106,7 @@ def _cache_output_check(output_guard: OutputGuard):
         except Exception:
             return False
         g = output_guard.check(cand.response, evidence)
-        return g.passed and "OUT-RESCREEN" not in g.rule_ids
+        return g.passed
     return check
 
 
@@ -112,6 +114,7 @@ def build_orchestrator(gateway=None, registry: ToolRegistry | None = None) -> Ch
     from src.core.config import get_settings
     from src.modules.assistant.executors.registry import executor_tools
     from src.modules.assistant.llm.gateway import LLMGateway
+    from src.modules.assistant.planning.agent import AgentLoop
     from src.modules.assistant.planning.planner import Planner
     from src.modules.knowledge import service as knowledge_service
     from src.workers import demo_clock
@@ -136,5 +139,7 @@ def build_orchestrator(gateway=None, registry: ToolRegistry | None = None) -> Ch
         seed_cache=SeedCache(enabled=s.CACHE_ENABLED, threshold=s.CACHE_L2_THRESHOLD),
         clock=demo_clock.now,  # executor nhận now từ đồng hồ demo (= giờ thật nếu chưa chỉnh)
         planner=Planner(gateway), planner_tools=executor_tools(),  # allowlist chỉ-đọc cho câu cá nhân ngoài danh sách
+        agent=AgentLoop(gateway) if s.AGENT_MODE == "loop" else None,
+        citation_meta=knowledge_service.citation_meta,
     )
     return ChatOrchestrator(deps)

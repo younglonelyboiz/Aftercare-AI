@@ -44,7 +44,7 @@ def add_reply(s: Session, ma_hoi_thoai: UUID, reply: ChatReply) -> ChatMessage:
         ma_hoi_thoai=ma_hoi_thoai, thu_tu=_next_order(s, ma_hoi_thoai), vai_tro_nguoi_gui="tro_ly",
         noi_dung=reply.text, intent=reply.intent.value if reply.intent else None,
         trang_thai_an_toan=reply.safety_status.value, cache_layer=reply.cache_layer.value,
-        plan_cache=reply.plan_cache.value, citations=[asdict(c) for c in reply.citations],
+        plan_cache=reply.plan_cache.value, citations=[{k: v for k, v in asdict(c).items() if v is not None} for c in reply.citations],
         guard_result=reply.guard_result, do_tre_ms=reply.latency_ms, ai_trace_id=reply.ai_trace_id,
     )
     s.add(m)
