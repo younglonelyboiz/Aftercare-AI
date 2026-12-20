@@ -73,7 +73,15 @@ def _default_guard() -> Callable[[str, str], bool]:
     from src.modules.cache.guard import Guard, load_rules
 
     g = Guard(load_rules()["guard"])
-    return lambda q, seed: g.compare(q, seed)[0]
+
+    def check(q: str, seed: str) -> bool:
+        ok, reasons = g.compare(q, seed)
+        if not ok:
+            # Không log câu người dùng (dữ liệu sức khỏe); chỉ log seed + trường lệch.
+            log.info("seed cache L2: guard chặn seed=%r lệch=%s", seed, reasons)
+        return ok
+
+    return check
 
 
 class SeedCache:
