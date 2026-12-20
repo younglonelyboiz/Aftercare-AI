@@ -21,7 +21,7 @@ export default function PdfViewerModal({ isOpen, onClose, documentTag, documentN
           <div>
             <h2 className="ui-dialog-title">{documentName || 'Tài liệu hướng dẫn lâm sàng'}</h2>
             <p className="ui-muted ui-small">
-              Đang mở tại trang {pdfPage || 1} (nguồn: Bộ Y tế / GINA)
+              Đang mở tại trang {pdfPage || 1}
             </p>
           </div>
           <div className="pdf-modal-actions">

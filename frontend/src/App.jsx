@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import Header from './components/Header';
 import FloatingChatWidget from './components/ChatWidget/FloatingChatWidget';
+import { PREFILL_CHECKIN_EVENT } from './components/ChatWidget/chatUtils';
 import NurseCommandCenter from './components/Nurse/NurseCommandCenter';
 import AdminPanel from './components/Auth/AdminPanel';
 import AuthenticatedShell from './components/Layout/AuthenticatedShell';
@@ -38,7 +39,20 @@ export default function App({ user, onLogout }) {
     activityLimited: false,
     dangerSign: false
   });
-  const [medsTaken, setMedsTaken] = useState(true);
+  const [medsTicked, setMedsTicked] = useState([]); // 'med_key@HH:MM' (theo lịch) hoặc 'med_key' (khi cần)
+
+  // Trợ lý điền sẵn form check-in (thẻ "dien_checkin"): chỉ điền ô, bệnh nhân tự bấm Gửi.
+  useEffect(() => {
+    const onPrefill = e => {
+      const p = e.detail || {};
+      if (Number.isFinite(p.pef)) setPef(p.pef);
+      if (Number.isFinite(p.spo2)) setSpo2(p.spo2);
+      if (p.symptoms) setSymptoms(prev => ({ ...prev, ...p.symptoms, dangerSign: prev.dangerSign }));
+      setServerZone(null);
+    };
+    window.addEventListener(PREFILL_CHECKIN_EVENT, onPrefill);
+    return () => window.removeEventListener(PREFILL_CHECKIN_EVENT, onPrefill);
+  }, []);
 
   // Chatbot state
   const [isChatOpen, setIsChatOpen] = useState(false);
@@ -174,7 +188,7 @@ export default function App({ user, onLogout }) {
         spo2_value: noSpo2Device ? null : spo2,
         spo2_no_device: noSpo2Device,
         symptoms: symptoms,
-        meds_taken: { controller: medsTaken },
+        meds_taken: medsTicked,
         reliever_puffs: symptoms.relieverUsed ? 2 : 0,
         notes: `Check-in ngày ${new Date().toLocaleDateString('vi-VN')}`
       });
@@ -212,7 +226,7 @@ export default function App({ user, onLogout }) {
     try {
       await actOnReminder(remId, 'ACKNOWLEDGE');
       setReminders(prev => prev.filter(r => r.id !== remId));
-      alert('✓ Đã ghi nhận: Bạn đã thực hiện xịt thuốc / đo PEF thành công!');
+      alert('✓ Đã ghi nhận: Bạn đã dùng thuốc / đo PEF thành công!');
     } catch (err) {
       alert('Lỗi thao tác nhắc nhở: ' + err.message);
     }
@@ -279,7 +293,7 @@ export default function App({ user, onLogout }) {
             patientId: selectedPatientId,
             personalBestPef: personalBest,
             actionPlan: patientProfile?.action_plan_rules,
-            pef, setPef, spo2, setSpo2, symptoms, setSymptoms, medsTaken, setMedsTaken,
+            pef, setPef, spo2, setSpo2, symptoms, setSymptoms, medsTicked, setMedsTicked, carePlan,
             currentZone, onOpenChatWithAlert: handleOpenChatWithAlert, onSubmitCheckin: handleSubmitCheckin,
           }}
           onOpenChat={() => { setInitialAlertMessage(null); setIsChatOpen(true); }}

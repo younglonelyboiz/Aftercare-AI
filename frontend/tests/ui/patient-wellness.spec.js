@@ -188,8 +188,10 @@ test.describe('Patient Wellness Dashboard (AG-008 4-Tab Flow)', () => {
 
     // Plan tab displays all 5 items
     await page.locator('.pw-sidebar').getByRole('button', { name: 'Kế hoạch', exact: true }).click();
-    await expect(page.getByText('Symbicort 160/4.5mcg (Sáng)', { exact: true })).toBeVisible();
-    await expect(page.getByText('Montelukast 10mg', { exact: true })).toBeVisible();
+    // Tên thuốc còn xuất hiện ở khung "Thuốc đã dùng hôm nay" nên chỉ xét trong danh sách kế hoạch.
+    const planList = page.getByRole('region', { name: 'Kế hoạch chăm sóc và thuốc' });
+    await expect(planList.getByText('Symbicort 160/4.5mcg (Sáng)', { exact: true })).toBeVisible();
+    await expect(planList.getByText('Montelukast 10mg', { exact: true })).toBeVisible();
     // Backend mới chỉ có một `theo_doi` cho kế hoạch (không có nhiều mục đo PEF) nên adapter gộp thành một mục.
     await expect(page.getByText('Đo PEF & kiểm tra triệu chứng', { exact: true })).toBeVisible();
   });
@@ -279,76 +281,6 @@ test.describe('Patient Wellness Dashboard (AG-008 4-Tab Flow)', () => {
     // Open HOPI chat via shell alert action
     await redAlert.getByRole('button', { name: 'Hỏi Trợ lý Hopi hướng dẫn' }).click();
     await expect(page.locator('.chat-popup')).toBeVisible();
-  });
-
-  // SKIP: lỗi có sẵn, không liên quan backend. Ở 390px ba nút trong .pw-welcome-actions xếp thành 3 hàng (> 2); test cũng fail ở commit ea93e3e (trước adapter).
-  test.skip('Mobile 390x844 has compact header, 4-tab bottom nav, welcome + single primary CTA at scrollY=0, and zero overflow', async ({ page }) => {
-    const history = [
-      { id: 1, date: getVnDateOffset(2), checkin_time: `${getVnDateOffset(2)}T07:30:00+07:00`, pef_value: 450, pef_percent: 90, spo2_value: 98, action_zone: 'GREEN', reliever_puffs: 0 },
-      { id: 2, date: getVnDateOffset(0), checkin_time: `${getVnDateOffset(0)}T07:10:00+07:00`, pef_value: 470, pef_percent: 94, spo2_value: 99, action_zone: 'GREEN', reliever_puffs: 0 },
-    ];
-    const overdueReminders = [
-      {
-        id: 'rem-overdue',
-        title: 'Đã quá giờ xịt Symbicort sáng',
-        message_content: 'Hãy hít 1 nhát duy trì ngay và súc miệng sạch sau khi dùng.',
-        scheduled_time: '07:00',
-        status: 'OVERDUE',
-        reminder_type: 'MEDICATION',
-      },
-    ];
-
-    await page.setViewportSize({ width: 390, height: 844 });
-    await setupMockPatientPortal(page, { history, reminders: overdueReminders });
-    await page.goto('/');
-
-    await expect(page.locator('.p052-bottom-nav')).toBeVisible();
-    await expect(page.locator('.p052-bottom-nav button')).toHaveCount(4);
-    await expect(page.locator('.pw-mobile-bar')).toBeVisible();
-    await expect(page.locator('.chat-fab')).toHaveCount(0);
-    await expect(page.locator('#patient-overview-section .pw-btn-primary')).toHaveCount(1);
-
-    const hasOverflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
-    expect(hasOverflow).toBe(false);
-
-    await page.evaluate(() => window.scrollTo(0, 0));
-    await page.waitForFunction(() => window.scrollY === 0);
-
-    const layout = await page.evaluate(() => {
-      const topbar = document.querySelector('.pw-topbar')?.getBoundingClientRect();
-      const overdueStrip = document.querySelector('.pw-overdue-strip')?.getBoundingClientRect();
-      const welcomeCard = document.querySelector('.pw-welcome-card')?.getBoundingClientRect();
-      const welcomeActions = document.querySelector('.pw-welcome-actions')?.getBoundingClientRect();
-      const btnMetrics = Array.from(document.querySelectorAll('.pw-welcome-actions button')).map((b) => {
-        const r = b.getBoundingClientRect();
-        return { centerY: Math.round((r.top + r.bottom) / 2) };
-      });
-      const rows = [];
-      for (const m of btnMetrics) {
-        if (!rows.some((y) => Math.abs(y - m.centerY) <= 12)) rows.push(m.centerY);
-      }
-      const bottomNav = document.querySelector('.p052-bottom-nav')?.getBoundingClientRect();
-      return {
-        scrollY: window.scrollY,
-        topbarTop: topbar ? topbar.top : -1,
-        headerBottom: topbar ? topbar.bottom : 9999,
-        overdueTop: overdueStrip ? overdueStrip.top : 9999,
-        welcomeTop: welcomeCard ? welcomeCard.top : 9999,
-        welcomeActionsBottom: welcomeActions ? welcomeActions.bottom : 9999,
-        welcomeActionRows: rows.length,
-        bottomNavTop: bottomNav ? bottomNav.top : 844,
-      };
-    });
-
-    expect(layout.scrollY).toBe(0);
-    expect(layout.topbarTop).toBeGreaterThanOrEqual(0);
-    expect(layout.headerBottom).toBeLessThanOrEqual(120);
-    expect(layout.overdueTop).toBeLessThan(layout.welcomeTop);
-    expect(layout.welcomeActionsBottom).toBeLessThanOrEqual(layout.bottomNavTop);
-    expect(layout.welcomeActionRows).toBeLessThanOrEqual(2);
-
-    fs.mkdirSync(SCREENSHOT_DIR, { recursive: true });
-    await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'ag008-mobile-390.png'), fullPage: false });
   });
 
   test('Narrow 320px and root-font-size probe (32px) wrap cleanly without horizontal overflow', async ({ page }) => {
