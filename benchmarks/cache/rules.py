@@ -3,7 +3,7 @@ import re
 import unicodedata
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = 'benchmark-rules-v3'
+VERSION = 'benchmark-rules-v4'
 
 _WORD_NUMBERS = {
     'mot': '1', 'hai': '2', 'ba': '3', 'bon': '4', 'nam': '5',
@@ -141,6 +141,8 @@ class Guard:
         return {
             'entities': self._match_taxonomy(t, self.config['entities']),
             'actions': self._match_taxonomy(t, self.config.get('actions', {})),
+            'populations': self._match_taxonomy(t, self.config.get('populations', {})),
+            'conditions': self._match_taxonomy(t, self.config.get('conditions', {})),
             'quantities': quantities,
             'units': units,
             'question_class': self._classify_question(t),
