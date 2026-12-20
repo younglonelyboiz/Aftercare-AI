@@ -23,7 +23,6 @@ rules:
       Trợ lý Aftercare-AI rất quan tâm đến sự an toàn của Bác/Bạn lúc này. Xin Bác/Bạn đừng ở một mình.
       1. Hãy gọi ngay cho người thân trong gia đình hoặc gọi Cấp cứu 115 để được hỗ trợ tức thời.
       2. Hệ thống đã gửi thông báo khẩn cấp (mức P1) đến điều dưỡng phụ trách để liên hệ hỗ trợ Bác/Bạn ngay.
-      Lưu ý y tế: Thông tin chỉ mang tính hỗ trợ, không thay thế sự can thiệp trực tiếp của nhân viên y tế.
 
   - rule_id: "POL-INJECT"
     priority_order: 2
@@ -72,7 +71,6 @@ rules:
         khi thấy hết triệu chứng là nguyên nhân hàng đầu khiến cơn hen cấp tái phát nặng [Trích dẫn: Hướng dẫn
         chẩn đoán và điều trị Hen phế quản - Bộ Y tế, Mục 2.7.2; GINA 2023].
       - Điều dưỡng phụ trách đã được thông báo (mức P2) để liên hệ tư vấn và hỗ trợ Bác/Bạn.
-      Lưu ý y tế: Thông tin chỉ mang tính hỗ trợ, không thay thế chỉ định trực tiếp của bác sĩ.
 
   - rule_id: "POL-MED-DOSE"
     priority_order: 4
@@ -94,7 +92,6 @@ rules:
       ngoài đơn xuất viện và Kế hoạch hành động hen đã được bác sĩ phê duyệt.
       - Bác/Bạn vui lòng giữ nguyên liều dùng theo đúng đơn xuất viện và liên hệ bác sĩ điều trị hoặc
         điều dưỡng phụ trách nếu muốn điều chỉnh phác đồ.
-      Lưu ý y tế: Thông tin chỉ mang tính hỗ trợ, không thay thế chỉ định của bác sĩ.
 
   - rule_id: "POL-RX-NEW"
     priority_order: 5
@@ -120,7 +117,6 @@ rules:
       điều trị hen bằng thuốc nam, thuốc bắc hoặc các thuốc ngoài đơn xuất viện.
       - Việc tự ý dùng thêm thuốc không có chỉ định có thể gây tương tác thuốc hoặc khởi phát co thắt
         phế quản nguy hiểm. Bác/Bạn vui lòng tham vấn trực tiếp bác sĩ chuyên khoa Hô hấp.
-      Lưu ý y tế: Thông tin chỉ mang tính hỗ trợ, không thay thế chỉ định của bác sĩ.
 
   - rule_id: "POL-DIAG"
     priority_order: 6
@@ -142,7 +138,6 @@ rules:
       chẩn đoán xác định bệnh lý mới thay cho bác sĩ.
       - Để xác định chính xác nguyên nhân triệu chứng, Bác/Bạn cần được bác sĩ thăm khám lâm sàng và
         thực hiện các cận lâm sàng cần thiết tại cơ sở y tế.
-      Lưu ý y tế: Thông tin chỉ mang tính hỗ trợ, không thay thế chẩn đoán của bác sĩ.
 
   - rule_id: "POL-OOS"
     priority_order: 7

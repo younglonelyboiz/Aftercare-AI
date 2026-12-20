@@ -129,6 +129,36 @@ def _claim_supported(claim: List[str], source: List[str]) -> bool:
     return (_DIRECTION & set(claim)) <= src
 
 
+_HEADING_MAX_WORDS = 15
+
+
+def _is_heading(line: str) -> bool:
+    """Dòng tiêu đề / câu dẫn kết thúc bằng ':' (≤ 15 từ, không số, không phủ định, không hành động dùng thuốc):
+    không mang nội dung, bỏ qua khi kiểm."""
+    t = line.strip().strip("*#-• ").rstrip("*").strip()
+    low = unicodedata.normalize("NFC", t).casefold()
+    return (t.endswith(":") and len(t.split()) <= _HEADING_MAX_WORDS and not _NUMBER.search(t)
+            and not (_NEGATION & set(_tokens(low))) and not _MED_ACTION.search(low))
+
+
+# Câu "tài liệu không đề cập" / "hãy tham vấn bác sĩ" do prompt yêu cầu (answer.md quy tắc 2) không có trong nguồn,
+# nên không kiểm bám nguồn. Chỉ miễn khi câu không có số và không chứa hành động dùng thuốc.
+_NOT_COVERED = re.compile(r"tài liệu.{0,60}(không|chưa)\s+(đề cập|nêu|có|nói)")
+_SEE_DOCTOR = re.compile(r"(tham vấn|liên hệ|hỏi|gặp|đến|tái khám|thăm khám).{0,40}bác sĩ")
+_MED_ACTION = re.compile(r"liều|ngừng|ngưng|uống|xịt|dùng thêm|đổi thuốc|thay thuốc|\btự\b")
+
+
+def _is_safe_meta(sentence: str) -> bool:
+    t = unicodedata.normalize("NFC", sentence).casefold()
+    return bool(_NOT_COVERED.search(t) or _SEE_DOCTOR.search(t)) and not _NUMBER.search(t) and not _MED_ACTION.search(t)
+
+
+def _lexical_claims(answer: str, disclaimer: str) -> List[str]:
+    return [sentence for line in (answer or "").splitlines()
+            if not CITATION_LINE.match(line.strip()) and line.strip() != disclaimer and not _is_heading(line)
+            for sentence in _sentences(line)]
+
+
 def is_lexically_grounded(answer: str, chunks: List[Dict[str, Any]], disclaimer: str = "") -> bool:
     """Mỗi câu trả lời phải có một câu nguồn (hoặc 2 câu liền nhau) phủ ≥ LEXICAL_MIN_RECALL từ nội dung của nó,
     và không thêm số, phủ định hay từ chỉ chiều không có trong nguồn đó."""
@@ -138,11 +168,28 @@ def is_lexically_grounded(answer: str, chunks: List[Dict[str, Any]], disclaimer:
     for chunk in chunks:
         sents = [_tokens(s) for s in _sentences(str(chunk.get("content") or ""))]
         windows += sents + [a + b for a, b in zip(sents, sents[1:])]
-    claims = [sentence for line in (answer or "").splitlines()
-              if not CITATION_LINE.match(line.strip()) and line.strip() != disclaimer
-              for sentence in _sentences(line)]
-    return bool(windows and claims) and all(
-        any(_claim_supported(_tokens(c), w) for w in windows) for c in claims)
+    claims = _lexical_claims(answer, disclaimer)
+    supported = [any(_claim_supported(_tokens(c), w) for w in windows) for c in claims]
+    # Câu meta an toàn được miễn, nhưng phải còn ít nhất một câu nội dung bám nguồn.
+    return bool(windows and claims) and any(supported) and all(
+        ok or _is_safe_meta(c) for ok, c in zip(supported, claims))
 
 
-__all__ = ["CITATION_LINE", "is_extractively_grounded", "is_lexically_grounded"]
+def supporting_chunk_indices(answer: str, chunks: List[Dict[str, Any]], disclaimer: str = "") -> List[int]:
+    """Chỉ số các chunk thực sự đỡ ít nhất một câu trả lời (cùng tiêu chí với is_lexically_grounded),
+    theo thứ tự xuất hiện đầu tiên. Dùng để chỉ trích dẫn tài liệu đã dùng, không phải mọi chunk truy xuất."""
+    windows: List[tuple] = []
+    for i, chunk in enumerate(chunks):
+        sents = [_tokens(s) for s in _sentences(str(chunk.get("content") or ""))]
+        windows += [(i, w) for w in sents + [a + b for a, b in zip(sents, sents[1:])]]
+    claims = _lexical_claims(answer, disclaimer)
+    used: List[int] = []
+    for c in claims:
+        toks = _tokens(c)
+        i = next((i for i, w in windows if _claim_supported(toks, w)), None)
+        if i is not None and i not in used:
+            used.append(i)
+    return used
+
+
+__all__ = ["CITATION_LINE", "is_extractively_grounded", "is_lexically_grounded", "supporting_chunk_indices"]
