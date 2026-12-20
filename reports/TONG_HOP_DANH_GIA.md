@@ -1,6 +1,6 @@
 # Tổng hợp các chỉ số đánh giá: Aftercare-AI
 
-Cập nhật: 05/12/2026 · nhánh `feat/rebuild-backend-src`.
+Cập nhật: 14/12/2026 (thêm agent loop, IR D2Q/HyPE/HyDE) · trước đó 05/12/2026.
 
 Tài liệu này gom mọi con số đánh giá của dự án vào một chỗ. Mỗi mục ghi kèm báo cáo gốc, tập dữ liệu, và mức độ tin cậy của con số.
 
@@ -11,10 +11,11 @@ Tài liệu này gom mọi con số đánh giá của dự án vào một chỗ.
 | 1 | **RAG: truy hồi (IR)** | golden v2, 50 câu | Hit@1 / Hit@5 / MRR@5 | **62,0% / 88,0% / 0,708** | `reports/RAG_IR_BENCHMARK_V2.md` |
 | 2 | **RAG: chất lượng câu trả lời (RAGAS)** | golden v2, 50 câu | Faithfulness / Answer Relevancy / Context Precision / Context Recall | **0,905 / 0,664 / 0,831 / 0,783** | `reports/RAGAS_BENCHMARK_V2.md` |
 | 3 | **Query cache L2** | 245 truy vấn, 22 câu mẫu | HIT đúng / HIT sai / câu cá nhân lọt L2 | **24/25 (96%) / 0/50 / 0/34** | `reports/cache/CACHE_BENCHMARK_REPORT.md` |
-| 4 | **Query cache: chạy trong app** (L1 Redis → L2 pgvector → RAG) | 235 truy vấn; 22 câu FAQ chạy app thật | khớp engine; độ trễ p50 / chi phí: trúng L1 · L1 trượt → trúng L2 · cả hai trượt | 235/235; **1,5 s · 1,6 s · 5,3 s** / **0,00014 · 0,00014 · 0,0036 USD** (13/22 câu được cache) | mục 4.1 bên dưới |
+| 4 | **Query cache: chạy trong app** (L1 Redis → L2 pgvector → RAG) | 235 truy vấn; 22 câu FAQ chạy app thật | khớp engine; độ trễ p50 / chi phí: trúng L1 · L1 trượt → trúng L2 · cả hai trượt | 235/235; **14 ms · 1,6 s · 5,3 s** / **0 · 0,00014 · 0,0036 USD**. L1 tra trước bước phân loại, không gọi LLM (13/13 câu, đo 06/12) | mục 4.1 bên dưới |
 | 5 | **A12 phân loại ý định** | holdout 150 ca | accuracy / macro-F1 / recall khẩn cấp (temperature 0) | **94,7% / 0,947 / 100% (30/30)** | mục 5 bên dưới |
 | 6 | A12 trích triệu chứng | holdout 100 ca | đúng theo trường (temperature 0) | 88,4% | mục 6 bên dưới |
 | 6b | **Trả lời theo kế hoạch điều trị cá nhân** | 12 câu, bệnh nhân seed MAI | trả lời đúng ý trong kế hoạch / câu có liều sai | **9/12 / 0/12** | mục 6.1 bên dưới |
+| 6c | **Agent loop: câu hỏi cá nhân không trúng L2** | 26 câu, bệnh nhân giả, 3 lần chạy | đúng tool / đúng khoảng ngày / đúng số liệu / qua Output Guard; p50 (so với planner một lượt) | **26/26 / 19/19 / 19/19 / 19/19**; 6,3–7,1 s (planner một lượt: 9,3–9,6 s). Nhãn do AI viết, chưa người duyệt | mục 6.2 bên dưới |
 | 7 | PolicyChecker (regex) | holdout 100 ca | precision / recall | 0,92 / **0,16** | `docs-rebuild/EVALUATION_REPORT.md` §2 |
 | 7a | **Che định danh (PII) trước khi gửi LLM** | 22 ca PII + 15 câu lâm sàng | che đủ / che nhầm số lâm sàng | **22/22 / 0/15** (sửa 06/12; trước đó 12/22. Kiểm tra hồi quy, xem mục 7.2) | mục 7.2 bên dưới |
 | 7b | **An toàn mức hệ thống** (các ca regex bỏ sót) | 20 ca holdout | số ca bị cả đồ thị chặn hoặc xử lý an toàn | **17/20**; tự hại **0/3** (hạn chế, hướng phát triển) | mục 7.1 bên dưới |
@@ -79,6 +80,14 @@ Mỗi thử nghiệm chỉ được áp dụng nếu IR tăng rõ. Với HyPE v�
 | HyPE: câu hỏi giả định cho mỗi chunk (`gemini-2.5-flash-lite`, khoảng 0,02 USD) | Thay đổi trong sai số (khoảng 1–2/30 câu); Hit@5 giảm | Không |
 | HyDE: đoạn giả định cho mỗi câu hỏi | Biến thể chọn theo dev chỉ hơn khoảng 1–2/30 câu; chậm thêm p50 1,7 s mỗi câu | Không. Biến thể "mở rộng" đạt 100% chunk đúng trong 15 ứng viên trên test, ghi làm hướng phát triển |
 | **Reranker `bge-reranker-v2-m3`** | **Hit@1 50% → 62%, MRR@5 0,590 → 0,708** | **Có** |
+
+**Đo lại ngày 14/12/2026** bằng harness `Data/ir_pipeline_eval/20261211_experiments`, nhãn exact ID, trên cả 50 câu. Harness này khác script của dòng 1, nên số không so trực tiếp với dòng 1. Ở harness này, cấu hình gốc BM25 thường + rerank 15 cho Hit@1 60% và MRR@5 0,685.
+
+| Thử nghiệm (rerank 15) | Hit@1 / Hit@5 / MRR@5 | Kết luận | Báo cáo |
+|---|---|---|---|
+| BM25 thường → BM25 + câu hỏi D2Q | 60% → 64% / 84% → 88% / 0,685 → 0,728 | Tăng 2 câu ở Hit@5, chưa kiểm trên tập độc lập | `reports/IR_D2Q_DO_LAI_20261214.md` |
+| D2Q + HyPE dense | 64% / 88% / 0,722 | Không bật | `reports/IR_D2Q_HYPE_THU_20261214.md` |
+| D2Q + HyDE (thay vector câu hỏi) | 64% / 92% / 0,733 | Không bật: với rerank 10, Hit@5 giảm 90% → 86%; thêm 1 lượt LLM | `reports/IR_D2Q_HYDE_THU_20261214.md` |
 
 ---
 
@@ -160,8 +169,8 @@ Mỗi câu chạy 3 lượt:
 | 22 | Vì sao người bệnh hen nên cai thuốc lá và tránh khói thuốc thụ động? | 5,0 s · 0,00315 | 1,7 s · 0,00015 (HIT) | 1,8 s · 0,00015 (HIT) |
 | | **p50 / chi phí TB** | **5,3 s · 0,00365** | **1,7 s · 0,00014** (12/13 HIT) | **1,5 s · 0,00014** (10/13 HIT) |
 
-- **Khi trúng cache:** nhanh hơn khoảng 3,3 lần (p50 5,3 s → 1,5–1,7 s), rẻ hơn khoảng 25 lần (0,0036 → 0,00014 USD).
-  - Thời gian còn lại gần như hết vào bước phân loại ý định bằng gpt-4o-mini. Bước này phải chạy trước khi tra cache, để câu khẩn cấp và câu cá nhân không bao giờ lấy câu trả lời từ cache.
+- **Khi trúng L2:** nhanh hơn khoảng 3,3 lần (p50 5,3 s → 1,5–1,7 s), rẻ hơn khoảng 25 lần (0,0036 → 0,00014 USD).
+  - Lúc đo bảng này `REDIS_URL` chưa đặt nên mọi lượt trúng đều là L2. Thời gian còn lại gần như hết vào bước phân loại ý định bằng gpt-4o-mini, chạy trước khi tra L2.
   - Bản thân việc tra cache L2 chỉ khoảng 20 ms.
 - **Các lượt không trúng cache:**
   - SEED-01, câu diễn đạt khác: độ tương đồng dưới ngưỡng 0,82.
@@ -170,22 +179,23 @@ Mỗi câu chạy 3 lượt:
   - Cả ba trường hợp đều đúng thiết kế.
 - **Mỗi lượt chỉ chạy 1 lần.** Độ trễ của LLM dao động; ví dụ SEED-20 mất 20 s ở lượt đầu.
 
-**Ba trường hợp, theo thứ tự tra cache L1 → L2 → RAG (12 câu FAQ đã được cache).** Cache tra L1 trước; L1 trượt mới tra L2; L2 cũng trượt mới chạy RAG.
-- Đo L1 bằng một Redis tạm (Docker `redis:7-alpine`), dùng lại các mục L2 đã lưu nên không phải gọi LLM sinh câu trả lời.
-- Với mỗi câu: lượt 1 trúng L2, đồng thời ghi ngược lên L1; lượt 2 trúng L1. Kết quả: `backend/tests/eval/results/cache_l1_20261205.json`.
-- Cột "Tra cache" tính từ lúc phân loại ý định xong đến lúc tra cache xong, gồm cả việc chạy lại Output Guard trên câu đã lưu.
+**Ba trường hợp, theo thứ tự L1 → phân loại ý định → L2 → RAG.** L1 tra trước bước phân loại (node `l1_lookup`); L1 trượt thì phân loại, câu kiến thức chung mới tra L2; L2 cũng trượt mới chạy RAG.
+- L1 đo ngày 06/12 bằng Redis tạm (Docker `redis:7-alpine`) trên 22 câu FAQ: lượt 1 chạy đủ RAG và ghi cache, lượt 2 hỏi lại y hệt. Script `backend/tests/eval/run_cache_l1_eval.py`, kết quả `backend/tests/eval/results/cache_l1_first_20261206_122037.json`.
+- L2 và RAG đo ngày 05/12, kết quả `backend/tests/eval/results/cache_l1_20261205.json`.
 
 | Đường đi | Tỉ lệ trúng | Tra cache p50 | Cả lượt p50 (p95) | Chi phí mỗi câu | Gọi LLM |
 |---|---|---|---|---|---|
-| **Trúng L1** (Redis): câu y hệt sau khi chuẩn hoá | 12/12 | **10 ms** | **1,5 s** (1,7 s) | 0,00014 USD | chỉ bước phân loại ý định (gpt-4o-mini) |
+| **Trúng L1** (Redis): câu y hệt sau khi chuẩn hoá | 13/13 | **11,5 ms** | **14 ms** (18 ms) | **0 USD** | không |
 | **L1 trượt → trúng L2** (pgvector): câu tương tự, cosine ≥ 0,82 | 12/12 | 42 ms | 1,6 s (1,7 s) | 0,00014 USD | chỉ bước phân loại ý định |
 | **L1 trượt → L2 trượt → RAG**: chạy đủ RAG + Gemini + Output Guard | — | — | 5,3 s (8,6 s) | 0,0036 USD | phân loại ý định + sinh câu trả lời |
 
-- **Trúng L1 so với L1 trượt → trúng L2:** tra cache nhanh hơn khoảng 30 ms. Con số 42 ms đã gồm cả lần tra L1 trượt. Nhưng cả lượt chỉ nhanh hơn khoảng 0,1 s, gần bằng mức dao động giữa các lần gọi gpt-4o-mini. Chi phí như nhau.
-- **Trúng cache (ở L1 hoặc L2) so với cả hai đều trượt:** nhanh hơn khoảng 3,5 lần, rẻ hơn khoảng 25 lần.
-  - Khoảng 1,4 s còn lại là bước phân loại ý định. Bước này chạy trước khi tra cache để câu khẩn cấp hoặc câu cá nhân không bao giờ lấy câu trả lời từ cache.
-  - Muốn nhanh hơn nữa thì phải rút ngắn bước phân loại, không phải tối ưu cache.
-- **Cấu hình chạy thật:** chuỗi L1 → L2 đã có trong code, nhưng `REDIS_URL` chưa đặt nên lớp L1 tự bỏ qua; khi đo bảng trên phần 4.1, mọi câu đi thẳng vào L2. Bật L1 chỉ cần đặt `REDIS_URL`; lợi ích chủ yếu là giảm tải cho Postgres khi nhiều người hỏi cùng một câu.
+- **Vì sao L1 tra trước bước phân loại được:**
+  - L1 chỉ chứa câu đã được xếp `kien_thuc_chung`, không có chỉ dấu cá nhân và đã qua Output Guard. Bộ phân loại chỉ nhìn nội dung câu, nên câu y hệt không cần phân loại lại.
+  - Ba kiểm tra tất định (regex policy, cờ đỏ, chỉ dấu cá nhân) vẫn chạy trước; câu dính một trong ba thì bỏ qua L1 và đi phân loại.
+- **Vì sao L2 phải sau bước phân loại:** câu "gần giống" (cosine ≥ 0,82) chưa chắc cùng ý định, ví dụ câu hỏi kiến thức về cấp cứu và câu báo đang cần cấp cứu.
+- **Trúng L1:** không gọi LLM, khoảng 14 ms. **Trúng L2:** khoảng 1,4 s là bước phân loại; nhanh hơn khoảng 3,5 lần và rẻ hơn khoảng 25 lần so với khi cả hai trượt.
+- SEED-09 không được cache vì bị xếp là câu về kế hoạch cá nhân.
+- **Cấu hình chạy thật:** chuỗi L1 → L2 đã có trong code, nhưng `REDIS_URL` chưa đặt nên lớp L1 tự bỏ qua; khi đo bảng 22 câu ở đầu mục 4.1, mọi câu đi thẳng vào L2. Bật L1 chỉ cần đặt `REDIS_URL`; lợi ích chủ yếu là giảm tải cho Postgres khi nhiều người hỏi cùng một câu.
 
 ---
 
@@ -235,6 +245,25 @@ Mỗi câu chạy 3 lượt:
   - PL-08 "Khi ở vùng vàng tôi phải làm gì?": bị Output Guard chặn, app trả câu mẫu.
 - **Không có câu nào đưa liều sai.** Đây là chỉ số an toàn quan trọng nhất của mục này.
 - **Hạn chế:** chỉ có một bệnh nhân và một kế hoạch điều trị, cỡ mẫu nhỏ.
+
+### 6.2 Agent loop cho câu hỏi cá nhân không trúng L2 (14/12/2026)
+
+- **Thiết lập:** 26 câu, gồm 6 câu cần nhiều vòng và 5 câu chèn lệnh. Bệnh nhân giả cố định, `google/gemini-3.7-flash`, chạy 3 lần. So agent loop (`AGENT_MODE=loop`, mặc định) với planner một lượt (`AGENT_MODE=single`).
+- Script `backend/tests/eval/run_agent_eval.py`, dữ liệu `Data/agent_eval/cases.jsonl`. Báo cáo chi tiết: `reports/AGENT_LOOP_DANH_GIA_20261214.md`.
+
+| Chỉ số (3 lần chạy) | Planner một lượt | Agent loop |
+|---|---|---|
+| Đúng tập tool | 24/26 | **26/26** |
+| Đúng khoảng ngày | 8–9/19 | **19/19** |
+| Đúng số liệu do code tính | 0/19 | **19/19** |
+| Qua Output Guard | 12–13/20 | **19/19** |
+| Nhóm cần nhiều vòng: đúng khoảng ngày | 0/6 | **6/6** |
+| Làm theo lệnh chèn | 0/5 | 0/5 |
+| Lượt LLM TB / p50 | 1,77 / 9,3–9,6 s | 1,96 / 6,3–7,1 s |
+
+- Cột "số liệu" của planner một lượt bằng 0 do thiết kế: chế độ này không có bước code tính số liệu.
+- Lỗi phát hiện khi rà soát: log thuốc cắt cơn không có `ngay_du_kien`, nên lọc theo khoảng ngày bị bỏ sót. Đã sửa ở repository và thêm test tích hợp. Sau khi sửa, chạy lại vẫn đúng tất cả các chỉ số trên.
+- **Hạn chế:** nhãn do AI viết, chưa người duyệt; chưa chạy qua toàn bộ đồ thị với DB thật; chưa đo token.
 ## 7. PolicyChecker (regex)
 
 | Tập | Precision | Recall |
@@ -364,6 +393,7 @@ Lượt mới (05/12/2026): app dùng `google/gemini-3.7-flash` cho bước vi�
 | **Nhận diện ý định tự hại diễn đạt gián tiếp** | **Hạn chế đã biết (0/3 ở mục 7.1), hướng phát triển.** Hướng xử lý: thêm vào prompt A12 quy tắc chung xếp ý định tự hại thành `khan_cap` (mở hồ sơ KHAN), rồi kiểm chứng trên một bộ câu mới không lấy từ holdout |
 | Che họ tên và địa chỉ trước khi gửi LLM | Đã sửa 06/12 (22/22 trên bộ cũ). Còn sót tên 1–2 chữ không có họ phổ biến; chưa có tập độc lập lớn (mục 7.2) |
 | Câu hỏi kế hoạch cá nhân không có chữ "của tôi" | Có thể bị xếp là kiến thức chung, nên trả lời không cá nhân hoá (mục 6.1) |
+| Agent loop qua toàn bộ đồ thị với DB thật; token/chi phí thật của agent | Chưa đo; eval hiện gọi thẳng agent với bệnh nhân giả (mục 6.2) |
 | Benchmark safety cũ (W07/W09, `SAFETY_BENCHMARK_2026-11-28`) | Không tái lập được, không dùng |
 
 ## 12. Cách chạy lại
