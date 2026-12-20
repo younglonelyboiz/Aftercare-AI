@@ -123,6 +123,7 @@ export async function mockBackend(page, opts = {}) {
   await api(`/episodes/${MA_DOT}`, r => json(r, {
     ma: MA_DOT, ma_benh_nhan: PATIENT_ID, ma_bac_si_phu_trach: USER_ID, ly_do_bat_dau: 'SAU_XUAT_VIEN',
     trang_thai: 'dang_theo_doi', bat_dau_luc: '2026-10-01T00:00:00Z', ket_thuc_du_kien: '2026-12-01',
+    tai_kham_luc: '2026-12-01T01:30:00Z', noi_tai_kham: 'Phòng khám Hô hấp', ghi_chu_tai_kham: null,
   }));
   await api(`/episodes/${MA_DOT}/plan`, r => json(r, plan));
   await api(`/episodes/${MA_DOT}/medications`, r => json(r, []));
