@@ -2,7 +2,7 @@
 
 Luồng mục tiêu của bản xây lại, tương ứng [DB 18 bảng](DATABASE_DESIGN.md) và [C4](C4Architecture/README.md). Đây là thiết kế, chưa phải mô tả hệ thống đang chạy.
 
-Trọng tâm đồ án là **AI an toàn**: hỏi đáp RAG có trích dẫn, guardrails, trích xuất triệu chứng từ chat, sàng lọc theo quy tắc, Two-Layer Query Cache và Agentic Plan Cache. Phần nghiệp vụ (kế hoạch, nhắc thuốc, hồ sơ xử lý) giữ mức đủ cung cấp ngữ cảnh cho AI và demo đủ 9 use case.
+Trọng tâm đồ án là **AI an toàn**: hỏi đáp RAG có trích dẫn, guardrails, trích xuất triệu chứng từ chat, sàng lọc theo quy tắc, Two-Layer Query Cache và Agentic Plan Cache. Phần nghiệp vụ (kế hoạch, nhắc thuốc, hồ sơ xử lý) giữ mức đủ cung cấp ngữ cảnh cho AI và demo đủ 10 use case.
 
 ## 1. Vai trò và đầu ra
 
@@ -31,13 +31,15 @@ flowchart LR
     NHAP --> KT{"noi_dung đạt schema?"}
     KT -->|Chưa| NHAP
     KT -->|Đạt, bác sĩ duyệt| DUYET[("Giao dịch: bản mới da_duyet + bản cũ da_thay_the + đợt dang_theo_doi + care_events")]
-    DUYET --> W01["W01 mỗi phút: tính lần nhắc đến hạn từ kế hoạch đang duyệt"]
+    DUYET --> W01["W01 mỗi 5 phút: tính lần nhắc trong 15 phút tới từ kế hoạch đang duyệt và lịch tái khám"]
     W01 --> TB[("notifications, ON CONFLICT DO NOTHING theo khoa_chong_trung")]
     TB --> APP["Bệnh nhân thấy trong ứng dụng"]
     APP --> LOG[("medication_logs theo (med_key, ngày, giờ)")]
 ```
 
 - Không sinh trước bảng nhiệm vụ. W01 đọc `care_plans.noi_dung.thuoc[].gio` và `theo_doi.gio` của bản `da_duyet`, tạo thông báo với khóa `nhac:{ma_dot}:{med_key}:{ngay}:{gio}`. Chạy lại không tạo trùng.
+- Thuốc chỉ được nhắc trong khoảng `tu_ngay`/`den_ngay` của nó (thuốc uống đợt ngắn hết ngày kết thúc thì ngừng nhắc). Ghi liều cho ngày ngoài khoảng này bị API từ chối.
+- Nhắc tái khám: W01 đọc `care_episodes.tai_kham_luc` của đợt đang theo dõi, tạo `nhac_tai_kham` lúc trước giờ khám 3 ngày, 1 ngày và 2 giờ, khóa `taikham:{ma_dot}:{tai_kham_luc}:{3d|1d|2h}`. Mốc đã qua lúc đặt lịch thì bỏ.
 - Đổi kế hoạch: bản mới thay bản cũ trong một giao dịch; thông báo `CHO_GUI` cũ chuyển `DA_HUY`; nhắc tương lai tự đọc bản mới. Log cũ vẫn trỏ `ma_ke_hoach` cũ nên lịch sử không đổi. `med_key` giữ nguyên qua phiên bản.
 - Tick bù: bệnh nhân tick ngày 29/11 cho lần 08:00 ngày 28/11 ghi `ngay_du_kien = 2026-11-28`, `gio_du_kien = 08:00`. Partial unique ngăn tick trùng một lần. Thuốc `khi_can` để trống ngày/giờ.
 
@@ -103,7 +105,7 @@ flowchart LR
     POL --> LUU
     IG -->|ca_nhan_ke_hoach| PC
     IG -->|kien_thuc_chung + whitelist| L1["L1 Redis exact"]
-    L1 -->|MISS| L2["L2 pgvector + guard thực thể + NLI"]
+    L1 -->|MISS| L2["L2 pgvector + guard thực thể"]
     L1 -->|HIT| RC["Kiểm tra phien_duyet + Output Guard"]
     L2 -->|HIT| RC
     L2 -->|MISS| PC{"A17 plan cache: có mẫu kế hoạch?"}
@@ -132,7 +134,7 @@ flowchart LR
 
 Bác sĩ phụ trách quyết định. **Gia hạn:** cập nhật `ket_thuc_du_kien` + `care_events(GIA_HAN)`; thuốc có `den_ngay` riêng không tự kéo dài, muốn kéo dài phải duyệt kế hoạch mới. **Kết thúc:** trong một giao dịch, đóng hoặc hủy mọi `care_cases` mở (có `ket_qua_dong`), hủy `notifications` `CHO_GUI`, ghi `care_events(KET_THUC_DOT)`. Hết ngày dự kiến không tự đóng. Kết thúc theo dõi không đồng nghĩa dừng thuốc.
 
-Quản lý tái khám ở ngoài hệ thống. Sau tái khám nếu cần theo dõi tiếp: đóng đợt cũ, tạo đợt nháp mới `SAU_TAI_KHAM`, bác sĩ duyệt kế hoạch mới (partial unique chỉ cho một đợt chưa kết thúc mỗi bệnh nhân).
+**Lịch tái khám:** bác sĩ phụ trách đặt lịch (lúc xuất viện hoặc sau đó), đổi hoặc hủy lịch có lý do; mỗi thao tác ghi `care_events` (`DAT_LICH_TAI_KHAM` / `HUY_LICH_TAI_KHAM`). Đổi/hủy xóa các nhắc tái khám còn `CHO_GUI`, W01 sinh nhắc theo lịch mới. Hệ thống không ghi nhận bệnh nhân đã đi khám. Sau tái khám nếu cần theo dõi tiếp: đóng đợt cũ, tạo đợt nháp mới `SAU_TAI_KHAM`, bác sĩ duyệt kế hoạch mới (partial unique chỉ cho một đợt chưa kết thúc mỗi bệnh nhân).
 
 ## 9. Quan sát và đánh giá AI
 
