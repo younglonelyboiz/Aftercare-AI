@@ -264,24 +264,27 @@ export const getPatientDetail = async patientId => {
 // -------------------------------------------------------------
 // CHAT (assistant)
 // -------------------------------------------------------------
-// ref_id dạng CHK-BYT_1851-P13-01: tài liệu byt_1851, trang PDF 13.
+// Backend trả document_tag / document_name / pdf_page tra từ bảng chunk (mọi tài liệu đã duyệt, kể cả tài liệu tải lên).
+// Dữ liệu cũ chỉ có ref_id dạng CHK-BYT_1851-P13-01 -> tách tag và trang từ ref_id.
 const CITED_DOCS = {
   byt_1851: { name: 'Bộ Y tế - Quyết định 1851/QĐ-BYT', short: 'BYT QĐ 1851' },
   gina_2023: { name: 'GINA 2023 - Hướng dẫn bỏ túi Quản lý và Dự phòng Hen', short: 'GINA 2023' },
 };
 const mapCitation = c => {
+  const plan = c.kind === 'ke_hoach';
   const m = /^CHK-([A-Z]+_\d+)-P(\d+)-/.exec(c.ref_id || '');
-  const tag = m ? m[1].toLowerCase() : null;
-  const doc = tag && CITED_DOCS[tag];
-  if (c.kind === 'ke_hoach' || !doc) {
-    const plan = c.kind === 'ke_hoach';
+  const tag = c.document_tag || (m ? m[1].toLowerCase() : null);
+  const page = Number(c.pdf_page || (m ? m[2] : 0)) || null;
+  const known = tag && CITED_DOCS[tag];
+  const name = known?.name || c.document_name || null;
+  if (plan || !tag || !page || !name) {
     return { chunk_id: c.ref_id, citation: c.ref_id, document_tag: c.kind,
-      document_name: plan ? 'Kế hoạch chăm sóc cá nhân' : 'Tài liệu y khoa', section_title: c.snippet || '',
-      label: plan ? 'Kế hoạch cá nhân' : 'Tài liệu y khoa', snippet: c.snippet || '', no_pdf: true };
+      document_name: plan ? 'Kế hoạch chăm sóc cá nhân' : (name || 'Tài liệu y khoa'), section_title: c.snippet || '',
+      label: plan ? 'Kế hoạch cá nhân' : (name || 'Tài liệu y khoa'), snippet: c.snippet || '', no_pdf: true };
   }
-  const page = Number(m[2]);
-  return { chunk_id: c.ref_id, citation: c.ref_id, document_tag: tag, document_name: doc.name,
-    section_title: c.snippet || '', label: `${doc.short} • Tr. ${page}`, snippet: c.snippet || '',
+  const short = known?.short || (name.length > 28 ? `${name.slice(0, 27)}…` : name);
+  return { chunk_id: c.ref_id, citation: c.ref_id, document_tag: tag, document_name: name,
+    section_title: c.snippet || '', label: `${short} • Tr. ${page}`, snippet: c.snippet || '',
     pdf_page: page, no_pdf: false };
 };
 
@@ -310,6 +313,17 @@ export const getCaseMessages = async caseId => {
   };
 };
 export const sendCaseMessage = (caseId, text) => post(`/cases/${caseId}/messages`, { text });
+
+// URL WebSocket cùng gốc với API: API_BASE_URL tuyệt đối (dev: http://localhost:8000/api/v1) thì đổi http->ws,
+// https->wss; tương đối (bản build sau nginx: /api/v1) thì lấy host + ws/wss theo trang hiện tại.
+// Trình duyệt tự gửi cookie phiên khi bắt tay WebSocket nên không cần token trong URL.
+export const realtimeUrl = path => {
+  const base = new URL(API_BASE_URL, window.location.href);
+  base.protocol = base.protocol === 'https:' ? 'wss:' : 'ws:';
+  return `${base.toString().replace(/\/$/, '')}${path}`;
+};
+export const conversationRealtimePath = id => `/ws/conversations/${id}`;
+export const caseRealtimePath = caseId => `/ws/cases/${caseId}`;
 
 const mapChatReply = r => {
   if (r.chuyen_nhan_vien) {
