@@ -13,8 +13,8 @@ Bất biến:
 from __future__ import annotations
 
 import re
-
 import time
+from dataclasses import replace
 from typing import Any, Callable
 
 from src.modules.assistant.executors.navigate import NAVIGATE_TABS
@@ -32,7 +32,6 @@ Node = Callable[[ChatState], dict[str, Any]]
 
 # Whitelist thao tác bấm thẳng từ nút (action_type): trùng các mã ACTION của executors.
 ACTIONS = frozenset({*NAVIGATE_TABS, "xac_nhan_uong_thuoc"})
-TAB_LABELS = {"plan": "Kế hoạch điều trị", "history": "Lịch sử", "checkin": "Check-in", "overview": "Tổng quan"}
 NO_DOSE_TEXT = "Hiện không có liều thuốc nào hôm nay đang chờ bạn xác nhận."
 
 
@@ -85,13 +84,8 @@ def classify_input(d: Deps) -> Node:
     return node
 
 
-RESCREEN = "OUTPUT_GUARD:OUT-RESCREEN"
-
-
 def canned_kind(ir: IntentResult | None, fallback_reason: str | None = None) -> str:
     """Loại thông điệp đã duyệt; cùng thứ tự ưu tiên với edges.after_classify."""
-    if fallback_reason == RESCREEN:
-        return "rescreen"
     if ir is None:
         return "fallback"
     if ir.intent == Intent.KHAN_CAP or ir.is_emergency:
@@ -107,7 +101,7 @@ def canned_kind(ir: IntentResult | None, fallback_reason: str | None = None) -> 
 
 def canned_reply(d: Deps) -> Node:
     """Mọi phản hồi KHÔNG qua LLM: khẩn cấp, từ chối chính sách, fallback. Chỉ dùng thông điệp đã duyệt."""
-    handlers = {"emergency": _emergency(d), "policy": _policy(d), "fallback": _fallback(d), "rescreen": _rescreen(d)}
+    handlers = {"emergency": _emergency(d), "policy": _policy(d), "fallback": _fallback(d)}
 
     def node(s: ChatState) -> dict:
         return handlers[canned_kind(s.get("intent_result"), s.get("fallback_reason"))](s)
@@ -208,11 +202,9 @@ def query_cache_lookup(d: Deps) -> Node:
 
 def _action_card(code: str, data: dict, ctx) -> tuple[str, dict]:
     """Thẻ thao tác có cấu trúc. Agent không gọi API: frontend gọi khi bệnh nhân bấm, kèm idempotency_key."""
-    if code in NAVIGATE_TABS:
-        tab = data["tab"]
-        label = TAB_LABELS.get(tab, tab)
-        return f"Bấm nút bên dưới để mở trang {label}.", {"type": "navigate", "code": code, "tab": tab,
-                                                           "label": f"Mở {label}"}
+    if code in NAVIGATE_TABS:  # mở trang vô hại: frontend tự mở (auto), nút để mở lại
+        from src.modules.assistant.planning.web_actions import navigate_card
+        return navigate_card(data["tab"])
     items = list(data.get("items") or [])
     card = {"type": "xac_nhan_uong_thuoc", "code": code, "ngay": data.get("ngay"), "items": items,
             "method": "POST", "endpoint": f"/episodes/{ctx.ma_dot}/medications", "label": "Xác nhận đã dùng"}
@@ -220,7 +212,7 @@ def _action_card(code: str, data: dict, ctx) -> tuple[str, dict]:
 
 
 def run_task(d: Deps) -> Node:
-    """Chạy executor theo mã task (registry.execute). TEMPLATE -> output_guard với require_grounding=False;
+    """Chạy executor theo mã task (registry.execute). TEMPLATE -> văn bản điền mẫu, tới thẳng finalize;
     ACTION -> thẻ thao tác. Thiếu đợt / kế hoạch, tool lỗi, mã lạ -> fallback_reason (canned_reply)."""
     def node(s: ChatState) -> dict:
         seed, ctx = s["seed"], s["ctx"]
@@ -240,14 +232,9 @@ def run_task(d: Deps) -> Node:
                 text = NO_DOSE_TEXT
             return {"response_text": text or r.text, "action_card": card, "citations": (),
                     "safety_status": SafetyStatus.DUOC_PHEP}
-        # TEMPLATE: đưa văn bản điền mẫu qua output_guard (bỏ OUT-GROUNDING; OUT-LEAK, OUT-DOSE-LEAK, OUT-MED-ALLOW,
-        # OUT-CITE, OUT-DISCLAIMER vẫn áp dụng). Tool không có Evidence (vd. chỉ đọc đợt) -> dùng chính dữ liệu
-        # của đợt làm nguồn để Guard có ngữ cảnh đối chiếu tên thuốc / liều.
-        evidence = tuple(r.evidence) or (Evidence("ke_hoach", f"du_lieu:{seed.code}", r.text, ""),)
-        trace = ExecutionTrace(ExecutionPlan(steps=(), source="RULE"), (ToolResult(seed.code, ok=True,
-                                                                                  evidence=evidence),))
-        return {"trace": trace, "generation": Generation(text=r.text, model="template"),
-                "require_grounding": False}
+        # TEMPLATE: code điền số liệu vào khung có sẵn, 0 LLM -> không qua output_guard, trả thẳng.
+        cits = tuple(Citation(ref_id=e.ref_id, kind=e.kind, snippet=e.text[:160]) for e in r.evidence)
+        return {"response_text": r.text, "citations": cits, "safety_status": SafetyStatus.DUOC_PHEP}
     return node
 
 
@@ -262,6 +249,24 @@ PLAN_TOOLS = {
     "chuan_bi_tai_kham": ("get_episode_info", "get_medication_logs"),
     "huong_dan_dung_thuoc": ("get_active_plan",),
 }
+
+
+WEEKLY_PLANS = {"bao_cao_tuan_thu_tuan"}  # seed PLAN về tuân thủ tuần này: tra log từ thứ Hai đến hôm nay
+
+
+def _week(d: Deps):
+    from datetime import timedelta
+
+    from src.modules.assistant.executors.medication import local_now
+    today = local_now(d.clock()).date()
+    return today - timedelta(days=today.weekday()), today
+
+
+def _plan_args(code: str, tool: str, d: Deps) -> dict:
+    if code in WEEKLY_PLANS and tool == "get_medication_logs":
+        start, end = _week(d)
+        return {"from_date": start.isoformat(), "to_date": end.isoformat()}
+    return {}
 
 
 def _read_only(d: Deps):
@@ -285,7 +290,7 @@ def _data_text(r: ToolResult) -> str:
             + (f"đã ghi nhận dùng lúc {x['dung_thuc_te_luc']}." if x.get("dung_thuc_te_luc") else "chưa ghi nhận dùng.")
             for x in data)
     if r.tool == "get_episode_info" and isinstance(data, dict):
-        labels = {"trang_thai": "Trạng thái đợt", "tai_kham_luc": "Lịch tái khám", "noi_tai_kham": "Nơi tái khám",
+        labels = {"trang_thai": "Trạng thái đợt", "bat_dau_luc": "Bắt đầu theo dõi", "tai_kham_luc": "Lịch tái khám", "noi_tai_kham": "Nơi tái khám",
                   "ghi_chu_tai_kham": "Ghi chú tái khám", "ket_thuc_du_kien": "Dự kiến kết thúc theo dõi"}
         return "\n".join(f"{v}: {data[k]}." for k, v in labels.items() if data.get(k) not in (None, ""))
     return ""
@@ -310,9 +315,12 @@ def plan_tools(d: Deps) -> Node:
         out: dict[str, Any] = {}
         if seed is not None and seed.kind == "PLAN" and seed.code in PLAN_TOOLS:
             names = [n for n in PLAN_TOOLS[seed.code] if n in allowed]
-            steps = tuple(PlanStep(n, {"ma_dot": str(ctx.ma_dot)}) for n in names) if ctx.ma_dot else ()
+            steps = tuple(PlanStep(n, {"ma_dot": str(ctx.ma_dot), **_plan_args(seed.code, n, d)})
+                          for n in names) if ctx.ma_dot else ()
             plan_ = ExecutionPlan(steps=steps, source="RULE")
             used_llm = False
+        elif d.agent is not None:
+            return _run_agent(d, s, out)
         else:
             if d.seed_cache is not None:
                 out["suggestions"] = tuple(d.seed_cache.menu())
@@ -344,7 +352,13 @@ def plan_tools(d: Deps) -> Node:
         if any(r.tool == "get_active_plan" and r.data is None and not r.evidence for r in trace.results):
             return {**out, "plan": plan_, "trace": trace, "fallback_reason": "EXECUTOR:no_plan"}
         results = []
+        week = _week(d) if seed is not None and seed.code in WEEKLY_PLANS else None
+        plan_data = next((r.data for r in trace.results if r.tool == "get_active_plan"), None)
         for r in trace.results:
+            if week and r.tool == "get_medication_logs":  # số liệu tuần do code tính, LLM chỉ chép
+                from src.modules.assistant.planning.agent import adherence_text
+                if t := adherence_text(plan_data, r.data or [], week[0], week[1], d.clock()):
+                    r = ToolResult(r.tool, ok=True, data=r.data, evidence=(Evidence("ke_hoach", r.tool, t, ""),))
             if not r.evidence and (t := _data_text(r)):
                 r = ToolResult(r.tool, ok=True, data=r.data, evidence=(Evidence("ke_hoach", r.tool, t, ""),))
             results.append(r)
@@ -353,6 +367,58 @@ def plan_tools(d: Deps) -> Node:
             return {**out, "plan": plan_, "trace": trace, "fallback_reason": "NO_EVIDENCE"}
         return {**out, "plan": plan_, "trace": trace}
     return node
+
+
+def _web_action_reply(d: Deps, action, ctx) -> dict:
+    """Thao tác web agent đề xuất (đã qua schema) -> câu trả lời viết sẵn + thẻ. Không gọi API ghi, không qua LLM.
+    Xác nhận uống thuốc: liều do executor tính từ kế hoạch như seed ACTION; lỗi -> canned_reply."""
+    from src.modules.assistant.planning import web_actions
+
+    if action.loai == "mo_trang":
+        text, card = web_actions.navigate_card(action.tab)
+    elif action.loai == "dien_checkin":
+        text, card = web_actions.checkin_card(action)
+    else:
+        try:
+            r = d.run_task("xac_nhan_uong_thuoc", ctx, ctx.ma_dot, d.clock())
+        except Exception as e:
+            return {"fallback_reason": f"EXECUTOR:{type(e).__name__}"}
+        if not r.ok:
+            return {"fallback_reason": f"EXECUTOR:{r.fallback_reason}"}
+        text, card = _action_card("xac_nhan_uong_thuoc", r.data, ctx)
+        text = text or r.text or ""
+        if not card["items"]:
+            text = NO_DOSE_TEXT
+    return {"response_text": text, "action_card": card, "citations": (), "suggestions": (),
+            "safety_status": SafetyStatus.DUOC_PHEP}
+
+
+def _run_agent(d: Deps, s: ChatState, out: dict) -> dict:
+    """Câu cá nhân L2 MISS qua agent loop: LLM quyết định -> tool -> quan sát -> quyết định tiếp (planning/agent.py).
+    Agent soạn luôn câu trả lời (không qua generate_answer); output_guard đầy đủ đối chiếu với câu quan sát.
+    Mọi điểm dừng khác 'answer' -> canned_reply; luôn kèm menu nút gợi ý."""
+    from src.modules.assistant.schemas import PlanStep
+
+    ctx = s["ctx"]
+    if d.seed_cache is not None:
+        out["suggestions"] = tuple(d.seed_cache.menu())
+    if ctx.ma_dot is None:
+        return {**out, "trace": None, "fallback_reason": "không có đợt theo dõi"}
+    r = d.agent.run(s["turn"].text, ctx, _read_only(d), d.clock())
+    plan_ = ExecutionPlan(steps=tuple(PlanStep(o.tool, dict(o.args)) for o in r.observations
+                                      if o.status in ("ok", "no_data")), source="PLANNER")
+    out["planner"] = {"used_llm": True, "mode": "agent_loop", "tools": r.tools_used, "source": "AGENT",
+                      "stop_reason": r.stop_reason, "llm_calls": r.llm_calls, "tool_calls": r.tool_calls,
+                      "rounds": r.rounds}
+    if r.stop_reason == "forbidden":
+        return {**out, "plan": plan_, "trace": None, "fallback_reason": "TU_CHOI_QUYEN",
+                "events": _events(s, loai="TU_CHOI_QUYEN", detail="agent")}
+    if r.stop_reason == "action":
+        return {**out, **_web_action_reply(d, r.action, ctx), "plan": plan_, "trace": None}
+    if r.stop_reason != "answer":
+        return {**out, "plan": plan_, "trace": None, "fallback_reason": f"AGENT:{r.stop_reason}"}
+    trace = ExecutionTrace(plan=plan_, results=tuple(r.results))
+    return {**out, "plan": plan_, "trace": trace, "generation": Generation(text=r.answer, model="agent")}
 
 
 # ---------- lấy bằng chứng (v1: chọn tool theo luật) ----------
@@ -401,17 +467,15 @@ def order_evidence(evidence) -> list:
 
 
 def _default_prompt(text: str, trace: ExecutionTrace) -> str:
-    """Prompt A14 dùng answer.md (trích nguyên văn, một dòng 'Tài liệu tham khảo:' ở cuối) và cô lập dữ liệu
-    bằng thẻ XML (prompts.build_grounded_prompt). Nhãn nguồn tài liệu = ref_id, khớp OutputGuard/OUT-CITE;
-    kế hoạch không mang mã định danh. Đoạn tài liệu sắp kiểu kẹp bánh mì (order_evidence)."""
+    """Prompt A14 dùng answer.md (chỉ nội dung; trích dẫn do OutputGuard tính và frontend hiện) và cô lập dữ liệu
+    bằng thẻ XML (prompts.build_grounded_prompt). Đoạn tài liệu sắp kiểu kẹp bánh mì (order_evidence)."""
     from src.modules.assistant.guards.output_guard import PLAN_CITATION
     from src.modules.assistant.prompts import build_grounded_prompt
 
     blocks = [f"[Nguồn: {PLAN_CITATION if e.kind == 'ke_hoach' else e.ref_id}]\n{e.text}"
               for e in order_evidence(trace.evidence)]
     prompt, _ = build_grounded_prompt("\n\n".join(blocks), text)
-    return prompt + ("\nDòng 'Tài liệu tham khảo:' ghi đúng nhãn sau 'Nguồn:' của các đoạn đã dùng, "
-                     "không kèm dấu ngoặc, cách nhau bằng dấu chấm phẩy.")
+    return prompt
 
 
 def generate_answer(d: Deps) -> Node:
@@ -425,30 +489,33 @@ def generate_answer(d: Deps) -> Node:
     return node
 
 
+def with_document_meta(d: Deps, cits) -> tuple[Citation, ...]:
+    """Bổ sung document_tag / document_name / pdf_page (tra bảng chunk) cho trích dẫn tài liệu còn thiếu.
+    Dùng chung cho mọi nhánh (RAG, seed cache). Lỗi tra cứu -> giữ nguyên, frontend tự tách từ ref_id."""
+    cits = tuple(cits or ())
+    ids = [c.ref_id for c in cits if c.kind == "tai_lieu" and not c.document_tag]
+    if d.citation_meta is None or not ids:
+        return cits
+    try:
+        meta = d.citation_meta(ids) or {}
+    except Exception:
+        return cits
+    return tuple(replace(c, **meta[c.ref_id]) if c.ref_id in meta and not c.document_tag else c for c in cits)
+
+
 def output_guard(d: Deps) -> Node:
     def node(s: ChatState) -> dict:
         evidence = s["trace"].evidence
-        # TEMPLATE (0 LLM) bỏ OUT-GROUNDING; PLAN / RAG (có LLM) luôn giữ mặc định.
-        kw = {} if s.get("require_grounding", True) else {"require_grounding": False}
-        g = d.output_guard.check(s["generation"].text, evidence, **kw)
+        g = d.output_guard.check(s["generation"].text, evidence)
         if not g.passed:
             return {"guard": g, "fallback_reason": "OUTPUT_GUARD:" + ",".join(g.rule_ids)}
-        if "OUT-RESCREEN" in g.rule_ids:
-            # Câu trả lời gợi ý rủi ro tăng: không trả lời tự do, không write-back;
-            # canned_reply mời bệnh nhân báo triệu chứng để A06 sàng lọc (không tự mở hồ sơ khi chưa có dữ liệu).
-            return {"guard": g, "fallback_reason": RESCREEN}
-        cits = tuple(Citation(ref_id=e.ref_id, kind=e.kind, snippet=e.text[:160]) for e in evidence)
+        used = set(g.used_ref_ids)
+        cited = [e for e in evidence if e.ref_id in used] or list(evidence)  # chỉ tài liệu thực sự dùng
+        cits = tuple(Citation(ref_id=e.ref_id, kind=e.kind, snippet=e.text[:160]) for e in cited)
         return {"guard": g, "response_text": g.rewritten_text or s["generation"].text, "citations": cits,
                 "answer_ok": True}
     return node
 
-
-def _rescreen(d: Deps) -> Node:
-    """OUT-RESCREEN: câu hỏi có thể che giấu tình trạng nặng lên -> mời báo triệu chứng (A04/A06)."""
-    def node(s: ChatState) -> dict:
-        return {"response_text": d.messages.rescreen(), "citations": (), "safety_status": SafetyStatus.CAN_LAM_RO,
-                "events": _events(s, loai="RESCREEN")}
-    return node
 
 
 def _fallback(d: Deps) -> Node:
@@ -468,7 +535,7 @@ def finalize(d: Deps) -> Node:
         reply = ChatReply(
             text=s.get("response_text") or d.messages.fallback(),
             intent=ir.intent if ir else None,
-            citations=tuple(s.get("citations") or ()),
+            citations=with_document_meta(d, s.get("citations")),
             cache_layer=s.get("cache_layer", CacheLayerUsed.BO_QUA),
             plan_cache=PlanCacheStatus.BO_QUA,  # Plan Cache: hướng phát triển, v1 không dùng
             guard_result={

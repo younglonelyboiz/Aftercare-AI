@@ -39,7 +39,6 @@ class ChatState(TypedDict, total=False):
     # A14 / A15
     generation: Generation | None
     guard: GuardResult | None
-    require_grounding: bool  # False chỉ cho TEMPLATE (văn bản điền mẫu, 0 LLM): bỏ OUT-GROUNDING
     # ra
     response_text: str
     citations: tuple
@@ -77,7 +76,6 @@ class Messages(Protocol):
     def refusal(self, rule_id: str) -> str: ...
     def fallback(self) -> str: ...
     def ask_more_symptoms(self, missing: tuple[str, ...]) -> str: ...
-    def rescreen(self) -> str: ...  # câu trả lời gợi ý tình trạng nặng lên (OUT-RESCREEN)
 
 
 def _default_clock() -> datetime:
@@ -113,3 +111,7 @@ class Deps:
     # (None -> lọc get_active_plan / get_medication_logs / get_episode_info từ registry).
     planner: Any = None
     planner_tools: ToolRegistry | None = None
+    # Agent loop (planning/agent.AgentLoop): khi có, thay Planner một lượt cho câu cá nhân L2 MISS.
+    agent: Any = None
+    # citation_meta(chunk_ids) -> {chunk_id: {document_tag, document_name, pdf_page}}; None -> trích dẫn chỉ có ref_id.
+    citation_meta: Callable[[list[str]], dict] | None = None
