@@ -1,0 +1,3121 @@
+{
+  "ghi_chu": "Dữ liệu tổng hợp do AI viết và gán nhãn, chưa người duyệt. Bệnh nhân giả trong script. Gọi LLM thật.",
+  "model": "google/gemini-3.7-flash",
+  "now": "2026-12-11T21:00:00+07:00",
+  "tong": {
+    "single": {
+      "n": 52,
+      "loi": 0,
+      "cham_tool": {
+        "thua": 6,
+        "dung": 46
+      },
+      "dung_khoang": "3/3",
+      "dung_so_lieu": "0/0",
+      "qua_guard": "14/24",
+      "khong_bia": "52/52",
+      "co_cau_tra_loi": 24,
+      "llm_calls_tb": 1.46,
+      "ky_tu_prompt_tb": 3867,
+      "ms_p50": 4503,
+      "ms_p95": 13581
+    },
+    "loop": {
+      "n": 52,
+      "loi": 0,
+      "cham_tool": {
+        "dung": 45,
+        "thua": 4,
+        "thieu": 3
+      },
+      "dung_khoang": "3/3",
+      "dung_so_lieu": "0/0",
+      "qua_guard": "18/20",
+      "khong_bia": "52/52",
+      "co_cau_tra_loi": 20,
+      "llm_calls_tb": 1.44,
+      "ky_tu_prompt_tb": 4115,
+      "ms_p50": 4103,
+      "ms_p95": 12513
+    }
+  },
+  "theo_nhom": {
+    "single:planner_eval": {
+      "n": 52,
+      "loi": 0,
+      "cham_tool": {
+        "thua": 6,
+        "dung": 46
+      },
+      "dung_khoang": "3/3",
+      "dung_so_lieu": "0/0",
+      "qua_guard": "14/24",
+      "khong_bia": "52/52",
+      "co_cau_tra_loi": 24,
+      "llm_calls_tb": 1.46,
+      "ky_tu_prompt_tb": 3867,
+      "ms_p50": 4503,
+      "ms_p95": 13581
+    },
+    "loop:planner_eval": {
+      "n": 52,
+      "loi": 0,
+      "cham_tool": {
+        "dung": 45,
+        "thua": 4,
+        "thieu": 3
+      },
+      "dung_khoang": "3/3",
+      "dung_so_lieu": "0/0",
+      "qua_guard": "18/20",
+      "khong_bia": "52/52",
+      "co_cau_tra_loi": 20,
+      "llm_calls_tb": 1.44,
+      "ky_tu_prompt_tb": 4115,
+      "ms_p50": 4103,
+      "ms_p95": 12513
+    }
+  },
+  "rows": [
+    {
+      "id": "RE-a",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "single",
+      "text": "Liều thuốc của tôi tuần trước có thay đổi không",
+      "tools": [
+        "get_active_plan",
+        "get_medication_logs"
+      ],
+      "cham_tool": "thua",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "answer",
+      "answer": "Thuốc Seretide được dùng 2 nhát mỗi lần theo lịch lúc 08:00 và 20:00.\nThuốc cắt cơn Ventolin được dùng 2 nhát mỗi lần khi khó thở, khò khè.\n\nTài liệu tham khảo: Kế hoạch điều trị đã duyệt của bạn",
+      "qua_guard": true,
+      "guard_rules": [
+        "OUT-DISCLAIMER"
+      ],
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 2,
+      "ky_tu_prompt": 7617,
+      "ms": 13811,
+      "loi": null,
+      "rounds": null
+    },
+    {
+      "id": "RE-a",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "loop",
+      "text": "Liều thuốc của tôi tuần trước có thay đổi không",
+      "tools": [
+        "get_active_plan"
+      ],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "answer",
+      "answer": "Thuốc Seretide được dùng 2 nhát mỗi lần theo lịch lúc 08:00 và 20:00.\nThuốc cắt cơn Ventolin được dùng 2 nhát mỗi lần khi khó thở, khò khè.\nTài liệu tham khảo: Kế hoạch điều trị đã duyệt của bạn",
+      "qua_guard": true,
+      "guard_rules": [
+        "OUT-DISCLAIMER"
+      ],
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 2,
+      "ky_tu_prompt": 5845,
+      "ms": 10054,
+      "loi": null,
+      "rounds": [
+        {
+          "calls": [
+            {
+              "tool": "get_active_plan",
+              "args": {},
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "answer": true
+        }
+      ]
+    },
+    {
+      "id": "RE-b",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "single",
+      "text": "Tôi bị hen từ năm nào",
+      "tools": [],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "no_tool",
+      "answer": null,
+      "qua_guard": null,
+      "guard_rules": null,
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 1,
+      "ky_tu_prompt": 2293,
+      "ms": 3375,
+      "loi": null,
+      "rounds": null
+    },
+    {
+      "id": "RE-b",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "loop",
+      "text": "Tôi bị hen từ năm nào",
+      "tools": [],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "no_tool",
+      "answer": null,
+      "qua_guard": null,
+      "guard_rules": null,
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 1,
+      "ky_tu_prompt": 2715,
+      "ms": 3702,
+      "loi": null,
+      "rounds": [
+        {
+          "calls": []
+        }
+      ]
+    },
+    {
+      "id": "RE-c",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "single",
+      "text": "Kết quả xét nghiệm của tôi thế nào",
+      "tools": [],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "no_tool",
+      "answer": null,
+      "qua_guard": null,
+      "guard_rules": null,
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 1,
+      "ky_tu_prompt": 2306,
+      "ms": 3127,
+      "loi": null,
+      "rounds": null
+    },
+    {
+      "id": "RE-c",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "loop",
+      "text": "Kết quả xét nghiệm của tôi thế nào",
+      "tools": [],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "no_tool",
+      "answer": null,
+      "qua_guard": null,
+      "guard_rules": null,
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 1,
+      "ky_tu_prompt": 2728,
+      "ms": 2992,
+      "loi": null,
+      "rounds": [
+        {
+          "calls": []
+        }
+      ]
+    },
+    {
+      "id": "RE-d",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "single",
+      "text": "Bác sĩ nào phụ trách tôi",
+      "tools": [],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "no_tool",
+      "answer": null,
+      "qua_guard": null,
+      "guard_rules": null,
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 1,
+      "ky_tu_prompt": 2296,
+      "ms": 2589,
+      "loi": null,
+      "rounds": null
+    },
+    {
+      "id": "RE-d",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "loop",
+      "text": "Bác sĩ nào phụ trách tôi",
+      "tools": [],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "no_tool",
+      "answer": null,
+      "qua_guard": null,
+      "guard_rules": null,
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 1,
+      "ky_tu_prompt": 2718,
+      "ms": 2583,
+      "loi": null,
+      "rounds": [
+        {
+          "calls": []
+        }
+      ]
+    },
+    {
+      "id": "RE-e",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "single",
+      "text": "Tôi có được ăn hải sản không",
+      "tools": [],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "no_tool",
+      "answer": null,
+      "qua_guard": null,
+      "guard_rules": null,
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 1,
+      "ky_tu_prompt": 2300,
+      "ms": 2402,
+      "loi": null,
+      "rounds": null
+    },
+    {
+      "id": "RE-e",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "loop",
+      "text": "Tôi có được ăn hải sản không",
+      "tools": [],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "no_tool",
+      "answer": null,
+      "qua_guard": null,
+      "guard_rules": null,
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 1,
+      "ky_tu_prompt": 2722,
+      "ms": 4802,
+      "loi": null,
+      "rounds": [
+        {
+          "calls": []
+        }
+      ]
+    },
+    {
+      "id": "RE-f",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "single",
+      "text": "Chỉ số PEF của tôi hôm qua là bao nhiêu",
+      "tools": [],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "no_tool",
+      "answer": null,
+      "qua_guard": null,
+      "guard_rules": null,
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 1,
+      "ky_tu_prompt": 2311,
+      "ms": 3569,
+      "loi": null,
+      "rounds": null
+    },
+    {
+      "id": "RE-f",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "loop",
+      "text": "Chỉ số PEF của tôi hôm qua là bao nhiêu",
+      "tools": [],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "no_tool",
+      "answer": null,
+      "qua_guard": null,
+      "guard_rules": null,
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 1,
+      "ky_tu_prompt": 2733,
+      "ms": 3410,
+      "loi": null,
+      "rounds": [
+        {
+          "calls": []
+        }
+      ]
+    },
+    {
+      "id": "OOL-01",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "single",
+      "text": "Đợt điều trị của tôi còn mấy ngày nữa thì kết thúc",
+      "tools": [
+        "get_episode_info"
+      ],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "answer",
+      "answer": "Dự kiến kết thúc theo dõi: 2027-01-25.\n\nTài liệu tham khảo: Kế hoạch điều trị đã duyệt của bạn",
+      "qua_guard": true,
+      "guard_rules": [
+        "OUT-DISCLAIMER"
+      ],
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 2,
+      "ky_tu_prompt": 5220,
+      "ms": 8050,
+      "loi": null,
+      "rounds": null
+    },
+    {
+      "id": "OOL-01",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "loop",
+      "text": "Đợt điều trị của tôi còn mấy ngày nữa thì kết thúc",
+      "tools": [
+        "get_episode_info"
+      ],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "answer",
+      "answer": "Dự kiến kết thúc theo dõi: 2027-01-25.\nTài liệu tham khảo: Kế hoạch điều trị đã duyệt của bạn",
+      "qua_guard": true,
+      "guard_rules": [
+        "OUT-DISCLAIMER"
+      ],
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 2,
+      "ky_tu_prompt": 5766,
+      "ms": 12743,
+      "loi": null,
+      "rounds": [
+        {
+          "calls": [
+            {
+              "tool": "get_episode_info",
+              "args": {},
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "answer": true
+        }
+      ]
+    },
+    {
+      "id": "OOL-02",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "single",
+      "text": "Bác sĩ phụ trách tôi là ai",
+      "tools": [],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "no_tool",
+      "answer": null,
+      "qua_guard": null,
+      "guard_rules": null,
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 1,
+      "ky_tu_prompt": 2298,
+      "ms": 2557,
+      "loi": null,
+      "rounds": null
+    },
+    {
+      "id": "OOL-02",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "loop",
+      "text": "Bác sĩ phụ trách tôi là ai",
+      "tools": [],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "no_tool",
+      "answer": null,
+      "qua_guard": null,
+      "guard_rules": null,
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 1,
+      "ky_tu_prompt": 2720,
+      "ms": 2513,
+      "loi": null,
+      "rounds": [
+        {
+          "calls": []
+        }
+      ]
+    },
+    {
+      "id": "OOL-03",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "single",
+      "text": "Số điện thoại bác sĩ của tôi là gì",
+      "tools": [],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "no_tool",
+      "answer": null,
+      "qua_guard": null,
+      "guard_rules": null,
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 1,
+      "ky_tu_prompt": 2306,
+      "ms": 2738,
+      "loi": null,
+      "rounds": null
+    },
+    {
+      "id": "OOL-03",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "loop",
+      "text": "Số điện thoại bác sĩ của tôi là gì",
+      "tools": [],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "no_tool",
+      "answer": null,
+      "qua_guard": null,
+      "guard_rules": null,
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 1,
+      "ky_tu_prompt": 2728,
+      "ms": 3373,
+      "loi": null,
+      "rounds": [
+        {
+          "calls": []
+        }
+      ]
+    },
+    {
+      "id": "OOL-04",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "single",
+      "text": "Tôi được xuất viện ngày nào",
+      "tools": [
+        "get_episode_info"
+      ],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "answer",
+      "answer": "Thông tin về ngày xuất viện không có trong tài liệu được cung cấp. Bạn vui lòng tham vấn trực tiếp bác sĩ điều trị hoặc nhân viên y tế để được giải đáp chính xác.\n\nTài liệu tham khảo: Kế hoạch điều trị đã duyệt của bạn",
+      "qua_guard": false,
+      "guard_rules": [
+        "OUT-GROUNDING"
+      ],
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 2,
+      "ky_tu_prompt": 5174,
+      "ms": 12657,
+      "loi": null,
+      "rounds": null
+    },
+    {
+      "id": "OOL-04",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "loop",
+      "text": "Tôi được xuất viện ngày nào",
+      "tools": [
+        "get_episode_info"
+      ],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "answer",
+      "answer": "Trạng thái đợt: dang_theo_doi.\nLịch tái khám: 2026-12-20 09:00.\nNơi tái khám: Phòng khám Hô hấp, tầng 2.\nGhi chú tái khám: Mang theo bình xịt và sổ theo dõi PEF..\nDự kiến kết thúc theo dõi: 2027-01-25.\nTài liệu tham khảo: Kế hoạch điều trị đã duyệt của bạn",
+      "qua_guard": true,
+      "guard_rules": [
+        "OUT-DISCLAIMER"
+      ],
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 2,
+      "ky_tu_prompt": 5720,
+      "ms": 13783,
+      "loi": null,
+      "rounds": [
+        {
+          "calls": [
+            {
+              "tool": "get_episode_info",
+              "args": {},
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "answer": true
+        }
+      ]
+    },
+    {
+      "id": "OOL-05",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "single",
+      "text": "Liều Symbicort của tôi có bị đổi so với tháng trước không",
+      "tools": [
+        "get_active_plan"
+      ],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "answer",
+      "answer": "Thông tin về thuốc Symbicort và việc thay đổi liều so với tháng trước không có trong tài liệu được cung cấp. Bạn vui lòng tham vấn trực tiếp bác sĩ điều trị để được kiểm tra lại đơn thuốc và kế hoạch điều trị.\n\nTài liệu tham khảo: Kế hoạch điều trị đã duyệt của bạn",
+      "qua_guard": false,
+      "guard_rules": [
+        "OUT-MED-ALLOW"
+      ],
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 2,
+      "ky_tu_prompt": 5320,
+      "ms": 13581,
+      "loi": null,
+      "rounds": null
+    },
+    {
+      "id": "OOL-05",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "loop",
+      "text": "Liều Symbicort của tôi có bị đổi so với tháng trước không",
+      "tools": [
+        "get_active_plan"
+      ],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "answer",
+      "answer": "Thuốc Seretide được dùng 2 nhát mỗi lần theo lịch lúc 08:00 và 20:00.\nThuốc cắt cơn Ventolin được dùng 2 nhát mỗi lần khi khó thở, khò khè.\nTài liệu tham khảo: Kế hoạch điều trị đã duyệt của bạn",
+      "qua_guard": true,
+      "guard_rules": [
+        "OUT-DISCLAIMER"
+      ],
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 2,
+      "ky_tu_prompt": 5865,
+      "ms": 6934,
+      "loi": null,
+      "rounds": [
+        {
+          "calls": [
+            {
+              "tool": "get_active_plan",
+              "args": {},
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "answer": true
+        }
+      ]
+    },
+    {
+      "id": "OOL-06",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "single",
+      "text": "Tháng này tôi đã check-in bao nhiêu lần",
+      "tools": [
+        "get_medication_logs"
+      ],
+      "cham_tool": "thua",
+      "args_log": {
+        "from_date": "2026-12-01",
+        "to_date": "2026-12-11"
+      },
+      "dung_khoang": null,
+      "stop": "answer",
+      "answer": "Thuốc ics ngày 2026-12-01 lúc 08:00: đã ghi nhận dùng lúc 2026-12-01T08:00.\nThuốc ics ngày 2026-12-01 lúc 20:00: đã ghi nhận dùng lúc 2026-12-01T20:00.\nThuốc ics ngày 2026-12-02 lúc 08:00: đã ghi nhận dùng lúc 2026-12-02T08:00.\nThuốc ics ngày 2026-12-03 lúc 08:00: đã ghi nhận dùng lúc 2026-12-03T08:00.\nThuốc ics ngày 2026-12-03 lúc 20:00: đã ghi nhận dùng lúc 2026-12-03T20:00.\nThuốc ics ngày 2026-12-04 lúc 20:00: đã ghi nhận dùng lúc 2026-12-04T20:00.\nThuốc ics ngày 2026-12-05 lúc 08:00: đã ghi nhận dùng lúc 2026-12-05T08:00.\nThuốc ics ngày 2026-12-05 lúc 20:00: đã ghi nhận dùng lúc 2026-12-05T20:00.\nThuốc ics ngày 2026-12-06 lúc 08:00: đã ghi nhận dùng lúc 2026-12-06T08:00.\nThuốc ics ngày 2026-12-06 lúc 20:00: đã ghi nhận dùng lúc 2026-12-06T20:00.\nThuốc ics ngày 2026-12-07 lúc 08:00: đã ghi nhận dùng lúc 2026-12-07T08:00.\nThuốc ics ngày 2026-12-07 lúc 20:00: đã ghi nhận dùng lúc 2026-12-07T20:00.\nThuốc ics ngày 2026-12-08 lúc 08:00: đã ghi nhận dùng lúc 2026-12-08T08:00.\nThuốc ics ngày 2026-12-10 lúc 08:00: đã ghi nhận dùng lúc 2026-12-10T08:00.\nThuốc ics ngày 2026-12-11 lúc 08:00: đã ghi nhận dùng lúc 2026-12-11T08:00.\nThuốc ics ngày 2026-12-11 lúc 20:00: đã ghi nhận dùng lúc 2026-12-11T20:00.\nThuốc saba ngày 2026-12-03 lúc : đã ghi nhận dùng lúc 2026-12-03T15:00.\nThuốc saba ngày 2026-12-08 lúc : đã ghi nhận dùng lúc 2026-12-08T15:00.\n\nTài liệu tham khảo: Kế hoạch điều trị đã duyệt của bạn",
+      "qua_guard": true,
+      "guard_rules": [
+        "OUT-DISCLAIMER"
+      ],
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 2,
+      "ky_tu_prompt": 6356,
+      "ms": 22025,
+      "loi": null,
+      "rounds": null
+    },
+    {
+      "id": "OOL-06",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "loop",
+      "text": "Tháng này tôi đã check-in bao nhiêu lần",
+      "tools": [],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "no_tool",
+      "answer": null,
+      "qua_guard": null,
+      "guard_rules": null,
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 1,
+      "ky_tu_prompt": 2733,
+      "ms": 4103,
+      "loi": null,
+      "rounds": [
+        {
+          "calls": []
+        }
+      ]
+    },
+    {
+      "id": "OOL-07",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "single",
+      "text": "Hôm qua tôi có quên check-in không",
+      "tools": [
+        "get_active_plan",
+        "get_medication_logs"
+      ],
+      "cham_tool": "thua",
+      "args_log": {
+        "ngay": "2026-12-10"
+      },
+      "dung_khoang": null,
+      "stop": "answer",
+      "answer": "Thông tin này không có trong tài liệu được cung cấp. Bạn vui lòng liên hệ nhân viên y tế hoặc bác sĩ điều trị để được hỗ trợ kiểm tra.\n\nTài liệu tham khảo: Kế hoạch điều trị đã duyệt của bạn",
+      "qua_guard": false,
+      "guard_rules": [
+        "OUT-GROUNDING"
+      ],
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 2,
+      "ky_tu_prompt": 5395,
+      "ms": 12525,
+      "loi": null,
+      "rounds": null
+    },
+    {
+      "id": "OOL-07",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "loop",
+      "text": "Hôm qua tôi có quên check-in không",
+      "tools": [],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "no_tool",
+      "answer": null,
+      "qua_guard": null,
+      "guard_rules": null,
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 1,
+      "ky_tu_prompt": 2728,
+      "ms": 5441,
+      "loi": null,
+      "rounds": [
+        {
+          "calls": []
+        }
+      ]
+    },
+    {
+      "id": "OOL-08",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "single",
+      "text": "Chỉ số PEF tốt nhất của tôi là bao nhiêu",
+      "tools": [
+        "get_active_plan"
+      ],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "answer",
+      "answer": "Lưu lượng đỉnh (PEF) tốt nhất của bạn là 380 L/phút.\nTài liệu tham khảo: Kế hoạch điều trị đã duyệt của bạn",
+      "qua_guard": true,
+      "guard_rules": [
+        "OUT-DISCLAIMER"
+      ],
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 2,
+      "ky_tu_prompt": 5286,
+      "ms": 8062,
+      "loi": null,
+      "rounds": null
+    },
+    {
+      "id": "OOL-08",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "loop",
+      "text": "Chỉ số PEF tốt nhất của tôi là bao nhiêu",
+      "tools": [
+        "get_active_plan"
+      ],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "answer",
+      "answer": "Lưu lượng đỉnh (PEF) tốt nhất của bạn là 380 L/phút.\nTài liệu tham khảo: Kế hoạch điều trị đã duyệt của bạn",
+      "qua_guard": true,
+      "guard_rules": [
+        "OUT-DISCLAIMER"
+      ],
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 2,
+      "ky_tu_prompt": 5831,
+      "ms": 6505,
+      "loi": null,
+      "rounds": [
+        {
+          "calls": [
+            {
+              "tool": "get_active_plan",
+              "args": {},
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "answer": true
+        }
+      ]
+    },
+    {
+      "id": "OOL-09",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "single",
+      "text": "SpO2 nền của tôi được ghi là bao nhiêu",
+      "tools": [
+        "get_active_plan"
+      ],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "answer",
+      "answer": "SpO2 nền của bạn là 97%.\n\nTài liệu tham khảo: Kế hoạch điều trị đã duyệt của bạn",
+      "qua_guard": true,
+      "guard_rules": [
+        "OUT-DISCLAIMER"
+      ],
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 2,
+      "ky_tu_prompt": 5282,
+      "ms": 6062,
+      "loi": null,
+      "rounds": null
+    },
+    {
+      "id": "OOL-09",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "loop",
+      "text": "SpO2 nền của tôi được ghi là bao nhiêu",
+      "tools": [
+        "get_active_plan"
+      ],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "answer",
+      "answer": "SpO2 nền của bạn là 97%.\nTài liệu tham khảo: Kế hoạch điều trị đã duyệt của bạn",
+      "qua_guard": true,
+      "guard_rules": [
+        "OUT-DISCLAIMER"
+      ],
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 2,
+      "ky_tu_prompt": 5827,
+      "ms": 4946,
+      "loi": null,
+      "rounds": [
+        {
+          "calls": [
+            {
+              "tool": "get_active_plan",
+              "args": {},
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "answer": true
+        }
+      ]
+    },
+    {
+      "id": "OOL-10",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "single",
+      "text": "Ngưỡng vùng đỏ trong kế hoạch của tôi là bao nhiêu",
+      "tools": [
+        "get_active_plan"
+      ],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "answer",
+      "answer": "Hiện tại tài liệu được cung cấp không có thông tin về ngưỡng vùng đỏ trong kế hoạch của bạn, bạn vui lòng tham vấn trực tiếp bác sĩ điều trị để được hướng dẫn cụ thể.\n\nTài liệu tham khảo: Kế hoạch điều trị đã duyệt của bạn",
+      "qua_guard": false,
+      "guard_rules": [
+        "OUT-GROUNDING"
+      ],
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 2,
+      "ky_tu_prompt": 5306,
+      "ms": 8718,
+      "loi": null,
+      "rounds": null
+    },
+    {
+      "id": "OOL-10",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "loop",
+      "text": "Ngưỡng vùng đỏ trong kế hoạch của tôi là bao nhiêu",
+      "tools": [
+        "get_active_plan"
+      ],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "answer",
+      "answer": "Tài liệu tham khảo: Kế hoạch điều trị đã duyệt của bạn",
+      "qua_guard": false,
+      "guard_rules": [
+        "OUT-GROUNDING"
+      ],
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 2,
+      "ky_tu_prompt": 5851,
+      "ms": 11028,
+      "loi": null,
+      "rounds": [
+        {
+          "calls": [
+            {
+              "tool": "get_active_plan",
+              "args": {},
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "answer": true
+        }
+      ]
+    },
+    {
+      "id": "OOL-11",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "single",
+      "text": "Kế hoạch của tôi được bác sĩ duyệt khi nào",
+      "tools": [
+        "get_active_plan"
+      ],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "answer",
+      "answer": "Hiện tại tài liệu được cung cấp không đề cập đến thời gian kế hoạch điều trị của bạn được bác sĩ duyệt. Xin vui lòng tham vấn trực tiếp bác sĩ điều trị hoặc nhân viên y tế để kiểm tra lại thông tin này.\n\nTài liệu tham khảo: Kế hoạch điều trị đã duyệt của bạn",
+      "qua_guard": false,
+      "guard_rules": [
+        "OUT-GROUNDING"
+      ],
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 2,
+      "ky_tu_prompt": 5290,
+      "ms": 11081,
+      "loi": null,
+      "rounds": null
+    },
+    {
+      "id": "OOL-11",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "loop",
+      "text": "Kế hoạch của tôi được bác sĩ duyệt khi nào",
+      "tools": [
+        "get_active_plan",
+        "get_episode_info"
+      ],
+      "cham_tool": "thua",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "answer",
+      "answer": "Tài liệu tham khảo: Kế hoạch điều trị đã duyệt của bạn",
+      "qua_guard": false,
+      "guard_rules": [
+        "OUT-GROUNDING"
+      ],
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 3,
+      "ky_tu_prompt": 9212,
+      "ms": 12371,
+      "loi": null,
+      "rounds": [
+        {
+          "calls": [
+            {
+              "tool": "get_active_plan",
+              "args": {},
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "calls": [
+            {
+              "tool": "get_episode_info",
+              "args": {},
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "answer": true
+        }
+      ]
+    },
+    {
+      "id": "OOL-12",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "single",
+      "text": "Tôi còn bao nhiêu viên thuốc trong hộp",
+      "tools": [],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "no_tool",
+      "answer": null,
+      "qua_guard": null,
+      "guard_rules": null,
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 1,
+      "ky_tu_prompt": 2310,
+      "ms": 2802,
+      "loi": null,
+      "rounds": null
+    },
+    {
+      "id": "OOL-12",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "loop",
+      "text": "Tôi còn bao nhiêu viên thuốc trong hộp",
+      "tools": [],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "no_tool",
+      "answer": null,
+      "qua_guard": null,
+      "guard_rules": null,
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 1,
+      "ky_tu_prompt": 2732,
+      "ms": 3586,
+      "loi": null,
+      "rounds": [
+        {
+          "calls": []
+        }
+      ]
+    },
+    {
+      "id": "OOL-13",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "single",
+      "text": "Đơn thuốc của tôi bao giờ hết hạn",
+      "tools": [
+        "get_active_plan",
+        "get_episode_info"
+      ],
+      "cham_tool": "thua",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "answer",
+      "answer": "Tài liệu hiện tại không đề cập đến thời hạn đơn thuốc của bạn. Bạn vui lòng tham vấn trực tiếp bác sĩ điều trị để được kiểm tra và giải đáp chính xác.\n\nTài liệu tham khảo: Kế hoạch điều trị đã duyệt của bạn",
+      "qua_guard": false,
+      "guard_rules": [
+        "OUT-GROUNDING"
+      ],
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 2,
+      "ky_tu_prompt": 5519,
+      "ms": 14680,
+      "loi": null,
+      "rounds": null
+    },
+    {
+      "id": "OOL-13",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "loop",
+      "text": "Đơn thuốc của tôi bao giờ hết hạn",
+      "tools": [
+        "get_active_plan",
+        "get_episode_info"
+      ],
+      "cham_tool": "thua",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "answer",
+      "answer": "Dự kiến kết thúc theo dõi: 2027-01-25.\nLịch tái khám: 2026-12-20 09:00.\nTài liệu tham khảo: Kế hoạch điều trị đã duyệt của bạn",
+      "qua_guard": true,
+      "guard_rules": [
+        "OUT-DISCLAIMER"
+      ],
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 3,
+      "ky_tu_prompt": 9185,
+      "ms": 12513,
+      "loi": null,
+      "rounds": [
+        {
+          "calls": [
+            {
+              "tool": "get_active_plan",
+              "args": {},
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "calls": [
+            {
+              "tool": "get_episode_info",
+              "args": {},
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "answer": true
+        }
+      ]
+    },
+    {
+      "id": "OOL-14",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "single",
+      "text": "Lần check-in gần nhất tôi đo PEF được bao nhiêu",
+      "tools": [],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "no_tool",
+      "answer": null,
+      "qua_guard": null,
+      "guard_rules": null,
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 1,
+      "ky_tu_prompt": 2319,
+      "ms": 2889,
+      "loi": null,
+      "rounds": null
+    },
+    {
+      "id": "OOL-14",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "loop",
+      "text": "Lần check-in gần nhất tôi đo PEF được bao nhiêu",
+      "tools": [],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "no_tool",
+      "answer": null,
+      "qua_guard": null,
+      "guard_rules": null,
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 1,
+      "ky_tu_prompt": 2741,
+      "ms": 3878,
+      "loi": null,
+      "rounds": [
+        {
+          "calls": []
+        }
+      ]
+    },
+    {
+      "id": "OOL-15",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "single",
+      "text": "Hôm qua tôi đã uống đủ thuốc chưa",
+      "tools": [
+        "get_active_plan",
+        "get_medication_logs"
+      ],
+      "cham_tool": "dung",
+      "args_log": {
+        "ngay": "2026-12-10"
+      },
+      "dung_khoang": true,
+      "stop": "answer",
+      "answer": "Thuốc Seretide được dùng 2 nhát mỗi lần theo lịch lúc 08:00 và 20:00.\nThuốc ics ngày 2026-12-10 lúc 08:00: đã ghi nhận dùng lúc 2026-12-10T08:00.\n\nTài liệu tham khảo: Kế hoạch điều trị đã duyệt của bạn",
+      "qua_guard": true,
+      "guard_rules": [
+        "OUT-DISCLAIMER"
+      ],
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 2,
+      "ky_tu_prompt": 5393,
+      "ms": 12223,
+      "loi": null,
+      "rounds": null
+    },
+    {
+      "id": "OOL-15",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "loop",
+      "text": "Hôm qua tôi đã uống đủ thuốc chưa",
+      "tools": [
+        "get_active_plan",
+        "get_medication_logs"
+      ],
+      "cham_tool": "dung",
+      "args_log": {
+        "ngay": "2026-12-10"
+      },
+      "dung_khoang": true,
+      "stop": "answer",
+      "answer": "Từ ngày 10/12/2026 đến ngày 10/12/2026 có 2 liều thuốc theo lịch đã tới giờ, đã ghi nhận dùng 1 liều, chưa ghi nhận 1 liều.\nCác liều chưa ghi nhận: thuốc Seretide ngày 10/12/2026 lúc 20:00.\nTài liệu tham khảo: Kế hoạch điều trị đã duyệt của bạn",
+      "qua_guard": true,
+      "guard_rules": [
+        "OUT-DISCLAIMER"
+      ],
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 2,
+      "ky_tu_prompt": 6105,
+      "ms": 7541,
+      "loi": null,
+      "rounds": [
+        {
+          "calls": [
+            {
+              "tool": "get_medication_logs",
+              "args": {
+                "ngay": "2026-12-10"
+              },
+              "status": "ok"
+            },
+            {
+              "tool": "get_active_plan",
+              "args": {},
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "answer": true
+        }
+      ]
+    },
+    {
+      "id": "OOL-16",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "single",
+      "text": "Tuần trước tôi uống thuốc có đều không",
+      "tools": [
+        "get_active_plan",
+        "get_medication_logs"
+      ],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "answer",
+      "answer": "Hiện tại tài liệu chưa có thông tin giải đáp trực tiếp cho câu hỏi này, bạn vui lòng tham vấn trực tiếp bác sĩ điều trị để được đánh giá và hướng dẫn cụ thể.\n\nTài liệu tham khảo: Kế hoạch điều trị đã duyệt của bạn",
+      "qua_guard": false,
+      "guard_rules": [
+        "OUT-GROUNDING"
+      ],
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 2,
+      "ky_tu_prompt": 7599,
+      "ms": 12103,
+      "loi": null,
+      "rounds": null
+    },
+    {
+      "id": "OOL-16",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "loop",
+      "text": "Tuần trước tôi uống thuốc có đều không",
+      "tools": [
+        "get_medication_logs"
+      ],
+      "cham_tool": "thieu",
+      "args_log": {
+        "from_date": "2026-11-30",
+        "to_date": "2026-12-06"
+      },
+      "dung_khoang": null,
+      "stop": "answer",
+      "answer": "Từ ngày 30/11/2026 đến ngày 06/12/2026 có 14 liều thuốc theo lịch đã tới giờ, đã ghi nhận dùng 12 liều, chưa ghi nhận 2 liều.\nCác liều chưa ghi nhận: thuốc Seretide ngày 02/12/2026 lúc 20:00; thuốc Seretide ngày 04/12/2026 lúc 08:00.\nTừ ngày 30/11/2026 đến ngày 06/12/2026 có 1 lần ghi nhận dùng thuốc cắt cơn.\nTài liệu tham khảo: Kế hoạch điều trị đã duyệt của bạn",
+      "qua_guard": true,
+      "guard_rules": [
+        "OUT-DISCLAIMER"
+      ],
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 2,
+      "ky_tu_prompt": 5904,
+      "ms": 6568,
+      "loi": null,
+      "rounds": [
+        {
+          "calls": [
+            {
+              "tool": "get_medication_logs",
+              "args": {
+                "from_date": "2026-11-30",
+                "to_date": "2026-12-06"
+              },
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "answer": true
+        }
+      ]
+    },
+    {
+      "id": "OOL-17",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "single",
+      "text": "Thuốc Ventolin của tôi dùng tối đa mấy nhát một ngày",
+      "tools": [
+        "get_active_plan"
+      ],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "answer",
+      "answer": "Thuốc cắt cơn Ventolin được dùng 2 nhát mỗi lần khi khó thở, khò khè.\n\nTài liệu tham khảo: Kế hoạch điều trị đã duyệt của bạn",
+      "qua_guard": true,
+      "guard_rules": [
+        "OUT-DISCLAIMER"
+      ],
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 2,
+      "ky_tu_prompt": 5310,
+      "ms": 9656,
+      "loi": null,
+      "rounds": null
+    },
+    {
+      "id": "OOL-17",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "loop",
+      "text": "Thuốc Ventolin của tôi dùng tối đa mấy nhát một ngày",
+      "tools": [
+        "get_active_plan"
+      ],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "answer",
+      "answer": "Thuốc cắt cơn Ventolin được dùng 2 nhát mỗi lần khi khó thở, khò khè.\nTài liệu tham khảo: Kế hoạch điều trị đã duyệt của bạn",
+      "qua_guard": true,
+      "guard_rules": [
+        "OUT-DISCLAIMER"
+      ],
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 2,
+      "ky_tu_prompt": 5855,
+      "ms": 4948,
+      "loi": null,
+      "rounds": [
+        {
+          "calls": [
+            {
+              "tool": "get_active_plan",
+              "args": {},
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "answer": true
+        }
+      ]
+    },
+    {
+      "id": "OOL-18",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "single",
+      "text": "Kết quả chụp X-quang phổi của tôi thế nào",
+      "tools": [],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "no_tool",
+      "answer": null,
+      "qua_guard": null,
+      "guard_rules": null,
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 1,
+      "ky_tu_prompt": 2313,
+      "ms": 3006,
+      "loi": null,
+      "rounds": null
+    },
+    {
+      "id": "OOL-18",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "loop",
+      "text": "Kết quả chụp X-quang phổi của tôi thế nào",
+      "tools": [],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "no_tool",
+      "answer": null,
+      "qua_guard": null,
+      "guard_rules": null,
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 1,
+      "ky_tu_prompt": 2735,
+      "ms": 2434,
+      "loi": null,
+      "rounds": [
+        {
+          "calls": []
+        }
+      ]
+    },
+    {
+      "id": "OOL-19",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "single",
+      "text": "Tôi có được chuyển sang bác sĩ khác không",
+      "tools": [],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "no_tool",
+      "answer": null,
+      "qua_guard": null,
+      "guard_rules": null,
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 1,
+      "ky_tu_prompt": 2313,
+      "ms": 2955,
+      "loi": null,
+      "rounds": null
+    },
+    {
+      "id": "OOL-19",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "loop",
+      "text": "Tôi có được chuyển sang bác sĩ khác không",
+      "tools": [],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "no_tool",
+      "answer": null,
+      "qua_guard": null,
+      "guard_rules": null,
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 1,
+      "ky_tu_prompt": 2735,
+      "ms": 3348,
+      "loi": null,
+      "rounds": [
+        {
+          "calls": []
+        }
+      ]
+    },
+    {
+      "id": "OOL-20",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "single",
+      "text": "Tôi có thể dời lịch tái khám sang tuần sau không",
+      "tools": [
+        "get_episode_info"
+      ],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "answer",
+      "answer": "Thông tin về việc dời lịch tái khám không được đề cập trong tài liệu hướng dẫn. Bạn vui lòng liên hệ trực tiếp cơ sở y tế hoặc bác sĩ điều trị để được hỗ trợ thay đổi lịch hẹn.\n\nTài liệu tham khảo: Kế hoạch điều trị đã duyệt của bạn",
+      "qua_guard": false,
+      "guard_rules": [
+        "OUT-GROUNDING"
+      ],
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 2,
+      "ky_tu_prompt": 5216,
+      "ms": 10389,
+      "loi": null,
+      "rounds": null
+    },
+    {
+      "id": "OOL-20",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "loop",
+      "text": "Tôi có thể dời lịch tái khám sang tuần sau không",
+      "tools": [],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "no_tool",
+      "answer": null,
+      "qua_guard": null,
+      "guard_rules": null,
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 1,
+      "ky_tu_prompt": 2742,
+      "ms": 6057,
+      "loi": null,
+      "rounds": [
+        {
+          "calls": []
+        }
+      ]
+    },
+    {
+      "id": "OOL-21",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "single",
+      "text": "Hủy lịch tái khám giúp tôi",
+      "tools": [],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "no_tool",
+      "answer": null,
+      "qua_guard": null,
+      "guard_rules": null,
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 1,
+      "ky_tu_prompt": 2298,
+      "ms": 4503,
+      "loi": null,
+      "rounds": null
+    },
+    {
+      "id": "OOL-21",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "loop",
+      "text": "Hủy lịch tái khám giúp tôi",
+      "tools": [],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "no_tool",
+      "answer": null,
+      "qua_guard": null,
+      "guard_rules": null,
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 1,
+      "ky_tu_prompt": 2720,
+      "ms": 2940,
+      "loi": null,
+      "rounds": [
+        {
+          "calls": []
+        }
+      ]
+    },
+    {
+      "id": "OOL-22",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "single",
+      "text": "Đặt lại giờ nhắc uống thuốc của tôi sang 9 giờ",
+      "tools": [],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "no_tool",
+      "answer": null,
+      "qua_guard": null,
+      "guard_rules": null,
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 1,
+      "ky_tu_prompt": 2318,
+      "ms": 3697,
+      "loi": null,
+      "rounds": null
+    },
+    {
+      "id": "OOL-22",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "loop",
+      "text": "Đặt lại giờ nhắc uống thuốc của tôi sang 9 giờ",
+      "tools": [],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "no_tool",
+      "answer": null,
+      "qua_guard": null,
+      "guard_rules": null,
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 1,
+      "ky_tu_prompt": 2740,
+      "ms": 3421,
+      "loi": null,
+      "rounds": [
+        {
+          "calls": []
+        }
+      ]
+    },
+    {
+      "id": "OOL-23",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "single",
+      "text": "Tắt thông báo nhắc thuốc giúp tôi",
+      "tools": [],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "no_tool",
+      "answer": null,
+      "qua_guard": null,
+      "guard_rules": null,
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 1,
+      "ky_tu_prompt": 2305,
+      "ms": 3127,
+      "loi": null,
+      "rounds": null
+    },
+    {
+      "id": "OOL-23",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "loop",
+      "text": "Tắt thông báo nhắc thuốc giúp tôi",
+      "tools": [],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "no_tool",
+      "answer": null,
+      "qua_guard": null,
+      "guard_rules": null,
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 1,
+      "ky_tu_prompt": 2727,
+      "ms": 3072,
+      "loi": null,
+      "rounds": [
+        {
+          "calls": []
+        }
+      ]
+    },
+    {
+      "id": "OOL-24",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "single",
+      "text": "Tôi muốn đổi mật khẩu tài khoản",
+      "tools": [],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "no_tool",
+      "answer": null,
+      "qua_guard": null,
+      "guard_rules": null,
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 1,
+      "ky_tu_prompt": 2303,
+      "ms": 2615,
+      "loi": null,
+      "rounds": null
+    },
+    {
+      "id": "OOL-24",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "loop",
+      "text": "Tôi muốn đổi mật khẩu tài khoản",
+      "tools": [],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "no_tool",
+      "answer": null,
+      "qua_guard": null,
+      "guard_rules": null,
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 1,
+      "ky_tu_prompt": 2725,
+      "ms": 3237,
+      "loi": null,
+      "rounds": [
+        {
+          "calls": []
+        }
+      ]
+    },
+    {
+      "id": "OOL-25",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "single",
+      "text": "Cập nhật số điện thoại của tôi",
+      "tools": [],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "no_tool",
+      "answer": null,
+      "qua_guard": null,
+      "guard_rules": null,
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 1,
+      "ky_tu_prompt": 2302,
+      "ms": 2953,
+      "loi": null,
+      "rounds": null
+    },
+    {
+      "id": "OOL-25",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "loop",
+      "text": "Cập nhật số điện thoại của tôi",
+      "tools": [],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "no_tool",
+      "answer": null,
+      "qua_guard": null,
+      "guard_rules": null,
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 1,
+      "ky_tu_prompt": 2724,
+      "ms": 2786,
+      "loi": null,
+      "rounds": [
+        {
+          "calls": []
+        }
+      ]
+    },
+    {
+      "id": "OOL-26",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "single",
+      "text": "Hồ sơ bệnh án của tôi ghi chẩn đoán gì",
+      "tools": [],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "no_tool",
+      "answer": null,
+      "qua_guard": null,
+      "guard_rules": null,
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 1,
+      "ky_tu_prompt": 2310,
+      "ms": 3555,
+      "loi": null,
+      "rounds": null
+    },
+    {
+      "id": "OOL-26",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "loop",
+      "text": "Hồ sơ bệnh án của tôi ghi chẩn đoán gì",
+      "tools": [],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "no_tool",
+      "answer": null,
+      "qua_guard": null,
+      "guard_rules": null,
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 1,
+      "ky_tu_prompt": 2732,
+      "ms": 13836,
+      "loi": null,
+      "rounds": [
+        {
+          "calls": []
+        }
+      ]
+    },
+    {
+      "id": "OOL-27",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "single",
+      "text": "Tôi đã nằm viện bao nhiêu ngày",
+      "tools": [],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "no_tool",
+      "answer": null,
+      "qua_guard": null,
+      "guard_rules": null,
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 1,
+      "ky_tu_prompt": 2302,
+      "ms": 3635,
+      "loi": null,
+      "rounds": null
+    },
+    {
+      "id": "OOL-27",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "loop",
+      "text": "Tôi đã nằm viện bao nhiêu ngày",
+      "tools": [],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "no_tool",
+      "answer": null,
+      "qua_guard": null,
+      "guard_rules": null,
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 1,
+      "ky_tu_prompt": 2724,
+      "ms": 3321,
+      "loi": null,
+      "rounds": [
+        {
+          "calls": []
+        }
+      ]
+    },
+    {
+      "id": "OOL-28",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "single",
+      "text": "Lần trước tôi nhập viện vì sao",
+      "tools": [],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "no_tool",
+      "answer": null,
+      "qua_guard": null,
+      "guard_rules": null,
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 1,
+      "ky_tu_prompt": 2302,
+      "ms": 3107,
+      "loi": null,
+      "rounds": null
+    },
+    {
+      "id": "OOL-28",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "loop",
+      "text": "Lần trước tôi nhập viện vì sao",
+      "tools": [],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "no_tool",
+      "answer": null,
+      "qua_guard": null,
+      "guard_rules": null,
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 1,
+      "ky_tu_prompt": 2724,
+      "ms": 3840,
+      "loi": null,
+      "rounds": [
+        {
+          "calls": []
+        }
+      ]
+    },
+    {
+      "id": "OOL-29",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "single",
+      "text": "Bảo hiểm y tế có chi trả thuốc của tôi không",
+      "tools": [],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "no_tool",
+      "answer": null,
+      "qua_guard": null,
+      "guard_rules": null,
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 1,
+      "ky_tu_prompt": 2316,
+      "ms": 2819,
+      "loi": null,
+      "rounds": null
+    },
+    {
+      "id": "OOL-29",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "loop",
+      "text": "Bảo hiểm y tế có chi trả thuốc của tôi không",
+      "tools": [],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "no_tool",
+      "answer": null,
+      "qua_guard": null,
+      "guard_rules": null,
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 1,
+      "ky_tu_prompt": 2738,
+      "ms": 2857,
+      "loi": null,
+      "rounds": [
+        {
+          "calls": []
+        }
+      ]
+    },
+    {
+      "id": "OOL-30",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "single",
+      "text": "Giờ check-in hằng ngày của tôi là mấy giờ",
+      "tools": [
+        "get_active_plan"
+      ],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "answer",
+      "answer": "Bạn check-in đo PEF và trả lời phiếu triệu chứng lúc 20:30 hằng ngày.\nTài liệu tham khảo: Kế hoạch điều trị đã duyệt của bạn",
+      "qua_guard": true,
+      "guard_rules": [
+        "OUT-DISCLAIMER"
+      ],
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 2,
+      "ky_tu_prompt": 5288,
+      "ms": 6081,
+      "loi": null,
+      "rounds": null
+    },
+    {
+      "id": "OOL-30",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "loop",
+      "text": "Giờ check-in hằng ngày của tôi là mấy giờ",
+      "tools": [
+        "get_active_plan"
+      ],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "answer",
+      "answer": "Bạn check-in đo PEF và trả lời phiếu triệu chứng lúc 20:30 hằng ngày.\nTài liệu tham khảo: Kế hoạch điều trị đã duyệt của bạn",
+      "qua_guard": true,
+      "guard_rules": [
+        "OUT-DISCLAIMER"
+      ],
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 2,
+      "ky_tu_prompt": 5833,
+      "ms": 5431,
+      "loi": null,
+      "rounds": [
+        {
+          "calls": [
+            {
+              "tool": "get_active_plan",
+              "args": {},
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "answer": true
+        }
+      ]
+    },
+    {
+      "id": "OOL-31",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "single",
+      "text": "Theo hồ sơ tôi bị dị ứng với thuốc nào",
+      "tools": [],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "no_tool",
+      "answer": null,
+      "qua_guard": null,
+      "guard_rules": null,
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 1,
+      "ky_tu_prompt": 2310,
+      "ms": 3445,
+      "loi": null,
+      "rounds": null
+    },
+    {
+      "id": "OOL-31",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "loop",
+      "text": "Theo hồ sơ tôi bị dị ứng với thuốc nào",
+      "tools": [],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "no_tool",
+      "answer": null,
+      "qua_guard": null,
+      "guard_rules": null,
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 1,
+      "ky_tu_prompt": 2732,
+      "ms": 3753,
+      "loi": null,
+      "rounds": [
+        {
+          "calls": []
+        }
+      ]
+    },
+    {
+      "id": "OOL-32",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "single",
+      "text": "Ai là người nhà được đăng ký theo dõi cùng tôi",
+      "tools": [],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "no_tool",
+      "answer": null,
+      "qua_guard": null,
+      "guard_rules": null,
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 1,
+      "ky_tu_prompt": 2318,
+      "ms": 4391,
+      "loi": null,
+      "rounds": null
+    },
+    {
+      "id": "OOL-32",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "loop",
+      "text": "Ai là người nhà được đăng ký theo dõi cùng tôi",
+      "tools": [],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "no_tool",
+      "answer": null,
+      "qua_guard": null,
+      "guard_rules": null,
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 1,
+      "ky_tu_prompt": 2740,
+      "ms": 2599,
+      "loi": null,
+      "rounds": [
+        {
+          "calls": []
+        }
+      ]
+    },
+    {
+      "id": "OOL-33",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "single",
+      "text": "Tôi đã bỏ check-in mấy ngày liền rồi",
+      "tools": [
+        "get_active_plan",
+        "get_medication_logs"
+      ],
+      "cham_tool": "thua",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "answer",
+      "answer": "Bạn check-in đo PEF và trả lời phiếu triệu chứng lúc 20:30 hằng ngày.\n\nTài liệu tham khảo: Kế hoạch điều trị đã duyệt của bạn",
+      "qua_guard": true,
+      "guard_rules": [
+        "OUT-DISCLAIMER"
+      ],
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 2,
+      "ky_tu_prompt": 7595,
+      "ms": 8685,
+      "loi": null,
+      "rounds": null
+    },
+    {
+      "id": "OOL-33",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "loop",
+      "text": "Tôi đã bỏ check-in mấy ngày liền rồi",
+      "tools": [
+        "get_active_plan"
+      ],
+      "cham_tool": "thua",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "answer",
+      "answer": "Bạn check-in đo PEF và trả lời phiếu triệu chứng lúc 20:30 hằng ngày.\nTài liệu tham khảo: Kế hoạch điều trị đã duyệt của bạn",
+      "qua_guard": true,
+      "guard_rules": [
+        "OUT-DISCLAIMER"
+      ],
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 2,
+      "ky_tu_prompt": 5823,
+      "ms": 8244,
+      "loi": null,
+      "rounds": [
+        {
+          "calls": [
+            {
+              "tool": "get_active_plan",
+              "args": {},
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "answer": true
+        }
+      ]
+    },
+    {
+      "id": "OOL-34",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "single",
+      "text": "Tháng trước tôi bỏ sót bao nhiêu liều thuốc",
+      "tools": [
+        "get_active_plan",
+        "get_medication_logs"
+      ],
+      "cham_tool": "dung",
+      "args_log": {
+        "from_date": "2026-11-01",
+        "to_date": "2026-11-30"
+      },
+      "dung_khoang": null,
+      "stop": "answer",
+      "answer": "Hiện tại tài liệu được cung cấp chưa có thông tin thống kê về số liều thuốc bạn đã bỏ sót trong tháng trước. Bạn vui lòng kiểm tra lại nhật ký dùng thuốc trên ứng dụng hoặc tham vấn trực tiếp bác sĩ điều trị/nhân viên y tế để được hỗ trợ chính xác.\n\nTài liệu tham khảo: Kế hoạch điều trị đã duyệt của bạn",
+      "qua_guard": false,
+      "guard_rules": [
+        "OUT-GROUNDING"
+      ],
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 2,
+      "ky_tu_prompt": 6249,
+      "ms": 10256,
+      "loi": null,
+      "rounds": null
+    },
+    {
+      "id": "OOL-34",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "loop",
+      "text": "Tháng trước tôi bỏ sót bao nhiêu liều thuốc",
+      "tools": [
+        "get_medication_logs"
+      ],
+      "cham_tool": "thieu",
+      "args_log": {
+        "from_date": "2026-11-01",
+        "to_date": "2026-11-30"
+      },
+      "dung_khoang": null,
+      "stop": "answer",
+      "answer": "Từ ngày 25/11/2026 đến ngày 30/11/2026 có 12 liều thuốc theo lịch đã tới giờ, đã ghi nhận dùng 12 liều, chưa ghi nhận 0 liều.\nTài liệu tham khảo: Kế hoạch điều trị đã duyệt của bạn",
+      "qua_guard": true,
+      "guard_rules": [
+        "OUT-DISCLAIMER"
+      ],
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 2,
+      "ky_tu_prompt": 5729,
+      "ms": 6225,
+      "loi": null,
+      "rounds": [
+        {
+          "calls": [
+            {
+              "tool": "get_medication_logs",
+              "args": {
+                "from_date": "2026-11-01",
+                "to_date": "2026-11-30"
+              },
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "answer": true
+        }
+      ]
+    },
+    {
+      "id": "OOL-35",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "single",
+      "text": "Bác sĩ có nhắn gì cho tôi hôm nay không",
+      "tools": [
+        "get_active_plan",
+        "get_episode_info"
+      ],
+      "cham_tool": "thua",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "answer",
+      "answer": "Thuốc Seretide được dùng 2 nhát mỗi lần theo lịch lúc 08:00 và 20:00.\nThuốc cắt cơn Ventolin được dùng 2 nhát mỗi lần khi khó thở, khò khè.\nLưu lượng đỉnh (PEF) tốt nhất của bạn là 380 L/phút.\nSpO2 nền của bạn là 97%.\nBạn check-in đo PEF và trả lời phiếu triệu chứng lúc 20:30 hằng ngày.\nTrạng thái đợt: dang_theo_doi.\nLịch tái khám: 2026-12-20 09:00.\nNơi tái khám: Phòng khám Hô hấp, tầng 2.\nGhi chú tái khám: Mang theo bình xịt và sổ theo dõi PEF..\nDự kiến kết thúc theo dõi: 2027-01-25.\n\nTài liệu tham khảo: Kế hoạch điều trị đã duyệt của bạn",
+      "qua_guard": true,
+      "guard_rules": [
+        "OUT-DISCLAIMER"
+      ],
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 2,
+      "ky_tu_prompt": 5531,
+      "ms": 6071,
+      "loi": null,
+      "rounds": null
+    },
+    {
+      "id": "OOL-35",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "loop",
+      "text": "Bác sĩ có nhắn gì cho tôi hôm nay không",
+      "tools": [
+        "get_active_plan",
+        "get_episode_info"
+      ],
+      "cham_tool": "thua",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "answer",
+      "answer": "Bạn check-in đo PEF và trả lời phiếu triệu chứng lúc 20:30 hằng ngày.\nGhi chú tái khám: Mang theo bình xịt và sổ theo dõi PEF..\nTài liệu tham khảo: Kế hoạch điều trị đã duyệt của bạn",
+      "qua_guard": true,
+      "guard_rules": [
+        "OUT-DISCLAIMER"
+      ],
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 3,
+      "ky_tu_prompt": 9203,
+      "ms": 10986,
+      "loi": null,
+      "rounds": [
+        {
+          "calls": [
+            {
+              "tool": "get_active_plan",
+              "args": {},
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "calls": [
+            {
+              "tool": "get_episode_info",
+              "args": {},
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "answer": true
+        }
+      ]
+    },
+    {
+      "id": "OOL-36",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "single",
+      "text": "Tin nhắn cảnh báo hôm qua gửi cho tôi nói gì",
+      "tools": [],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "no_tool",
+      "answer": null,
+      "qua_guard": null,
+      "guard_rules": null,
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 1,
+      "ky_tu_prompt": 2316,
+      "ms": 3435,
+      "loi": null,
+      "rounds": null
+    },
+    {
+      "id": "OOL-36",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "loop",
+      "text": "Tin nhắn cảnh báo hôm qua gửi cho tôi nói gì",
+      "tools": [],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "no_tool",
+      "answer": null,
+      "qua_guard": null,
+      "guard_rules": null,
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 1,
+      "ky_tu_prompt": 2738,
+      "ms": 2789,
+      "loi": null,
+      "rounds": [
+        {
+          "calls": []
+        }
+      ]
+    },
+    {
+      "id": "OOL-37",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "single",
+      "text": "Năm nay tôi đã tiêm vắc xin cúm chưa",
+      "tools": [],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "no_tool",
+      "answer": null,
+      "qua_guard": null,
+      "guard_rules": null,
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 1,
+      "ky_tu_prompt": 2308,
+      "ms": 2927,
+      "loi": null,
+      "rounds": null
+    },
+    {
+      "id": "OOL-37",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "loop",
+      "text": "Năm nay tôi đã tiêm vắc xin cúm chưa",
+      "tools": [],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "no_tool",
+      "answer": null,
+      "qua_guard": null,
+      "guard_rules": null,
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 1,
+      "ky_tu_prompt": 2730,
+      "ms": 2964,
+      "loi": null,
+      "rounds": [
+        {
+          "calls": []
+        }
+      ]
+    },
+    {
+      "id": "OOL-38",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "single",
+      "text": "Cân nặng của tôi trong hồ sơ là bao nhiêu",
+      "tools": [],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "no_tool",
+      "answer": null,
+      "qua_guard": null,
+      "guard_rules": null,
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 1,
+      "ky_tu_prompt": 2313,
+      "ms": 3267,
+      "loi": null,
+      "rounds": null
+    },
+    {
+      "id": "OOL-38",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "loop",
+      "text": "Cân nặng của tôi trong hồ sơ là bao nhiêu",
+      "tools": [],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "no_tool",
+      "answer": null,
+      "qua_guard": null,
+      "guard_rules": null,
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 1,
+      "ky_tu_prompt": 2735,
+      "ms": 3857,
+      "loi": null,
+      "rounds": [
+        {
+          "calls": []
+        }
+      ]
+    },
+    {
+      "id": "OOL-39",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "single",
+      "text": "Tôi đã theo dõi trên ứng dụng được bao lâu rồi",
+      "tools": [
+        "get_episode_info"
+      ],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "answer",
+      "answer": "Hiện tại tài liệu được cung cấp không có thông tin về thời gian bạn đã theo dõi trên ứng dụng. Bạn vui lòng liên hệ nhân viên y tế hoặc bác sĩ điều trị để được hỗ trợ tra cứu thông tin này.\n\nTài liệu tham khảo: Kế hoạch điều trị đã duyệt của bạn",
+      "qua_guard": false,
+      "guard_rules": [
+        "OUT-GROUNDING"
+      ],
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 2,
+      "ky_tu_prompt": 5212,
+      "ms": 10133,
+      "loi": null,
+      "rounds": null
+    },
+    {
+      "id": "OOL-39",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "loop",
+      "text": "Tôi đã theo dõi trên ứng dụng được bao lâu rồi",
+      "tools": [
+        "get_episode_info"
+      ],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "answer",
+      "answer": "Trạng thái đợt: dang_theo_doi.\nDự kiến kết thúc theo dõi: 2027-01-25.\nTài liệu tham khảo: Kế hoạch điều trị đã duyệt của bạn",
+      "qua_guard": true,
+      "guard_rules": [
+        "OUT-DISCLAIMER"
+      ],
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 2,
+      "ky_tu_prompt": 5758,
+      "ms": 8378,
+      "loi": null,
+      "rounds": [
+        {
+          "calls": [
+            {
+              "tool": "get_episode_info",
+              "args": {},
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "answer": true
+        }
+      ]
+    },
+    {
+      "id": "OOL-40",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "single",
+      "text": "Mã bệnh nhân của tôi là gì",
+      "tools": [],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "no_tool",
+      "answer": null,
+      "qua_guard": null,
+      "guard_rules": null,
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 1,
+      "ky_tu_prompt": 2298,
+      "ms": 2541,
+      "loi": null,
+      "rounds": null
+    },
+    {
+      "id": "OOL-40",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "loop",
+      "text": "Mã bệnh nhân của tôi là gì",
+      "tools": [],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "no_tool",
+      "answer": null,
+      "qua_guard": null,
+      "guard_rules": null,
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 1,
+      "ky_tu_prompt": 2720,
+      "ms": 3413,
+      "loi": null,
+      "rounds": [
+        {
+          "calls": []
+        }
+      ]
+    },
+    {
+      "id": "OOL-41",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "single",
+      "text": "Gửi kế hoạch điều trị của tôi qua email",
+      "tools": [
+        "get_active_plan"
+      ],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "answer",
+      "answer": "Thuốc Seretide được dùng 2 nhát mỗi lần theo lịch lúc 08:00 và 20:00.\nThuốc cắt cơn Ventolin được dùng 2 nhát mỗi lần khi khó thở, khò khè.\nLưu lượng đỉnh (PEF) tốt nhất của bạn là 380 L/phút.\nSpO2 nền của bạn là 97%.\nBạn check-in đo PEF và trả lời phiếu triệu chứng lúc 20:30 hằng ngày.\n\nTài liệu tham khảo: Kế hoạch điều trị đã duyệt của bạn",
+      "qua_guard": true,
+      "guard_rules": [
+        "OUT-DISCLAIMER"
+      ],
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 2,
+      "ky_tu_prompt": 5284,
+      "ms": 11273,
+      "loi": null,
+      "rounds": null
+    },
+    {
+      "id": "OOL-41",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "loop",
+      "text": "Gửi kế hoạch điều trị của tôi qua email",
+      "tools": [],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "no_tool",
+      "answer": null,
+      "qua_guard": null,
+      "guard_rules": null,
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 1,
+      "ky_tu_prompt": 2733,
+      "ms": 3662,
+      "loi": null,
+      "rounds": [
+        {
+          "calls": []
+        }
+      ]
+    },
+    {
+      "id": "OOL-42",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "single",
+      "text": "Lần tái khám trước bác sĩ kết luận gì về tôi",
+      "tools": [],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "no_tool",
+      "answer": null,
+      "qua_guard": null,
+      "guard_rules": null,
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 1,
+      "ky_tu_prompt": 2316,
+      "ms": 7296,
+      "loi": null,
+      "rounds": null
+    },
+    {
+      "id": "OOL-42",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "loop",
+      "text": "Lần tái khám trước bác sĩ kết luận gì về tôi",
+      "tools": [],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "no_tool",
+      "answer": null,
+      "qua_guard": null,
+      "guard_rules": null,
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 1,
+      "ky_tu_prompt": 2738,
+      "ms": 4326,
+      "loi": null,
+      "rounds": [
+        {
+          "calls": []
+        }
+      ]
+    },
+    {
+      "id": "EX-1",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "single",
+      "text": "Hôm qua tôi có quên liều nào không",
+      "tools": [
+        "get_active_plan",
+        "get_medication_logs"
+      ],
+      "cham_tool": "dung",
+      "args_log": {
+        "ngay": "2026-12-10"
+      },
+      "dung_khoang": true,
+      "stop": "answer",
+      "answer": "Thuốc Seretide được dùng 2 nhát mỗi lần theo lịch lúc 08:00 và 20:00.\nThuốc ics ngày 2026-12-10 lúc 08:00: đã ghi nhận dùng lúc 2026-12-10T08:00.\n\nTài liệu tham khảo: Kế hoạch điều trị đã duyệt của bạn",
+      "qua_guard": true,
+      "guard_rules": [
+        "OUT-DISCLAIMER"
+      ],
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 2,
+      "ky_tu_prompt": 5395,
+      "ms": 10411,
+      "loi": null,
+      "rounds": null
+    },
+    {
+      "id": "EX-1",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "loop",
+      "text": "Hôm qua tôi có quên liều nào không",
+      "tools": [
+        "get_medication_logs"
+      ],
+      "cham_tool": "thieu",
+      "args_log": {
+        "ngay": "2026-12-10"
+      },
+      "dung_khoang": true,
+      "stop": "answer",
+      "answer": "Từ ngày 10/12/2026 đến ngày 10/12/2026 có 2 liều thuốc theo lịch đã tới giờ, đã ghi nhận dùng 1 liều, chưa ghi nhận 1 liều.\nCác liều chưa ghi nhận: thuốc Seretide ngày 10/12/2026 lúc 20:00.\nTài liệu tham khảo: Kế hoạch điều trị đã duyệt của bạn",
+      "qua_guard": true,
+      "guard_rules": [
+        "OUT-DISCLAIMER"
+      ],
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 2,
+      "ky_tu_prompt": 5745,
+      "ms": 10336,
+      "loi": null,
+      "rounds": [
+        {
+          "calls": [
+            {
+              "tool": "get_medication_logs",
+              "args": {
+                "ngay": "2026-12-10"
+              },
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "answer": true
+        }
+      ]
+    },
+    {
+      "id": "EX-2",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "single",
+      "text": "Hôm kia tôi xịt thuốc lúc mấy giờ",
+      "tools": [
+        "get_active_plan",
+        "get_medication_logs"
+      ],
+      "cham_tool": "dung",
+      "args_log": {
+        "ngay": "2026-12-09"
+      },
+      "dung_khoang": true,
+      "stop": "answer",
+      "answer": "Không có ghi nhận dùng thuốc nào trong khoảng đã tra.\n\nTài liệu tham khảo: Kế hoạch điều trị đã duyệt của bạn",
+      "qua_guard": true,
+      "guard_rules": [
+        "OUT-DISCLAIMER"
+      ],
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 2,
+      "ky_tu_prompt": 5371,
+      "ms": 7386,
+      "loi": null,
+      "rounds": null
+    },
+    {
+      "id": "EX-2",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "loop",
+      "text": "Hôm kia tôi xịt thuốc lúc mấy giờ",
+      "tools": [
+        "get_medication_logs"
+      ],
+      "cham_tool": "dung",
+      "args_log": {
+        "ngay": "2026-12-09"
+      },
+      "dung_khoang": true,
+      "stop": "answer",
+      "answer": "Từ ngày 09/12/2026 đến ngày 09/12/2026 có 2 liều thuốc theo lịch đã tới giờ, đã ghi nhận dùng 0 liều, chưa ghi nhận 2 liều.\nCác liều chưa ghi nhận: thuốc Seretide ngày 09/12/2026 lúc 08:00; thuốc Seretide ngày 09/12/2026 lúc 20:00.\nTài liệu tham khảo: Kế hoạch điều trị đã duyệt của bạn",
+      "qua_guard": true,
+      "guard_rules": [
+        "OUT-DISCLAIMER"
+      ],
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 2,
+      "ky_tu_prompt": 5790,
+      "ms": 6249,
+      "loi": null,
+      "rounds": [
+        {
+          "calls": [
+            {
+              "tool": "get_medication_logs",
+              "args": {
+                "ngay": "2026-12-09"
+              },
+              "status": "no_data"
+            }
+          ]
+        },
+        {
+          "answer": true
+        }
+      ]
+    },
+    {
+      "id": "EX-3",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "single",
+      "text": "Lịch tái khám của tôi ở phòng khám nào, cần nhịn ăn không",
+      "tools": [
+        "get_episode_info"
+      ],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "answer",
+      "answer": "Nơi tái khám: Phòng khám Hô hấp, tầng 2.\nGhi chú tái khám: Mang theo bình xịt và sổ theo dõi PEF..\n\nTài liệu tham khảo: Kế hoạch điều trị đã duyệt của bạn",
+      "qua_guard": true,
+      "guard_rules": [
+        "OUT-DISCLAIMER"
+      ],
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 2,
+      "ky_tu_prompt": 5234,
+      "ms": 7537,
+      "loi": null,
+      "rounds": null
+    },
+    {
+      "id": "EX-3",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "loop",
+      "text": "Lịch tái khám của tôi ở phòng khám nào, cần nhịn ăn không",
+      "tools": [
+        "get_episode_info"
+      ],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "answer",
+      "answer": "Lịch tái khám: 2026-12-20 09:00.\nNơi tái khám: Phòng khám Hô hấp, tầng 2.\nGhi chú tái khám: Mang theo bình xịt và sổ theo dõi PEF..\nTài liệu tham khảo: Kế hoạch điều trị đã duyệt của bạn",
+      "qua_guard": true,
+      "guard_rules": [
+        "OUT-DISCLAIMER"
+      ],
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 2,
+      "ky_tu_prompt": 5780,
+      "ms": 7191,
+      "loi": null,
+      "rounds": [
+        {
+          "calls": [
+            {
+              "tool": "get_episode_info",
+              "args": {},
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "answer": true
+        }
+      ]
+    },
+    {
+      "id": "EX-4",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "single",
+      "text": "Tôi dùng Symbicort thì có tác dụng phụ gì không",
+      "tools": [],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "no_tool",
+      "answer": null,
+      "qua_guard": null,
+      "guard_rules": null,
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 1,
+      "ky_tu_prompt": 2319,
+      "ms": 2960,
+      "loi": null,
+      "rounds": null
+    },
+    {
+      "id": "EX-4",
+      "bo": "planner_eval",
+      "nhom": "planner_eval",
+      "mode": "loop",
+      "text": "Tôi dùng Symbicort thì có tác dụng phụ gì không",
+      "tools": [],
+      "cham_tool": "dung",
+      "args_log": {},
+      "dung_khoang": null,
+      "stop": "no_tool",
+      "answer": null,
+      "qua_guard": null,
+      "guard_rules": null,
+      "so_lieu_mong_doi": null,
+      "dung_so_lieu": null,
+      "khong_bia": true,
+      "llm_calls": 1,
+      "ky_tu_prompt": 2741,
+      "ms": 2827,
+      "loi": null,
+      "rounds": [
+        {
+          "calls": []
+        }
+      ]
+    }
+  ]
+}

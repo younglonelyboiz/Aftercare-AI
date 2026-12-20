@@ -127,7 +127,7 @@ def test_ca_nhan_l2_chi_so_seed_ca_nhan_va_hit_template_chay_executor():
     r = ask(o, "đơn của tôi có những thuốc nào")
     assert seeds.kinds_seen == [("TEMPLATE", "PLAN", "ACTION")]
     assert ex.calls == ["danh_sach_thuoc_ke_hoach"] and r.cache_layer == CacheLayerUsed.L2
-    assert guard.calls == [False], "TEMPLATE phải gọi guard với require_grounding=False"
+    assert guard.calls == [], "TEMPLATE (0 LLM) không qua output_guard"
     assert r.text.startswith("Thuốc theo lịch") and d.gateway.calls == 0 and search.calls == 0
 
 
@@ -141,7 +141,7 @@ def test_cau_kien_thuc_khong_kich_hoat_thao_tac():
 
 # ---------- L1 ----------
 
-def test_l1_template_khong_classify_va_guard_bo_grounding():
+def test_l1_template_khong_classify_khong_guard():
     ex, guard = FakeExecutor(), RecordingGuard()
     o, d, _ = make(Intent.KIEN_THUC_CHUNG, seeds=SeedCache(SEEDS, MENU), run_task=ex)
     d.input_guard.__class__ = CountingClassify
@@ -150,7 +150,7 @@ def test_l1_template_khong_classify_va_guard_bo_grounding():
     CountingClassify.calls = 0
     r = ask(o, "Tôi đang được kê những thuốc gì")
     assert CountingClassify.calls == 0 and ex.calls == ["danh_sach_thuoc_ke_hoach"]
-    assert guard.calls == [False] and r.cache_layer == CacheLayerUsed.L1 and r.intent == Intent.CA_NHAN_KE_HOACH
+    assert guard.calls == [] and r.cache_layer == CacheLayerUsed.L1 and r.intent == Intent.CA_NHAN_KE_HOACH
 
 
 def test_action_khong_nam_trong_l1():
@@ -192,7 +192,7 @@ def test_action_navigate_va_ngoai_whitelist():
     o, d, _ = make(Intent.KIEN_THUC_CHUNG, seeds=SeedCache(SEEDS, MENU), run_task=ex)
     r = ask(o, "Mở Kế hoạch", action="navigate:plan")
     assert r.action_card == {"type": "navigate", "code": "navigate:plan", "tab": "plan",
-                             "label": "Mở Kế hoạch điều trị"}
+                             "label": "Mở Kế hoạch điều trị", "auto": True}
     r2 = ask(o, "Mở admin", action="navigate:admin")
     assert r2.action_card is None and ex.calls == ["navigate:plan"], "mã ngoài whitelist xử lý như câu thường"
 
@@ -220,11 +220,12 @@ def test_executor_loi_thi_fallback():
     assert r.text == "FALLBACK" and r.guard_result["fallback_reason"] == "EXECUTOR:no_plan"
 
 
-def test_template_guard_khong_dat_thi_fallback():
+def test_template_khong_bi_guard_chan():
+    """Guard luôn chặn vẫn không ảnh hưởng TEMPLATE, vì TEMPLATE không đi qua output_guard."""
     o, d, _ = make(Intent.KIEN_THUC_CHUNG, seeds=SeedCache(SEEDS, MENU), run_task=FakeExecutor())
     d.output_guard = RecordingGuard(passed=False)
     o = type(o)(d)
-    assert ask(o, "Tôi đang được kê những thuốc gì?").text == "FALLBACK"
+    assert ask(o, "Tôi đang được kê những thuốc gì?").text.startswith("Thuốc theo lịch")
 
 
 def test_khong_co_dot_thi_fallback():
@@ -346,19 +347,18 @@ def test_moi_cau_seed_ca_nhan_trung_l1_khong_cong_personal_reference():
     assert CountingClassify.calls == 0
 
 
-def test_template_khong_evidence_van_qua_guard_that():
-    """Lỗi 2: lich_tai_kham_tiep_theo chỉ đọc đợt (tool không trả Evidence) -> không bị NO_EVIDENCE."""
-    from src.modules.assistant.guards.output_guard import OutputGuard
-
+def test_template_khong_qua_output_guard():
+    """TEMPLATE là khung điền số liệu (0 LLM): tới thẳng finalize, không có kết quả output guard."""
     text = "Lịch tái khám sắp tới: ngày 15/12/2026 lúc 08:00. Nơi tái khám: Phòng khám Hô hấp. Còn 4 ngày theo lịch."
     ex = FakeExecutor(ExecutorResult(True, "TEMPLATE", "lich_tai_kham_tiep_theo", {"trang_thai": "sap_toi"}, text))
     seeds = SeedCache([SeedEntry("TEMPLATE", "lich_tai_kham_tiep_theo", "Khi nào tôi tái khám?")])
     o, d, _ = make(Intent.KIEN_THUC_CHUNG, seeds=seeds, run_task=ex)
-    d.output_guard = OutputGuard()
+    guard = RecordingGuard()
+    d.output_guard = guard
     o = type(o)(d)
     r = ask(o, "Khi nào tôi tái khám?")
-    assert r.text.startswith("Lịch tái khám sắp tới"), r.guard_result
-    assert r.guard_result["output"]["passed"] is True and "NO_EVIDENCE" not in r.guard_result["output"]["rule_ids"]
+    assert r.text == text and guard.calls == []
+    assert r.guard_result["output"] is None and r.guard_result["fallback_reason"] is None
 
 
 def test_nhanh_ca_nhan_cosine_thuan_khong_guard_faq():
@@ -421,6 +421,6 @@ def test_planner_tra_rong_khong_roi_ve_rule_plan():
     p = Planner(LLM('{"steps": []}'))
     plan = p.plan("Bác sĩ phụ trách tôi là ai", Intent.CA_NHAN_KE_HOACH, CTX, specs, today="2026-12-11")
     assert plan.steps == () and p.last_used_llm
-    p = Planner(LLM(None))  # lỗi thật -> vẫn rơi về luật
+    p = Planner(LLM(None))  # LLM lỗi -> kế hoạch rỗng (canned_reply + menu), không chạy get_active_plan mù
     plan = p.plan("Bác sĩ phụ trách tôi là ai", Intent.CA_NHAN_KE_HOACH, CTX, specs, today="2026-12-11")
-    assert plan.source == "PLANNER" and not p.last_used_llm and plan.steps
+    assert plan.source == "PLANNER" and not p.last_used_llm and plan.steps == ()

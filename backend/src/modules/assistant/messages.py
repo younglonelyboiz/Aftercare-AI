@@ -16,8 +16,7 @@ SAFE_FALLBACK_MESSAGE = (
     "• Nếu Bác/Bạn đang khó thở tăng, nói không thành câu, môi tím hoặc đã xịt thuốc "
     "cắt cơn mà không đỡ: HÃY GỌI NGAY 115 hoặc đến cơ sở y tế gần nhất.\n"
     "• Nếu không khẩn cấp: Bác/Bạn vui lòng thử hỏi lại sau ít phút hoặc liên hệ "
-    "điều dưỡng phụ trách để được hỗ trợ.\n\n"
-    "Lưu ý y tế: Thông tin chỉ mang tính hỗ trợ, không thay thế chẩn đoán của bác sĩ."
+    "điều dưỡng phụ trách để được hỗ trợ."
 )
 
 DEFAULT_RED_ACTION = (
@@ -37,16 +36,14 @@ EMPTY_INPUT_MESSAGE = (
 NO_EVIDENCE_MESSAGE = (
     "Tài liệu hướng dẫn lâm sàng hiện có trong hệ thống chưa đề cập trực tiếp đến vấn đề này.\n"
     "Bác/Bạn vui lòng trao đổi trực tiếp với bác sĩ điều trị hoặc điều dưỡng phụ trách "
-    "để được tư vấn chính xác.\n\n"
-    "Lưu ý y tế: Thông tin chỉ mang tính hỗ trợ, không thay thế chẩn đoán của bác sĩ."
+    "để được tư vấn chính xác."
 )
 
 DEFAULT_REFUSAL_MESSAGE = (
     "Vì lý do an toàn y tế, Trợ lý Aftercare-AI không được phép tự ý chẩn đoán bệnh mới, "
     "kê đơn thuốc hoặc thay đổi liều lượng trong đơn xuất viện của bác sĩ.\n"
     "Bác/Bạn vui lòng tiếp tục dùng thuốc đúng theo Kế hoạch hành động hen và liên hệ "
-    "điều dưỡng hoặc bác sĩ điều trị để được tư vấn cụ thể.\n\n"
-    "Lưu ý y tế: Thông tin chỉ mang tính hỗ trợ, không thay thế chẩn đoán của bác sĩ."
+    "điều dưỡng hoặc bác sĩ điều trị để được tư vấn cụ thể."
 )
 
 
@@ -129,13 +126,6 @@ FIELD_QUESTIONS = {
     "hoat_dong": "Hôm nay bạn sinh hoạt thế nào? (bình thường / hạn chế một phần / không làm được)",
     "pef": "Nếu có máy đo, chỉ số PEF (lưu lượng đỉnh) hôm nay là bao nhiêu?",
 }
-
-RESCREEN_MESSAGE = (
-    "Câu hỏi của Bác/Bạn có thể liên quan đến tình trạng hen đang nặng lên, nên trợ lý không trả lời chung chung.\n"
-    "Bác/Bạn vui lòng mô tả triệu chứng hiện tại (khó thở, ho, khò khè, số lần phải dùng thuốc cắt cơn) "
-    "hoặc điền phiếu triệu chứng trong ứng dụng để hệ thống đánh giá theo kế hoạch hành động.\n\n"
-    "Nếu khó thở nhiều, môi tím hoặc dùng thuốc cắt cơn không đỡ: gọi ngay 115."
-)
 
 
 def missing_screen_fields(du_lieu: Dict[str, Any]) -> tuple[str, ...]:

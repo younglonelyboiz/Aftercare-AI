@@ -103,3 +103,65 @@ def render_medication(code: str, data: dict) -> str:
     if code == 'xac_nhan_uong_thuoc':
         return 'Chọn các liều bạn đã dùng rồi bấm xác nhận. Thẻ này chưa ghi nhận uống thuốc.'
     raise ValueError(code)
+
+
+def _used_day(log: dict) -> date:
+    """Ngày của một lần dùng: ngày theo lịch, hoặc (thuốc khi cần, không có lịch) ngày giờ Việt Nam lúc dùng thực tế."""
+    if log.get('ngay_du_kien'):
+        return _day(log['ngay_du_kien'])
+    at = log['dung_thuc_te_luc']
+    at = datetime.fromisoformat(at) if isinstance(at, str) else at
+    return local_now(at).date() if at.tzinfo else at.date()
+
+
+def compute_adherence_range(noi_dung: dict, logs: list[dict], start: date, end: date, now: datetime,
+                            plan_start: date | None = None) -> dict:
+    """Đếm liều theo lịch trong [start, end] (chỉ tính liều đã tới giờ), liều đã ghi nhận và liều chưa ghi nhận.
+
+    Không có log của một liều nghĩa là CHƯA GHI NHẬN, không khẳng định bệnh nhân quên thuốc.
+    Thuốc khi cần không có lịch: chỉ đếm số lần đã ghi nhận.
+    plan_start (ngày kế hoạch được duyệt): không đếm liều của những ngày trước khi có kế hoạch.
+    """
+    current = local_now(now)
+    end = min(end, current.date())
+    asked = (start, end)
+    if plan_start is not None and plan_start > start:
+        start = plan_start
+    used = {(log.get('med_key'), _day(log.get('ngay_du_kien')), log.get('gio_du_kien'))
+            for log in logs if log.get('dung_thuc_te_luc') is not None}
+    meds = {m['med_key']: m for m in noi_dung.get('thuoc') or []}
+    due, missing = 0, []
+    day = start
+    while day <= end:
+        for key, hour in dict.fromkeys(medication_slots(noi_dung, day)):
+            if datetime.combine(day, time.fromisoformat(hour), tzinfo=TZ) > current:
+                continue
+            due += 1
+            if (key, day, hour) not in used:
+                missing.append({'ten': meds[key].get('ten', key), 'ngay': day.isoformat(), 'gio': hour})
+        day += timedelta(days=1)
+    as_needed = sum(1 for log in logs if log.get('cach_dung') == 'khi_can' and log.get('dung_thuc_te_luc')
+                    and start <= _used_day(log) <= end)
+    return {'tu_ngay': start.isoformat(), 'den_ngay': end.isoformat(), 'lieu_theo_lich': due,
+            'khoang_hoi': [asked[0].isoformat(), asked[1].isoformat()], 'truoc_ke_hoach': start > end,
+            'da_ghi_nhan': due - len(missing), 'chua_ghi_nhan': missing, 'lan_dung_khi_can': as_needed}
+
+
+def render_adherence(data: dict) -> str:
+    """Câu nguồn tiếng Việt, mỗi câu một dòng, để LLM chép nguyên văn và Output Guard đối chiếu."""
+    if data.get('truoc_ke_hoach'):
+        a, b = data['khoang_hoi']
+        return (f"Từ ngày {_vn_date(a)} đến ngày {_vn_date(b)} chưa có kế hoạch dùng thuốc đã duyệt, "
+                "nên không có liều theo lịch để đối chiếu.")
+    span = f"Từ ngày {_vn_date(data['tu_ngay'])} đến ngày {_vn_date(data['den_ngay'])}"
+    if data['lieu_theo_lich'] == 0:
+        lines = [f"{span} không có liều thuốc nào theo lịch đã tới giờ."]
+    else:
+        lines = [f"{span} có {data['lieu_theo_lich']} liều thuốc theo lịch đã tới giờ, "
+                 f"đã ghi nhận dùng {data['da_ghi_nhan']} liều, chưa ghi nhận {len(data['chua_ghi_nhan'])} liều."]
+    if data['chua_ghi_nhan']:
+        lines.append("Các liều chưa ghi nhận: " + "; ".join(
+            f"thuốc {m['ten']} ngày {_vn_date(m['ngay'])} lúc {m['gio']}" for m in data['chua_ghi_nhan']) + ".")
+    if data['lan_dung_khi_can']:
+        lines.append(f"{span} có {data['lan_dung_khi_can']} lần ghi nhận dùng thuốc cắt cơn.")
+    return "\n".join(lines)

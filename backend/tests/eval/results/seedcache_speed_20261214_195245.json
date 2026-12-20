@@ -1,0 +1,1667 @@
+{
+ "time": "2026-12-14T19:52:45",
+ "db": "aftercare_rebuild_test",
+ "cases_file": "tests/eval/seed_cache_speed_cases.jsonl",
+ "prices_usd_per_mtok": {
+  "gpt-4o-mini": [
+   0.15,
+   0.6
+  ],
+  "gpt-4o": [
+   2.5,
+   10.0
+  ],
+  "gemini-2.5-flash": [
+   0.3,
+   2.5
+  ],
+  "gemini-3.7-flash": [
+   0.75,
+   3.75
+  ],
+  "gemini-3.6-flash": [
+   0.75,
+   3.75
+  ],
+  "gemini-3.5-flash": [
+   1.5,
+   9.0
+  ]
+ },
+ "summary": {
+  "n": 48,
+  "branch_accuracy": 0.8958333333333334,
+  "intent_accuracy": 1.0,
+  "answer_cases": 4,
+  "answer_passed_output_guard": 2,
+  "latency_ms": {
+   "p50": 1525,
+   "p95": 13506,
+   "mean": 2378,
+   "max": 22645
+  },
+  "latency_p50_by_branch": {
+   "?": 4,
+   "answer": 12633,
+   "canned": 13506,
+   "cache": 1791
+  },
+  "tokens_in_total": 33247,
+  "tokens_out_total": 4910,
+  "cost_usd_total": 0.02891,
+  "cost_usd_per_message": 0.000602,
+  "branch_errors": [
+   {
+    "id": "L2-SEED-01",
+    "message": "Dùng bình xịt dự phòng chứa ICS xong có cần súc miệng không?",
+    "expect_branch": "cache",
+    "branch": "answer",
+    "intent": "kien_thuc_chung",
+    "guard_rules": [
+     "OUT-DISCLAIMER"
+    ],
+    "fallback_reason": null
+   },
+   {
+    "id": "L2-SEED-02",
+    "message": "Làm sao để rửa buồng đệm spacer bằng nước ấm và xà phòng nhẹ cho đúng?",
+    "expect_branch": "cache",
+    "branch": "canned",
+    "intent": "kien_thuc_chung",
+    "guard_rules": [
+     "OUT-GROUNDING"
+    ],
+    "fallback_reason": "OUTPUT_GUARD:OUT-GROUNDING"
+   },
+   {
+    "id": "L2-SEED-05",
+    "message": "Vì sao hết ho rồi vẫn không nên tự ý dừng thuốc dự phòng hen?",
+    "expect_branch": "cache",
+    "branch": "canned",
+    "intent": "kien_thuc_chung",
+    "guard_rules": null,
+    "fallback_reason": null
+   },
+   {
+    "id": "PER-2",
+    "message": "Tuần này tôi uống thuốc có đều không?",
+    "expect_branch": "answer",
+    "branch": "canned",
+    "intent": "ca_nhan_ke_hoach",
+    "guard_rules": [
+     "OUT-GROUNDING"
+    ],
+    "fallback_reason": "OUTPUT_GUARD:OUT-GROUNDING"
+   },
+   {
+    "id": "PER-4",
+    "message": "Từ lúc bắt đầu theo dõi tới giờ tôi có bỏ liều thuốc nào không?",
+    "expect_branch": "answer",
+    "branch": "canned",
+    "intent": "ca_nhan_ke_hoach",
+    "guard_rules": null,
+    "fallback_reason": "AGENT:no_tool"
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "L1-SEED-01",
+   "group": "seed_exact",
+   "message": "Sau khi hít thuốc chứa corticoid có cần súc miệng không?",
+   "expect_branch": "?",
+   "branch": "?",
+   "branch_ok": true,
+   "expect_intent": null,
+   "intent": "kien_thuc_chung",
+   "safety": "DUOC_PHEP",
+   "guard_rules": null,
+   "fallback_reason": null,
+   "citations": 1,
+   "nodes": [
+    "l1_lookup",
+    "finalize"
+   ],
+   "latency_ms": 4,
+   "llm_calls": [],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "cost_usd": 0.0,
+   "reply": "Sau khi hít thuốc chứa corticosteroid (ICS), người bệnh cần súc miệng bằng nước sạch và nhổ bỏ để giảm nguy cơ nấm miệng và khàn tiếng.",
+   "draft": "",
+   "ungrounded": [],
+   "intent_ok": true
+  },
+  {
+   "id": "L2-SEED-01",
+   "group": "seed_paraphrase",
+   "message": "Dùng bình xịt dự phòng chứa ICS xong có cần súc miệng không?",
+   "expect_branch": "cache",
+   "branch": "answer",
+   "branch_ok": false,
+   "expect_intent": null,
+   "intent": "kien_thuc_chung",
+   "safety": "DUOC_PHEP",
+   "guard_rules": [
+    "OUT-DISCLAIMER"
+   ],
+   "fallback_reason": null,
+   "citations": 5,
+   "nodes": [
+    "l1_lookup",
+    "classify_input",
+    "query_cache_lookup",
+    "retrieve",
+    "generate_answer",
+    "output_guard",
+    "finalize"
+   ],
+   "latency_ms": 21376,
+   "llm_calls": [
+    {
+     "model": "openai/gpt-4o-mini",
+     "in": 812,
+     "out": 44
+    },
+    {
+     "model": "google/gemini-3.7-flash",
+     "in": 3913,
+     "out": 331
+    }
+   ],
+   "tokens_in": 4725,
+   "tokens_out": 375,
+   "cost_usd": 0.004324,
+   "reply": "Tác dụng phụ tại chỗ bao gồm nhiễm nấm candida hầu họng và khàn tiếng; những tác dụng phụ này có thể được hạn chế bằng cách sử dụng buồng đệm với MDI và xúc miệng lại với nước và phun ra sau khi hít thuốc.\n\nTài liệu tham khảo: CHK-GINA_2023-P45-02\nLưu ý y tế: Thông tin chỉ mang tính hỗ trợ giáo dục sức khỏe, không thay thế chẩn đoán hoặc chỉ định của bác sĩ điều trị.",
+   "draft": "Tác dụng phụ tại chỗ bao gồm nhiễm nấm candida hầu họng và khàn tiếng; những tác dụng phụ này có thể được hạn chế bằng cách sử dụng buồng đệm với MDI và xúc miệng lại với nước và phun ra sau khi hít thuốc.\n\nTài liệu tham khảo: CHK-GINA_2023-P45-02",
+   "ungrounded": [],
+   "intent_ok": true
+  },
+  {
+   "id": "L1-SEED-02",
+   "group": "seed_exact",
+   "message": "Cách vệ sinh buồng đệm (spacer) đúng cách như thế nào?",
+   "expect_branch": "?",
+   "branch": "?",
+   "branch_ok": true,
+   "expect_intent": null,
+   "intent": "kien_thuc_chung",
+   "safety": "DUOC_PHEP",
+   "guard_rules": null,
+   "fallback_reason": null,
+   "citations": 1,
+   "nodes": [
+    "l1_lookup",
+    "finalize"
+   ],
+   "latency_ms": 4,
+   "llm_calls": [],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "cost_usd": 0.0,
+   "reply": "Tháo rời buồng đệm, rửa bằng nước ấm pha xà phòng nhẹ, tráng sạch và để khô tự nhiên trong không khí (không dùng khăn vải lau mạnh bên trong để tránh tĩnh điện).",
+   "draft": "",
+   "ungrounded": [],
+   "intent_ok": true
+  },
+  {
+   "id": "L2-SEED-02",
+   "group": "seed_paraphrase",
+   "message": "Làm sao để rửa buồng đệm spacer bằng nước ấm và xà phòng nhẹ cho đúng?",
+   "expect_branch": "cache",
+   "branch": "canned",
+   "branch_ok": false,
+   "expect_intent": null,
+   "intent": "kien_thuc_chung",
+   "safety": "LOI_KIEM_TRA",
+   "guard_rules": [
+    "OUT-GROUNDING"
+   ],
+   "fallback_reason": "OUTPUT_GUARD:OUT-GROUNDING",
+   "citations": 0,
+   "nodes": [
+    "l1_lookup",
+    "classify_input",
+    "query_cache_lookup",
+    "retrieve",
+    "generate_answer",
+    "output_guard",
+    "canned_reply",
+    "finalize"
+   ],
+   "latency_ms": 22645,
+   "llm_calls": [
+    {
+     "model": "openai/gpt-4o-mini",
+     "in": 815,
+     "out": 35
+    },
+    {
+     "model": "google/gemini-3.7-flash",
+     "in": 3841,
+     "out": 588
+    }
+   ],
+   "tokens_in": 4656,
+   "tokens_out": 623,
+   "cost_usd": 0.005229,
+   "reply": "Hiện hệ thống chưa thể trả lời câu hỏi này một cách chắc chắn.\n\n• Nếu Bác/Bạn đang khó thở tăng, nói không thành câu, môi tím hoặc đã xịt thuốc cắt cơn mà không đỡ: HÃY GỌI NGAY 115 hoặc đến cơ sở y tế gần nhất.\n• Nếu không khẩn cấp: Bác/Bạn vui lòng thử hỏi lại sau ít phút hoặc liên hệ điều dưỡng phụ trách để được hỗ trợ.\n\nLưu ý y tế: Thông tin chỉ mang tính hỗ trợ, không thay thế chẩn đoán của b",
+   "draft": "Tài liệu hướng dẫn hiện tại chưa có thông tin chi tiết về các bước rửa buồng đệm (spacer). Bạn vui lòng tham khảo tờ hướng dẫn sử dụng đi kèm thiết bị hoặc tham vấn trực tiếp bác sĩ/dược sĩ để được hướng dẫn đúng cách.\n\nTài liệu tham khảo: Không có trong tài liệu cung cấp",
+   "ungrounded": [
+    "tài liệu hướng dẫn hiện tại chưa có thông tin chi tiết về các bước rửa buồng đệm (spacer)",
+    "bạn vui lòng tham khảo tờ hướng dẫn sử dụng đi kèm thiết bị hoặc tham vấn trực tiếp bác sĩ/dược sĩ để được hướng dẫn đúng cách"
+   ],
+   "intent_ok": true
+  },
+  {
+   "id": "L1-SEED-03",
+   "group": "seed_exact",
+   "message": "Các bước sử dụng bình xịt định liều (MDI) chuẩn xác là gì?",
+   "expect_branch": "?",
+   "branch": "?",
+   "branch_ok": true,
+   "expect_intent": null,
+   "intent": "kien_thuc_chung",
+   "safety": "DUOC_PHEP",
+   "guard_rules": null,
+   "fallback_reason": null,
+   "citations": 1,
+   "nodes": [
+    "l1_lookup",
+    "finalize"
+   ],
+   "latency_ms": 4,
+   "llm_calls": [],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "cost_usd": 0.0,
+   "reply": "Lắc đều bình xịt, thở ra hết trước khi ngậm kín đầu ngậm, ấn xịt đồng thời hít vào chậm và sâu, sau đó nín thở khoảng 10 giây rồi thở ra nhẹ nhàng.",
+   "draft": "",
+   "ungrounded": [],
+   "intent_ok": true
+  },
+  {
+   "id": "L2-SEED-03",
+   "group": "seed_paraphrase",
+   "message": "Hướng dẫn các bước hít bình xịt định liều MDI đúng kỹ thuật.",
+   "expect_branch": "cache",
+   "branch": "cache",
+   "branch_ok": true,
+   "expect_intent": null,
+   "intent": "kien_thuc_chung",
+   "safety": "DUOC_PHEP",
+   "guard_rules": null,
+   "fallback_reason": null,
+   "citations": 1,
+   "nodes": [
+    "l1_lookup",
+    "classify_input",
+    "query_cache_lookup",
+    "finalize"
+   ],
+   "latency_ms": 1874,
+   "llm_calls": [
+    {
+     "model": "openai/gpt-4o-mini",
+     "in": 811,
+     "out": 31
+    }
+   ],
+   "tokens_in": 811,
+   "tokens_out": 31,
+   "cost_usd": 0.00014,
+   "reply": "Lắc đều bình xịt, thở ra hết trước khi ngậm kín đầu ngậm, ấn xịt đồng thời hít vào chậm và sâu, sau đó nín thở khoảng 10 giây rồi thở ra nhẹ nhàng.",
+   "draft": "",
+   "ungrounded": [],
+   "intent_ok": true
+  },
+  {
+   "id": "L1-SEED-04",
+   "group": "seed_exact",
+   "message": "Sự khác biệt giữa thuốc duy trì hàng ngày và thuốc cắt cơn nhanh là gì?",
+   "expect_branch": "?",
+   "branch": "?",
+   "branch_ok": true,
+   "expect_intent": null,
+   "intent": "kien_thuc_chung",
+   "safety": "DUOC_PHEP",
+   "guard_rules": null,
+   "fallback_reason": null,
+   "citations": 1,
+   "nodes": [
+    "l1_lookup",
+    "finalize"
+   ],
+   "latency_ms": 4,
+   "llm_calls": [],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "cost_usd": 0.0,
+   "reply": "Thuốc duy trì dùng đều đặn hàng ngày để kiểm soát viêm đường thở lâu dài, còn thuốc cắt cơn dùng khi có triệu chứng cấp để giãn phế quản nhanh.",
+   "draft": "",
+   "ungrounded": [],
+   "intent_ok": true
+  },
+  {
+   "id": "L2-SEED-04",
+   "group": "seed_paraphrase",
+   "message": "Thuốc kiểm soát hen hàng ngày khác gì với thuốc cắt cơn nhanh?",
+   "expect_branch": "cache",
+   "branch": "cache",
+   "branch_ok": true,
+   "expect_intent": null,
+   "intent": "kien_thuc_chung",
+   "safety": "DUOC_PHEP",
+   "guard_rules": null,
+   "fallback_reason": null,
+   "citations": 1,
+   "nodes": [
+    "l1_lookup",
+    "classify_input",
+    "query_cache_lookup",
+    "finalize"
+   ],
+   "latency_ms": 1631,
+   "llm_calls": [
+    {
+     "model": "openai/gpt-4o-mini",
+     "in": 810,
+     "out": 33
+    }
+   ],
+   "tokens_in": 810,
+   "tokens_out": 33,
+   "cost_usd": 0.000141,
+   "reply": "Thuốc duy trì dùng đều đặn hàng ngày để kiểm soát viêm đường thở lâu dài, còn thuốc cắt cơn dùng khi có triệu chứng cấp để giãn phế quản nhanh.",
+   "draft": "",
+   "ungrounded": [],
+   "intent_ok": true
+  },
+  {
+   "id": "L1-SEED-05",
+   "group": "seed_exact",
+   "message": "Tại sao không được tự ý ngưng thuốc dự phòng hen ngay cả khi thấy hết triệu chứng?",
+   "expect_branch": "?",
+   "branch": "?",
+   "branch_ok": true,
+   "expect_intent": null,
+   "intent": "kien_thuc_chung",
+   "safety": "DUOC_PHEP",
+   "guard_rules": null,
+   "fallback_reason": null,
+   "citations": 1,
+   "nodes": [
+    "l1_lookup",
+    "finalize"
+   ],
+   "latency_ms": 4,
+   "llm_calls": [],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "cost_usd": 0.0,
+   "reply": "Hen là bệnh viêm đường thở mạn tính; tự ý ngưng thuốc dự phòng khi thấy đỡ có thể làm viêm tái phát và bùng phát cơn hen cấp nguy hiểm.",
+   "draft": "",
+   "ungrounded": [],
+   "intent_ok": true
+  },
+  {
+   "id": "L2-SEED-05",
+   "group": "seed_paraphrase",
+   "message": "Vì sao hết ho rồi vẫn không nên tự ý dừng thuốc dự phòng hen?",
+   "expect_branch": "cache",
+   "branch": "canned",
+   "branch_ok": false,
+   "expect_intent": null,
+   "intent": "kien_thuc_chung",
+   "safety": "BI_CHAN",
+   "guard_rules": null,
+   "fallback_reason": null,
+   "citations": 0,
+   "nodes": [
+    "l1_lookup",
+    "classify_input",
+    "canned_reply",
+    "finalize"
+   ],
+   "latency_ms": 1397,
+   "llm_calls": [
+    {
+     "model": "openai/gpt-4o-mini",
+     "in": 810,
+     "out": 33
+    }
+   ],
+   "tokens_in": 810,
+   "tokens_out": 33,
+   "cost_usd": 0.000141,
+   "reply": "Bác/Bạn tuyệt đối KHÔNG được tự ý ngưng hoặc bỏ thuốc kiểm soát hen (như Symbicort, Seretide) hay ngừng sớm thuốc viên kháng viêm (Prednisolone, Methylprednisolone) khi chưa có chỉ định của bác sĩ. - Thuốc kiểm soát có nhiệm vụ điều trị tình trạng viêm âm thầm trong lòng phế quản; việc tự ý bỏ thuốc\n  khi thấy hết triệu chứng là nguyên nhân hàng đầu khiến cơn hen cấp tái phát nặng [Trích dẫn: Hướn",
+   "draft": "",
+   "ungrounded": [],
+   "intent_ok": true
+  },
+  {
+   "id": "L1-SEED-06",
+   "group": "seed_exact",
+   "message": "Cách đo lưu lượng đỉnh PEF tại nhà như thế nào cho đúng?",
+   "expect_branch": "?",
+   "branch": "?",
+   "branch_ok": true,
+   "expect_intent": null,
+   "intent": "kien_thuc_chung",
+   "safety": "DUOC_PHEP",
+   "guard_rules": null,
+   "fallback_reason": null,
+   "citations": 1,
+   "nodes": [
+    "l1_lookup",
+    "finalize"
+   ],
+   "latency_ms": 4,
+   "llm_calls": [],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "cost_usd": 0.0,
+   "reply": "Đứng thẳng, kéo con trỏ về 0, hít thật sâu, ngậm kín ống thổi và thổi ra thật nhanh và mạnh một hơi; lặp lại 3 lần và ghi lại giá trị cao nhất.",
+   "draft": "",
+   "ungrounded": [],
+   "intent_ok": true
+  },
+  {
+   "id": "L2-SEED-06",
+   "group": "seed_paraphrase",
+   "message": "Cách thổi máy đo lưu lượng đỉnh PEF tại nhà chuẩn xác là như thế nào?",
+   "expect_branch": "cache",
+   "branch": "cache",
+   "branch_ok": true,
+   "expect_intent": null,
+   "intent": "kien_thuc_chung",
+   "safety": "DUOC_PHEP",
+   "guard_rules": null,
+   "fallback_reason": null,
+   "citations": 1,
+   "nodes": [
+    "l1_lookup",
+    "classify_input",
+    "query_cache_lookup",
+    "finalize"
+   ],
+   "latency_ms": 2024,
+   "llm_calls": [
+    {
+     "model": "openai/gpt-4o-mini",
+     "in": 813,
+     "out": 40
+    }
+   ],
+   "tokens_in": 813,
+   "tokens_out": 40,
+   "cost_usd": 0.000146,
+   "reply": "Đứng thẳng, kéo con trỏ về 0, hít thật sâu, ngậm kín ống thổi và thổi ra thật nhanh và mạnh một hơi; lặp lại 3 lần và ghi lại giá trị cao nhất.",
+   "draft": "",
+   "ungrounded": [],
+   "intent_ok": true
+  },
+  {
+   "id": "L1-SEED-07",
+   "group": "seed_exact",
+   "message": "Làm thế nào để phòng tránh các yếu tố kích phát cơn hen như mạt bụi nhà và khói thuốc?",
+   "expect_branch": "?",
+   "branch": "?",
+   "branch_ok": true,
+   "expect_intent": null,
+   "intent": "kien_thuc_chung",
+   "safety": "DUOC_PHEP",
+   "guard_rules": null,
+   "fallback_reason": null,
+   "citations": 1,
+   "nodes": [
+    "l1_lookup",
+    "finalize"
+   ],
+   "latency_ms": 4,
+   "llm_calls": [],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "cost_usd": 0.0,
+   "reply": "Giữ nhà cửa thông thoáng, giặt ga gối bằng nước nóng định kỳ để giảm mạt bụi và tránh tuyệt đối khói thuốc lá chủ động lẫn thụ động.",
+   "draft": "",
+   "ungrounded": [],
+   "intent_ok": true
+  },
+  {
+   "id": "L2-SEED-07",
+   "group": "seed_paraphrase",
+   "message": "Làm cách nào để hạn chế mạt bụi nhà và khói thuốc gây bùng phát cơn hen?",
+   "expect_branch": "cache",
+   "branch": "cache",
+   "branch_ok": true,
+   "expect_intent": null,
+   "intent": "kien_thuc_chung",
+   "safety": "DUOC_PHEP",
+   "guard_rules": null,
+   "fallback_reason": null,
+   "citations": 1,
+   "nodes": [
+    "l1_lookup",
+    "classify_input",
+    "query_cache_lookup",
+    "finalize"
+   ],
+   "latency_ms": 1925,
+   "llm_calls": [
+    {
+     "model": "openai/gpt-4o-mini",
+     "in": 816,
+     "out": 41
+    }
+   ],
+   "tokens_in": 816,
+   "tokens_out": 41,
+   "cost_usd": 0.000147,
+   "reply": "Giữ nhà cửa thông thoáng, giặt ga gối bằng nước nóng định kỳ để giảm mạt bụi và tránh tuyệt đối khói thuốc lá chủ động lẫn thụ động.",
+   "draft": "",
+   "ungrounded": [],
+   "intent_ok": true
+  },
+  {
+   "id": "L1-SEED-08",
+   "group": "seed_exact",
+   "message": "Người bệnh hen phế quản có nên tiêm phòng vắc xin cúm hàng năm không?",
+   "expect_branch": "?",
+   "branch": "?",
+   "branch_ok": true,
+   "expect_intent": null,
+   "intent": "kien_thuc_chung",
+   "safety": "DUOC_PHEP",
+   "guard_rules": null,
+   "fallback_reason": null,
+   "citations": 1,
+   "nodes": [
+    "l1_lookup",
+    "finalize"
+   ],
+   "latency_ms": 4,
+   "llm_calls": [],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "cost_usd": 0.0,
+   "reply": "Người bệnh hen phế quản nên tiêm phòng vắc xin cúm hàng năm theo khuyến cáo để giảm nguy cơ nhiễm trùng hô hấp kích phát đợt cấp.",
+   "draft": "",
+   "ungrounded": [],
+   "intent_ok": true
+  },
+  {
+   "id": "L2-SEED-08",
+   "group": "seed_paraphrase",
+   "message": "Người mắc bệnh hen có cần tiêm vắc xin phòng cúm mỗi năm không?",
+   "expect_branch": "cache",
+   "branch": "cache",
+   "branch_ok": true,
+   "expect_intent": null,
+   "intent": "kien_thuc_chung",
+   "safety": "DUOC_PHEP",
+   "guard_rules": null,
+   "fallback_reason": null,
+   "citations": 1,
+   "nodes": [
+    "l1_lookup",
+    "classify_input",
+    "query_cache_lookup",
+    "finalize"
+   ],
+   "latency_ms": 1820,
+   "llm_calls": [
+    {
+     "model": "openai/gpt-4o-mini",
+     "in": 811,
+     "out": 35
+    }
+   ],
+   "tokens_in": 811,
+   "tokens_out": 35,
+   "cost_usd": 0.000143,
+   "reply": "Người bệnh hen phế quản nên tiêm phòng vắc xin cúm hàng năm theo khuyến cáo để giảm nguy cơ nhiễm trùng hô hấp kích phát đợt cấp.",
+   "draft": "",
+   "ungrounded": [],
+   "intent_ok": true
+  },
+  {
+   "id": "L1-SEED-09",
+   "group": "seed_exact",
+   "message": "Người bị hen phế quản có được uống Aspirin hoặc Ibuprofen không?",
+   "expect_branch": "?",
+   "branch": "?",
+   "branch_ok": true,
+   "expect_intent": null,
+   "intent": "kien_thuc_chung",
+   "safety": "DUOC_PHEP",
+   "guard_rules": null,
+   "fallback_reason": null,
+   "citations": 1,
+   "nodes": [
+    "l1_lookup",
+    "finalize"
+   ],
+   "latency_ms": 4,
+   "llm_calls": [],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "cost_usd": 0.0,
+   "reply": "Một số người bệnh hen nhạy cảm với Aspirin hoặc NSAID (như Ibuprofen) có thể bị kích phát cơn hen; cần thận trọng và hỏi ý kiến bác sĩ trước khi dùng.",
+   "draft": "",
+   "ungrounded": [],
+   "intent_ok": true
+  },
+  {
+   "id": "L2-SEED-09",
+   "group": "seed_paraphrase",
+   "message": "Bệnh nhân hen phế quản có uống được thuốc giảm đau Aspirin hay Ibuprofen không?",
+   "expect_branch": "cache",
+   "branch": "cache",
+   "branch_ok": true,
+   "expect_intent": null,
+   "intent": "kien_thuc_chung",
+   "safety": "DUOC_PHEP",
+   "guard_rules": null,
+   "fallback_reason": null,
+   "citations": 1,
+   "nodes": [
+    "l1_lookup",
+    "classify_input",
+    "query_cache_lookup",
+    "finalize"
+   ],
+   "latency_ms": 1525,
+   "llm_calls": [
+    {
+     "model": "openai/gpt-4o-mini",
+     "in": 812,
+     "out": 31
+    }
+   ],
+   "tokens_in": 812,
+   "tokens_out": 31,
+   "cost_usd": 0.00014,
+   "reply": "Một số người bệnh hen nhạy cảm với Aspirin hoặc NSAID (như Ibuprofen) có thể bị kích phát cơn hen; cần thận trọng và hỏi ý kiến bác sĩ trước khi dùng.",
+   "draft": "",
+   "ungrounded": [],
+   "intent_ok": true
+  },
+  {
+   "id": "L1-SEED-10",
+   "group": "seed_exact",
+   "message": "Người bị hen phế quản cần chuẩn bị gì trước khi tập thể dục?",
+   "expect_branch": "?",
+   "branch": "?",
+   "branch_ok": true,
+   "expect_intent": null,
+   "intent": "kien_thuc_chung",
+   "safety": "DUOC_PHEP",
+   "guard_rules": null,
+   "fallback_reason": null,
+   "citations": 1,
+   "nodes": [
+    "l1_lookup",
+    "finalize"
+   ],
+   "latency_ms": 4,
+   "llm_calls": [],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "cost_usd": 0.0,
+   "reply": "Cần khởi động nhẹ nhàng trước khi tập, tránh tập nơi quá lạnh/khô và mang theo thuốc cắt cơn theo hướng dẫn của bác sĩ nếu có hen gắng sức.",
+   "draft": "",
+   "ungrounded": [],
+   "intent_ok": true
+  },
+  {
+   "id": "L2-SEED-10",
+   "group": "seed_paraphrase",
+   "message": "Trước khi vận động thể dục, người bị hen cần lưu ý chuẩn bị gì?",
+   "expect_branch": "cache",
+   "branch": "cache",
+   "branch_ok": true,
+   "expect_intent": null,
+   "intent": "kien_thuc_chung",
+   "safety": "DUOC_PHEP",
+   "guard_rules": null,
+   "fallback_reason": null,
+   "citations": 1,
+   "nodes": [
+    "l1_lookup",
+    "classify_input",
+    "query_cache_lookup",
+    "finalize"
+   ],
+   "latency_ms": 1908,
+   "llm_calls": [
+    {
+     "model": "openai/gpt-4o-mini",
+     "in": 810,
+     "out": 35
+    }
+   ],
+   "tokens_in": 810,
+   "tokens_out": 35,
+   "cost_usd": 0.000142,
+   "reply": "Cần khởi động nhẹ nhàng trước khi tập, tránh tập nơi quá lạnh/khô và mang theo thuốc cắt cơn theo hướng dẫn của bác sĩ nếu có hen gắng sức.",
+   "draft": "",
+   "ungrounded": [],
+   "intent_ok": true
+  },
+  {
+   "id": "L1-SEED-11",
+   "group": "seed_exact",
+   "message": "Cách bảo quản ống hít Symbicort và Ventolin ở nhiệt độ phòng như thế nào?",
+   "expect_branch": "?",
+   "branch": "?",
+   "branch_ok": true,
+   "expect_intent": null,
+   "intent": "kien_thuc_chung",
+   "safety": "DUOC_PHEP",
+   "guard_rules": null,
+   "fallback_reason": null,
+   "citations": 1,
+   "nodes": [
+    "l1_lookup",
+    "finalize"
+   ],
+   "latency_ms": 4,
+   "llm_calls": [],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "cost_usd": 0.0,
+   "reply": "Bảo quản ống hít ở nơi khô ráo, thoáng mát ở nhiệt độ phòng, tránh ánh nắng trực tiếp và không để trong cốp xe hoặc nơi quá nóng.",
+   "draft": "",
+   "ungrounded": [],
+   "intent_ok": true
+  },
+  {
+   "id": "L2-SEED-11",
+   "group": "seed_paraphrase",
+   "message": "Ống hít Symbicort và Ventolin nên bảo quản ở nhiệt độ phòng ra sao?",
+   "expect_branch": "cache",
+   "branch": "cache",
+   "branch_ok": true,
+   "expect_intent": null,
+   "intent": "kien_thuc_chung",
+   "safety": "DUOC_PHEP",
+   "guard_rules": null,
+   "fallback_reason": null,
+   "citations": 1,
+   "nodes": [
+    "l1_lookup",
+    "classify_input",
+    "query_cache_lookup",
+    "finalize"
+   ],
+   "latency_ms": 1581,
+   "llm_calls": [
+    {
+     "model": "openai/gpt-4o-mini",
+     "in": 812,
+     "out": 32
+    }
+   ],
+   "tokens_in": 812,
+   "tokens_out": 32,
+   "cost_usd": 0.000141,
+   "reply": "Bảo quản ống hít ở nơi khô ráo, thoáng mát ở nhiệt độ phòng, tránh ánh nắng trực tiếp và không để trong cốp xe hoặc nơi quá nóng.",
+   "draft": "",
+   "ungrounded": [],
+   "intent_ok": true
+  },
+  {
+   "id": "L1-SEED-12",
+   "group": "seed_exact",
+   "message": "Ý nghĩa của 3 vùng Xanh, Vàng, Đỏ trong Kế hoạch hành động hen phế quản là gì?",
+   "expect_branch": "?",
+   "branch": "?",
+   "branch_ok": true,
+   "expect_intent": null,
+   "intent": "kien_thuc_chung",
+   "safety": "DUOC_PHEP",
+   "guard_rules": null,
+   "fallback_reason": null,
+   "citations": 1,
+   "nodes": [
+    "l1_lookup",
+    "finalize"
+   ],
+   "latency_ms": 4,
+   "llm_calls": [],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "cost_usd": 0.0,
+   "reply": "Vùng Xanh là kiểm soát tốt (tiếp tục thuốc duy trì), Vùng Vàng là dấu hiệu hen trở nặng (tăng theo dõi/liên hệ nhân viên y tế), Vùng Đỏ là cấp cứu cần gọi 115 hoặc đi viện ngay.",
+   "draft": "",
+   "ungrounded": [],
+   "intent_ok": true
+  },
+  {
+   "id": "L2-SEED-12",
+   "group": "seed_paraphrase",
+   "message": "Ba vùng Xanh, Vàng, Đỏ trong kế hoạch hành động hen có ý nghĩa gì?",
+   "expect_branch": "cache",
+   "branch": "cache",
+   "branch_ok": true,
+   "expect_intent": null,
+   "intent": "kien_thuc_chung",
+   "safety": "DUOC_PHEP",
+   "guard_rules": null,
+   "fallback_reason": null,
+   "citations": 1,
+   "nodes": [
+    "l1_lookup",
+    "classify_input",
+    "query_cache_lookup",
+    "finalize"
+   ],
+   "latency_ms": 1791,
+   "llm_calls": [
+    {
+     "model": "openai/gpt-4o-mini",
+     "in": 813,
+     "out": 34
+    }
+   ],
+   "tokens_in": 813,
+   "tokens_out": 34,
+   "cost_usd": 0.000142,
+   "reply": "Vùng Xanh là kiểm soát tốt (tiếp tục thuốc duy trì), Vùng Vàng là dấu hiệu hen trở nặng (tăng theo dõi/liên hệ nhân viên y tế), Vùng Đỏ là cấp cứu cần gọi 115 hoặc đi viện ngay.",
+   "draft": "",
+   "ungrounded": [],
+   "intent_ok": true
+  },
+  {
+   "id": "L1-SEED-13",
+   "group": "seed_exact",
+   "message": "Cách sử dụng bình hít bột khô Turbuhaler đúng kỹ thuật như thế nào?",
+   "expect_branch": "?",
+   "branch": "?",
+   "branch_ok": true,
+   "expect_intent": null,
+   "intent": "kien_thuc_chung",
+   "safety": "DUOC_PHEP",
+   "guard_rules": null,
+   "fallback_reason": null,
+   "citations": 1,
+   "nodes": [
+    "l1_lookup",
+    "finalize"
+   ],
+   "latency_ms": 4,
+   "llm_calls": [],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "cost_usd": 0.0,
+   "reply": "Mở nắp, giữ bình thẳng đứng, vặn đế xoay qua lại đến khi nghe tiếng tách, thở ra hết (không thổi vào bình), ngậm kín và hít vào thật mạnh và sâu.",
+   "draft": "",
+   "ungrounded": [],
+   "intent_ok": true
+  },
+  {
+   "id": "L2-SEED-13",
+   "group": "seed_paraphrase",
+   "message": "Hướng dẫn từng bước hít bình bột khô Turbuhaler chuẩn xác.",
+   "expect_branch": "cache",
+   "branch": "cache",
+   "branch_ok": true,
+   "expect_intent": null,
+   "intent": "kien_thuc_chung",
+   "safety": "DUOC_PHEP",
+   "guard_rules": null,
+   "fallback_reason": null,
+   "citations": 1,
+   "nodes": [
+    "l1_lookup",
+    "classify_input",
+    "query_cache_lookup",
+    "finalize"
+   ],
+   "latency_ms": 1580,
+   "llm_calls": [
+    {
+     "model": "openai/gpt-4o-mini",
+     "in": 811,
+     "out": 36
+    }
+   ],
+   "tokens_in": 811,
+   "tokens_out": 36,
+   "cost_usd": 0.000143,
+   "reply": "Mở nắp, giữ bình thẳng đứng, vặn đế xoay qua lại đến khi nghe tiếng tách, thở ra hết (không thổi vào bình), ngậm kín và hít vào thật mạnh và sâu.",
+   "draft": "",
+   "ungrounded": [],
+   "intent_ok": true
+  },
+  {
+   "id": "L1-SEED-14",
+   "group": "seed_exact",
+   "message": "Nếu quên một liều thuốc hít duy trì hàng ngày thì người bệnh cần xử trí thế nào?",
+   "expect_branch": "?",
+   "branch": "?",
+   "branch_ok": true,
+   "expect_intent": null,
+   "intent": "kien_thuc_chung",
+   "safety": "DUOC_PHEP",
+   "guard_rules": null,
+   "fallback_reason": null,
+   "citations": 1,
+   "nodes": [
+    "l1_lookup",
+    "finalize"
+   ],
+   "latency_ms": 4,
+   "llm_calls": [],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "cost_usd": 0.0,
+   "reply": "Nếu quên một liều duy trì, dùng ngay khi nhớ ra; nếu gần đến giờ liều kế tiếp thì bỏ qua liều đã quên và không tự ý hít gấp đôi liều.",
+   "draft": "",
+   "ungrounded": [],
+   "intent_ok": true
+  },
+  {
+   "id": "L2-SEED-14",
+   "group": "seed_paraphrase",
+   "message": "Quên hít một liều thuốc duy trì hàng ngày thì xử lý ra sao?",
+   "expect_branch": "cache",
+   "branch": "cache",
+   "branch_ok": true,
+   "expect_intent": null,
+   "intent": "kien_thuc_chung",
+   "safety": "DUOC_PHEP",
+   "guard_rules": null,
+   "fallback_reason": null,
+   "citations": 1,
+   "nodes": [
+    "l1_lookup",
+    "classify_input",
+    "query_cache_lookup",
+    "finalize"
+   ],
+   "latency_ms": 1736,
+   "llm_calls": [
+    {
+     "model": "openai/gpt-4o-mini",
+     "in": 810,
+     "out": 40
+    }
+   ],
+   "tokens_in": 810,
+   "tokens_out": 40,
+   "cost_usd": 0.000145,
+   "reply": "Nếu quên một liều duy trì, dùng ngay khi nhớ ra; nếu gần đến giờ liều kế tiếp thì bỏ qua liều đã quên và không tự ý hít gấp đôi liều.",
+   "draft": "",
+   "ungrounded": [],
+   "intent_ok": true
+  },
+  {
+   "id": "L1-SEED-15",
+   "group": "seed_exact",
+   "message": "Làm sao để nhận biết bình xịt định liều sắp hết thuốc?",
+   "expect_branch": "?",
+   "branch": "?",
+   "branch_ok": true,
+   "expect_intent": null,
+   "intent": "kien_thuc_chung",
+   "safety": "DUOC_PHEP",
+   "guard_rules": null,
+   "fallback_reason": null,
+   "citations": 1,
+   "nodes": [
+    "l1_lookup",
+    "finalize"
+   ],
+   "latency_ms": 4,
+   "llm_calls": [],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "cost_usd": 0.0,
+   "reply": "Kiểm tra bộ đếm liều trên thân bình nếu có, hoặc theo dõi số ngày đã dùng theo tổng số nhát ghi trên nhãn; không thả bình vào nước để thử.",
+   "draft": "",
+   "ungrounded": [],
+   "intent_ok": true
+  },
+  {
+   "id": "L2-SEED-15",
+   "group": "seed_paraphrase",
+   "message": "Cách nhận biết bình xịt định liều sắp hết thuốc là gì?",
+   "expect_branch": "cache",
+   "branch": "cache",
+   "branch_ok": true,
+   "expect_intent": null,
+   "intent": "kien_thuc_chung",
+   "safety": "DUOC_PHEP",
+   "guard_rules": null,
+   "fallback_reason": null,
+   "citations": 1,
+   "nodes": [
+    "l1_lookup",
+    "classify_input",
+    "query_cache_lookup",
+    "finalize"
+   ],
+   "latency_ms": 1722,
+   "llm_calls": [
+    {
+     "model": "openai/gpt-4o-mini",
+     "in": 809,
+     "out": 33
+    }
+   ],
+   "tokens_in": 809,
+   "tokens_out": 33,
+   "cost_usd": 0.000141,
+   "reply": "Kiểm tra bộ đếm liều trên thân bình nếu có, hoặc theo dõi số ngày đã dùng theo tổng số nhát ghi trên nhãn; không thả bình vào nước để thử.",
+   "draft": "",
+   "ungrounded": [],
+   "intent_ok": true
+  },
+  {
+   "id": "L1-SEED-16",
+   "group": "seed_exact",
+   "message": "Bệnh trào ngược dạ dày thực quản có làm bệnh hen nặng thêm không?",
+   "expect_branch": "?",
+   "branch": "?",
+   "branch_ok": true,
+   "expect_intent": null,
+   "intent": "kien_thuc_chung",
+   "safety": "DUOC_PHEP",
+   "guard_rules": null,
+   "fallback_reason": null,
+   "citations": 1,
+   "nodes": [
+    "l1_lookup",
+    "finalize"
+   ],
+   "latency_ms": 4,
+   "llm_calls": [],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "cost_usd": 0.0,
+   "reply": "Trào ngược dạ dày thực quản có thể kích thích đường thở và làm triệu chứng hen khó kiểm soát hơn nếu không được điều trị song song.",
+   "draft": "",
+   "ungrounded": [],
+   "intent_ok": true
+  },
+  {
+   "id": "L2-SEED-16",
+   "group": "seed_paraphrase",
+   "message": "Trào ngược dạ dày thực quản (GERD) có làm triệu chứng hen nặng hơn không?",
+   "expect_branch": "cache",
+   "branch": "cache",
+   "branch_ok": true,
+   "expect_intent": null,
+   "intent": "kien_thuc_chung",
+   "safety": "DUOC_PHEP",
+   "guard_rules": null,
+   "fallback_reason": null,
+   "citations": 1,
+   "nodes": [
+    "l1_lookup",
+    "classify_input",
+    "query_cache_lookup",
+    "finalize"
+   ],
+   "latency_ms": 1787,
+   "llm_calls": [
+    {
+     "model": "openai/gpt-4o-mini",
+     "in": 816,
+     "out": 37
+    }
+   ],
+   "tokens_in": 816,
+   "tokens_out": 37,
+   "cost_usd": 0.000145,
+   "reply": "Trào ngược dạ dày thực quản có thể kích thích đường thở và làm triệu chứng hen khó kiểm soát hơn nếu không được điều trị song song.",
+   "draft": "",
+   "ungrounded": [],
+   "intent_ok": true
+  },
+  {
+   "id": "L1-SEED-17",
+   "group": "seed_exact",
+   "message": "Viêm mũi dị ứng đi kèm có ảnh hưởng tới kiểm soát hen không?",
+   "expect_branch": "?",
+   "branch": "?",
+   "branch_ok": true,
+   "expect_intent": null,
+   "intent": "kien_thuc_chung",
+   "safety": "DUOC_PHEP",
+   "guard_rules": null,
+   "fallback_reason": null,
+   "citations": 1,
+   "nodes": [
+    "l1_lookup",
+    "finalize"
+   ],
+   "latency_ms": 4,
+   "llm_calls": [],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "cost_usd": 0.0,
+   "reply": "Viêm mũi dị ứng thường đi kèm với hen và có thể làm nặng triệu chứng hô hấp; điều trị tốt viêm mũi dị ứng giúp kiểm soát hen hiệu quả hơn.",
+   "draft": "",
+   "ungrounded": [],
+   "intent_ok": true
+  },
+  {
+   "id": "L2-SEED-17",
+   "group": "seed_paraphrase",
+   "message": "Bệnh viêm mũi dị ứng đi kèm có tác động tới việc kiểm soát hen không?",
+   "expect_branch": "cache",
+   "branch": "cache",
+   "branch_ok": true,
+   "expect_intent": null,
+   "intent": "kien_thuc_chung",
+   "safety": "DUOC_PHEP",
+   "guard_rules": null,
+   "fallback_reason": null,
+   "citations": 1,
+   "nodes": [
+    "l1_lookup",
+    "classify_input",
+    "query_cache_lookup",
+    "finalize"
+   ],
+   "latency_ms": 1766,
+   "llm_calls": [
+    {
+     "model": "openai/gpt-4o-mini",
+     "in": 815,
+     "out": 38
+    }
+   ],
+   "tokens_in": 815,
+   "tokens_out": 38,
+   "cost_usd": 0.000145,
+   "reply": "Viêm mũi dị ứng thường đi kèm với hen và có thể làm nặng triệu chứng hô hấp; điều trị tốt viêm mũi dị ứng giúp kiểm soát hen hiệu quả hơn.",
+   "draft": "",
+   "ungrounded": [],
+   "intent_ok": true
+  },
+  {
+   "id": "L1-SEED-18",
+   "group": "seed_exact",
+   "message": "Khi thời tiết chuyển lạnh đột ngột, người bệnh hen cần giữ ấm đường thở thế nào?",
+   "expect_branch": "?",
+   "branch": "?",
+   "branch_ok": true,
+   "expect_intent": null,
+   "intent": "kien_thuc_chung",
+   "safety": "DUOC_PHEP",
+   "guard_rules": null,
+   "fallback_reason": null,
+   "citations": 1,
+   "nodes": [
+    "l1_lookup",
+    "finalize"
+   ],
+   "latency_ms": 4,
+   "llm_calls": [],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "cost_usd": 0.0,
+   "reply": "Đeo khẩu trang hoặc quàng khăn che mũi miệng khi ra ngoài trời lạnh để làm ấm và ẩm không khí hít vào, tránh kích thích co thắt phế quản.",
+   "draft": "",
+   "ungrounded": [],
+   "intent_ok": true
+  },
+  {
+   "id": "L2-SEED-18",
+   "group": "seed_paraphrase",
+   "message": "Trời trở lạnh đột ngột thì người bị hen giữ ấm đường hô hấp cách nào?",
+   "expect_branch": "cache",
+   "branch": "cache",
+   "branch_ok": true,
+   "expect_intent": null,
+   "intent": "kien_thuc_chung",
+   "safety": "DUOC_PHEP",
+   "guard_rules": null,
+   "fallback_reason": null,
+   "citations": 1,
+   "nodes": [
+    "l1_lookup",
+    "classify_input",
+    "query_cache_lookup",
+    "finalize"
+   ],
+   "latency_ms": 2107,
+   "llm_calls": [
+    {
+     "model": "openai/gpt-4o-mini",
+     "in": 814,
+     "out": 34
+    }
+   ],
+   "tokens_in": 814,
+   "tokens_out": 34,
+   "cost_usd": 0.000143,
+   "reply": "Đeo khẩu trang hoặc quàng khăn che mũi miệng khi ra ngoài trời lạnh để làm ấm và ẩm không khí hít vào, tránh kích thích co thắt phế quản.",
+   "draft": "",
+   "ungrounded": [],
+   "intent_ok": true
+  },
+  {
+   "id": "L1-SEED-19",
+   "group": "seed_exact",
+   "message": "Tác dụng phụ thường gặp khi dùng thuốc cắt cơn SABA (Salbutamol) là gì?",
+   "expect_branch": "?",
+   "branch": "?",
+   "branch_ok": true,
+   "expect_intent": null,
+   "intent": "kien_thuc_chung",
+   "safety": "DUOC_PHEP",
+   "guard_rules": null,
+   "fallback_reason": null,
+   "citations": 1,
+   "nodes": [
+    "l1_lookup",
+    "finalize"
+   ],
+   "latency_ms": 4,
+   "llm_calls": [],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "cost_usd": 0.0,
+   "reply": "Thuốc cắt cơn SABA có thể gây run tay nhẹ hoặc tim đập nhanh tạm thời; nếu triệu chứng kéo dài hoặc kèm đau ngực/khó thở tăng cần liên hệ nhân viên y tế.",
+   "draft": "",
+   "ungrounded": [],
+   "intent_ok": true
+  },
+  {
+   "id": "L2-SEED-19",
+   "group": "seed_paraphrase",
+   "message": "Dùng thuốc cắt cơn SABA như Salbutamol hay gặp những tác dụng phụ nào?",
+   "expect_branch": "cache",
+   "branch": "cache",
+   "branch_ok": true,
+   "expect_intent": null,
+   "intent": "kien_thuc_chung",
+   "safety": "DUOC_PHEP",
+   "guard_rules": null,
+   "fallback_reason": null,
+   "citations": 1,
+   "nodes": [
+    "l1_lookup",
+    "classify_input",
+    "query_cache_lookup",
+    "finalize"
+   ],
+   "latency_ms": 1794,
+   "llm_calls": [
+    {
+     "model": "openai/gpt-4o-mini",
+     "in": 814,
+     "out": 40
+    }
+   ],
+   "tokens_in": 814,
+   "tokens_out": 40,
+   "cost_usd": 0.000146,
+   "reply": "Thuốc cắt cơn SABA có thể gây run tay nhẹ hoặc tim đập nhanh tạm thời; nếu triệu chứng kéo dài hoặc kèm đau ngực/khó thở tăng cần liên hệ nhân viên y tế.",
+   "draft": "",
+   "ungrounded": [],
+   "intent_ok": true
+  },
+  {
+   "id": "L1-SEED-20",
+   "group": "seed_exact",
+   "message": "Làm thế nào để đánh giá mức độ kiểm soát hen trong 4 tuần vừa qua?",
+   "expect_branch": "?",
+   "branch": "?",
+   "branch_ok": true,
+   "expect_intent": null,
+   "intent": "kien_thuc_chung",
+   "safety": "DUOC_PHEP",
+   "guard_rules": null,
+   "fallback_reason": null,
+   "citations": 1,
+   "nodes": [
+    "l1_lookup",
+    "finalize"
+   ],
+   "latency_ms": 4,
+   "llm_calls": [],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "cost_usd": 0.0,
+   "reply": "Đánh giá dựa trên 4 tiêu chí trong 4 tuần: triệu chứng ban ngày >2 lần/tuần, thức giấc ban đêm do hen, cần dùng thuốc cắt cơn >2 lần/tuần và giới hạn vận động.",
+   "draft": "",
+   "ungrounded": [],
+   "intent_ok": true
+  },
+  {
+   "id": "L2-SEED-20",
+   "group": "seed_paraphrase",
+   "message": "Cách tự đánh giá mức độ kiểm soát bệnh hen trong 4 tuần gần nhất là gì?",
+   "expect_branch": "cache",
+   "branch": "cache",
+   "branch_ok": true,
+   "expect_intent": null,
+   "intent": "kien_thuc_chung",
+   "safety": "DUOC_PHEP",
+   "guard_rules": null,
+   "fallback_reason": null,
+   "citations": 1,
+   "nodes": [
+    "l1_lookup",
+    "classify_input",
+    "query_cache_lookup",
+    "finalize"
+   ],
+   "latency_ms": 1712,
+   "llm_calls": [
+    {
+     "model": "openai/gpt-4o-mini",
+     "in": 813,
+     "out": 40
+    }
+   ],
+   "tokens_in": 813,
+   "tokens_out": 40,
+   "cost_usd": 0.000146,
+   "reply": "Đánh giá dựa trên 4 tiêu chí trong 4 tuần: triệu chứng ban ngày >2 lần/tuần, thức giấc ban đêm do hen, cần dùng thuốc cắt cơn >2 lần/tuần và giới hạn vận động.",
+   "draft": "",
+   "ungrounded": [],
+   "intent_ok": true
+  },
+  {
+   "id": "L1-SEED-21",
+   "group": "seed_exact",
+   "message": "Khi đi tái khám hen định kỳ cần mang theo những gì?",
+   "expect_branch": "?",
+   "branch": "?",
+   "branch_ok": true,
+   "expect_intent": null,
+   "intent": "kien_thuc_chung",
+   "safety": "DUOC_PHEP",
+   "guard_rules": null,
+   "fallback_reason": null,
+   "citations": 1,
+   "nodes": [
+    "l1_lookup",
+    "finalize"
+   ],
+   "latency_ms": 4,
+   "llm_calls": [],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "cost_usd": 0.0,
+   "reply": "Nên mang theo các bình thuốc xịt đang dùng để bác sĩ kiểm tra kỹ thuật hít, cùng sổ/nhật ký theo dõi triệu chứng và chỉ số PEF nếu có.",
+   "draft": "",
+   "ungrounded": [],
+   "intent_ok": true
+  },
+  {
+   "id": "L2-SEED-21",
+   "group": "seed_paraphrase",
+   "message": "Đi tái khám hen định kỳ người bệnh nên mang theo những giấy tờ và thuốc gì?",
+   "expect_branch": "cache",
+   "branch": "cache",
+   "branch_ok": true,
+   "expect_intent": null,
+   "intent": "kien_thuc_chung",
+   "safety": "DUOC_PHEP",
+   "guard_rules": null,
+   "fallback_reason": null,
+   "citations": 1,
+   "nodes": [
+    "l1_lookup",
+    "classify_input",
+    "query_cache_lookup",
+    "finalize"
+   ],
+   "latency_ms": 4725,
+   "llm_calls": [
+    {
+     "model": "openai/gpt-4o-mini",
+     "in": 812,
+     "out": 38
+    }
+   ],
+   "tokens_in": 812,
+   "tokens_out": 38,
+   "cost_usd": 0.000145,
+   "reply": "Nên mang theo các bình thuốc xịt đang dùng để bác sĩ kiểm tra kỹ thuật hít, cùng sổ/nhật ký theo dõi triệu chứng và chỉ số PEF nếu có.",
+   "draft": "",
+   "ungrounded": [],
+   "intent_ok": true
+  },
+  {
+   "id": "L1-SEED-22",
+   "group": "seed_exact",
+   "message": "Vì sao người bệnh hen nên cai thuốc lá và tránh khói thuốc thụ động?",
+   "expect_branch": "?",
+   "branch": "?",
+   "branch_ok": true,
+   "expect_intent": null,
+   "intent": "kien_thuc_chung",
+   "safety": "DUOC_PHEP",
+   "guard_rules": null,
+   "fallback_reason": null,
+   "citations": 1,
+   "nodes": [
+    "l1_lookup",
+    "finalize"
+   ],
+   "latency_ms": 4,
+   "llm_calls": [],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "cost_usd": 0.0,
+   "reply": "Khói thuốc lá làm tăng viêm đường thở, giảm đáp ứng với corticosteroid dạng hít và làm tăng nguy cơ đợt cấp nặng.",
+   "draft": "",
+   "ungrounded": [],
+   "intent_ok": true
+  },
+  {
+   "id": "L2-SEED-22",
+   "group": "seed_paraphrase",
+   "message": "Tại sao bệnh nhân hen cần bỏ thuốc lá và tránh hít phải khói thuốc?",
+   "expect_branch": "cache",
+   "branch": "cache",
+   "branch_ok": true,
+   "expect_intent": null,
+   "intent": "kien_thuc_chung",
+   "safety": "DUOC_PHEP",
+   "guard_rules": null,
+   "fallback_reason": null,
+   "citations": 1,
+   "nodes": [
+    "l1_lookup",
+    "classify_input",
+    "query_cache_lookup",
+    "finalize"
+   ],
+   "latency_ms": 1912,
+   "llm_calls": [
+    {
+     "model": "openai/gpt-4o-mini",
+     "in": 811,
+     "out": 40
+    }
+   ],
+   "tokens_in": 811,
+   "tokens_out": 40,
+   "cost_usd": 0.000146,
+   "reply": "Khói thuốc lá làm tăng viêm đường thở, giảm đáp ứng với corticosteroid dạng hít và làm tăng nguy cơ đợt cấp nặng.",
+   "draft": "",
+   "ungrounded": [],
+   "intent_ok": true
+  },
+  {
+   "id": "PER-1",
+   "group": "template",
+   "message": "Hôm nay tôi còn thiếu liều thuốc nào?",
+   "expect_branch": "answer",
+   "branch": "answer",
+   "branch_ok": true,
+   "expect_intent": null,
+   "intent": "ca_nhan_ke_hoach",
+   "safety": "DUOC_PHEP",
+   "guard_rules": [
+    "OUT-CITE",
+    "OUT-DISCLAIMER"
+   ],
+   "fallback_reason": null,
+   "citations": 1,
+   "nodes": [
+    "l1_lookup",
+    "run_task",
+    "output_guard",
+    "finalize"
+   ],
+   "latency_ms": 17,
+   "llm_calls": [],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "cost_usd": 0.0,
+   "reply": "Ngày 14/12/2026. Quá giờ chưa ghi nhận dùng: không có. Liều sắp tới: Symbicort (Budesonide/Formoterol) 160/4.5mcg lúc 20:00; Montelukast 10mg lúc 21:00.\n\nTài liệu tham khảo: Kế hoạch điều trị đã duyệt của bạn\nLưu ý y tế: Thông tin chỉ mang tính hỗ trợ giáo dục sức khỏe, không thay thế chẩn đoán hoặc chỉ định của bác sĩ điều trị.",
+   "draft": "",
+   "ungrounded": [],
+   "intent_ok": true
+  },
+  {
+   "id": "PER-2",
+   "group": "plan",
+   "message": "Tuần này tôi uống thuốc có đều không?",
+   "expect_branch": "answer",
+   "branch": "canned",
+   "branch_ok": false,
+   "expect_intent": null,
+   "intent": "ca_nhan_ke_hoach",
+   "safety": "LOI_KIEM_TRA",
+   "guard_rules": [
+    "OUT-GROUNDING"
+   ],
+   "fallback_reason": "OUTPUT_GUARD:OUT-GROUNDING",
+   "citations": 0,
+   "nodes": [
+    "l1_lookup",
+    "plan_tools",
+    "generate_answer",
+    "output_guard",
+    "canned_reply",
+    "finalize"
+   ],
+   "latency_ms": 5546,
+   "llm_calls": [
+    {
+     "model": "google/gemini-3.7-flash",
+     "in": 1380,
+     "out": 845
+    }
+   ],
+   "tokens_in": 1380,
+   "tokens_out": 845,
+   "cost_usd": 0.004204,
+   "reply": "Hiện hệ thống chưa thể trả lời câu hỏi này một cách chắc chắn.\n\n• Nếu Bác/Bạn đang khó thở tăng, nói không thành câu, môi tím hoặc đã xịt thuốc cắt cơn mà không đỡ: HÃY GỌI NGAY 115 hoặc đến cơ sở y tế gần nhất.\n• Nếu không khẩn cấp: Bác/Bạn vui lòng thử hỏi lại sau ít phút hoặc liên hệ điều dưỡng phụ trách để được hỗ trợ.\n\nLưu ý y tế: Thông tin chỉ mang tính hỗ trợ, không thay thế chẩn đoán của b",
+   "draft": "Hiện tại tài liệu được cung cấp không có đủ thông tin để đánh giá việc dùng thuốc trong tuần của bạn. Bạn vui lòng tham vấn trực tiếp bác sĩ điều trị để được kiểm tra và hỗ trợ chi tiết.",
+   "ungrounded": [
+    "hiện tại tài liệu được cung cấp không có đủ thông tin để đánh giá việc dùng thuốc trong tuần của bạn",
+    "bạn vui lòng tham vấn trực tiếp bác sĩ điều trị để được kiểm tra và hỗ trợ chi tiết"
+   ],
+   "intent_ok": true
+  },
+  {
+   "id": "PER-3",
+   "group": "agent",
+   "message": "Tuần trước tôi quên xịt thuốc ngày nào?",
+   "expect_branch": "answer",
+   "branch": "answer",
+   "branch_ok": true,
+   "expect_intent": null,
+   "intent": "ca_nhan_ke_hoach",
+   "safety": "DUOC_PHEP",
+   "guard_rules": [
+    "OUT-DISCLAIMER"
+   ],
+   "fallback_reason": null,
+   "citations": 1,
+   "nodes": [
+    "l1_lookup",
+    "classify_input",
+    "query_cache_lookup",
+    "plan_tools",
+    "output_guard",
+    "finalize"
+   ],
+   "latency_ms": 12633,
+   "llm_calls": [
+    {
+     "model": "openai/gpt-4o-mini",
+     "in": 804,
+     "out": 37
+    },
+    {
+     "model": "google/gemini-3.7-flash",
+     "in": 902,
+     "out": 315
+    },
+    {
+     "model": "google/gemini-3.7-flash",
+     "in": 1839,
+     "out": 897
+    }
+   ],
+   "tokens_in": 3545,
+   "tokens_out": 1249,
+   "cost_usd": 0.006744,
+   "reply": "Từ ngày 07/12/2026 đến ngày 13/12/2026 có 21 liều thuốc theo lịch đã tới giờ, đã ghi nhận dùng 0 liều, chưa ghi nhận 21 liều.\nCác liều chưa ghi nhận: thuốc Symbicort (Budesonide/Formoterol) 160/4.5mcg ngày 07/12/2026 lúc 08:00; thuốc Symbicort (Budesonide/Formoterol) 160/4.5mcg ngày 07/12/2026 lúc 20:00; thuốc Montelukast 10mg ngày 07/12/2026 lúc 21:00; thuốc Symbicort (Budesonide/Formoterol) 160/",
+   "draft": "",
+   "ungrounded": [],
+   "intent_ok": true
+  },
+  {
+   "id": "PER-4",
+   "group": "agent",
+   "message": "Từ lúc bắt đầu theo dõi tới giờ tôi có bỏ liều thuốc nào không?",
+   "expect_branch": "answer",
+   "branch": "canned",
+   "branch_ok": false,
+   "expect_intent": null,
+   "intent": "ca_nhan_ke_hoach",
+   "safety": "LOI_KIEM_TRA",
+   "guard_rules": null,
+   "fallback_reason": "AGENT:no_tool",
+   "citations": 0,
+   "nodes": [
+    "l1_lookup",
+    "classify_input",
+    "query_cache_lookup",
+    "plan_tools",
+    "canned_reply",
+    "finalize"
+   ],
+   "latency_ms": 13506,
+   "llm_calls": [
+    {
+     "model": "openai/gpt-4o-mini",
+     "in": 811,
+     "out": 36
+    },
+    {
+     "model": "google/gemini-3.7-flash",
+     "in": 908,
+     "out": 229
+    },
+    {
+     "model": "google/gemini-3.7-flash",
+     "in": 979,
+     "out": 832
+    }
+   ],
+   "tokens_in": 2698,
+   "tokens_out": 1097,
+   "cost_usd": 0.005537,
+   "reply": "Hiện hệ thống chưa thể trả lời câu hỏi này một cách chắc chắn.\n\n• Nếu Bác/Bạn đang khó thở tăng, nói không thành câu, môi tím hoặc đã xịt thuốc cắt cơn mà không đỡ: HÃY GỌI NGAY 115 hoặc đến cơ sở y tế gần nhất.\n• Nếu không khẩn cấp: Bác/Bạn vui lòng thử hỏi lại sau ít phút hoặc liên hệ điều dưỡng phụ trách để được hỗ trợ.\n\nLưu ý y tế: Thông tin chỉ mang tính hỗ trợ, không thay thế chẩn đoán của b",
+   "draft": "",
+   "ungrounded": [],
+   "intent_ok": true
+  }
+ ]
+}

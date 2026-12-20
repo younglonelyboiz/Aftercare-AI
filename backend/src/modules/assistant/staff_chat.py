@@ -16,6 +16,7 @@ from sqlalchemy.orm import Session
 from src.core.errors import Conflict, Forbidden, NotFound
 from src.core.events import record_event
 from src.core.security import AuthContext
+from src.modules.assistant import realtime
 from src.modules.assistant import repository as repo
 from src.modules.cases import service as cases_service
 from src.modules.identity import service as identity_service
@@ -37,6 +38,11 @@ def _ensure_can_read(ctx: AuthContext, c: dict) -> None:
     if ctx.role == "bac_si" and c["ma_bac_si_phu_trach"] == ctx.user_id:
         return
     raise Forbidden("Không có quyền xem trao đổi của hồ sơ này.")
+
+
+def ensure_can_read_case(ctx: AuthContext, s: Session, ma_ho_so: UUID) -> None:
+    """Kiểm quyền xem trao đổi của hồ sơ (dùng cho WebSocket /ws/cases/{ma}): NotFound / Forbidden như API GET."""
+    _ensure_can_read(ctx, _case(s, ma_ho_so))
 
 
 def can_write(ctx: AuthContext, c: dict) -> bool:
@@ -95,6 +101,7 @@ def send_staff_message(ctx: AuthContext, s: Session, ma_ho_so: UUID, text: str) 
     m = repo.add_staff_message(s, conv.ma, text, ctx.user_id, c["id"])
     record_event(s, "NHAN_TIN_BENH_NHAN", ma_dot=c["ma_dot"], ma_ho_so=c["id"], nguoi_thuc_hien=ctx.user_id,
                  chi_tiet={"ma_tin_nhan": str(m.ma)})
+    realtime.notify_new_message(s, ma_hoi_thoai=conv.ma, ma_ho_so=c["id"])  # phát sau khi router commit
     user = identity_service.get_user_id_of_patient(s, c["ma_benh_nhan"])
     if user is not None:
         label = ROLE_LABEL.get(ctx.role, "Nhân viên y tế")
