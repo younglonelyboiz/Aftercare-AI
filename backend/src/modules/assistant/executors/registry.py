@@ -39,7 +39,8 @@ REGISTRY = MappingProxyType({
 
 def executor_tools() -> ToolRegistry:
     """Registry mới; giữ nguyên allowlist của planner hiện hành."""
-    return ToolRegistry([GetActivePlanTool(), GetMedicationLogsTool(), GetEpisodeInfoTool()])
+    from src.modules.assistant.tools.get_checkin_history import GetCheckinHistoryTool
+    return ToolRegistry([GetActivePlanTool(), GetMedicationLogsTool(), GetEpisodeInfoTool(), GetCheckinHistoryTool()])
 
 
 def compute_data(code: str, noi_dung: dict, logs: list, episode: dict, now: datetime, ma_dot) -> dict:

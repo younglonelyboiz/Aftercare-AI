@@ -241,7 +241,7 @@ def run_task(d: Deps) -> Node:
 # ---------- PLAN + câu cá nhân ngoài danh sách: tool chỉ-đọc -> LLM soạn câu -> output_guard đầy đủ ----------
 
 # Allowlist chỉ-đọc cho phần B và planner: không tool ghi, không action, không search_knowledge.
-READ_ONLY_TOOLS = ("get_active_plan", "get_medication_logs", "get_episode_info")
+READ_ONLY_TOOLS = ("get_active_plan", "get_medication_logs", "get_episode_info", "get_checkin_history")
 # PLAN seed: tool cố định theo docs/DANH_SACH_CAU_CACHE.md (không cần planner LLM).
 PLAN_TOOLS = {
     "bao_cao_tuan_thu_tuan": ("get_active_plan", "get_medication_logs"),

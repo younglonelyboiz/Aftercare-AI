@@ -24,7 +24,7 @@ from src.modules.assistant.schemas import Evidence, ToolResult
 from src.modules.assistant.tools.base import ToolPermissionError
 from src.modules.assistant.tools.get_medication_logs import MAX_RANGE_DAYS
 
-PROMPT_VERSION = "agent-v3"
+PROMPT_VERSION = "agent-v4"  # v4: thêm get_checkin_history
 MAX_ROUNDS = 4  # lượt LLM tối đa (gồm lượt trả lời)
 MAX_TOOL_CALLS = 3
 WEB_ACTION = "thao_tac_web"  # công cụ ảo: đề xuất thao tác web (planning/web_actions.py), không chạy API
@@ -179,7 +179,11 @@ class AgentLoop:
         if name == "get_medication_logs" and not ({"ngay", "from_date", "to_date"} & set(args)):
             from src.modules.assistant.executors.medication import local_now
             args["ngay"] = local_now(now).date().isoformat()  # không nêu ngày -> hôm nay, không lấy cả đợt
-        clamped = name == "get_medication_logs" and _clamp_range(args)
+        if name == "get_checkin_history" and not ({"from_date", "to_date"} & set(args)):
+            from src.modules.assistant.executors.medication import local_now
+            today = local_now(now).date()  # không nêu ngày -> 7 ngày gần nhất
+            args["from_date"], args["to_date"] = (today - timedelta(days=6)).isoformat(), today.isoformat()
+        clamped = name in ("get_medication_logs", "get_checkin_history") and _clamp_range(args)
         key =name + json.dumps(args, sort_keys=True, ensure_ascii=False)
         if key in seen:
             return Observation(name, args, "duplicate", "Đã gọi công cụ này với đúng tham số này.")
