@@ -30,6 +30,11 @@ _offset = timedelta(0)
 router = APIRouter(tags=["demo"])
 
 
+def reset_offset() -> None:
+    global _offset
+    _offset = timedelta(0)
+
+
 def now() -> datetime:
     """Giờ hệ thống theo đồng hồ demo (giờ thật nếu chưa chỉnh)."""
     return datetime.now(TZ) + _offset
@@ -124,3 +129,21 @@ def set_clock(body: ClockSet, ctx: AuthContext = Depends(get_ctx), db: Session =
     _offset = at - datetime.now(TZ)
     db.commit()
     return _out(label, created)
+
+
+class ResetOut(BaseModel):
+    history: dict[str, list[str | None]]
+    counts: dict[str, int]
+
+
+@router.post("/demo/reset", response_model=ResetOut)
+def reset_demo(ctx: AuthContext = Depends(get_ctx), db: Session = Depends(get_db)):
+    """Đặt lại dữ liệu demo (xem workers/demo_data.py). Đồng hồ demo về giờ thật."""
+    from src.workers import demo_data
+    if not get_settings().DEMO_MODE:
+        raise Forbidden("Chỉ dùng khi DEMO_MODE.")
+    # DEMO_MODE: mọi tài khoản demo đều được đặt lại (để bấm ngay trong lúc trình diễn).
+    reset_offset()
+    out = demo_data.reset(db, now())
+    db.commit()
+    return out
