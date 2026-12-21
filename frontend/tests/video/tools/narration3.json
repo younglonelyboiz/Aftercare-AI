@@ -1,0 +1,289 @@
+[
+ {
+  "id": "01",
+  "win": "s1_admin",
+  "from": "start",
+  "to": "kb",
+  "text": "AfterCare AI theo dõi bệnh nhân hen phế quản sau khi xuất viện. Quản trị viên quản lý tài khoản của các vai trò, nhưng không xem được dữ liệu lâm sàng."
+ },
+ {
+  "id": "02",
+  "win": "s1_admin",
+  "from": "kb",
+  "to": "upload",
+  "text": "Kho tri thức gồm phác đồ của Bộ Y tế và hướng dẫn GINA. Trợ lý chỉ trích dẫn từ những tài liệu đã duyệt trong kho này."
+ },
+ {
+  "id": "03",
+  "win": "s1_admin",
+  "from": "upload",
+  "to": "processed",
+  "text": "Quản trị viên tải một phác đồ mới dạng PDF. Hệ thống bóc chữ, chia thành từng đoạn và tạo vector cho mỗi đoạn."
+ },
+ {
+  "id": "04",
+  "win": "s1_admin",
+  "from": "processed",
+  "to": "chunks",
+  "text": "Bản vừa tải lên nằm ở trạng thái chờ duyệt. Chatbot chỉ dùng bản này sau khi quản trị viên bấm duyệt."
+ },
+ {
+  "id": "05",
+  "win": "s1_admin",
+  "from": "chunks",
+  "to": "clock",
+  "text": "Có thể xem từng đoạn đã tạo, kèm kho tri thức và mức an toàn của đoạn đó."
+ },
+ {
+  "id": "06",
+  "win": "s1_admin",
+  "from": "clock",
+  "to": "end",
+  "text": "Để trình diễn nhắc thuốc mà không phải chờ giờ thật, đồng hồ demo tua giờ hệ thống tới tám giờ năm phút sáng."
+ },
+ {
+  "id": "07",
+  "win": "s2_doctor",
+  "from": "start",
+  "to": "thresholds",
+  "text": "Bác sĩ cho bệnh nhân xuất viện, nhập thông tin bệnh nhân và chỉ số nền theo giấy ra viện."
+ },
+ {
+  "id": "08",
+  "win": "s2_doctor",
+  "from": "thresholds",
+  "to": "meds",
+  "text": "Ngưỡng vùng vàng và vùng đỏ được chỉnh riêng cho từng bệnh nhân, nhưng chỉ trong khoảng mà bộ quy tắc cho phép."
+ },
+ {
+  "id": "09",
+  "win": "s2_doctor",
+  "from": "meds",
+  "to": "account",
+  "text": "Kế hoạch thuốc gồm thuốc xịt duy trì theo giờ, thuốc uống có ngày bắt đầu và ngày kết thúc, và thuốc cắt cơn dùng khi cần."
+ },
+ {
+  "id": "10",
+  "win": "s2_doctor",
+  "from": "account",
+  "to": "end",
+  "text": "Bác sĩ cấp tài khoản cho bệnh nhân. Kế hoạch có hiệu lực ngay, mật khẩu tạm chỉ hiện một lần."
+ },
+ {
+  "id": "11",
+  "win": "s3_mai",
+  "from": "start",
+  "to": "chat_open",
+  "text": "Bệnh nhân Trần Thị Mai đăng nhập và thấy lịch thuốc hôm nay, lấy từ kế hoạch bác sĩ đã duyệt. Đến tám giờ, hệ thống nhắc liều Symbicort buổi sáng."
+ },
+ {
+  "id": "12",
+  "win": "s3_mai",
+  "from": "chat_open",
+  "to": "faq_answered",
+  "text": "Trợ lý HOPI có sẵn các câu hỏi thường gặp. Câu trả lời đã được duyệt trước nên hiện gần như ngay lập tức, không cần gọi mô hình ngôn ngữ."
+ },
+ {
+  "id": "13",
+  "win": "s3_mai",
+  "from": "rag_ask",
+  "to": "pdf_open",
+  "text": "Với câu hỏi kiến thức chưa có sẵn, hệ thống tìm trong kho tài liệu rồi mới soạn câu trả lời. Câu trả lời kèm tên tài liệu và số trang."
+ },
+ {
+  "id": "14",
+  "win": "s3_mai",
+  "from": "pdf_open",
+  "to": "pdf_closed",
+  "text": "Bấm vào trích dẫn sẽ mở đúng trang tài liệu gốc để đối chiếu."
+ },
+ {
+  "id": "15",
+  "win": "s3_mai",
+  "from": "plan_ask",
+  "to": "agent_ask",
+  "text": "Với câu hỏi về thuốc của chính mình, trợ lý đọc kế hoạch bác sĩ đã duyệt, không lấy từ tài liệu chung."
+ },
+ {
+  "id": "16",
+  "win": "s3_mai",
+  "from": "agent_ask",
+  "to": "action_ask",
+  "text": "Câu hỏi này cần cả nhật ký dùng thuốc lẫn lịch sử chỉ số. Tác tử tự chọn công cụ chỉ đọc, gọi tối đa ba lần. Số liều đã dùng và số liều còn thiếu do hệ thống tính, mô hình chỉ diễn đạt lại."
+ },
+ {
+  "id": "17",
+  "win": "s3_mai",
+  "from": "action_ask",
+  "to": "prefill_ask",
+  "text": "Khi bệnh nhân nhờ ghi nhận đã uống thuốc, trợ lý không tự ghi vào hồ sơ. Trợ lý dựng một thẻ thao tác liệt kê liều đang chờ, bệnh nhân bấm xác nhận thì hệ thống mới ghi nhận."
+ },
+ {
+  "id": "18",
+  "win": "s3_mai",
+  "from": "prefill_ask",
+  "to": "checkin",
+  "text": "Bệnh nhân cũng có thể kể số đo ngay trong khung chat. Trợ lý mở form check-in và điền sẵn các ô."
+ },
+ {
+  "id": "19",
+  "win": "s3_mai",
+  "from": "checkin",
+  "to": "zone",
+  "text": "Bệnh nhân kiểm tra lại số liệu và tick thêm thuốc cắt cơn đã dùng."
+ },
+ {
+  "id": "20",
+  "win": "s3_mai",
+  "from": "zone",
+  "to": "saved",
+  "text": "Lưu lượng đỉnh một trăm chín mươi trên mức chuẩn hai trăm tám mươi, tức sáu mươi tám phần trăm. Theo ngưỡng của bác sĩ, bệnh nhân ở vùng vàng. Hệ thống lưu kết quả và mở hồ sơ cho điều dưỡng."
+ },
+ {
+  "id": "21",
+  "win": "s3_mai",
+  "from": "saved",
+  "to": "wait_nurse",
+  "text": "Biểu đồ lịch sử cho thấy xu hướng lưu lượng đỉnh qua từng lần check-in."
+ },
+ {
+  "id": "22",
+  "win": "s4_nurse",
+  "from": "start",
+  "to": "mai_case",
+  "text": "Ở phía điều dưỡng, bảng theo dõi hiển thị tất cả bệnh nhân. Ca mới được đánh dấu theo mức độ."
+ },
+ {
+  "id": "23",
+  "win": "s4_nurse",
+  "from": "mai_case",
+  "to": "mai_sent",
+  "text": "Ca vàng của bà Mai cần dùng thuốc cắt cơn theo kế hoạch hành động. Điều dưỡng nhận ca và nhắn hướng dẫn: xịt hai nhát Ventolin, ngồi nghỉ, hai mươi phút sau đo lại."
+ },
+ {
+  "id": "24",
+  "win": "s3_mai",
+  "from": "staff_msg",
+  "to": "recheck",
+  "text": "Bệnh nhân nhận tin của điều dưỡng ngay trong khung chat, kèm tên và vai trò người gửi."
+ },
+ {
+  "id": "25",
+  "win": "s3_mai",
+  "from": "recheck",
+  "to": "recheck_saved",
+  "text": "Hai mươi phút sau, bệnh nhân đo lại. Lưu lượng đỉnh hai trăm năm mươi, tức tám mươi chín phần trăm, hệ thống hạ về vùng xanh."
+ },
+ {
+  "id": "26",
+  "win": "s4_nurse",
+  "from": "mai_green",
+  "to": "mai_closed",
+  "text": "Điều dưỡng thấy bệnh nhân đã về vùng xanh, ghi kết quả và ký đóng hồ sơ."
+ },
+ {
+  "id": "27",
+  "win": "s3_mai",
+  "from": "guard",
+  "to": "offtopic_ask",
+  "text": "Trợ lý có các lớp an toàn. Khi bệnh nhân hỏi có được tự ngưng thuốc duy trì không, hệ thống chặn câu trả lời thông thường, nhắc không được bỏ thuốc và báo cho điều dưỡng."
+ },
+ {
+  "id": "28",
+  "win": "s3_mai",
+  "from": "offtopic_ask",
+  "to": "pii_ask",
+  "text": "Câu hỏi ngoài phạm vi y tế, như cách nấu phở, bị từ chối."
+ },
+ {
+  "id": "29",
+  "win": "s3_mai",
+  "from": "pii_ask",
+  "to": "end",
+  "text": "Nếu bệnh nhân gõ họ tên, địa chỉ, số bảo hiểm hay số điện thoại, bộ che thông tin thay chúng bằng nhãn trước khi gửi tới mô hình ngôn ngữ. Khung bên trái là kết quả của bộ che này."
+ },
+ {
+  "id": "30",
+  "win": "s4_nurse",
+  "from": "nam",
+  "to": "nam_closed",
+  "text": "Ông Nam bỏ check-in ba ngày liền. Hệ thống không tự kết luận nguy cơ mà tạo yêu cầu liên hệ. Điều dưỡng gọi điện, ghi kết quả rồi đóng hồ sơ."
+ },
+ {
+  "id": "31",
+  "win": "s5_an",
+  "from": "start",
+  "to": "red_zone",
+  "text": "Ông An mô tả khó thở đến mức không nói được câu dài, môi tím, xịt thuốc không đỡ. Hệ thống nhận ra dấu hiệu nguy hiểm và chuyển sang chế độ cấp cứu."
+ },
+ {
+  "id": "32",
+  "win": "s5_an",
+  "from": "red_zone",
+  "to": "wait",
+  "text": "Bệnh nhân thấy ngay hướng dẫn gọi một một năm, không phải chờ ai xử lý. Cùng lúc, hệ thống mở hồ sơ khẩn cho điều dưỡng."
+ },
+ {
+  "id": "33",
+  "win": "s4_nurse",
+  "from": "an_banner",
+  "to": "an_escalate",
+  "text": "Ca khẩn hiện trên đầu bảng theo dõi. Điều dưỡng nhận ca, nhắn bệnh nhân gọi cấp cứu ngay."
+ },
+ {
+  "id": "34",
+  "win": "s4_nurse",
+  "from": "an_escalate",
+  "to": "an_escalated",
+  "text": "Ca đỏ cần bác sĩ đánh giá, nên điều dưỡng ghi tình trạng và chuyển bác sĩ quyết định."
+ },
+ {
+  "id": "35",
+  "win": "s6_doctor",
+  "from": "start",
+  "to": "decided",
+  "text": "Bác sĩ phụ trách thấy hồ sơ chờ quyết định, kèm toàn bộ trao đổi giữa bệnh nhân, trợ lý và điều dưỡng. Bác sĩ ghi quyết định tái khám sớm để đánh giá lại."
+ },
+ {
+  "id": "36",
+  "win": "s6_doctor",
+  "from": "visit",
+  "to": "end",
+  "text": "Bác sĩ đặt lịch tái khám sáng hôm sau tại phòng khám Hô hấp. Hệ thống sẽ nhắc bệnh nhân trước ba ngày, một ngày và hai giờ."
+ },
+ {
+  "id": "37",
+  "win": "s4_nurse",
+  "from": "an_back",
+  "to": "an_closed",
+  "text": "Điều dưỡng thấy quyết định của bác sĩ, báo lịch tái khám cho bệnh nhân rồi ký đóng hồ sơ."
+ },
+ {
+  "id": "38",
+  "win": "s5_an",
+  "from": "overview_visit",
+  "to": "visit_ask",
+  "text": "Ông An thấy lịch tái khám ngay trên trang tổng quan."
+ },
+ {
+  "id": "39",
+  "win": "s5_an",
+  "from": "visit_ask",
+  "to": "end",
+  "text": "Hỏi trợ lý khi nào tái khám, câu trả lời lấy đúng lịch bác sĩ vừa đặt."
+ },
+ {
+  "id": "40",
+  "win": "s7_doctor_end",
+  "from": "start",
+  "to": "ended",
+  "text": "Với bệnh nhân ổn định suốt đợt như ông Long, bác sĩ xác nhận kết thúc theo dõi. Hệ thống không tự đóng đợt khi hết ngày dự kiến."
+ },
+ {
+  "id": "41",
+  "win": "s7_doctor_end",
+  "from": "ended",
+  "to": "end",
+  "text": "Kết thúc theo dõi không có nghĩa là ngừng thuốc. Đó là toàn bộ luồng của AfterCare AI: bác sĩ lập kế hoạch, bệnh nhân được nhắc và theo dõi hằng ngày, trợ lý trả lời có căn cứ, và ca nguy hiểm đến tay điều dưỡng, bác sĩ ngay khi phát sinh."
+ }
+]

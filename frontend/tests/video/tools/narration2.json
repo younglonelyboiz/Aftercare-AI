@@ -1,0 +1,205 @@
+[
+ {
+  "id": "01",
+  "win": "s0_admin",
+  "from": "start",
+  "to": "kb",
+  "text": "AfterCare AI là hệ thống theo dõi bệnh nhân hen phế quản sau khi xuất viện. Quản trị viên quản lý tài khoản của các vai trò, nhưng không xem được dữ liệu lâm sàng."
+ },
+ {
+  "id": "02",
+  "win": "s0_admin",
+  "from": "kb",
+  "to": "chunks",
+  "text": "Ở tab tài liệu tri thức, quản trị viên tải phác đồ lên dạng PDF. Mỗi tài liệu có phiên bản, số đoạn và trạng thái hiển thị. Chatbot chỉ trích dẫn từ những tài liệu này."
+ },
+ {
+  "id": "03",
+  "win": "s0_admin",
+  "from": "chunks",
+  "to": "clock",
+  "text": "Có thể xem từng đoạn đã được vector hóa, kèm kho tri thức và mức an toàn của đoạn đó."
+ },
+ {
+  "id": "04",
+  "win": "s0_admin",
+  "from": "clock",
+  "to": "clock_done",
+  "text": "Đồng hồ demo cho phép nhảy tới giờ nhắc kế tiếp, để trình diễn nhắc uống thuốc mà không phải chờ đến giờ thật."
+ },
+ {
+  "id": "05",
+  "win": "s1_doctor",
+  "from": "start",
+  "to": "thresholds",
+  "text": "Bác sĩ cho bệnh nhân xuất viện. Bác sĩ nhập thông tin bệnh nhân và chỉ số nền theo giấy ra viện."
+ },
+ {
+  "id": "06",
+  "win": "s1_doctor",
+  "from": "thresholds",
+  "to": "meds",
+  "text": "Ngưỡng cảnh báo đỏ và vàng được chỉnh riêng cho từng bệnh nhân, nhưng chỉ trong khoảng mà bộ quy tắc cho phép. Ở đây bác sĩ hạ ngưỡng vàng của oxy máu xuống chín mươi ba phần trăm và ngưỡng vàng của lưu lượng đỉnh xuống bảy mươi lăm phần trăm."
+ },
+ {
+  "id": "07",
+  "win": "s1_doctor",
+  "from": "meds",
+  "to": "account",
+  "text": "Kế hoạch thuốc gồm thuốc duy trì theo giờ và thuốc cắt cơn dùng khi cần."
+ },
+ {
+  "id": "08",
+  "win": "s1_doctor",
+  "from": "account",
+  "to": "end",
+  "text": "Bác sĩ cấp luôn tài khoản cho bệnh nhân. Mật khẩu tạm chỉ hiện một lần, sau khi kế hoạch được kích hoạt."
+ },
+ {
+  "id": "09",
+  "win": "s2_patient",
+  "from": "start",
+  "to": "plan",
+  "text": "Bệnh nhân đăng nhập và thấy lịch dùng thuốc hôm nay, lấy từ kế hoạch mà bác sĩ đã duyệt."
+ },
+ {
+  "id": "10",
+  "win": "s2_patient",
+  "from": "plan",
+  "to": "checkin",
+  "text": "Đến giờ, hệ thống nhắc bệnh nhân dùng thuốc. Bệnh nhân bấm đã thực hiện, và liều thuốc được ghi nhận để điều dưỡng theo dõi."
+ },
+ {
+  "id": "11",
+  "win": "s2_patient",
+  "from": "checkin",
+  "to": "meds_tick",
+  "text": "Mỗi ngày bệnh nhân check-in chỉ số lưu lượng đỉnh, nồng độ oxy trong máu và các triệu chứng trong hai mươi bốn giờ qua."
+ },
+ {
+  "id": "12",
+  "win": "s2_patient",
+  "from": "meds_tick",
+  "to": "checkin_zone",
+  "text": "Bệnh nhân tick đúng từng thuốc và từng liều đã dùng. Ở đây liều tám giờ sáng và thuốc cắt cơn đã dùng, liều hai mươi giờ thì chưa."
+ },
+ {
+  "id": "13",
+  "win": "s2_patient",
+  "from": "checkin_zone",
+  "to": "history",
+  "text": "Hệ thống tự phân vùng theo ngưỡng của bác sĩ. Lưu lượng đỉnh một trăm chín mươi trên mức chuẩn hai trăm tám mươi, bệnh nhân rơi vào vùng vàng. Kết quả được lưu lại."
+ },
+ {
+  "id": "14",
+  "win": "s2_patient",
+  "from": "history",
+  "to": "chat_open",
+  "text": "Biểu đồ lịch sử mười bốn ngày cho thấy xu hướng lưu lượng đỉnh qua từng lần check-in."
+ },
+ {
+  "id": "15",
+  "win": "s2_patient",
+  "from": "rag1_try",
+  "to": "pdf_open",
+  "text": "Bệnh nhân hỏi trợ lý HOPI vì sao phải dùng buồng đệm. Câu trả lời được tạo từ kho tài liệu của Bộ Y tế và GINA 2023, và kèm căn cứ y khoa ghi rõ tên tài liệu và số trang."
+ },
+ {
+  "id": "16",
+  "win": "s2_patient",
+  "from": "pdf_open",
+  "to": "pdf_close",
+  "text": "Khi bấm vào một trích dẫn, hệ thống mở đúng trang tài liệu gốc, để bệnh nhân và nhân viên y tế tự đối chiếu."
+ },
+ {
+  "id": "17",
+  "win": "s2_patient",
+  "from": "pdf_close",
+  "to": "guard",
+  "text": "Một câu hỏi khác, về thuốc giảm đau Aspirin và Ibuprofen ở người bị hen, cũng được trả lời kèm nguồn."
+ },
+ {
+  "id": "18",
+  "win": "s2_patient",
+  "from": "guard",
+  "to": "pii",
+  "text": "Khi bệnh nhân hỏi có được tự ngưng thuốc duy trì không, lớp an toàn chặn câu trả lời thông thường và nhắc rõ không được tự ý bỏ thuốc. Câu hỏi ngoài phạm vi y tế, như nấu phở, thì bị từ chối."
+ },
+ {
+  "id": "19",
+  "win": "s2_patient",
+  "from": "pii",
+  "to": "emergency",
+  "text": "Nếu bệnh nhân gõ tên, địa chỉ hoặc số bảo hiểm, bộ che thông tin sẽ thay chúng bằng nhãn trước khi gửi tới mô hình ngôn ngữ. Khung bên trái là kết quả của bộ che này."
+ },
+ {
+  "id": "20",
+  "win": "s2_patient",
+  "from": "emergency",
+  "to": "patient_wait",
+  "text": "Khi bệnh nhân mô tả dấu hiệu nguy hiểm, hệ thống chuyển sang chế độ cấp cứu: hiện cảnh báo cờ đỏ, nút gọi một một năm, và gửi ngay hồ sơ khẩn cho điều dưỡng."
+ },
+ {
+  "id": "21",
+  "win": "s5_nurse",
+  "from": "start",
+  "to": "an_view",
+  "text": "Ở phía điều dưỡng, bảng theo dõi hiển thị tất cả bệnh nhân, ca mới được đánh dấu theo mức độ."
+ },
+ {
+  "id": "22",
+  "win": "s5_nurse",
+  "from": "an_view",
+  "to": "an_escalate",
+  "text": "Ca của bệnh nhân An có oxy máu thấp, thức giấc ban đêm, và vùng vàng kéo dài hơn hai mươi bốn giờ nên hệ thống nâng lên mức đỏ. Điều dưỡng nhận ca."
+ },
+ {
+  "id": "23",
+  "win": "s5_nurse",
+  "from": "an_escalate",
+  "to": "an_escalated",
+  "text": "Ca này cần xem lại thuốc, nên điều dưỡng ghi tình trạng và chuyển bác sĩ quyết định."
+ },
+ {
+  "id": "24",
+  "win": "s6_doctor2",
+  "from": "pending",
+  "to": "decided",
+  "text": "Bác sĩ thấy hồ sơ chờ quyết định kèm ghi chú của điều dưỡng, ghi quyết định rồi gửi lại."
+ },
+ {
+  "id": "25",
+  "win": "s5_nurse",
+  "from": "an_back",
+  "to": "an_closed",
+  "text": "Điều dưỡng nhận quyết định của bác sĩ, thực hiện và ký đóng hồ sơ."
+ },
+ {
+  "id": "26",
+  "win": "s5_nurse",
+  "from": "mai_view",
+  "to": "mai_sent",
+  "text": "Tiếp theo là hồ sơ khẩn của bệnh nhân Mai. Điều dưỡng nhận ca và nhắn hướng dẫn trực tiếp: xịt thuốc cắt cơn, nghỉ ngơi, hai mươi phút sau đo lại và báo."
+ },
+ {
+  "id": "27",
+  "win": "s2_patient",
+  "from": "patient_sees_staff",
+  "to": "recheck_zone",
+  "text": "Bệnh nhân nhận hướng dẫn ngay trong khung chat và trả lời. Sau hai mươi phút, bệnh nhân đo lại và báo cáo bằng một lần check-in mới."
+ },
+ {
+  "id": "28",
+  "win": "s2_patient",
+  "from": "recheck_zone",
+  "to": "recheck_saved",
+  "text": "Lưu lượng đỉnh hai trăm năm mươi trên hai trăm tám mươi, tương đương tám mươi chín phần trăm, nên hệ thống hạ mức về vùng xanh."
+ },
+ {
+  "id": "29",
+  "win": "s5_nurse",
+  "from": "mai_sees_green",
+  "to": "end",
+  "text": "Điều dưỡng thấy bệnh nhân đã về vùng xanh và ký biên bản đóng hồ sơ. Đó là toàn bộ luồng của AfterCare AI: bệnh nhân được theo dõi hằng ngày, trợ lý trả lời có căn cứ, ca nguy hiểm đến tay điều dưỡng ngay, và mức cảnh báo hạ xuống khi bệnh nhân đã ổn."
+ }
+]
