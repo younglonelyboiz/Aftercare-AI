@@ -61,7 +61,7 @@ def _extract_profile_fields(
             "reliever_med", "Thuốc cắt cơn dạng hít/xịt (Salbutamol/Ventolin)"
         ),
         "hospital_name": follow.get(
-            "hospital", "Bệnh viện Phổi hoặc cơ sở y tế gần nhất"
+            "hospital", "bệnh viện gần nhất"
         ),
         "red_action": plan.get("red_zone") or DEFAULT_RED_ACTION,
         "yellow_action": plan.get("yellow_zone") or DEFAULT_YELLOW_ACTION,

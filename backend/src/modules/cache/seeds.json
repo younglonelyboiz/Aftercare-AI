@@ -5,178 +5,134 @@
     {
       "code": "SEED-01",
       "question": "Sau khi hít thuốc chứa corticoid có cần súc miệng không?",
-      "answer": "Sau khi hít thuốc chứa corticosteroid (ICS), người bệnh cần súc miệng bằng nước sạch và nhổ bỏ để giảm nguy cơ nấm miệng và khàn tiếng.",
-      "chunk_ids": [
-        "CHK-GINA_2023-P45-02"
-      ]
+      "answer": "Có. Sau mỗi lần hít thuốc có corticoid (ICS), ví dụ Seretide, Symbicort, Pulmicort, Flixotide:\n1. Súc miệng và họng bằng nước sạch rồi nhổ ra, không nuốt.\n2. Nếu dùng bình xịt định liều, nên dùng kèm buồng đệm để thuốc ít đọng lại trong miệng.\n\nViệc này giúp giảm nguy cơ nấm miệng (tưa miệng) và khàn tiếng, hai tác dụng phụ tại chỗ hay gặp của ICS. Nếu đã bị nấm miệng hoặc khàn tiếng kéo dài, hãy báo bác sĩ.",
+      "chunk_ids": ["CHK-GINA_2023-P45-02"]
     },
     {
       "code": "SEED-02",
       "question": "Cách vệ sinh buồng đệm (spacer) đúng cách như thế nào?",
-      "answer": "Tháo rời buồng đệm, rửa bằng nước ấm pha xà phòng nhẹ, tráng sạch và để khô tự nhiên trong không khí (không dùng khăn vải lau mạnh bên trong để tránh tĩnh điện).",
-      "chunk_ids": [
-        "CHK-GINA_2023-P34-01"
-      ]
+      "answer": "Nên vệ sinh buồng đệm khoảng mỗi tuần một lần, hoặc theo hướng dẫn của nhà sản xuất:\n1. Tháo rời các bộ phận của buồng đệm.\n2. Ngâm và rửa nhẹ trong nước ấm pha một ít nước rửa chén.\n3. Để khô tự nhiên ngoài không khí. Với buồng đệm nhựa thông thường, không cần tráng lại: lớp xà phòng mỏng giúp giảm tĩnh điện. Loại chống tĩnh điện thì làm theo hướng dẫn đi kèm.\n4. Không lau khô bên trong bằng khăn, vì cọ xát tạo tĩnh điện làm thuốc bám vào thành buồng.\n5. Lắp lại khi đã khô hẳn.\n\nThay buồng đệm mới nếu bị nứt, van hỏng hoặc theo thời hạn nhà sản xuất khuyến cáo.",
+      "chunk_ids": []
     },
     {
       "code": "SEED-03",
       "question": "Các bước sử dụng bình xịt định liều (MDI) chuẩn xác là gì?",
-      "answer": "Lắc đều bình xịt, thở ra hết trước khi ngậm kín đầu ngậm, ấn xịt đồng thời hít vào chậm và sâu, sau đó nín thở khoảng 10 giây rồi thở ra nhẹ nhàng.",
-      "chunk_ids": [
-        "CHK-GINA_2023-P34-01"
-      ]
+      "answer": "Các bước dùng bình xịt định liều (MDI):\n1. Mở nắp, kiểm tra đầu ngậm sạch, lắc đều bình.\n2. Ngồi hoặc đứng thẳng, thở ra hết nhẹ nhàng (không thở vào bình).\n3. Cầm bình thẳng đứng, ngậm kín môi quanh đầu ngậm.\n4. Bắt đầu hít vào chậm và sâu, đồng thời ấn bình một lần để xịt thuốc.\n5. Bỏ bình ra, nín thở khoảng 10 giây (hoặc lâu nhất có thể) rồi thở ra từ từ.\n6. Nếu cần nhát thứ hai, chờ khoảng 30–60 giây, lắc lại bình rồi làm lại từ bước 2.\n7. Đậy nắp. Nếu là thuốc có corticoid, súc miệng rồi nhổ ra.\n\nThuốc có corticoid dạng bình xịt nên dùng kèm buồng đệm. Bình mới hoặc lâu không dùng cần xịt bỏ vài nhát ra ngoài không khí theo tờ hướng dẫn của thuốc.",
+      "chunk_ids": ["CHK-BYT_1851-P24-02", "CHK-GINA_2023-P34-01"]
     },
     {
       "code": "SEED-04",
       "question": "Sự khác biệt giữa thuốc duy trì hàng ngày và thuốc cắt cơn nhanh là gì?",
-      "answer": "Thuốc duy trì dùng đều đặn hàng ngày để kiểm soát viêm đường thở lâu dài, còn thuốc cắt cơn dùng khi có triệu chứng cấp để giãn phế quản nhanh.",
-      "chunk_ids": [
-        "CHK-BYT_1851-P33-02"
-      ]
+      "answer": "Thuốc duy trì (thuốc kiểm soát, thường có corticoid dạng hít, ví dụ Fluticasone/Salmeterol, Budesonide/Formoterol):\n- Dùng đều mỗi ngày đúng giờ bác sĩ kê, kể cả khi không có triệu chứng.\n- Tác dụng từ từ, giảm viêm đường thở lâu dài và giúp ngừa cơn hen.\n\nThuốc cắt cơn (ví dụ Salbutamol/Ventolin):\n- Chỉ dùng khi có triệu chứng như khó thở, khò khè, tức ngực.\n- Giãn phế quản nhanh trong vài phút nhưng không chữa tình trạng viêm.\n\nNếu phải dùng thuốc cắt cơn hơn 2 lần/tuần, hen có thể chưa được kiểm soát, cần báo bác sĩ. Một số phác đồ dùng cùng một bình Budesonide/Formoterol vừa để duy trì vừa để cắt cơn; hãy dùng đúng theo kế hoạch bác sĩ ghi cho bạn.",
+      "chunk_ids": ["CHK-BYT_1851-P18-02", "CHK-GINA_2023-P48-02"]
     },
     {
       "code": "SEED-05",
       "question": "Tại sao không được tự ý ngưng thuốc dự phòng hen ngay cả khi thấy hết triệu chứng?",
-      "answer": "Hen là bệnh viêm đường thở mạn tính; tự ý ngưng thuốc dự phòng khi thấy đỡ có thể làm viêm tái phát và bùng phát cơn hen cấp nguy hiểm.",
-      "chunk_ids": [
-        "CHK-BYT_1851-P33-02"
-      ]
+      "answer": "Hen là bệnh viêm đường thở mạn tính. Khi hết triệu chứng, đường thở vẫn có thể còn viêm; chính thuốc dự phòng (corticoid dạng hít) đang giữ cho tình trạng viêm được kiểm soát.\n\nNếu tự ý ngưng thuốc:\n- Viêm đường thở quay lại, triệu chứng tái phát sau vài ngày đến vài tuần.\n- Nguy cơ lên cơn hen nặng, phải cấp cứu hoặc nhập viện tăng lên.\n\nViệc giảm thuốc chỉ làm khi bác sĩ đánh giá hen đã kiểm soát tốt liên tục khoảng 3 tháng, giảm từng bước và có hẹn khám lại; thường không ngưng hẳn corticoid dạng hít. Nếu muốn giảm thuốc vì tác dụng phụ hay chi phí, hãy trao đổi với bác sĩ khi tái khám.",
+      "chunk_ids": ["CHK-BYT_1851-P21-03"]
     },
     {
       "code": "SEED-06",
       "question": "Cách đo lưu lượng đỉnh PEF tại nhà như thế nào cho đúng?",
-      "answer": "Đứng thẳng, kéo con trỏ về 0, hít thật sâu, ngậm kín ống thổi và thổi ra thật nhanh và mạnh một hơi; lặp lại 3 lần và ghi lại giá trị cao nhất.",
-      "chunk_ids": [
-        "CHK-BYT_1851-P10-01"
-      ]
+      "answer": "Cách đo lưu lượng đỉnh (PEF) tại nhà:\n1. Đưa kim chỉ về vạch 0 (vạch thấp nhất).\n2. Đứng thẳng (hoặc ngồi thẳng nếu không đứng được). Cầm máy nằm ngang, không để ngón tay cản đường chạy của kim.\n3. Hít vào thật sâu hết mức.\n4. Ngậm kín môi quanh ống thổi, không để lưỡi chặn ống.\n5. Thổi ra thật nhanh và mạnh trong một hơi, như thổi tắt nến; không cần thổi kéo dài.\n6. Đọc số, ghi lại rồi đưa kim về 0.\n7. Đo 3 lần, lấy số cao nhất.\n\nNên đo vào cùng thời điểm mỗi ngày, buổi sáng trước khi dùng thuốc xịt, rồi nhập số đo vào mục Check-in để hệ thống so với mức tốt nhất của bạn.",
+      "chunk_ids": ["CHK-BYT_1851-P25-03"]
     },
     {
       "code": "SEED-07",
       "question": "Làm thế nào để phòng tránh các yếu tố kích phát cơn hen như mạt bụi nhà và khói thuốc?",
-      "answer": "Giữ nhà cửa thông thoáng, giặt ga gối bằng nước nóng định kỳ để giảm mạt bụi và tránh tuyệt đối khói thuốc lá chủ động lẫn thụ động.",
-      "chunk_ids": [
-        "CHK-BYT_1851-P23-02"
-      ]
+      "answer": "Mạt bụi nhà:\n- Giặt chăn, ga, vỏ gối hằng tuần bằng nước nóng (khoảng 55–60°C) rồi phơi khô.\n- Có thể dùng vỏ bọc chống mạt cho nệm và gối.\n- Hạn chế thảm, rèm dày, thú nhồi bông trong phòng ngủ; lau bụi bằng khăn ẩm thay vì quét khô.\n- Giữ nhà thông thoáng, tránh ẩm mốc.\n\nKhói thuốc lá và các loại khói khác:\n- Không hút thuốc, không để người khác hút thuốc trong nhà và trên xe.\n- Tránh nơi có khói thuốc.\n- Hạn chế đun nấu bằng than, củi trong nhà; nếu phải dùng thì mở thông gió tốt.\n\nNgoài ra nên tránh vận động mạnh ngoài trời khi không khí ô nhiễm nặng. Tránh yếu tố kích phát không thay thế được việc dùng thuốc dự phòng đều đặn.",
+      "chunk_ids": ["CHK-GINA_2023-P07-02", "CHK-BYT_1851-P23-02"]
     },
     {
       "code": "SEED-08",
       "question": "Người bệnh hen phế quản có nên tiêm phòng vắc xin cúm hàng năm không?",
-      "answer": "Người bệnh hen phế quản nên tiêm phòng vắc xin cúm hàng năm theo khuyến cáo để giảm nguy cơ nhiễm trùng hô hấp kích phát đợt cấp.",
-      "chunk_ids": [
-        "CHK-BYT_1851-P23-02"
-      ]
+      "answer": "Có. Người bệnh hen nên tiêm vắc xin cúm mỗi năm, vì cúm và các nhiễm trùng hô hấp là nguyên nhân thường gặp gây đợt cấp hen.\n- Tiêm hằng năm vì virus cúm thay đổi theo mùa; nên tiêm trước mùa cúm.\n- Vắc xin cúm dạng tiêm an toàn cho người bệnh hen.\n- Hỏi bác sĩ về các vắc xin khác phù hợp với bạn, như vắc xin phế cầu hoặc COVID-19.\n\nNếu đang sốt hoặc đang trong đợt cấp hen, hãy báo bác sĩ trước khi tiêm.",
+      "chunk_ids": ["CHK-BYT_1851-P23-02", "CHK-GINA_2023-P39-02"]
     },
     {
       "code": "SEED-09",
       "question": "Người bị hen phế quản có được uống Aspirin hoặc Ibuprofen không?",
-      "answer": "Một số người bệnh hen nhạy cảm với Aspirin hoặc NSAID (như Ibuprofen) có thể bị kích phát cơn hen; cần thận trọng và hỏi ý kiến bác sĩ trước khi dùng.",
-      "chunk_ids": [
-        "CHK-BYT_1851-P08-01"
-      ]
+      "answer": "Cần thận trọng. Một số người bệnh hen bị lên cơn hen, có khi rất nặng, sau khi dùng Aspirin hoặc các thuốc chống viêm không steroid (NSAID) như Ibuprofen, Diclofenac, Naproxen. Tình trạng này hay gặp hơn ở người có polyp mũi hoặc viêm mũi xoang mạn tính.\n- Nếu từng bị khó thở, khò khè sau khi dùng các thuốc này: tránh hẳn cả nhóm và báo cho bác sĩ, dược sĩ mỗi lần được kê thuốc.\n- Nếu chưa từng dùng: hỏi bác sĩ trước khi dùng để giảm đau, hạ sốt.\n- Luôn báo mình bị hen khi được kê thuốc mới, nhất là thuốc chẹn beta (một số thuốc huyết áp, tim mạch, thuốc nhỏ mắt trị tăng nhãn áp), vì cũng có thể làm hen nặng lên.",
+      "chunk_ids": ["CHK-GINA_2023-P36-02", "CHK-BYT_1851-P23-02"]
     },
     {
       "code": "SEED-10",
       "question": "Người bị hen phế quản cần chuẩn bị gì trước khi tập thể dục?",
-      "answer": "Cần khởi động nhẹ nhàng trước khi tập, tránh tập nơi quá lạnh/khô và mang theo thuốc cắt cơn theo hướng dẫn của bác sĩ nếu có hen gắng sức.",
-      "chunk_ids": [
-        "CHK-BYT_1851-P15-01"
-      ]
+      "answer": "Tập thể dục có lợi cho người bệnh hen. Để tập an toàn:\n- Dùng thuốc duy trì đều đặn; hen được kiểm soát tốt thì ít bị khó thở khi gắng sức.\n- Nếu bác sĩ đã dặn, dùng thuốc cắt cơn khoảng 5–15 phút trước khi tập.\n- Khởi động nhẹ nhàng khoảng 10 phút trước khi tập mạnh.\n- Tránh tập ngoài trời khi trời quá lạnh, khô hoặc không khí ô nhiễm; trời lạnh thì che mũi miệng bằng khăn hoặc khẩu trang.\n- Luôn mang theo thuốc cắt cơn khi tập.\n- Thấy khó thở, khò khè, tức ngực thì dừng tập và dùng thuốc cắt cơn; không đỡ thì làm theo Vùng Vàng hoặc Vùng Đỏ trong kế hoạch hành động.\n\nNếu thường xuyên khó thở khi gắng sức, hãy báo bác sĩ vì có thể cần điều chỉnh thuốc.",
+      "chunk_ids": ["CHK-BYT_1851-P23-02", "CHK-BYT_1851-P26-01"]
     },
     {
       "code": "SEED-11",
       "question": "Cách bảo quản ống hít Symbicort và Ventolin ở nhiệt độ phòng như thế nào?",
-      "answer": "Bảo quản ống hít ở nơi khô ráo, thoáng mát ở nhiệt độ phòng, tránh ánh nắng trực tiếp và không để trong cốp xe hoặc nơi quá nóng.",
-      "chunk_ids": [
-        "CHK-GINA_2023-P34-01"
-      ]
+      "answer": "Cách bảo quản chung:\n- Để ở nhiệt độ phòng, dưới 30°C, nơi khô ráo, tránh ánh nắng trực tiếp.\n- Không để trong cốp xe, gần bếp hay nơi quá nóng; không để đông đá.\n- Đậy nắp sau mỗi lần dùng, giữ đầu ngậm sạch.\n\nSymbicort (bình hít bột Turbuhaler):\n- Tránh ẩm: không để trong phòng tắm, không thở vào bình, không rửa bình bằng nước. Lau đầu ngậm bằng khăn khô.\n\nVentolin (bình xịt có áp lực):\n- Không chọc thủng, không đốt, không để gần lửa, kể cả khi đã hết thuốc.\n- Nếu bình bị lạnh, ủ ấm trong tay vài phút trước khi dùng.\n- Vệ sinh đầu ngậm định kỳ theo tờ hướng dẫn của thuốc.\n\nKiểm tra hạn dùng và không dùng thuốc đã hết hạn.",
+      "chunk_ids": []
     },
     {
       "code": "SEED-12",
       "question": "Ý nghĩa của 3 vùng Xanh, Vàng, Đỏ trong Kế hoạch hành động hen phế quản là gì?",
-      "answer": "Vùng Xanh là kiểm soát tốt (tiếp tục thuốc duy trì), Vùng Vàng là dấu hiệu hen trở nặng (tăng theo dõi/liên hệ nhân viên y tế), Vùng Đỏ là cấp cứu cần gọi 115 hoặc đi viện ngay.",
-      "chunk_ids": [
-        "CHK-BYT_1851-P14-01"
-      ]
+      "answer": "Kế hoạch hành động chia tình trạng hen thành 3 vùng, dựa trên triệu chứng và lưu lượng đỉnh (PEF) so với mức tốt nhất của bạn:\n\nVùng Xanh – ổn định (PEF từ 80% trở lên, không có triệu chứng):\n- Hen đang được kiểm soát. Tiếp tục dùng thuốc duy trì đều mỗi ngày.\n\nVùng Vàng – hen trở nặng (PEF 60–80%, hoặc ho, khò khè, thức giấc ban đêm, cần thuốc cắt cơn nhiều hơn):\n- Dùng thuốc cắt cơn và điều chỉnh thuốc theo đúng kế hoạch hành động của bạn.\n- Nghỉ ngơi, theo dõi lại sau khoảng 20–30 phút. Không đỡ hoặc kéo dài thì liên hệ điều dưỡng, bác sĩ.\n\nVùng Đỏ – cấp cứu (PEF dưới 60%, hoặc khó thở nặng, nói không thành câu, môi tím, thuốc cắt cơn không đỡ):\n- Dùng ngay thuốc cắt cơn và gọi 115 hoặc đến cơ sở y tế gần nhất.\n\nKhi bạn check-in, ứng dụng tự xếp vùng theo các ngưỡng này (kèm SpO₂ nếu có: 92–94% là Vàng, dưới 92% là Đỏ) và hiện hướng dẫn tương ứng.",
+      "chunk_ids": ["CHK-BYT_1851-P25-03", "CHK-BYT_1851-P41-01"]
     },
     {
       "code": "SEED-13",
       "question": "Cách sử dụng bình hít bột khô Turbuhaler đúng kỹ thuật như thế nào?",
-      "answer": "Mở nắp, giữ bình thẳng đứng, vặn đế xoay qua lại đến khi nghe tiếng tách, thở ra hết (không thổi vào bình), ngậm kín và hít vào thật mạnh và sâu.",
-      "chunk_ids": [
-        "CHK-GINA_2023-P34-01"
-      ]
+      "answer": "Cách dùng bình hít bột khô Turbuhaler (ví dụ Symbicort, Pulmicort):\n1. Vặn và mở nắp.\n2. Cầm bình thẳng đứng, đế xoay ở phía dưới.\n3. Vặn đế xoay hết cỡ theo một chiều, rồi vặn ngược lại hết cỡ đến khi nghe tiếng \"tách\": thuốc đã được nạp. Không cần lắc bình.\n4. Quay mặt ra ngoài, thở ra hết nhẹ nhàng (không thở vào bình).\n5. Ngậm kín môi quanh đầu ngậm, hít vào thật mạnh và sâu.\n6. Bỏ bình ra, nín thở khoảng 5–10 giây rồi thở ra từ từ.\n7. Nếu cần liều thứ hai, làm lại từ bước 2.\n8. Đậy nắp, súc miệng rồi nhổ ra (vì thuốc có corticoid).\n\nKhi hít có thể không cảm thấy vị thuốc, điều này là bình thường. Theo dõi số liều còn lại ở cửa sổ đếm liều trên thân bình.",
+      "chunk_ids": ["CHK-BYT_1851-P24-02", "CHK-GINA_2023-P34-01"]
     },
     {
       "code": "SEED-14",
       "question": "Nếu quên một liều thuốc hít duy trì hàng ngày thì người bệnh cần xử trí thế nào?",
-      "answer": "Nếu quên một liều duy trì, dùng ngay khi nhớ ra; nếu gần đến giờ liều kế tiếp thì bỏ qua liều đã quên và không tự ý hít gấp đôi liều.",
-      "chunk_ids": [
-        "CHK-BYT_1851-P33-02"
-      ]
+      "answer": "Với thuốc hít duy trì dùng 2 lần/ngày:\n- Nếu nhớ ra sớm, dùng liều đã quên ngay.\n- Nếu đã gần đến giờ liều kế tiếp, bỏ qua liều đã quên và dùng liều kế tiếp đúng giờ.\n- Không hít gấp đôi để bù liều đã quên.\n\nHướng dẫn cụ thể có thể khác nhau giữa các thuốc (ví dụ tờ hướng dẫn của Seretide khuyên bỏ qua liều quên và dùng liều kế tiếp đúng giờ), nên hãy làm theo tờ hướng dẫn của thuốc bạn dùng hoặc hỏi dược sĩ.\n\nQuên một liều thường không gây nguy hiểm ngay, nhưng quên thường xuyên làm hen khó kiểm soát. Hãy dùng mục Nhắc nhở trong ứng dụng để không bỏ sót liều. Nếu có triệu chứng, dùng thuốc cắt cơn theo kế hoạch hành động.",
+      "chunk_ids": ["CHK-GINA_2023-P35-01"]
     },
     {
       "code": "SEED-15",
       "question": "Làm sao để nhận biết bình xịt định liều sắp hết thuốc?",
-      "answer": "Kiểm tra bộ đếm liều trên thân bình nếu có, hoặc theo dõi số ngày đã dùng theo tổng số nhát ghi trên nhãn; không thả bình vào nước để thử.",
-      "chunk_ids": [
-        "CHK-GINA_2023-P34-01"
-      ]
+      "answer": "Cách nhận biết bình xịt sắp hết thuốc:\n- Bình có bộ đếm liều: xem số liều còn lại; chuẩn bị bình mới khi bộ đếm báo còn khoảng 20 liều hoặc chuyển sang vùng màu đỏ.\n- Bình không có bộ đếm: lấy tổng số nhát ghi trên nhãn (ví dụ 200 nhát) chia cho số nhát dùng mỗi ngày để biết bình dùng được bao nhiêu ngày; ghi ngày bắt đầu dùng lên bình và đánh dấu ngày cần thay.\n- Thuốc cắt cơn dùng không đều: ghi lại mỗi lần xịt để ước lượng số nhát còn lại.\n- Không thả bình vào nước để thử: cách này không chính xác và có thể làm hỏng van.\n- Lắc bình thấy còn tiếng không có nghĩa là còn thuốc, vì bình vẫn còn khí đẩy khi đã hết thuốc.\n\nNếu dùng hết một bình thuốc cắt cơn 200 nhát trong vòng một tháng, hãy báo bác sĩ: đó là dấu hiệu hen chưa được kiểm soát và nguy cơ đợt cấp nặng cao hơn.",
+      "chunk_ids": []
     },
     {
       "code": "SEED-16",
       "question": "Bệnh trào ngược dạ dày thực quản có làm bệnh hen nặng thêm không?",
-      "answer": "Trào ngược dạ dày thực quản có thể kích thích đường thở và làm triệu chứng hen khó kiểm soát hơn nếu không được điều trị song song.",
-      "chunk_ids": [
-        "CHK-BYT_1851-P23-02"
-      ]
+      "answer": "Có thể. Trào ngược dạ dày thực quản (GERD) là bệnh hay đi kèm với hen. Axit trào lên có thể kích thích đường thở, gây ho, khò khè, nhất là về đêm, làm hen khó kiểm soát hơn.\n\nDấu hiệu gợi ý: ợ nóng, ợ chua, nóng rát sau xương ức, ho hoặc khàn tiếng khi nằm hoặc sau ăn.\n\nNếu có các dấu hiệu này:\n- Báo bác sĩ để được đánh giá và điều trị trào ngược.\n- Ăn xong trước khi đi ngủ ít nhất 2–3 giờ, không ăn quá no; kê cao đầu giường.\n- Hạn chế rượu bia, cà phê, đồ ăn nhiều dầu mỡ, chua cay; giảm cân nếu thừa cân.\n\nĐiều trị trào ngược giúp giảm triệu chứng trào ngược nhưng không thay thế thuốc hen; vẫn cần dùng thuốc dự phòng đều đặn.",
+      "chunk_ids": ["CHK-BYT_1851-P26-01"]
     },
     {
       "code": "SEED-17",
       "question": "Viêm mũi dị ứng đi kèm có ảnh hưởng tới kiểm soát hen không?",
-      "answer": "Viêm mũi dị ứng thường đi kèm với hen và có thể làm nặng triệu chứng hô hấp; điều trị tốt viêm mũi dị ứng giúp kiểm soát hen hiệu quả hơn.",
-      "chunk_ids": [
-        "CHK-BYT_1851-P23-02"
-      ]
+      "answer": "Có. Viêm mũi dị ứng rất hay đi kèm hen. Mũi và phế quản là một đường thở liên tục, nên viêm mũi không được điều trị có thể làm hen khó kiểm soát hơn.\n\nDấu hiệu: hắt hơi, ngứa mũi, chảy nước mũi trong, nghẹt mũi, hay xuất hiện theo mùa hoặc khi tiếp xúc bụi, phấn hoa, lông thú.\n\nNên:\n- Báo bác sĩ để được điều trị viêm mũi; thuốc thường dùng là thuốc xịt mũi có corticoid hoặc thuốc kháng histamin theo đơn.\n- Tránh các tác nhân đã biết gây dị ứng cho bạn.\n- Rửa mũi bằng nước muối sinh lý có thể giúp giảm triệu chứng.\n- Tiếp tục dùng thuốc hen đều đặn; thuốc xịt mũi không thay thế thuốc hít điều trị hen.",
+      "chunk_ids": ["CHK-GINA_2023-P37-01", "CHK-BYT_1851-P14-01"]
     },
     {
       "code": "SEED-18",
       "question": "Khi thời tiết chuyển lạnh đột ngột, người bệnh hen cần giữ ấm đường thở thế nào?",
-      "answer": "Đeo khẩu trang hoặc quàng khăn che mũi miệng khi ra ngoài trời lạnh để làm ấm và ẩm không khí hít vào, tránh kích thích co thắt phế quản.",
-      "chunk_ids": [
-        "CHK-BYT_1851-P23-02"
-      ]
+      "answer": "Không khí lạnh và khô dễ gây co thắt phế quản. Khi trời chuyển lạnh:\n- Che mũi miệng bằng khăn quàng hoặc khẩu trang khi ra ngoài, để không khí hít vào được làm ấm và ẩm hơn.\n- Thở bằng mũi thay vì bằng miệng.\n- Mặc đủ ấm, giữ ấm cổ và ngực.\n- Hạn chế vận động mạnh ngoài trời khi trời quá lạnh; nếu tập thì khởi động kỹ trong nhà.\n- Không đốt than, củi để sưởi trong phòng kín.\n- Trời lạnh cũng là mùa cảm cúm: rửa tay thường xuyên, tránh nơi đông người khi có dịch, tiêm vắc xin cúm hằng năm.\n- Tiếp tục dùng thuốc duy trì đều đặn và luôn mang theo thuốc cắt cơn.\n\nNếu triệu chứng tăng, đo PEF và làm theo kế hoạch hành động.",
+      "chunk_ids": ["CHK-BYT_1851-P23-02", "CHK-BYT_1851-P11-01"]
     },
     {
       "code": "SEED-19",
       "question": "Tác dụng phụ thường gặp khi dùng thuốc cắt cơn SABA (Salbutamol) là gì?",
-      "answer": "Thuốc cắt cơn SABA có thể gây run tay nhẹ hoặc tim đập nhanh tạm thời; nếu triệu chứng kéo dài hoặc kèm đau ngực/khó thở tăng cần liên hệ nhân viên y tế.",
-      "chunk_ids": [
-        "CHK-GINA_2023-P45-02"
-      ]
+      "answer": "Thuốc cắt cơn SABA (Salbutamol, Ventolin) thường an toàn khi dùng đúng liều. Tác dụng phụ hay gặp, thường nhẹ và tự hết sau một thời gian ngắn:\n- Run tay.\n- Tim đập nhanh, hồi hộp.\n- Bồn chồn, nhức đầu.\n- Đôi khi chuột rút.\n\nCần liên hệ nhân viên y tế nếu: đau ngực, tim đập rất nhanh hoặc không đều, khó thở tăng ngay sau khi xịt, nổi mẩn hoặc sưng môi, mặt.\n\nĐiều quan trọng hơn: nếu cần dùng thuốc cắt cơn hơn 2 lần/tuần (không tính lần dùng trước khi tập thể dục), hen có thể chưa được kiểm soát. Hãy báo bác sĩ thay vì tự tăng số lần xịt. Nếu xịt mà vẫn khó thở, làm theo Vùng Đỏ trong kế hoạch hành động.",
+      "chunk_ids": ["CHK-GINA_2023-P48-02"]
     },
     {
       "code": "SEED-20",
       "question": "Làm thế nào để đánh giá mức độ kiểm soát hen trong 4 tuần vừa qua?",
-      "answer": "Đánh giá dựa trên 4 tiêu chí trong 4 tuần: triệu chứng ban ngày >2 lần/tuần, thức giấc ban đêm do hen, cần dùng thuốc cắt cơn >2 lần/tuần và giới hạn vận động.",
-      "chunk_ids": [
-        "CHK-BYT_1851-P15-01"
-      ]
+      "answer": "Mức độ kiểm soát hen được đánh giá bằng 4 câu hỏi về 4 tuần vừa qua. Bạn có:\n1. Triệu chứng hen ban ngày hơn 2 lần/tuần?\n2. Thức giấc ban đêm vì hen, dù chỉ 1 lần?\n3. Phải dùng thuốc cắt cơn hơn 2 lần/tuần (không tính lần dùng trước khi tập thể dục)?\n4. Bị hạn chế hoạt động hằng ngày vì hen?\n\nCách đánh giá:\n- Không có câu nào trả lời \"có\": hen kiểm soát hoàn toàn.\n- Có 1–2 câu \"có\": hen kiểm soát một phần.\n- Có 3–4 câu \"có\": hen không được kiểm soát.\n\nNếu hen chưa kiểm soát hoàn toàn, hãy báo bác sĩ để kiểm tra kỹ thuật hít, việc dùng thuốc đều đặn và điều chỉnh điều trị. Ngoài triệu chứng, bác sĩ còn đánh giá nguy cơ đợt cấp và chức năng hô hấp. Các câu trả lời trong mục Check-in hằng ngày cũng giúp điều dưỡng theo dõi những dấu hiệu này.",
+      "chunk_ids": ["CHK-BYT_1851-P15-01"]
     },
     {
       "code": "SEED-21",
       "question": "Khi đi tái khám hen định kỳ cần mang theo những gì?",
-      "answer": "Nên mang theo các bình thuốc xịt đang dùng để bác sĩ kiểm tra kỹ thuật hít, cùng sổ/nhật ký theo dõi triệu chứng và chỉ số PEF nếu có.",
-      "chunk_ids": [
-        "CHK-GINA_2023-P34-01"
-      ]
+      "answer": "Khi đi tái khám, nên mang theo:\n- Tất cả các bình thuốc hít và buồng đệm đang dùng, để bác sĩ xem bạn dùng có đúng kỹ thuật không.\n- Đơn thuốc, sổ khám bệnh, giấy ra viện, kết quả xét nghiệm và đo chức năng hô hấp gần nhất.\n- Máy đo lưu lượng đỉnh và sổ ghi PEF (hoặc lịch sử check-in trong ứng dụng).\n- Bản kế hoạch hành động hen.\n- Danh sách các thuốc khác đang dùng, kể cả thuốc không kê đơn và thực phẩm chức năng.\n\nNên ghi sẵn để báo bác sĩ: số lần thức giấc ban đêm, số lần dùng thuốc cắt cơn, các đợt khó thở phải đi cấp cứu, tác dụng phụ gặp phải và các câu hỏi bạn muốn hỏi.",
+      "chunk_ids": ["CHK-BYT_1851-P24-02", "CHK-GINA_2023-P32-03"]
     },
     {
       "code": "SEED-22",
       "question": "Vì sao người bệnh hen nên cai thuốc lá và tránh khói thuốc thụ động?",
-      "answer": "Khói thuốc lá làm tăng viêm đường thở, giảm đáp ứng với corticosteroid dạng hít và làm tăng nguy cơ đợt cấp nặng.",
-      "chunk_ids": [
-        "CHK-BYT_1851-P23-02"
-      ]
+      "answer": "Khói thuốc lá, dù là hút trực tiếp hay hít phải khói thụ động:\n- Làm tăng viêm và kích thích đường thở, dễ gây cơn hen.\n- Làm giảm tác dụng của thuốc corticoid dạng hít, nên hen khó kiểm soát hơn dù dùng thuốc đều.\n- Làm tăng nguy cơ đợt cấp nặng, nhập viện và làm chức năng phổi suy giảm nhanh hơn.\n\nVì vậy:\n- Nếu đang hút thuốc, hãy bỏ hẳn; hỏi bác sĩ về cách và dịch vụ hỗ trợ cai thuốc lá.\n- Không để ai hút thuốc trong nhà và trên xe.\n- Tránh nơi có khói thuốc; thuốc lá điện tử cũng không an toàn cho đường thở.\n\nBỏ thuốc lá ở bất kỳ thời điểm nào cũng có lợi cho phổi.",
+      "chunk_ids": ["CHK-BYT_1851-P23-02", "CHK-GINA_2023-P07-02"]
     }
   ],
   "personal": [
