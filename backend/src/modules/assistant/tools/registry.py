@@ -9,7 +9,7 @@ class UnknownToolError(KeyError):
 
 
 class ToolRegistry:
-    VERSION = "tools-v1"
+    VERSION = "tools-v2"  # v2: thêm get_checkin_history
 
     def __init__(self, tools: list[Tool]) -> None:
         self._tools = {t.name: t for t in tools}
@@ -29,7 +29,8 @@ class ToolRegistry:
 
 def default_registry() -> ToolRegistry:
     from src.modules.assistant.tools.get_active_plan import GetActivePlanTool
+    from src.modules.assistant.tools.get_checkin_history import GetCheckinHistoryTool
     from src.modules.assistant.tools.get_medication_logs import GetMedicationLogsTool
     from src.modules.assistant.tools.search_knowledge import SearchKnowledgeTool
 
-    return ToolRegistry([GetActivePlanTool(), GetMedicationLogsTool(), SearchKnowledgeTool()])
+    return ToolRegistry([GetActivePlanTool(), GetMedicationLogsTool(), GetCheckinHistoryTool(), SearchKnowledgeTool()])

@@ -249,7 +249,7 @@ test.describe('Patient Wellness Dashboard (AG-008 4-Tab Flow)', () => {
     await expect(page.getByText('Chưa check-in hôm nay')).toBeVisible();
     await expect(
       page.locator('.pw-welcome-meta .pw-status-chip', { hasText: 'Lần cuối' }),
-    ).toContainText(/Lần cuối \(\d{2}-\d{2}\): Vùng Đỏ/);
+    ).toContainText(/Lần cuối \(\d{2}\/\d{2}\): Vùng Đỏ/);
     await expect(page.locator('.pw-blue-metric-card')).toContainText('250 L/phút');
 
     // Other tabs also must NOT show active emergency alert when live form is GREEN
@@ -335,7 +335,7 @@ test.describe('Patient Wellness Dashboard (AG-008 4-Tab Flow)', () => {
     await expect(page.locator('.chat-fab')).toHaveCount(0);
     await expect(page.locator('.pw-shell')).toHaveCount(0);
 
-    await page.getByRole('button', { name: 'Bệnh nhân', exact: true }).click();
+    await page.getByRole('button', { name: 'Hồ sơ bệnh nhân', exact: true }).click();
     await expect(page.locator('.pw-shell')).toBeVisible();
     await expect(page.locator('.p052-header')).toHaveCount(0);
     await expect(page.locator('.chat-fab')).toHaveCount(0);

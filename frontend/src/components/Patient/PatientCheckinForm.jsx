@@ -1,9 +1,13 @@
 import React, { useState, useEffect } from 'react';
+import { showNotice } from '../../utils/dialog';
 import PatientVitalsCard from './PatientVitalsCard';
 import PatientSymptomsGrid from './PatientSymptomsGrid';
+import PatientMedsCheck from './PatientMedsCheck';
 import PatientActionZoneCard from './PatientActionZoneCard';
 import { evaluateScreener, confirmPatientSafety20m } from '../../services/api';
 import { formatCheckinDateTimeVN } from '../../utils/patientDate';
+import { validPef, validSpo2 } from '../../utils/vitals';
+import useSettled from '../../hooks/useSettled';
 
 export default function PatientCheckinForm({
   patientId,
@@ -15,6 +19,8 @@ export default function PatientCheckinForm({
   setSpo2,
   symptoms = {},
   setSymptoms,
+  otherSymptom = '',
+  setOtherSymptom,
   medsTicked = [],
   setMedsTicked,
   carePlan = null,
@@ -38,7 +44,12 @@ export default function PatientCheckinForm({
     action_instructions: "Tình trạng ổn định. Tiếp tục duy trì phác đồ điều trị."
   });
 
-  const pefRatio = personalBestPef > 0 && pef ? Math.round((pef / personalBestPef) * 100) : null;
+  // Chỉ đánh giá khi số đo đã hợp lệ, tránh báo đỏ lúc đang gõ dở.
+  const pefSettled = useSettled(pef);
+  const spo2Settled = useSettled(spo2);
+  const pefOk = validPef(pefSettled);
+  const spo2Ok = validSpo2(spo2Settled);
+  const pefRatio = personalBestPef > 0 && pefOk ? Math.round((pefOk / personalBestPef) * 100) : null;
 
   // Gọi evaluateScreener khi bệnh nhân thay đổi chỉ số
   useEffect(() => {
@@ -53,8 +64,8 @@ export default function PatientCheckinForm({
 
         const result = await evaluateScreener({
           patient_id: patientId || 'BN-2026-ASTHMA-01',
-          pef_value: pef,
-          spo2: noSpo2Device ? 98 : spo2,
+          pef_value: pefOk,
+          spo2: noSpo2Device ? 98 : spo2Ok,
           reliever_puffs: symptoms.relieverUsed ? 2 : 0,
           selected_symptoms: selectedList
         });
@@ -71,7 +82,7 @@ export default function PatientCheckinForm({
     return () => {
       isMounted = false;
     };
-  }, [patientId, pef, spo2, noSpo2Device, symptoms]);
+  }, [patientId, pefOk, spo2Ok, noSpo2Device, symptoms]);
 
   // Bộ đếm ngược 20 phút khi ở Vùng Vàng
   useEffect(() => {
@@ -96,16 +107,28 @@ export default function PatientCheckinForm({
       );
       setSafetyConfirmed(true);
     } catch (err) {
-      alert('Lỗi xác nhận an toàn: ' + (err.response?.data?.detail || err.message));
+      showNotice({ tone: 'danger', title: 'Lỗi xác nhận an toàn', message: err.response?.data?.detail || err.message });
     }
   };
 
   const toggleSymptom = (key) => {
     if (!setSymptoms) return;
-    setSymptoms((prev) => ({
-      ...prev,
-      [key]: !prev[key]
-    }));
+    // "Không có triệu chứng" loại trừ các triệu chứng khác và ngược lại.
+    setSymptoms((prev) => {
+      const on = !prev[key];
+      if (key === 'none') {
+        if (on) setOtherSymptom?.('');
+        return on
+          ? { ...prev, nightWaking: false, relieverUsed: false, activityLimited: false, dangerSign: false, none: true }
+          : { ...prev, none: false };
+      }
+      return { ...prev, [key]: on, none: on ? false : prev.none };
+    });
+  };
+
+  const changeOtherSymptom = (text) => {
+    setOtherSymptom?.(text);
+    if (text.trim() && symptoms.none) setSymptoms?.(prev => ({ ...prev, none: false }));
   };
 
   const handleSubmit = async (e) => {
@@ -131,6 +154,8 @@ export default function PatientCheckinForm({
 
   return (
     <div className="pw-checkin-form">
+      <div className="pw-checkin-grid">
+      <div className="pw-checkin-col">
       <PatientVitalsCard
         pef={pef}
         setPef={setPef}
@@ -142,14 +167,16 @@ export default function PatientCheckinForm({
         noSpo2Device={noSpo2Device}
         setNoSpo2Device={setNoSpo2Device}
       />
+      <PatientMedsCheck carePlan={carePlan} medsTicked={medsTicked} setMedsTicked={setMedsTicked} />
+      </div>
 
       <PatientSymptomsGrid
         symptoms={symptoms}
         toggleSymptom={toggleSymptom}
-        carePlan={carePlan}
-        medsTicked={medsTicked}
-        setMedsTicked={setMedsTicked}
+        otherSymptom={otherSymptom}
+        onOtherSymptomChange={changeOtherSymptom}
       />
+      </div>
 
       {/* Phân biệt bản xem trước (chưa lưu) với bản đã lưu hôm nay */}
       <div className="pw-save-state">

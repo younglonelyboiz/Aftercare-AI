@@ -20,6 +20,12 @@ const vnShortDateFormatter = new Intl.DateTimeFormat('vi-VN', {
   month: '2-digit',
 });
 
+// Intl 'vi-VN' trả "06-12" cho ngày/tháng; ghép tay để luôn là "06/12".
+const dayMonth = (fmt, dt) => {
+  const p = Object.fromEntries(fmt.formatToParts(dt).map(x => [x.type, x.value]));
+  return `${p.day}/${p.month}`;
+};
+
 const vnTimeFormatter = new Intl.DateTimeFormat('vi-VN', {
   timeZone: VN_TIMEZONE,
   hour: '2-digit',
@@ -158,7 +164,7 @@ export function formatCheckinShortDateVN(item) {
     const key = getCheckinDateKeyVN(item);
     return key ? `${key.slice(8, 10)}/${key.slice(5, 7)}` : '--';
   }
-  return vnShortDateFormatter.format(dt);
+  return dayMonth(vnShortDateFormatter, dt);
 }
 
 export function formatCheckinDateTimeVN(item) {

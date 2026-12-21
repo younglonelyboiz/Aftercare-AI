@@ -164,3 +164,10 @@ export async function mockBackend(page, opts = {}) {
   }));
   return { state };
 }
+
+// Hộp thoại của app (AppDialog, thay alert/confirm): bấm nút chính để đóng, chờ nó biến mất.
+export async function closeAppDialog(page) {
+  const dlg = page.locator('dialog.app-dialog[open]');
+  await dlg.getByRole('button').last().click();
+  await dlg.waitFor({ state: 'detached' });
+}

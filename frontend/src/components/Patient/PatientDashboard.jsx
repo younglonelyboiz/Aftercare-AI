@@ -249,7 +249,7 @@ export default function PatientDashboard({
               <strong>Nhắc nhở quá hạn ({overdueReminders.length}):</strong>{' '}
               {overdueReminders[0].title}
               {overdueReminders[0].scheduled_time
-                ? ` (giờ hẹn ${String(overdueReminders[0].scheduled_time).slice(0, 5)})`
+                ? ` (giờ hẹn ${overdueReminders[0].scheduled_label || String(overdueReminders[0].scheduled_time).slice(0, 5)})`
                 : ''}
               {overdueReminders.length > 1 ? ` và ${overdueReminders.length - 1} mục khác` : ''}
             </p>

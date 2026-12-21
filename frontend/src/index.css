@@ -41,15 +41,91 @@
 
 .pdf-modal-body {
   flex: 1;
-  display: flex;
   min-height: 0;
+  overflow: auto;
+  padding: var(--ds-space-4);
   background: var(--ds-bg-sunken);
 }
 
-.pdf-iframe {
+.pdf-pager {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  margin-right: var(--ds-space-2);
+}
+
+.pdf-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-space-2);
+  padding: var(--ds-space-6) 0;
+}
+
+/* Trang PDF do pdf.js vẽ: canvas + lớp chữ trong suốt chồng lên trên */
+.pdf-page {
+  position: relative;
+  margin: 0 auto;
+  background: var(--ds-bg);
+  border: var(--ds-border);
+}
+
+.pdf-page[hidden] { display: none; }
+
+.pdf-canvas {
+  display: block;
   width: 100%;
   height: 100%;
-  border: 0;
+}
+
+.pdf-page .textLayer {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  line-height: 1;
+  text-align: initial;
+  transform-origin: 0 0;
+  --min-font-size: 1;
+  --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size)); /* design-allow: biến của pdf.js TextLayer */
+  --min-font-size-inv: calc(1 / var(--min-font-size)); /* design-allow */
+}
+
+.pdf-page .textLayer :is(span, br) {
+  position: absolute;
+  color: transparent;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0% 0%;
+}
+
+.pdf-page .textLayer > :not(.markedContent),
+.pdf-page .textLayer .markedContent span:not(.markedContent) {
+  --font-height: 0;
+  --scale-x: 1;
+  --rotate: 0deg;
+  font-size: calc(var(--text-scale-factor) * var(--font-height)); /* design-allow */
+  transform: rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv)); /* design-allow */
+}
+
+.pdf-page .textLayer .markedContent { display: contents; }
+.pdf-page .textLayer br { user-select: none; }
+.pdf-page .textLayer ::selection { background: var(--ds-accent-soft); }
+
+/* Đoạn tài liệu trợ lý đã dùng: sáng lên khi mở rồi mờ dần */
+.pdf-page .textLayer .pdf-hl {
+  border-radius: 2px; /* design-allow: ô chữ nhỏ trên trang PDF */
+  background-color: transparent;
+  mix-blend-mode: multiply;
+  transition: background-color 700ms ease-out;
+}
+
+.pdf-page .textLayer .pdf-hl.is-on {
+  background-color: var(--ds-highlight);
+  transition-duration: 200ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pdf-page .textLayer .pdf-hl { transition: none; }
 }
 
 /* ---------------- Nhắc dùng thuốc ---------------- */

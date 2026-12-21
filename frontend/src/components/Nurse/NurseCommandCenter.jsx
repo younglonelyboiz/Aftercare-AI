@@ -161,6 +161,22 @@ export default function NurseCommandCenter({ patients = [], selectedPatientId, o
     <div className="ui-page nurse-command-center">
       <NotificationToast toast={toast} onClose={() => setToast(t => ({ ...t, show: false }))} />
 
+      <header className="nc-head">
+        <div>
+          <h1 className="ui-page-title">Theo dõi bệnh nhân</h1>
+          <p className="ui-muted">{rows.length} bệnh nhân đang theo dõi · {counts.new || 0} ca chờ nhận</p>
+        </div>
+        <div className="nc-toolbar-actions">
+          <button type="button" className="ui-btn ui-btn-icon" onClick={toggleMute}
+                  aria-label={isMuted ? 'Bật chuông báo' : 'Tắt chuông báo'} title={isMuted ? 'Bật chuông báo' : 'Tắt chuông báo'}>
+            {isMuted ? <VolumeX size={16} /> : <Volume2 size={16} />}
+          </button>
+          <button type="button" className="ui-btn ui-btn-icon" onClick={refresh} disabled={loading} aria-label="Làm mới" title="Làm mới">
+            <RefreshCw size={16} className={loading ? 'ui-spin' : ''} />
+          </button>
+        </div>
+      </header>
+
       {urgent.length > 0 && (
         <div className="ui-callout ui-callout-danger nc-urgent" role="alert">
           <AlertOctagon size={18} aria-hidden="true" />
@@ -175,27 +191,16 @@ export default function NurseCommandCenter({ patients = [], selectedPatientId, o
         </div>
       )}
 
-      <div className="nc-toolbar">
-        <div className="ui-tabs nc-tabs" role="tablist" aria-label="Theo dõi">
-          {[ALL_TAB, ...CASE_TABS].map(t => (
-            <button key={t.id} type="button" role="tab" aria-selected={tab === t.id}
-                    className="ui-tab" title={t.hint} onClick={() => setTab(t.id)}>
-              {t.label}
-              <span className={`ui-count ${t.id === 'new' && counts.new ? 'is-alert' : ''}`}>
-                {t.id === 'all' ? rows.length : counts[t.id]}
-              </span>
-            </button>
-          ))}
-        </div>
-        <div className="nc-toolbar-actions">
-          <button type="button" className="ui-btn ui-btn-ghost ui-btn-icon" onClick={toggleMute}
-                  aria-label={isMuted ? 'Bật chuông báo' : 'Tắt chuông báo'} title={isMuted ? 'Bật chuông báo' : 'Tắt chuông báo'}>
-            {isMuted ? <VolumeX size={16} /> : <Volume2 size={16} />}
+      <div className="ui-tabs nc-tabs" role="tablist" aria-label="Theo dõi">
+        {[ALL_TAB, ...CASE_TABS].map(t => (
+          <button key={t.id} type="button" role="tab" aria-selected={tab === t.id}
+                  className="ui-tab" title={t.hint} onClick={() => setTab(t.id)}>
+            {t.label}
+            <span className={`ui-count ${t.id === 'new' && counts.new ? 'is-alert' : ''}`}>
+              {t.id === 'all' ? rows.length : counts[t.id]}
+            </span>
           </button>
-          <button type="button" className="ui-btn ui-btn-ghost ui-btn-icon" onClick={refresh} disabled={loading} aria-label="Làm mới" title="Làm mới">
-            <RefreshCw size={16} className={loading ? 'ui-spin' : ''} />
-          </button>
-        </div>
+        ))}
       </div>
 
       <div className="nc-layout">

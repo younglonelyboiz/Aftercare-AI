@@ -161,6 +161,22 @@ def citation_meta(chunk_ids: list[str], session=None) -> dict[str, dict]:
                 for cid, tag, name, page in rows}
 
 
+def chunk_text(chunk_id: str, session=None) -> dict | None:
+    """Nội dung một chunk, để trình xem PDF tô sáng đúng đoạn trợ lý đã dùng."""
+    from sqlalchemy import select
+
+    from src.modules.knowledge.models import MedicalKnowledgeChunk as C
+
+    with _scope(session) as s:
+        r = s.execute(select(C.chunk_id, C.content, C.pdf_page, C.document_tag, C.meta)
+                      .where(C.chunk_id == chunk_id)).first()
+    if r is None:
+        return None
+    return {"chunk_id": r.chunk_id, "content": r.content or "", "pdf_page": r.pdf_page,
+            "document_tag": r.document_tag,
+            "pdf_pages": (r.meta or {}).get("pdf_pages", [r.pdf_page] if r.pdf_page else [])}
+
+
 def approved_pdf_path(document_tag: str, session=None) -> str | None:
     """File PDF của tài liệu tải lên đang DA_DUYET có slug(khoá) = document_tag (chunk của tài liệu tải lên mang tag này)."""
     from src.modules.knowledge import repository

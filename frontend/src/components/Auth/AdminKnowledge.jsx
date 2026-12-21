@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { showConfirm } from '../../utils/dialog';
+import { fmtDateTime } from '../../utils/format';
 import {
   approveKnowledgeDocument, deleteKnowledgeDocument, editKnowledgeChunkContent, errorMessage, setKnowledgeChunkQuestions, getKnowledgeChunks, getKnowledgeDocuments, relabelKnowledgeChunk,
   rollbackKnowledgeDocument, setKnowledgeDocumentVisible, uploadKnowledgeDocument,
@@ -28,7 +30,7 @@ function statusOf(d) {
 
 const EMPTY_FORM = { khoa_tai_lieu: '', nhan_phien_ban: '', ten_tai_lieu: '', trang_cap_cuu: '', trang_canh_bao: '', file: null };
 
-const fmtTime = t => (t ? new Date(t).toLocaleString('vi-VN', { dateStyle: 'short', timeStyle: 'short' }) : '');
+const fmtTime = t => fmtDateTime(t, '');
 
 function ChunkPreview({ doc, report, onClose }) {
   const [chunks, setChunks] = useState(null);
@@ -272,8 +274,9 @@ export default function AdminKnowledge() {
               </label>
             </div>
             <div className="ui-field">
-              <label className="ui-label">Tên hiển thị khi trích dẫn{!isNewKey && ' (bỏ trống để giữ tên cũ)'}
-                <input className="ui-input" {...field('ten_tai_lieu')} required={Boolean(isNewKey)} maxLength={300} />
+              <label className="ui-label">Tên hiển thị khi trích dẫn
+                <input className="ui-input" {...field('ten_tai_lieu')} required={Boolean(isNewKey)} maxLength={300}
+                  placeholder={isNewKey ? undefined : 'Bỏ trống để giữ tên cũ'} />
               </label>
             </div>
             <div className="ui-field">
@@ -340,8 +343,9 @@ export default function AdminKnowledge() {
                     <td className="ui-small">{fmtTime(d.tao_luc)}</td>
                     <td className="admin-actions">
                       {done && pending && (
-                        <button type="button" className="ui-btn ui-btn-sm ui-btn-primary" onClick={() => {
-                          if (window.confirm(`Duyệt và hiện phiên bản ${d.nhan_phien_ban} của “${d.ten_tai_lieu}”? Phiên bản đang hiện (nếu có) sẽ bị thay thế.`)) {
+                        <button type="button" className="ui-btn ui-btn-sm ui-btn-primary" onClick={async () => {
+                          if (await showConfirm({ title: 'Duyệt phiên bản này?', confirmLabel: 'Duyệt',
+                            message: `Phiên bản ${d.nhan_phien_ban} của “${d.ten_tai_lieu}” sẽ được hiện cho chatbot. Phiên bản đang hiện (nếu có) sẽ bị thay thế.` })) {
                             act(() => approveKnowledgeDocument(d.ma), 'Đã duyệt; chatbot dùng phiên bản này.');
                           }
                         }}>
@@ -365,8 +369,9 @@ export default function AdminKnowledge() {
                       )}
                       {done && <button type="button" className="ui-btn ui-btn-sm ui-btn-ghost" onClick={() => setPreview(d)}>Xem đoạn</button>}
                       {!visible && d.trang_thai_xu_ly !== 'DANG_XU_LY' && (
-                        <button type="button" className="ui-btn ui-btn-sm ui-btn-ghost" onClick={() => {
-                          if (window.confirm(`Xoá hẳn phiên bản ${d.nhan_phien_ban} của “${d.ten_tai_lieu}” cùng các vector?`)) {
+                        <button type="button" className="ui-btn ui-btn-sm ui-btn-ghost" onClick={async () => {
+                          if (await showConfirm({ tone: 'danger', title: 'Xoá hẳn phiên bản này?', confirmLabel: 'Xoá',
+                            message: `Phiên bản ${d.nhan_phien_ban} của “${d.ten_tai_lieu}” và các vector của nó sẽ bị xoá, không khôi phục được.` })) {
                             act(() => deleteKnowledgeDocument(d.ma), 'Đã xoá phiên bản.');
                             if (preview?.ma === d.ma) setPreview(null);
                           }

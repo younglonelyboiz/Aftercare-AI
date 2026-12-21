@@ -1,36 +1,41 @@
 /* Cổng bệnh nhân: chỉ bố cục. Nút, ô nhập, danh sách, nhãn trạng thái, thông báo lấy từ styles/base.css (.ui-*).
    Mật độ thoải mái: .pw-shell có data-density="comfortable" (chữ 16px, ô nhập / nút 44px). */
 
-/* ---------------- Nút Hopi nổi (chỉ trên điện thoại) ---------------- */
-.hopi-patient-launcher {
-  display: none;
+/* ---------------- Nút Hopi nổi (góc phải dưới, mọi kích thước màn hình) ---------------- */
+.hopi-patient-launcher,
+.chat-fab.hopi-patient-launcher {
+  position: fixed;
+  bottom: var(--ds-space-5);
+  right: var(--ds-space-5);
+  width: 52px;
+  height: 52px;
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--ds-radius-pill);
+  background: var(--ds-accent);
+  color: var(--ds-on-accent);
+  box-shadow: var(--ds-shadow-overlay);
+  border: 2px solid var(--ds-bg);
+  cursor: pointer;
+  z-index: 1000;
+}
+.hopi-patient-launcher:hover { background: var(--ds-accent-hover); }
+.hopi-patient-launcher.pulse-red { background: var(--ds-danger-fill); }
+.hopi-patient-launcher img,
+.chat-fab.hopi-patient-launcher img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
 }
 
 @media (max-width: 900px) {
+  /* Trên điện thoại: nằm trên thanh điều hướng dưới */
   .hopi-patient-launcher,
   .chat-fab.hopi-patient-launcher {
-    position: fixed;
     bottom: calc(88px + env(safe-area-inset-bottom, 0px));
     right: var(--ds-space-4);
-    width: 52px;
-    height: 52px;
-    padding: 6px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: var(--ds-radius-pill);
-    background: var(--ds-accent);
-    color: var(--ds-on-accent);
-    box-shadow: var(--ds-shadow-overlay);
-    border: 2px solid var(--ds-bg);
-    cursor: pointer;
-    z-index: 40;
-  }
-  .hopi-patient-launcher img,
-  .chat-fab.hopi-patient-launcher img {
-    width: 38px;
-    height: 38px;
-    object-fit: contain;
   }
 }
 
@@ -47,7 +52,6 @@
 }
 
 .pw-shell {
-  max-width: 1600px;
   margin: 0 auto;
   display: grid;
   grid-template-columns: 220px minmax(0, 1fr);
@@ -135,10 +139,11 @@
   flex-direction: column;
   gap: var(--ds-space-4);
   min-width: 0;
-  padding: var(--ds-space-4) var(--ds-space-6) var(--ds-space-7);
+  /* đáy chừa chỗ cho nút HOPI nổi góc phải để không che dòng cuối */
+  padding: var(--ds-space-4) var(--ds-space-6) calc(52px + var(--ds-space-7));
 }
 
-.pw-main-panels { width: 100%; max-width: var(--ds-page-max); }
+.pw-main-panels { width: 100%; max-width: none; }
 
 .pw-mobile-bar { display: none; }
 
@@ -336,7 +341,20 @@
 /* ---------------- Check-in ---------------- */
 .pw-checkin-wrap,
 .pw-plan-wrap { width: 100%; min-width: 0; }
-.pw-checkin-wrap { max-width: 960px; }
+.pw-checkin-wrap { max-width: none; }
+
+/* Màn rộng: Sinh hiệu bên trái, Triệu chứng bên phải; màn hẹp giữ 1 cột. */
+.pw-checkin-grid { display: flex; flex-direction: column; }
+@media (min-width: 1280px) {
+  .pw-checkin-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--ds-space-7);
+    align-items: start;
+  }
+  .pw-checkin-grid > .ui-section,
+  .pw-checkin-grid > .pw-checkin-col > .ui-section:first-child { border-top: 0; padding-top: 0; }
+}
 .pw-plan-wrap { max-width: 1120px; }
 
 .pw-checkin-form { display: flex; flex-direction: column; }
@@ -345,7 +363,7 @@
 .pw-field-block + .pw-field-block { margin-top: var(--ds-space-5); }
 .pw-label { font-size: var(--ds-body); }
 .pw-input-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-3); }
-.pw-num-input { width: 128px; font-size: var(--ds-text-lg); font-variant-numeric: tabular-nums; }
+.pw-num-input { width: 168px; font-size: var(--ds-text-lg); font-variant-numeric: tabular-nums; }
 .pw-slider { width: 100%; min-height: var(--ds-control-h); accent-color: var(--ds-accent); cursor: pointer; }
 .pw-slider-scale { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--ds-space-2); }
 .pw-choice { align-items: flex-start; gap: var(--ds-space-3); min-height: var(--ds-control-h); }
@@ -358,9 +376,8 @@
 .pw-symptom-row { padding-block: var(--ds-space-3); }
 .pw-symptom-row:hover { background: var(--ds-bg-hover); }
 .pw-symptom-row.is-danger:has(input:checked) .pw-row-main strong { color: var(--ds-danger-text); }
-.pw-meds-check { margin-top: var(--ds-space-4); padding-top: var(--ds-space-3); border-top: var(--ds-border); }
-.pw-meds-check { display: flex; flex-direction: column; gap: var(--ds-space-3); }
-.pw-meds-check .pw-choice { display: flex; width: 100%; }
+.pw-symptom-other { margin-top: var(--ds-space-4); }
+.pw-checkin-col { display: flex; flex-direction: column; }
 
 .pw-save-state { padding-block: var(--ds-space-4); border-top: var(--ds-border); }
 .pw-zone-stack { display: flex; flex-direction: column; gap: var(--ds-space-3); }

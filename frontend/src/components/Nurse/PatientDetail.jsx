@@ -1,7 +1,8 @@
 import React from 'react';
-import { caseStatusLabel, formatAge, minutesSince } from './nurseModel';
-import { PriorityStatus, ZoneStatus } from './StatusBadges';
+import { PRIORITY_LABEL, caseStatusLabel, formatAge, minutesSince } from './nurseModel';
+import { ZoneStatus, formatDay } from './StatusBadges';
 import CaseChat from '../Common/CaseChat';
+import { fmtDayMonth } from '../../utils/format';
 
 // Ngăn bên phải: hồ sơ đang mở (lý do + thao tác) trên cùng, rồi lần đo gần nhất, xu hướng PEF, kế hoạch.
 const SYMPTOM_LABEL = {
@@ -18,15 +19,14 @@ function CaseCard({ kase, onAcknowledge, onOpenResolve }) {
     <section className={`ui-callout ${CALLOUT[kase.priority] || 'ui-callout-info'} nurse-case-card`} aria-label="Hồ sơ đang mở">
       <div className="nc-case-body">
         <p className="nc-case-head">
-          <PriorityStatus priority={kase.priority} />
-          <strong>{caseStatusLabel(kase)}</strong>
+          <strong>{caseStatusLabel(kase)} · ưu tiên {(PRIORITY_LABEL[kase.priority] || '').toLowerCase()}</strong>
           <span className="ui-small">· mở {formatAge(minutesSince(kase.created_at))} trước</span>
         </p>
         <p className="nc-case-text">{reason}</p>
         {kase.doctor_decision && <p className="nc-case-text"><strong>Bác sĩ quyết định:</strong> {kase.doctor_decision}</p>}
         <div className="nc-case-actions">
           {kase.status === 'OPEN' && (
-            <button type="button" className="ui-btn ui-btn-danger" onClick={() => onAcknowledge(kase.id)}>Nhận ca</button>
+            <button type="button" className={`ui-btn ${kase.priority === 'P0_CRITICAL' ? 'ui-btn-danger' : 'ui-btn-primary'}`} onClick={() => onAcknowledge(kase.id)}>Nhận ca</button>
           )}
           {kase.status === 'ACKNOWLEDGED' && (
             <button type="button" className="ui-btn ui-btn-primary" onClick={() => onOpenResolve(kase)}>
@@ -35,6 +35,7 @@ function CaseCard({ kase, onAcknowledge, onOpenResolve }) {
           )}
           {kase.status === 'WAITING_DOCTOR' && <span className="ui-small">Đã chuyển bác sĩ; nút ký đóng hiện khi bác sĩ quyết định.</span>}
           {kase.status === 'TAKEN' && <span className="ui-small">Điều dưỡng khác đang xử lý hồ sơ này.</span>}
+          <a className="ui-btn" href="#nc-plan">Xem kế hoạch</a>
         </div>
       </div>
     </section>
@@ -47,14 +48,15 @@ function LatestCheckin({ latest, bestPef }) {
   const symptoms = Object.entries(latest.symptoms || {}).filter(([, v]) => v).map(([k]) => SYMPTOM_LABEL[k]).filter(Boolean);
   const low = latest.spo2_value && latest.spo2_value < 92;
   return (
-    <dl className="ui-kv">
-      <dt>Ngày</dt><dd>{latest.date}</dd>
-      <dt>Vùng</dt><dd><ZoneStatus zone={latest.action_zone || 'UNKNOWN'} /></dd>
-      <dt>PEF</dt><dd>{latest.pef_value ? `${latest.pef_value} L/phút` : '—'}{pct != null && <span className="ui-muted"> · {pct}% nền</span>}</dd>
-      <dt>SpO2</dt><dd className={low ? 'nc-low' : ''}>{latest.spo2_value ? `${latest.spo2_value}%${low ? ' · thấp' : ''}` : '—'}</dd>
-      <dt>Nhát cắt cơn</dt><dd>{latest.reliever_puffs ?? 0}</dd>
-      <dt>Triệu chứng</dt><dd className="nc-plain">{symptoms.length ? symptoms.join(', ') : 'Không ghi nhận'}</dd>
-    </dl>
+    <>
+      <div className="nc-stats">
+        <div className="nc-stat"><span>PEF</span><strong>{latest.pef_value ?? '—'}{latest.pef_value && <small> L/phút</small>}</strong>{pct != null && <em>{pct}% nền</em>}</div>
+        <div className={`nc-stat${low ? ' is-low' : ''}`}><span>SpO2</span><strong>{latest.spo2_value ? <>{latest.spo2_value}<small>%</small></> : '—'}</strong>{low && <em>thấp</em>}</div>
+        <div className="nc-stat"><span>Nhát cắt cơn</span><strong>{latest.reliever_puffs ?? 0}</strong></div>
+      </div>
+      <p className="nc-symptoms"><span className="ui-muted">Vùng:</span> <ZoneStatus zone={latest.action_zone || 'UNKNOWN'} /> <span className="ui-muted">· Triệu chứng:</span> {symptoms.length ? symptoms.join(', ') : 'không ghi nhận'}</p>
+      {latest.notes && <p className="nc-symptoms"><span className="ui-muted">Bệnh nhân ghi thêm:</span> {latest.notes}</p>}
+    </>
   );
 }
 
@@ -64,14 +66,14 @@ function PefTrend({ history, bestPef }) {
     return <p className="ui-muted">{points.length ? 'Mới có 1 lần đo; cần ít nhất 2 lần để xem xu hướng.' : 'Chưa có số đo PEF trong 14 ngày qua.'}</p>;
   }
   return (
-    <div className="nc-trend" role="img" aria-label={`PEF 14 ngày: ${points.map(p => `${p.date} ${p.pef_value}`).join(', ')}`}>
+    <div className="nc-trend" role="img" aria-label={`PEF 14 ngày: ${points.map(p => `${fmtDayMonth(p.date)} ${p.pef_value}`).join(', ')}`}>
       {points.map(h => {
         const ratio = Math.min(100, Math.round((h.pef_value / (bestPef || 500)) * 100));
         return (
           <div key={h.id || h.date} className="nc-trend-col" title={`${h.date}: ${h.pef_value} L/phút (${ratio}% nền)`}>
             <span className="nc-trend-val">{h.pef_value}</span>
             <span className={`nc-trend-bar bar-${(h.action_zone || 'unknown').toLowerCase()}`} style={{ height: `${ratio}%` }} />
-            <span className="nc-trend-date">{String(h.date).slice(5)}</span>
+            <span className="nc-trend-date">{fmtDayMonth(h.date)}</span>
           </div>
         );
       })}
@@ -90,23 +92,24 @@ export default function PatientDetail({ row, kase, plan, history, onAcknowledge,
           <h2 className="ui-section-title-lg">{row.patient_name}</h2>
           <span className="ui-mono">{row.code}</span>
         </div>
-        <ZoneStatus zone={row.zone} />
+        <ZoneStatus zone={latest ? row.zone : 'NONE'} />
       </header>
 
       {kase && <CaseCard kase={kase} onAcknowledge={onAcknowledge} onOpenResolve={onOpenResolve} />}
-      {kase && <CaseChat caseId={kase.id} caseStatus={kase.case_status} />}
 
       <section className="ui-section">
-        <h3 className="ui-section-title nc-h">Lần check-in gần nhất</h3>
+        <h3 className="ui-section-title nc-h">Lần check-in gần nhất{latest ? ` · ${formatDay(latest.date)}` : ''}</h3>
         <LatestCheckin latest={latest} bestPef={bestPef} />
       </section>
+
+      {kase && <CaseChat caseId={kase.id} caseStatus={kase.case_status} />}
 
       <section className="ui-section">
         <h3 className="ui-section-title nc-h">PEF 14 ngày</h3>
         <PefTrend history={history} bestPef={bestPef} />
       </section>
 
-      <section className="ui-section">
+      <section className="ui-section" id="nc-plan">
         <h3 className="ui-section-title nc-h">Kế hoạch bác sĩ chốt</h3>
         {plan ? (
           <>
@@ -121,7 +124,11 @@ export default function PatientDetail({ row, kase, plan, history, onAcknowledge,
                 </>
               ) : <><dt>PEF nền</dt><dd className="nc-plain">Chưa có — sàng lọc theo triệu chứng và SpO2</dd></>}
             </dl>
-            {plan.doctor_notes && <p className="ui-muted nc-gap">{plan.doctor_notes}</p>}
+            {plan.doctor_notes && (
+              <ul className="ui-muted nc-gap nc-notes">
+                {plan.doctor_notes.split('\n').filter(Boolean).map(line => <li key={line}>{line}</li>)}
+              </ul>
+            )}
             <ul className="nc-meds">
               {plan.items?.length ? plan.items.map((it, i) => (
                 <li key={i}>

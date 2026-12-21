@@ -47,18 +47,13 @@ export default function DemoClock() {
 
   return (
     <section className="ui-section" aria-label="Đồng hồ demo">
-      <div className="ui-section-head">
-        <h3 className="ui-section-title">Đồng hồ demo</h3>
-        {clock?.dang_gia && <span className="ui-status ui-status-info">Đang dùng giờ giả</span>}
-      </div>
-      <p className="ui-small ui-muted">
-        Đặt giờ hệ thống giả để nhắc uống thuốc / check-in hiện ngay cho bệnh nhân. Chỉ tiến về sau,
-        mất khi khởi động lại backend.
-      </p>
-
-      <dl className="ui-kv">
+      <dl className="ui-kv demo-clock-now">
         <dt>Giờ hệ thống</dt>
-        <dd className="ui-num">{nowMs ? fmt.format(new Date(nowMs)) : '—'}</dd>
+        <dd>{nowMs ? fmt.format(new Date(nowMs)) : '—'}</dd>
+        <dt>Trạng thái</dt>
+        <dd>{clock?.dang_gia
+          ? <span className="ui-status ui-status-info">Đang dùng giờ giả</span>
+          : <span className="ui-status">Giờ thật</span>}</dd>
       </dl>
 
       <form className="demo-clock-form" onSubmit={jump}>
@@ -77,6 +72,7 @@ export default function DemoClock() {
           </button>
         )}
       </form>
+      <p className="ui-small ui-muted">Chỉ tua về sau được. Khởi động lại backend thì đồng hồ trở về giờ thật.</p>
 
       {msg && <p className="ui-callout ui-callout-ok" role="status">{msg}</p>}
       {error && <p className="ui-callout ui-callout-danger" role="alert">{error}</p>}

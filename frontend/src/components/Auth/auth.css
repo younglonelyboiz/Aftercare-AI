@@ -86,3 +86,6 @@
   flex-direction: column;
   gap: var(--ds-space-1);
 }
+
+/* Đoạn mô tả phía trên form không dính sát nhãn đầu tiên */
+.ui-section > .ui-muted + .admin-create-form { margin-top: var(--ds-space-4); }

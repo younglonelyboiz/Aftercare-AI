@@ -1,4 +1,5 @@
 import React from 'react';
+import { DemoResetButton } from '../Common/DemoReset';
 
 const NAV_ITEMS = [
   { id: 'overview', label: 'Tổng quan' },
@@ -31,7 +32,7 @@ export default function PatientWellnessSidebar({
           />
           <div className="pw-brand-text">
             <div className="pw-brand-title">AfterCare AI</div>
-            <div className="pw-brand-sub">Theo dõi hen GINA</div>
+            <div className="pw-brand-sub">Theo dõi hen sau xuất viện</div>
           </div>
         </div>
 
@@ -87,6 +88,8 @@ export default function PatientWellnessSidebar({
             </span>
           )}
         </button>
+
+        <DemoResetButton className="pw-utility-btn ui-btn ui-btn-ghost" />
 
         {onLogout && (
           <button type="button" onClick={onLogout} className="pw-utility-btn ui-btn ui-btn-ghost">

@@ -48,7 +48,7 @@
 
 /* ---- Đầu cửa sổ ---- */
 .chat-popup-header {
-  padding: var(--ds-space-2) var(--ds-space-2) var(--ds-space-2) var(--ds-space-4);
+  padding: var(--ds-space-3) var(--ds-space-2) var(--ds-space-3) var(--ds-space-4);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -58,7 +58,20 @@
 }
 
 .chat-header-text {
+  flex: 1;
   min-width: 0;
+}
+
+.chat-avatar {
+  flex: none;
+  border-radius: var(--ds-radius-pill);
+  background: var(--ds-accent-soft);
+  object-fit: contain;
+}
+
+.chat-header-actions .is-active {
+  background: var(--ds-accent-soft);
+  color: var(--ds-accent);
 }
 
 .chat-header-title {
@@ -81,23 +94,56 @@
   flex-shrink: 0;
 }
 
-.chat-history-toolbar {
+.chat-history-panel {
   display: flex;
-  align-items: center;
+  flex-direction: column;
   gap: var(--ds-space-2);
-  padding: var(--ds-space-2) var(--ds-space-3);
+  padding: var(--ds-space-3) var(--ds-space-4);
   border-bottom: var(--ds-border);
   background: var(--ds-bg-sunken);
   flex-shrink: 0;
 }
 
-.chat-history-toolbar select {
-  min-width: 0;
-  flex: 1;
+.chat-panel-title {
+  font-size: var(--ds-text-sm);
+  font-weight: var(--ds-weight-strong);
+  color: var(--ds-text-2);
 }
 
-.chat-history-toolbar .ui-btn-sm {
-  min-height: var(--ds-control-h);
+.chat-panel-empty { font-size: var(--ds-text-sm); }
+
+.chat-history-list {
+  list-style: none;
+  max-height: 200px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-history-item {
+  width: 100%;
+  min-height: 40px;
+  padding: var(--ds-space-2);
+  border: 0;
+  border-radius: var(--ds-radius);
+  background: none;
+  font: inherit;
+  font-size: var(--ds-text-sm);
+  color: var(--ds-text);
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chat-history-item:hover { background: var(--ds-bg-hover); }
+.chat-history-item.is-current { background: var(--ds-accent-soft); color: var(--ds-accent); font-weight: var(--ds-weight-strong); }
+
+.chat-history-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-2);
 }
 
 .chat-error {
@@ -146,14 +192,14 @@
   overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
-  gap: var(--ds-space-4);
+  gap: var(--ds-space-5);
 }
 
 .chat-message-list {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: var(--ds-space-4);
+  gap: var(--ds-space-5);
 }
 
 .chat-message-list:empty {
@@ -170,6 +216,7 @@
 
 .chat-welcome-title {
   color: var(--ds-text);
+  font-size: var(--ds-text-lg);
   font-weight: var(--ds-weight-strong);
 }
 
@@ -181,8 +228,8 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--ds-space-2);
-  max-width: 92%;
+  gap: var(--ds-space-1);
+  max-width: 88%;
   min-width: 0;
 }
 
@@ -192,10 +239,28 @@
   max-width: 85%;
 }
 
-.chat-bubble-wrap.bot,
 .chat-bubble-wrap.staff {
   align-self: flex-start;
 }
+
+/* Trợ lý: ảnh HOPI bên trái, nội dung không đóng khung */
+.chat-bubble-wrap.bot {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: var(--ds-space-3);
+  max-width: 100%;
+}
+
+.chat-bot-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ds-space-3);
+}
+
+.chat-plain, .chat-alert { align-self: stretch; }
 
 .chat-bubble {
   font-size: var(--ds-body);
@@ -209,8 +274,9 @@
 
 .chat-bubble-wrap.user .chat-bubble {
   padding: var(--ds-space-2) var(--ds-space-3);
-  background: var(--ds-bg-sunken);
-  border-radius: var(--ds-radius);
+  background: var(--ds-accent);
+  color: var(--ds-on-accent);
+  border-radius: var(--ds-radius-lg);
 }
 
 .chat-bubble-wrap.staff .chat-bubble {
@@ -219,21 +285,35 @@
   border-radius: var(--ds-radius);
 }
 
-.chat-bubble-wrap.bot.RED_ZONE .chat-bubble,
-.chat-bubble-wrap.bot.YELLOW_ZONE .chat-bubble {
-  padding-left: var(--ds-space-3);
-  border-left: 3px solid var(--ds-danger-fill);
-}
-
-.chat-bubble-wrap.bot.YELLOW_ZONE .chat-bubble {
-  border-left-color: var(--ds-warn-fill);
-}
-
-.chat-sender-line {
+/* Cờ đỏ / vàng: hộp nền nhạt có tiêu đề; cờ đỏ kèm nút gọi 115 */
+.chat-alert {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-start;
   gap: var(--ds-space-2);
+  padding: var(--ds-space-3);
+  border: 1px solid var(--ds-danger-line);
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-danger-bg);
+}
+
+.chat-alert.is-yellow {
+  border-color: var(--ds-warn-line);
+  background: var(--ds-warn-bg);
+}
+
+.chat-alert-title {
+  font-size: var(--ds-text-sm);
+  font-weight: var(--ds-weight-strong);
+  color: var(--ds-danger-text);
+}
+
+.chat-alert.is-yellow .chat-alert-title { color: var(--ds-warn-text); }
+
+.chat-pending {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-3);
 }
 
 .chat-sender {
@@ -279,8 +359,18 @@
 }
 
 .citation-tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 var(--ds-space-3);
+  border: 1px solid var(--ds-line-strong);
+  border-radius: var(--ds-radius-pill);
+  background: var(--ds-bg);
   font-size: var(--ds-text-xs);
+  text-decoration: none;
 }
+
+.citation-tag:hover:not(:disabled) { background: var(--ds-accent-soft); }
 
 .citation-tag:disabled {
   color: var(--ds-text-2);
@@ -291,8 +381,7 @@
 /* ---- Lưu ý y tế ---- */
 .chat-disclaimer {
   font-size: var(--ds-text-xs);
-  color: var(--ds-text-2);
-  font-style: italic;
+  color: var(--ds-text-3);
 }
 
 /* ---- Chip (FAQ, gợi ý) ---- */
@@ -405,68 +494,45 @@
   border-top: var(--ds-border);
 }
 
-.chat-emergency-bar {
-  padding: var(--ds-space-2) var(--ds-space-3);
-  background: var(--ds-danger-bg);
-  border-bottom: 1px solid var(--ds-danger-line);
+/* Gợi ý câu hỏi trong lời chào: danh sách dòng, dễ bấm */
+.chat-faq {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+  gap: var(--ds-space-1);
+}
+
+.chat-faq-list {
+  list-style: none;
+  border-bottom: var(--ds-border);
+}
+
+.chat-faq-list li { border-top: var(--ds-border); }
+
+.chat-faq-item {
+  width: 100%;
+  min-height: 48px;
+  display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--ds-space-2);
-  font-size: var(--ds-text-sm);
-  color: var(--ds-danger-text);
-  font-weight: var(--ds-weight-strong);
-}
-
-.chat-faq {
-  padding: 0 var(--ds-space-3);
-}
-
-.chat-faq-toggle {
-  display: flex;
-  align-items: center;
-  gap: var(--ds-space-2);
-  width: 100%;
-  min-height: 36px;
-  padding: 0;
+  gap: var(--ds-space-3);
+  padding: var(--ds-space-2) var(--ds-space-1);
   border: 0;
   background: none;
-  color: var(--ds-text-2);
-  font-size: var(--ds-text-sm);
-  font-weight: var(--ds-weight-strong);
+  font: inherit;
+  color: var(--ds-text);
+  text-align: left;
   cursor: pointer;
 }
 
-.chat-faq-toggle:hover {
-  color: var(--ds-text);
-}
-
-.chat-faq-toggle svg {
-  margin-left: auto;
-}
-
-/* Tối đa khoảng 3 hàng chip, còn lại cuộn trong bảng: không chiếm hết khung chat. */
-.chat-faq-list {
-  max-height: 132px;
-  overflow-y: auto;
-  padding-bottom: var(--ds-space-2);
-}
-
-.chat-faq-list[hidden] {
-  display: none;
-}
+.chat-faq-item:hover:not(:disabled) { background: var(--ds-bg-hover); }
+.chat-faq-item svg { flex: none; color: var(--ds-accent); }
 
 .chat-input-area {
-  padding: var(--ds-space-2) var(--ds-space-3) calc(var(--ds-space-3) + env(safe-area-inset-bottom, 0px));
+  padding: var(--ds-space-3) var(--ds-space-3) calc(var(--ds-space-3) + env(safe-area-inset-bottom, 0px));
   display: flex;
   gap: var(--ds-space-2);
 }
 
-.chat-faq + .chat-input-area {
-  border-top: var(--ds-border);
-  padding-top: var(--ds-space-3);
-}
 
 .chat-input-field {
   flex: 1;
@@ -505,10 +571,6 @@
   .chat-bubble-wrap,
   .chat-bubble-wrap.user {
     max-width: 100%;
-  }
-
-  .chat-faq-list {
-    max-height: 104px;
   }
 
   .chat-card-row .ui-btn {

@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { mockBackend } from './mockBackend.js';
+import { mockBackend, closeAppDialog } from './mockBackend.js';
 
 const SCREENSHOT_DIR = '../docs/design-handoff/screenshots';
 
@@ -209,12 +209,9 @@ test.describe('Patient Portal Responsive & Keyboard Focus Audit (AG-009)', () =>
       });
 
       shellWidths[vp.width] = layout.shellWidth;
-      expect(layout.shellWidth).toBeLessThanOrEqual(1600.5);
+      // Khung phủ hết bề ngang màn hình (không còn lề trống hai bên).
+      expect(Math.abs(layout.shellWidth - vp.width)).toBeLessThanOrEqual(20);
       expect(layout.alignItems).toBe('start');
-      if (vp.width >= 1920) {
-        expect(layout.shellLeft).toBeGreaterThan(80);
-        expect(Math.abs(layout.shellLeft - layout.shellRightGutter)).toBeLessThanOrEqual(2);
-      }
 
       await page.evaluate(() =>
         Promise.all(document.getAnimations().map((a) => a.finished.catch(() => {})))
@@ -227,7 +224,12 @@ test.describe('Patient Portal Responsive & Keyboard Focus Audit (AG-009)', () =>
       const checkinWidth = await page.evaluate(
         () => Math.round((document.querySelector('.pw-checkin-wrap')?.getBoundingClientRect().width ?? 0) * 100) / 100
       );
-      expect(checkinWidth).toBeLessThanOrEqual(960.5);
+      // Màn ≥ 1280px: Sinh hiệu và Triệu chứng chia 2 cột; hẹp hơn thì 1 cột.
+      const checkinCols = await page.evaluate(() => {
+        const g = document.querySelector('.pw-checkin-grid');
+        return g ? getComputedStyle(g).gridTemplateColumns.split(' ').filter(Boolean).length : 0;
+      });
+      expect(checkinCols).toBe(vp.width >= 1280 ? 2 : 1);
       if (vp.width === 1920) {
         await page.evaluate(() =>
           Promise.all(document.getAnimations().map((a) => a.finished.catch(() => {})))
@@ -269,8 +271,6 @@ test.describe('Patient Portal Responsive & Keyboard Focus Audit (AG-009)', () =>
     }
 
     expect(shellWidths[1920]).toBeGreaterThan(shellWidths[1440]);
-    expect(shellWidths[1920]).toBeLessThanOrEqual(1600.5);
-    expect(shellWidths[2560]).toBeLessThanOrEqual(1600.5);
     console.log('MEASURED_SECTION_METRICS:', JSON.stringify(sectionMetrics));
   });
 
@@ -362,12 +362,14 @@ test.describe('Patient Portal Responsive & Keyboard Focus Audit (AG-009)', () =>
     const before = await cards.count();
     // SNOOZE: backend mới chưa có endpoint hoãn (adapter chỉ gỡ nhắc nhở khỏi UI), nên không có request để chờ.
     await cards.first().locator('.btn-snooze').click();
+    await closeAppDialog(page);
     await expect(cards).toHaveCount(before - 1);
     // ACK gọi POST /notifications/{id}/read
     await Promise.all([
       page.waitForResponse((res) => res.url().includes('/notifications/') && res.request().method() === 'POST'),
       cards.first().locator('.btn-ack').click(),
     ]);
+    await closeAppDialog(page);
     expect(ackedUrls.length).toBe(1);
     console.log('MEASURED_REMINDER_CONTAINMENT:', JSON.stringify(reminderContainment));
   });

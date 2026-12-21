@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useId, useRef, useState } from 'react';
+import { showConfirm } from '../../utils/dialog';
 import { getMemory, deleteMemory, errorMessage } from '../../services/api';
 import PdfViewerModal from './PdfViewerModal';
 import useChat from './useChat';
@@ -8,8 +9,6 @@ import ChatHeader from './parts/ChatHeader';
 import ChatToolbar from './parts/ChatToolbar';
 import MemoryPanel from './parts/MemoryPanel';
 import MessageList from './parts/MessageList';
-import FaqChips from './parts/FaqChips';
-import EmergencyBar from './parts/EmergencyBar';
 import Composer, { MAX_MESSAGE_LENGTH } from './parts/Composer';
 
 const CLOSED_PDF = { isOpen: false, documentTag: '', documentName: '', pdfPage: 1 };
@@ -28,6 +27,7 @@ export default function FloatingChatWidget({
   const [inputText, setInputText] = useState('');
   const [isExpanded, setIsExpanded] = useState(false);
   const [showMemory, setShowMemory] = useState(false);
+  const [showHistory, setShowHistory] = useState(false);
   const [memory, setMemory] = useState([]);
   const [pdf, setPdf] = useState(CLOSED_PDF);
   const inputRef = useRef(null);
@@ -91,15 +91,20 @@ export default function FloatingChatWidget({
   useEffect(() => {
     if (!isOpen || pdf.isOpen) return undefined;
     const onEscape = e => {
-      if (e.key === 'Escape') { e.preventDefault(); setIsOpen(false); }
+      if (e.key === 'Escape' && !document.querySelector('dialog[open]')) { e.preventDefault(); setIsOpen(false); }
     };
     document.addEventListener('keydown', onEscape);
     return () => document.removeEventListener('keydown', onEscape);
   }, [isOpen, pdf.isOpen, setIsOpen]);
 
-  const selectConversation = id => { setShowMemory(false); return chat.selectConversation(id); };
+  const selectConversation = id => { setShowMemory(false); setShowHistory(false); return chat.selectConversation(id); };
   const removeConversation = async () => {
-    if (!chat.conversationId || !window.confirm('Xóa cuộc trò chuyện này và các ghi nhớ phát sinh từ cuộc trò chuyện?')) return;
+    if (!chat.conversationId) return;
+    const ok = await showConfirm({
+      tone: 'danger', title: 'Xoá cuộc trò chuyện?',
+      message: 'Cuộc trò chuyện này và các ghi nhớ phát sinh từ nó sẽ bị xoá.', confirmLabel: 'Xoá',
+    });
+    if (!ok) return;
     setShowMemory(false);
     await chat.removeConversation();
   };
@@ -116,7 +121,6 @@ export default function FloatingChatWidget({
   const closePdf = useCallback(() => setPdf(prev => ({ ...prev, isOpen: false })), []);
 
   const redAlert = initialAlertMessage?.safety_status === 'RED_ZONE';
-  const lastIsRed = messages.length > 0 && messages[messages.length - 1].safety_status === 'RED_ZONE';
 
   return (
     <>
@@ -147,22 +151,26 @@ export default function FloatingChatWidget({
         >
           <ChatHeader
             titleId={titleId}
-            patientName={patientName}
             isExpanded={isExpanded}
             onToggleExpand={() => setIsExpanded(v => !v)}
             onClose={() => setIsOpen(false)}
             closeBtnRef={closeBtnRef}
-          />
-          <ChatToolbar
-            conversations={chat.conversations}
-            conversationId={chat.conversationId}
-            disabled={busy}
-            showMemory={showMemory}
-            onSelect={selectConversation}
             onNew={() => selectConversation('')}
-            onToggleMemory={toggleMemory}
-            onDelete={removeConversation}
+            showHistory={showHistory}
+            onToggleHistory={() => { setShowHistory(v => !v); setShowMemory(false); }}
+            disabled={busy}
           />
+          {showHistory && (
+            <ChatToolbar
+              conversations={chat.conversations}
+              conversationId={chat.conversationId}
+              disabled={busy}
+              showMemory={showMemory}
+              onSelect={selectConversation}
+              onToggleMemory={toggleMemory}
+              onDelete={removeConversation}
+            />
+          )}
           {chat.error && <p className="ui-callout ui-callout-danger chat-error" role="alert">{chat.error}</p>}
           {showMemory && <MemoryPanel notes={memory} onForget={forget} />}
 
@@ -180,17 +188,11 @@ export default function FloatingChatWidget({
             isOpen={isOpen}
             onSuggestion={sendSuggestion}
             onOpenCitation={openCitation}
+            faq={chat.faq}
+            onPickFaq={q => sendTurn(q.text)}
           />
 
           <div className="chat-footer">
-            {lastIsRed && <EmergencyBar />}
-            <FaqChips
-              key={chat.conversationId || 'new'}
-              faq={chat.faq}
-              hasMessages={messages.length > 0}
-              onPick={q => sendTurn(q.text)}
-              disabled={busy}
-            />
             <Composer
               value={inputText}
               onChange={setInputText}
@@ -210,6 +212,7 @@ export default function FloatingChatWidget({
         documentTag={pdf.documentTag}
         documentName={pdf.documentName}
         pdfPage={pdf.pdfPage}
+        chunkId={pdf.chunkId}
       />
     </>
   );

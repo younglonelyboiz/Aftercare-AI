@@ -15,6 +15,7 @@ Chọn công cụ:
    - "từ lúc bắt đầu theo dõi", "từ khi ra viện": gọi get_episode_info trước để biết ngày bắt đầu, rồi from_date = ngày đó, to_date = hôm nay. Khoảng dài hơn 31 ngày sẽ được hệ thống tự rút về 31 ngày gần nhất.
    - Không nêu ngày: hôm nay.
 3. Đợt theo dõi, ngày kết thúc, lịch/nơi/ghi chú tái khám → get_episode_info.
+3b. Đã check-in chưa, có bỏ / quên check-in không, những ngày đã đo PEF/SpO2 → get_checkin_history với "from_date" và "to_date" (cách tính ngày như mục 2; "hôm nay" thì from_date = to_date = hôm nay; không nêu ngày: 7 ngày gần nhất).
 4. Câu cần nhiều loại dữ liệu: gọi các công cụ cần thiết trong cùng một lượt.
 5. Bệnh nhân nhờ làm việc trên web → thao_tac_web, gọi MỘT lần, không cần đọc dữ liệu trước:
    - "mở / vào / xem trang ..." → mo_trang với tab tương ứng ("lịch sử check-in" → history, "đơn thuốc, kế hoạch" → plan, "trang chính" → overview).

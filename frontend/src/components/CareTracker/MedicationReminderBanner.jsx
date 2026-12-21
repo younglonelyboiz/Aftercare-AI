@@ -22,7 +22,7 @@ export default function MedicationReminderBanner({ reminders = [], onAcknowledge
                 </span>
                 {rem.scheduled_time && !isVisit && (
                   <span className="reminder-time">
-                    Giờ hẹn: {String(rem.scheduled_time).slice(0, 5)}
+                    Giờ hẹn: {rem.scheduled_label || String(rem.scheduled_time).slice(0, 5)}
                   </span>
                 )}
               </div>
