@@ -188,3 +188,12 @@ def view_document(document_tag: str, ctx: AuthContext = Depends(get_ctx)):
         raise HTTPException(status_code=404, detail="Không tìm thấy tài liệu")
     return FileResponse(path, media_type="application/pdf",
                         headers={"Content-Disposition": f'inline; filename="{document_tag}.pdf"'})
+
+
+@viewer_router.get("/chunks/{chunk_id}")
+def chunk_text(chunk_id: str, ctx: AuthContext = Depends(get_ctx)):
+    """Nội dung chunk được trích dẫn (chỉ đọc), để tô sáng đoạn văn trong PDF."""
+    data = service.chunk_text(chunk_id)
+    if data is None:
+        raise HTTPException(status_code=404, detail="Không tìm thấy đoạn tài liệu")
+    return data
