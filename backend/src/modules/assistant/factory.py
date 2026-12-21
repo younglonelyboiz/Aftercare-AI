@@ -1,6 +1,8 @@
 """Lắp ráp ChatOrchestrator với component thật. Cờ query cache lấy từ Settings (mặc định tắt)."""
 from __future__ import annotations
 
+from functools import lru_cache
+
 from src.core.security import AuthContext
 from src.modules.assistant import messages as msg
 from src.modules.assistant.orchestrator.state import Deps
@@ -143,3 +145,11 @@ def build_orchestrator(gateway=None, registry: ToolRegistry | None = None) -> Ch
         citation_meta=knowledge_service.citation_meta,
     )
     return ChatOrchestrator(deps)
+
+
+@lru_cache
+def free_text_extractor() -> InputGuard:
+    """A12 cho ô "Triệu chứng khác" của check-in (observation.free_text): cùng prompt trích xuất với chat."""
+    from src.modules.assistant.llm.gateway import LLMGateway
+    gateway = LLMGateway()
+    return InputGuard(PolicyChecker(), gateway, model=getattr(gateway, "fast_model", lambda: None)())

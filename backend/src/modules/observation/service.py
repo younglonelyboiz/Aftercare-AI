@@ -19,6 +19,7 @@ from src.modules.care import schedule
 from src.modules.care import service as care_service
 from src.modules.identity import policy
 from src.modules.observation import repository as repo
+from src.modules.observation import free_text
 from src.modules.observation.schemas import CheckinIn, DuLieu, MedicationTickIn, SymptomIn, normalize_chat
 from src.modules.screening import service as screening_service
 
@@ -50,7 +51,7 @@ def _validate(du_lieu: dict) -> dict:
 
 def _obs_dict(obs, screening: dict | None = None, created: bool = True) -> dict:
     return {"ma_observation": obs.ma, "ma_dot": obs.ma_dot, "loai": obs.loai, "nguon": obs.nguon,
-            "du_lieu": obs.du_lieu, "ngay_lich": obs.ngay_lich, "tao_luc": obs.tao_luc, "created": created, "screening": screening}
+            "du_lieu": obs.du_lieu, "loi_ke_goc": obs.loi_ke_goc, "ngay_lich": obs.ngay_lich, "tao_luc": obs.tao_luc, "created": created, "screening": screening}
 
 
 def _log_dict(log) -> dict:
@@ -91,17 +92,26 @@ def _screen(s: Session, obs) -> dict:
 
 def submit_checkin(ctx: AuthContext, ma_dot: UUID, body: CheckinIn, session: Session | None = None) -> dict:
     """Check-in dạng form, cần kế hoạch đang hiệu lực; tick thuốc kèm theo cùng giao dịch; rồi sàng lọc."""
+    note = (body.loi_ke_goc or "").strip()
     with _scope(session) as s:
         _own_episode(ctx, s, ma_dot)
         plan = care_service.get_active_plan_internal(s, ma_dot)
         if plan is None:
             raise Conflict("Đợt chưa có kế hoạch đã duyệt.")
-        du_lieu = _validate(body.du_lieu)
+        du_lieu, from_note = _validate(body.du_lieu), {}
+        old = repo.find_by_key(s, ctx.user_id, body.khoa_chong_trung)
+        if note and old is not None:   # gửi lại: dùng lại phần đã đọc từ lời kể (LLM có thể trả khác); _store so hash
+            from_note = {k: v["gia_tri"] for k, v in (old.du_lieu or {}).items()
+                         if isinstance(v, dict) and v.get("nguon") == "ai_trich_xuat"}
+            du_lieu = {**du_lieu, **{k: old.du_lieu[k] for k in from_note}}
+        elif note:                     # ô "Triệu chứng khác": đọc như chat rồi gộp, sàng lọc trên dữ liệu đã gộp
+            du_lieu, from_note = free_text.merge(du_lieu, free_text.read(note, ctx))
+            du_lieu = _validate(du_lieu)
         obs, created = _store(s, ctx, ma_dot, loai="checkin", nguon="form", du_lieu=du_lieu, khoa=body.khoa_chong_trung,
                               ngay_lich=body.ngay_lich, loi_ke_goc=body.loi_ke_goc, ma_ke_hoach=plan["id"])
         for tick in body.thuoc:
             _tick(s, ctx, ma_dot, plan, tick, ma_observation=obs.ma)
-        return _obs_dict(obs, _screen(s, obs), created)
+        return {**_obs_dict(obs, _screen(s, obs), created), "tu_loi_ke": from_note}
 
 
 def submit_symptom(ctx: AuthContext, ma_dot: UUID, body: SymptomIn, session: Session | None = None) -> dict:
