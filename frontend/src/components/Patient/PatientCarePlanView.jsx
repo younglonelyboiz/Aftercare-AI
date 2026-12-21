@@ -51,7 +51,7 @@ export default function PatientCarePlanView({ carePlan, onCheckinToday, compactH
         <h3 className="pw-subtitle">Thuốc kiểm soát duy trì (hằng ngày)</h3>
 
         {controllers.length === 0 ? (
-          <p className="ui-muted">Không có thuốc duy trì hằng ngày (Bậc 1 theo GINA).</p>
+          <p className="ui-muted">Không có thuốc duy trì hằng ngày (bậc điều trị 1).</p>
         ) : (
           <ul className="ui-list ui-card-list">
             {controllers.map(item => {

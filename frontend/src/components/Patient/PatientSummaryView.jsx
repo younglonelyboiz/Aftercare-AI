@@ -1,4 +1,5 @@
 import React from 'react';
+import { fmtDate } from '../../utils/format';
 
 const NOT_UPDATED = 'Chưa cập nhật';
 const present = (v) => (v === undefined || v === null || v === '' || v === '--' ? null : v);
@@ -30,7 +31,7 @@ export default function PatientSummaryView({ profile }) {
             {[present(patient_info.age) && `${patient_info.age} tuổi`, present(patient_info.gender)].filter(Boolean).join(' • ') || NOT_UPDATED}
           </dd>
           <dt>Xuất viện</dt>
-          <dd>{present(patient_info.discharge_date) || NOT_UPDATED}</dd>
+          <dd>{present(patient_info.discharge_date) ? fmtDate(patient_info.discharge_date) : NOT_UPDATED}</dd>
           <dt>Bệnh viện theo dõi</dt>
           <dd>{present(follow_up.hospital) || NOT_UPDATED}</dd>
           <dt>Tái khám dự kiến</dt>

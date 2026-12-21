@@ -1,4 +1,6 @@
 import React from 'react';
+import { PEF_RANGE, SPO2_RANGE, inRange } from '../../utils/vitals';
+import useSettled from '../../hooks/useSettled';
 
 export default function PatientVitalsCard({
   pef,
@@ -20,12 +22,18 @@ export default function PatientVitalsCard({
   const getSpo2Status = (val) => {
     if (noSpo2Device) return { text: 'Chưa có thiết bị đo', cls: '' };
     if (val == null) return { text: 'Chưa nhập', cls: '' };
+    if (!inRange(val, SPO2_RANGE)) return { text: `Nhập số ${SPO2_RANGE[0]}–${SPO2_RANGE[1]}`, cls: '' };
     if (val >= 95) return { text: 'Ổn định (≥ 95%)', cls: 'ui-status-ok' };
     if (val >= 92) return { text: 'Cảnh báo giảm nhẹ (92–94%)', cls: 'ui-status-warn' };
     return { text: 'Nguy hiểm (< 92% thiếu oxy)', cls: 'ui-status-danger' };
   };
 
-  const spo2Status = getSpo2Status(spo2);
+  // Đang gõ thì chưa đánh giá; chờ số đứng yên rồi mới hiện nhãn.
+  const pefSettled = useSettled(pef);
+  const spo2Settled = useSettled(spo2);
+  const pefTyping = pef != null && pef !== pefSettled;
+  const spo2Typing = !noSpo2Device && spo2 != null && spo2 !== spo2Settled;
+  const spo2Status = spo2Typing ? { text: 'Đang nhập…', cls: '' } : getSpo2Status(spo2Settled);
 
   return (
     <section aria-label="Khối sinh hiệu hô hấp" className="pw-vitals ui-section">
@@ -43,8 +51,8 @@ export default function PatientVitalsCard({
             <input
               id="pef-number-input"
               type="number"
-              min="100"
-              max="800"
+              min={PEF_RANGE[0]}
+              max={PEF_RANGE[1]}
               value={pef ?? ''}
               placeholder="Nhập số đo"
               onChange={(e) => setPef(e.target.value === '' ? null : Number(e.target.value))}
@@ -52,7 +60,11 @@ export default function PatientVitalsCard({
               aria-label="Chỉ số PEF đo được"
             />
             <span className="ui-muted">L/phút</span>
-            {pefRatio !== null && (
+            {pefTyping && <span className="ui-status">Đang nhập…</span>}
+            {!pefTyping && pefSettled != null && !inRange(pefSettled, PEF_RANGE) && (
+              <span className="ui-status">Nhập số {PEF_RANGE[0]}–{PEF_RANGE[1]}</span>
+            )}
+            {!pefTyping && pefRatio !== null && (
               <span className={`ui-status ${zoneStatusClass[currentZone] || zoneStatusClass.green}`}>
                 {pefRatio}% chuẩn
               </span>
@@ -85,8 +97,8 @@ export default function PatientVitalsCard({
             <input
               id="spo2-number-input"
               type="number"
-              min="70"
-              max="100"
+              min={SPO2_RANGE[0]}
+              max={SPO2_RANGE[1]}
               disabled={noSpo2Device}
               value={noSpo2Device ? '' : (spo2 ?? '')}
               placeholder={noSpo2Device ? '' : 'Nhập số đo'}

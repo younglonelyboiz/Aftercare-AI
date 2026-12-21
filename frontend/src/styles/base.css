@@ -110,7 +110,8 @@
 .ui-choice input { accent-color: var(--ds-accent); width: 16px; height: 16px; }
 
 /* ---------------- Tab ---------------- */
-.ui-tabs { display: flex; gap: var(--ds-space-1); border-bottom: var(--ds-border); overflow-x: auto; scrollbar-width: thin; }
+.ui-tabs { display: flex; gap: var(--ds-space-1); border-bottom: var(--ds-border); overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+.ui-tabs::-webkit-scrollbar { display: none; }
 .ui-tab {
   display: inline-flex; align-items: center; gap: var(--ds-space-2); white-space: nowrap;
   padding: var(--ds-space-2) var(--ds-space-3); margin-bottom: -1px;
@@ -205,6 +206,15 @@ dialog.ui-dialog:not([open]) { display: none; }
 .ui-dialog-title { font-size: var(--ds-text-md); }
 .ui-dialog-body { padding: var(--ds-space-4) var(--ds-space-5); overflow-y: auto; display: flex; flex-direction: column; gap: var(--ds-space-4); }
 .ui-dialog-foot { display: flex; justify-content: flex-end; gap: var(--ds-space-2); padding: var(--ds-space-3) var(--ds-space-5); border-top: var(--ds-border); }
+.app-dialog { width: min(440px, calc(100vw - 32px)); margin: auto; padding: 0; border: 0; }
+.app-dialog::backdrop { background: var(--ds-scrim); }
+.app-dialog-body { display: flex; gap: var(--ds-space-3); align-items: flex-start; padding: var(--ds-space-5); }
+.app-dialog-icon { flex-shrink: 0; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--ds-accent-soft); color: var(--ds-accent); }
+.app-dialog.tone-ok .app-dialog-icon { background: var(--ds-ok-bg); color: var(--ds-ok-text); }
+.app-dialog.tone-warn .app-dialog-icon { background: var(--ds-warn-bg); color: var(--ds-warn-text); }
+.app-dialog.tone-danger .app-dialog-icon { background: var(--ds-danger-bg); color: var(--ds-danger-text); }
+.app-dialog-msg { margin-top: var(--ds-space-1); color: var(--ds-text-2); white-space: pre-line; }
+.app-dialog .ui-dialog-foot { border-top: 0; padding-top: 0; padding-bottom: var(--ds-space-4); }
 .ui-toast {
   position: fixed; right: var(--ds-space-4); bottom: var(--ds-space-4); z-index: 60; width: min(380px, calc(100vw - 32px));
   padding: var(--ds-space-3) var(--ds-space-4); border-radius: var(--ds-radius-lg); border: var(--ds-border); border-left-width: 3px;
@@ -226,14 +236,20 @@ dialog.ui-dialog:not([open]) { display: none; }
 }
 
 /* Đồng hồ demo (trang quản trị) */
-.demo-clock-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--ds-space-2); }
+.demo-clock-now { margin: 0 0 var(--ds-space-5); row-gap: var(--ds-space-2); }
+.demo-clock-form { margin-bottom: var(--ds-space-3); display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--ds-space-2); }
 
 /* Trao đổi nhân viên - bệnh nhân theo hồ sơ ca (CaseChat) */
-.case-chat-list { display: flex; flex-direction: column; gap: var(--ds-space-2); max-height: 280px; overflow-y: auto; margin: 0; padding: 0; list-style: none; }
-.case-chat-msg { display: flex; flex-direction: column; gap: var(--ds-space-1); padding: var(--ds-space-2) var(--ds-space-3); border-radius: var(--ds-radius); background: var(--ds-bg-sunken); }
-.case-chat-msg.is-nhan_vien { background: var(--ds-accent-soft); }
-.case-chat-msg.is-tro_ly { background: transparent; border: 1px solid var(--ds-line); }
-.case-chat-sender { font-size: var(--ds-text-sm); font-weight: var(--ds-weight-strong); }
+.case-chat-list { display: flex; flex-direction: column; gap: var(--ds-space-2); margin: 0; padding: 0; list-style: none; }
+.case-chat-list.is-all { max-height: 420px; overflow-y: auto; padding-right: var(--ds-space-1); }
+.case-chat-msg { display: flex; flex-direction: column; gap: var(--ds-space-1); max-width: 92%; padding: var(--ds-space-2) var(--ds-space-3); border-radius: var(--ds-radius-lg); background: var(--ds-bg-sunken); }
+.case-chat-msg.is-benh_nhan { align-self: flex-start; }
+.case-chat-msg.is-nhan_vien { align-self: flex-end; background: var(--ds-accent-soft); }
+.case-chat-msg.is-tro_ly { align-self: flex-end; background: var(--ds-bg); border: 1px solid var(--ds-line); }
+.case-chat-sender { font-size: var(--ds-text-xs); font-weight: var(--ds-weight-strong); color: var(--ds-text-2); }
 .case-chat-text { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
-.case-chat-form { display: flex; gap: var(--ds-space-2); align-items: flex-end; margin-top: var(--ds-space-2); }
+.case-chat-text.is-clamped { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.case-chat-more { align-self: flex-start; padding: 0; border: 0; background: none; color: var(--ds-accent); font-size: var(--ds-text-sm); cursor: pointer; }
+.case-chat-toggle { margin-bottom: var(--ds-space-2); }
+.case-chat-form { display: flex; gap: var(--ds-space-2); align-items: flex-end; margin-top: var(--ds-space-3); }
 .case-chat-input { flex: 1; resize: vertical; }

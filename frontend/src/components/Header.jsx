@@ -21,23 +21,23 @@ export default function Header({
 
         {user.role !== 'admin' && (
           <nav className="p052-header-actions" aria-label="Cổng làm việc">
-            <div className="ui-tabs p052-portal-tabs">
+            <div className="p052-segment">
               <button
                 type="button"
-                className={`ui-tab${currentPortal === 'patient' ? ' active is-active' : ''}`}
+                className={currentPortal === 'patient' ? 'is-active' : ''}
                 aria-current={currentPortal === 'patient' ? 'page' : undefined}
                 onClick={() => onSwitchPortal('patient')}
               >
-                Bệnh nhân
+                Hồ sơ bệnh nhân
               </button>
               {user.role === 'nurse' && (
                 <button
                   type="button"
-                  className={`ui-tab${currentPortal === 'nurse' ? ' active is-active' : ''}`}
+                  className={currentPortal === 'nurse' ? 'is-active' : ''}
                   aria-current={currentPortal === 'nurse' ? 'page' : undefined}
                   onClick={() => onSwitchPortal('nurse')}
                 >
-                  Điều dưỡng
+                  Theo dõi
                 </button>
               )}
             </div>
@@ -48,7 +48,7 @@ export default function Header({
           <div className="p052-user">
             <span className="p052-user-name">{user.full_name}</span>
           </div>
-          <button type="button" onClick={onLogout} className="ui-btn ui-btn-ghost p052-logout">
+          <button type="button" onClick={onLogout} className="ui-btn ui-btn-sm p052-logout">
             Đăng xuất
           </button>
         </div>

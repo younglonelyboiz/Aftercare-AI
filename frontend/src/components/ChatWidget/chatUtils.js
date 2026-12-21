@@ -8,8 +8,8 @@ export const MEDICAL_DISCLAIMER =
 
 // Dùng khi GET /chat/faq lỗi hoặc rỗng.
 export const FALLBACK_FAQ = [
-  'Các bước sử dụng bình xịt định liều (MDI) chuẩn xác là gì?',
-  'Khi đi tái khám hen định kỳ cần mang theo những gì?',
+  'Sau khi hít thuốc chứa corticoid có cần súc miệng không?',
+  'Sự khác biệt giữa thuốc duy trì hàng ngày và thuốc cắt cơn nhanh là gì?',
 ].map(q => ({ label: q, text: q }));
 
 // Tin nhắn từ getConversation -> dạng hiển thị.
@@ -23,7 +23,7 @@ export const asMessage = m => ({
   sequence: m.sequence,
 });
 
-// Câu trả lời của sendChatMessageStream -> tin nhắn của trợ lý (reveal: hiện dần).
+// Câu trả lời của sendChatMessageStream -> tin nhắn của trợ lý (hiện ngay, không hiệu ứng gõ chữ).
 export const asBotReply = data => ({
   id: data.message_id,
   sender: 'bot',
@@ -33,12 +33,11 @@ export const asBotReply = data => ({
   citations: data.citations || [],
   suggestions: data.suggestions || [],
   action_card: data.action_card,
-  reveal: true,
 });
 
 // Gộp danh sách tin từ server (sau khi WS báo hoặc polling) vào state hiện tại.
 // Server là nguồn chuẩn cho danh sách và thứ tự, nhưng `suggestions` / `action_card` không lưu DB, chỉ có ở câu trả
-// lời vừa nhận qua SSE: giữ lại các trường đó (và id, `reveal` để bong bóng không dựng lại) cho tin đã có trong state.
+// lời vừa nhận qua SSE: giữ lại các trường đó (và id để bong bóng không dựng lại) cho tin đã có trong state.
 // Khớp theo id, rồi theo số thứ tự; tin chưa có số thứ tự (vừa gửi/nhận, id tạm) thì theo người gửi + nội dung,
 // ưu tiên tin gần cuối nhất.
 export const mergeMessages = (prev, incoming) => {
@@ -58,16 +57,14 @@ export const mergeMessages = (prev, incoming) => {
       id: old.id,
       ...(old.suggestions ? { suggestions: old.suggestions } : {}),
       ...(old.action_card ? { action_card: old.action_card } : {}),
-      ...(old.reveal ? { reveal: old.reveal } : {}),
     };
   });
 };
 
 export const SAFETY_LABELS = {
-  RED_ZONE: { text: 'Cờ đỏ cấp cứu', tone: 'ui-status-danger' },
-  YELLOW_ZONE: { text: 'Cảnh báo hen vàng', tone: 'ui-status-warn' },
+  RED_ZONE: { text: 'Dấu hiệu cấp cứu', tone: 'ui-status-danger' },
+  YELLOW_ZONE: { text: 'Cảnh báo vùng vàng', tone: 'ui-status-warn' },
 };
-export const DEFAULT_SAFETY_LABEL = { text: 'Tư vấn y khoa', tone: '' };
 
 const isByt = c => c.document_tag?.includes('byt') || c.citation?.includes('1851');
 export const citationLabel = c => c.label || `${isByt(c) ? 'BYT QĐ 1851' : 'GINA 2023'} • Tr. ${c.pdf_page || 1}`;
@@ -75,6 +72,7 @@ export const citationPdf = c => ({
   documentTag: c.document_tag || (c.citation?.includes('1851') ? 'byt_1851' : 'gina_2023'),
   documentName: c.document_name || c.citation || 'Tài liệu y khoa',
   pdfPage: c.pdf_page || 1,
+  chunkId: c.chunk_id || null,
 });
 
 // Chuyển tab cổng bệnh nhân (PatientDashboard đọc ?tab= và nghe popstate). Chỉ nhận 4 tab cố định.
@@ -88,9 +86,6 @@ export const openPatientTab = tab => {
   return true;
 };
 
-export const prefersReducedMotion = () =>
-  typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-
 // Thẻ thao tác web có "auto": chạy một lần khi câu trả lời vừa tới (mở trang / điền sẵn form, không ghi dữ liệu).
 // Đánh dấu theo object thẻ: mở lại khung chat hay render lại không chạy lần hai; tải lại trang thì thẻ không còn.
 export const PREFILL_CHECKIN_EVENT = 'aftercare:prefill-checkin';
@@ -103,4 +98,18 @@ export const runAutoOnce = (card, fn) => {
 export const prefillCheckin = prefill => {
   window.dispatchEvent(new CustomEvent(PREFILL_CHECKIN_EVENT, { detail: prefill || {} }));
   openPatientTab('checkin');
+};
+
+// Chỉ gợi ý vài câu khi mở khung chat lần đầu: ưu tiên các câu có đoạn tài liệu nói đúng ý câu trả lời
+// (súc miệng sau ICS - GINA tr.45; duy trì/cắt cơn - BYT tr.18; vắc xin cúm - BYT tr.23; Aspirin/NSAID - GINA tr.36).
+const FAQ_PRIORITY = [/súc miệng/i, /duy trì.*cắt cơn/i, /vắc xin cúm/i, /Aspirin/i];
+export const pickFaq = (faq, n = 4) => {
+  const list = faq || [];
+  const picked = [];
+  FAQ_PRIORITY.forEach(re => {
+    const q = list.find(x => re.test(x.label) && !picked.includes(x));
+    if (q) picked.push(q);
+  });
+  list.forEach(x => { if (picked.length < n && !picked.includes(x)) picked.push(x); });
+  return picked.slice(0, n);
 };

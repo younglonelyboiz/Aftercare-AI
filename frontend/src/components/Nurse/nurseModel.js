@@ -10,7 +10,7 @@ export const CASE_TABS = [
     match: t => t.status === 'ACKNOWLEDGED' && Boolean(t.doctor_decision) },
 ];
 
-export const ZONE_LABEL = { RED: 'Đỏ', YELLOW: 'Vàng', GREEN: 'Xanh', UNKNOWN: 'Chưa đo' };
+export const ZONE_LABEL = { RED: 'Vùng đỏ', YELLOW: 'Vùng vàng', GREEN: 'Vùng xanh', UNKNOWN: 'Chưa xác định', NONE: 'Chưa check-in' };
 export const PRIORITY_LABEL = { P0_CRITICAL: 'Khẩn', P1_HIGH: 'Cao', P2_MEDIUM: 'Thường' };
 
 export function caseStatusLabel(t) {

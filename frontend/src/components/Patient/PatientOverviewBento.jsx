@@ -95,7 +95,7 @@ export default function PatientOverviewBento({
         reminder: target,
         isOverdue,
         title: target?.title || 'Nhắc nhở điều trị',
-        time: target?.scheduled_time ? String(target.scheduled_time).slice(0, 5) : null,
+        time: target?.scheduled_label || (target?.scheduled_time ? String(target.scheduled_time).slice(0, 5) : null),
         extraCount: Math.max(0, reminders.length - 1),
       };
     }
@@ -132,7 +132,7 @@ export default function PatientOverviewBento({
           <p className="pw-welcome-desc ui-page-lead">
             {profile?.clinical_status?.asthma_severity && profile.clinical_status.asthma_severity !== '--'
               ? `Phân loại: ${profile.clinical_status.asthma_severity}.`
-              : 'Theo dõi hô hấp và kế hoạch hành động GINA mỗi ngày.'}
+              : 'Theo dõi hô hấp, thuốc và kế hoạch xử trí hen của bạn mỗi ngày.'}
           </p>
 
           <div className="pw-welcome-meta">
@@ -187,16 +187,18 @@ export default function PatientOverviewBento({
             <>
               <p className="ui-muted pw-today-note">Lịch theo kế hoạch cá nhân. Hiện không có nhắc nhở đang chờ.</p>
               <ul className="ui-list ui-card-list pw-today-schedule">
-                {carePlan.items.filter((item) => item.active_today !== false).map((item) => (
+                {carePlan.items
+                  .filter((item) => item.active_today !== false)
+                  .sort((a, b) => (a.schedule_times?.[0] || '99:99').localeCompare(b.schedule_times?.[0] || '99:99'))
+                  .map((item) => (
                   <li key={item.id}>
                     <div className="ui-list-row pw-plan-reference">
                       <span className="pw-time ui-num">
-                        {item.schedule_times?.length ? item.schedule_times.join(' · ') : ''}
+                        {item.schedule_times?.length ? item.schedule_times.join(' · ') : 'Khi cần'}
                       </span>
                       <div className="pw-row-main">
                         <strong>{item.title}</strong>
                         {item.dosage && <span className="ui-muted">{item.dosage}</span>}
-                        {!item.schedule_times?.length && <span className="ui-muted ui-small">Chưa có giờ cụ thể</span>}
                       </div>
                       {item.item_type === 'PEF_MEASURE' && (
                         <button type="button" className="pw-btn-soft ui-btn" onClick={onGoTodayCheckin}>

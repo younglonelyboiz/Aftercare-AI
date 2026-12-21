@@ -288,6 +288,9 @@ const mapCitation = c => {
     pdf_page: page, no_pdf: false };
 };
 
+// Nội dung chunk được trích dẫn, để trình xem PDF tô sáng đúng đoạn.
+export const getChunkText = async chunkId => (await apiClient.get(`/documents/chunks/${encodeURIComponent(chunkId)}`)).data;
+export const documentPdfUrl = tag => `${API_BASE_URL}/documents/view/${tag}`;
 export const documentViewUrl = (tag, page) => `${API_BASE_URL}/documents/view/${tag}#page=${page || 1}`;
 
 const safetyOf = (intent, status) => {
@@ -562,7 +565,8 @@ export const getCheckinHistory = async (patientId, days = 30) => {
       dangerSign: val(o.du_lieu, 'kho_tho') === 'kho_noi_kho_di',
     },
     action_zone: zones[i].status === 'fulfilled' ? zoneOf(zones[i].value.ket_qua) : null,
-    notes: '',
+    // Bản ghi cũ lưu "Check-in ngày …" vào loi_ke_goc: không phải lời bệnh nhân, bỏ qua.
+    notes: o.loi_ke_goc && !/^Check-in ngày/.test(o.loi_ke_goc) ? o.loi_ke_goc : '',
   }));
 };
 
@@ -573,6 +577,8 @@ export const getCheckinHistory = async (patientId, days = 30) => {
 // Trả { now, offset_giay, dang_gia, label?, created? }.
 export const getDemoClock = () => get('/demo/clock');
 export const setDemoClock = body => apiClient.put('/demo/clock', body).then(data);
+// Đặt lại dữ liệu demo: xoá dữ liệu phát sinh, nạp lại seed và lịch sử mẫu. Trả { history, counts }.
+export const resetDemoData = () => apiClient.post('/demo/reset').then(data);
 // Giờ hiện tại theo đồng hồ demo; không có API (tắt DEMO_MODE / lỗi mạng) thì dùng giờ thật.
 const clockNow = async () => {
   try { return Date.now() + ((await getDemoClock())?.offset_giay || 0) * 1000; } catch { return Date.now(); }
@@ -582,6 +588,14 @@ const REMINDER_META = {
   nhac_thuoc: { type: 'MEDICATION', title: 'Nhắc uống thuốc' },
   nhac_theo_doi: { type: 'PEF_MEASURE', title: 'Nhắc đo PEF và theo dõi' },
   nhac_tai_kham: { type: 'FOLLOW_UP', title: 'Nhắc lịch tái khám' },
+};
+
+const reminderLabel = (at, now) => {
+  const time = vnTimeFmt.format(at);
+  const day = vnDateFmt.format(at);
+  if (day === vnDateFmt.format(new Date(now))) return time;
+  const [, m, d] = day.split('-');
+  return `${time} ngày ${d}/${m}`;
 };
 
 // Nhắc thuốc -> liều cần ghi vào nhật ký dùng thuốc khi bệnh nhân bấm "Đã thực hiện".
@@ -603,6 +617,8 @@ export const getActiveReminders = async patientId => {
         title: REMINDER_META[n.loai].title,
         message_content: n.noi_dung,
         scheduled_time: n.du_kien_gui ? vnTimeFmt.format(new Date(n.du_kien_gui)) : null, // HH:MM giờ VN
+        // Nhắc của ngày khác hôm nay thì ghi kèm ngày, tránh trông như hai nhắc trùng giờ.
+        scheduled_label: n.du_kien_gui ? reminderLabel(new Date(n.du_kien_gui), now) : null,
         status: overdue ? 'OVERDUE' : 'PENDING',
         is_overdue: overdue,
       };
@@ -636,7 +652,7 @@ export const getNurseOverview = async () => {
     const base = { patient_id: p.patient_id, patient_name: p.full_name, personal_best_pef: 500, latest_checkin: null, adherence_rate_7d: 0, has_overdue_reminders: false };
     if (!maDot) return base;
     const [plan, hist, logs] = await Promise.allSettled([
-      getActivePlan(maDot), getCheckinHistory(p.patient_id, 7), get(`/episodes/${maDot}/medications`),
+      getActivePlan(maDot), getCheckinHistory(p.patient_id, 14), get(`/episodes/${maDot}/medications`),
     ]);
     const planV = plan.status === 'fulfilled' ? plan.value : null;
     const histV = hist.status === 'fulfilled' ? hist.value : [];
@@ -661,9 +677,6 @@ export const getNurseOverview = async () => {
 // -------------------------------------------------------------
 // TODO(backend): chưa có endpoint đánh giá sàng lọc tức thời (engine chạy khi lưu check-in); null => UI giữ kết quả mặc định
 export const evaluateScreener = () => Promise.resolve(null);
-
-// TODO(backend): chưa có endpoint
-export const resetDemoData = () => unsupported('Backend mới chưa có chức năng khôi phục dữ liệu demo.');
 
 // -------------------------------------------------------------
 // CẢNH BÁO / HỒ SƠ XỬ LÝ (escalations -> cases)

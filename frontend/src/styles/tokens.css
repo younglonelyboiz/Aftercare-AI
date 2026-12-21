@@ -58,6 +58,9 @@
   --ds-ok-bg: #edf8f1;
   --ds-ok-line: #b5e2c6;
 
+  /* Tô sáng đoạn tài liệu trợ lý đã dùng (trong suốt để chữ PDF bên dưới vẫn đọc được) */
+  --ds-highlight: rgba(255, 200, 0, 0.5);
+
   /* ---- Hình khối ---- */
   --ds-radius: 6px;             /* một bo góc cho mọi thứ */
   --ds-radius-lg: 8px;          /* chỉ hộp thoại / ngăn nổi */

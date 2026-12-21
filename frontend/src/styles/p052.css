@@ -55,13 +55,30 @@
   align-items: stretch;
 }
 
-.p052-portal-tabs {
-  border-bottom: 0;
+.p052-header-actions { align-items: center; }
+.p052-segment {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--ds-radius);
+  background: var(--ds-bg-sunken);
 }
-
-.p052-portal-tabs .ui-tab {
-  margin-bottom: -1px;
-  padding-inline: var(--ds-space-3);
+.p052-segment button {
+  height: 30px;
+  padding: 0 var(--ds-space-3);
+  border: 1px solid transparent;
+  border-radius: var(--ds-radius);
+  background: none;
+  color: var(--ds-text-2);
+  font-size: var(--ds-text-sm);
+  cursor: pointer;
+}
+.p052-segment button:hover { color: var(--ds-text); }
+.p052-segment button.is-active {
+  background: var(--ds-bg);
+  border-color: var(--ds-line);
+  color: var(--ds-text);
+  font-weight: var(--ds-weight-strong);
 }
 
 .p052-user-area {
@@ -230,3 +247,15 @@
 .admin-chunk-table summary { cursor: pointer; display: flex; gap: var(--ds-space-2); align-items: center; }
 .admin-chunk-text { white-space: pre-wrap; font-family: inherit; font-size: var(--ds-text-sm, 13px); margin: var(--ds-space-2) 0; max-height: 320px; overflow: auto; }
 .admin-chip { margin-left: var(--ds-space-1); }
+
+/* Cổng nhân viên (bác sĩ, quản trị): bảng nằm trong khung viền mảnh như bảng điều dưỡng */
+.doctor-portal .ui-table-wrap,
+.admin-panel .ui-table-wrap {
+  border: var(--ds-border);
+  border-radius: var(--ds-radius-lg);
+}
+.doctor-portal .ui-table tbody tr:last-child td,
+.admin-panel .ui-table tbody tr:last-child td { border-bottom: 0; }
+.doctor-portal .ui-table th:first-child, .doctor-portal .ui-table td:first-child,
+.admin-panel .ui-table th:first-child, .admin-panel .ui-table td:first-child { padding-left: var(--ds-space-4); }
+.admin-panel > .ui-tabs { margin-top: var(--ds-space-4); }

@@ -30,25 +30,11 @@ const SYMPTOM_ITEMS = [
 export default function PatientSymptomsGrid({
   symptoms = {},
   toggleSymptom,
-  carePlan = null,
-  medsTicked = [],
-  setMedsTicked
+  otherSymptom = '',
+  onOtherSymptomChange
 }) {
-  // Thuốc chưa tới ngày bắt đầu hoặc đã qua ngày kết thúc thì không có liều hôm nay.
-  const items = (carePlan?.items || []).filter(it => it.active_today !== false);
-  // Mỗi liều theo lịch là một dòng (thuốc + giờ); thuốc khi cần là một dòng cho cả ngày.
-  const doses = items.flatMap(it => {
-    if (it.item_type === 'CONTROLLER_MED') {
-      return (it.schedule_times || []).map(t => ({ key: `${it.id}@${t}`, title: it.title, desc: `${it.dosage || ''} · liều ${t}` }));
-    }
-    if (it.item_type === 'RELIEVER_MED') {
-      return [{ key: it.id, title: it.title, desc: `${it.dosage || ''} · dùng khi cần, hôm nay tôi đã dùng` }];
-    }
-    return [];
-  });
-  const toggleDose = key => setMedsTicked?.(prev => (prev.includes(key) ? prev.filter(k => k !== key) : [...prev, key]));
   return (
-    <section aria-label="Khối triệu chứng và tuân thủ thuốc" className="pw-symptoms ui-section">
+    <section aria-label="Khối triệu chứng" className="pw-symptoms ui-section">
       <div className="ui-section-head">
         <h3 className="ui-section-title">Triệu chứng trong 24 giờ qua</h3>
       </div>
@@ -72,22 +58,34 @@ export default function PatientSymptomsGrid({
             </label>
           </li>
         ))}
-      </ul>
-
-      <div className="pw-meds-check" role="group" aria-label="Thuốc đã dùng hôm nay">
-        <h4 className="ui-section-title">Thuốc đã dùng hôm nay</h4>
-        <p className="ui-muted pw-section-lead">Tick đúng những liều bạn đã dùng. Điều dưỡng thấy từng liều, không chỉ một ô chung.</p>
-        {doses.length === 0 && <p className="ui-muted">Kế hoạch chưa có thuốc để ghi nhận.</p>}
-        {doses.map(d => (
-          <label key={d.key} className="ui-choice pw-choice">
-            <input type="checkbox" checked={medsTicked.includes(d.key)} onChange={() => toggleDose(d.key)} />
+        <li>
+          <label className="ui-list-row pw-symptom-row">
+            <input
+              type="checkbox"
+              checked={!!symptoms.none}
+              onChange={() => toggleSymptom('none')}
+            />
             <span className="pw-row-main">
-              <strong>{d.title}</strong>
-              <span className="ui-muted">{d.desc}</span>
+              <strong>Không có triệu chứng</strong>
+              <span className="ui-muted">Hôm nay tôi thấy bình thường, không có biểu hiện nào ở trên</span>
             </span>
           </label>
-        ))}
-      </div>
+        </li>
+      </ul>
+
+      <label className="ui-field pw-symptom-other">
+        <span className="ui-label">Triệu chứng khác (tự nhập, không bắt buộc)</span>
+        <textarea
+          className="ui-textarea"
+          rows={2}
+          maxLength={500}
+          placeholder="Ví dụ: ho có đờm vàng, sốt nhẹ, tức ngực khi leo cầu thang…"
+          value={otherSymptom}
+          onChange={e => onOtherSymptomChange?.(e.target.value)}
+        />
+        <span className="ui-muted">Khi bạn lưu, trợ lý đọc phần này như tin nhắn chat. Dấu hiệu nặng đọc được sẽ tính vào vùng an toàn và báo điều dưỡng.</span>
+      </label>
+
     </section>
   );
 }

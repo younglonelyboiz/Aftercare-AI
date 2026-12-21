@@ -5,7 +5,11 @@ import { PREFILL_CHECKIN_EVENT } from './components/ChatWidget/chatUtils';
 import NurseCommandCenter from './components/Nurse/NurseCommandCenter';
 import AdminPanel from './components/Auth/AdminPanel';
 import AuthenticatedShell from './components/Layout/AuthenticatedShell';
+import { showNotice } from './utils/dialog';
 import PatientDashboard from './components/Patient/PatientDashboard';
+import { validPef, validSpo2, PEF_RANGE, SPO2_RANGE } from './utils/vitals';
+import useSettled from './hooks/useSettled';
+import { describeFields } from './utils/symptomFields';
 import {
   getPatients,
   getPatientDetail,
@@ -37,8 +41,10 @@ export default function App({ user, onLogout }) {
     nightWaking: false,
     relieverUsed: false,
     activityLimited: false,
-    dangerSign: false
+    dangerSign: false,
+    none: false // "Không có triệu chứng": chỉ để bệnh nhân xác nhận, không tính vùng
   });
+  const [otherSymptom, setOtherSymptom] = useState(''); // triệu chứng tự nhập, lưu vào loi_ke_goc cho điều dưỡng đọc
   const [medsTicked, setMedsTicked] = useState([]); // 'med_key@HH:MM' (theo lịch) hoặc 'med_key' (khi cần)
 
   // Trợ lý điền sẵn form check-in (thẻ "dien_checkin"): chỉ điền ô, bệnh nhân tự bấm Gửi.
@@ -138,20 +144,26 @@ export default function App({ user, onLogout }) {
   // Calculate Action Zone
   // Bệnh nhân chưa có PEF nền (chỉ theo dõi SpO2) thì không xét PEF, giống engine phân tầng của server.
   const personalBest = carePlan?.personal_best_pef || patientProfile?.clinical_status?.personal_best_pef || null;
-  const pefRatio = personalBest && pef ? (pef / personalBest) * 100 : null;
+  // Giá trị đang gõ dở (vd SpO₂ "9") chưa được dùng để phân vùng.
+  // Chờ người dùng ngừng gõ 2,5 giây rồi mới phân vùng.
+  const pefSettled = useSettled(pef);
+  const spo2Settled = useSettled(spo2);
+  const pefOk = validPef(pefSettled);
+  const spo2Ok = validSpo2(spo2Settled);
+  const pefRatio = personalBest && pefOk ? (pefOk / personalBest) * 100 : null;
   const redPct = carePlan?.pef_red_pct ?? 60;
   const yellowPct = carePlan?.pef_yellow_pct ?? 80;
 
   // Xem trước phía client; sau khi lưu thì hiển thị đúng kết quả server trả về.
   let previewZone = 'green';
-  if ((pefRatio !== null && pefRatio < redPct) || (spo2 != null && spo2 < 92) || symptoms.dangerSign) {
+  if ((pefRatio !== null && pefRatio < redPct) || (spo2Ok != null && spo2Ok < 92) || symptoms.dangerSign) {
     previewZone = 'red';
-  } else if ((pefRatio !== null && pefRatio < yellowPct) || (spo2 != null && spo2 < 95)
+  } else if ((pefRatio !== null && pefRatio < yellowPct) || (spo2Ok != null && spo2Ok < 95)
     || symptoms.nightWaking || symptoms.relieverUsed || symptoms.activityLimited) {
     previewZone = 'yellow';
   }
   const currentZone = serverZone || previewZone;
-  useEffect(() => { setServerZone(null); }, [pef, spo2, symptoms]);
+  useEffect(() => { setServerZone(null); }, [pefSettled, spo2Settled, symptoms]);
 
   // Handle Proactive Trigger to open chat
   const handleOpenChatWithAlert = (targetZone) => {
@@ -181,6 +193,12 @@ export default function App({ user, onLogout }) {
     if (pef == null && (noSpo2Device || spo2 == null)) {
       throw new Error('Hãy nhập ít nhất một chỉ số: PEF hoặc SpO₂.');
     }
+    if (pef != null && validPef(pef) == null) {
+      throw new Error(`PEF phải trong khoảng ${PEF_RANGE[0]}–${PEF_RANGE[1]} L/phút.`);
+    }
+    if (!noSpo2Device && spo2 != null && validSpo2(spo2) == null) {
+      throw new Error(`SpO₂ phải trong khoảng ${SPO2_RANGE[0]}–${SPO2_RANGE[1]}%.`);
+    }
     try {
       const res = await submitCheckin({
         patient_id: selectedPatientId,
@@ -190,22 +208,30 @@ export default function App({ user, onLogout }) {
         symptoms: symptoms,
         meds_taken: medsTicked,
         reliever_puffs: symptoms.relieverUsed ? 2 : 0,
-        notes: `Check-in ngày ${new Date().toLocaleDateString('vi-VN')}`
+        notes: otherSymptom.trim() || null
       });
 
       // Reload history
       loadPatientData(selectedPatientId);
+      setOtherSymptom('');
       if (res.action_zone) setServerZone(res.action_zone.toLowerCase());
 
+      // Trợ lý đọc ô "Triệu chứng khác" như tin nhắn chat; báo lại cho bệnh nhân biết đã ghi nhận gì.
+      const fromNote = describeFields(res.tu_loi_ke);
+      if (fromNote.length) {
+        const alerted = res.action_zone === 'RED' || res.action_zone === 'YELLOW'; // DO/VANG tự mở hồ sơ cho điều dưỡng
+        showNotice({ tone: alerted ? 'danger' : 'ok', title: 'Trợ lý đã đọc phần bạn tự nhập',
+          message: `Đã tính vào đánh giá: ${fromNote.join('; ')}.${alerted ? ' Điều dưỡng đã được báo.' : ''}` });
+      }
       if (res.action_zone === 'RED') {
         handleOpenChatWithAlert('red');
       } else if (res.action_zone === 'YELLOW') {
         handleOpenChatWithAlert('yellow');
-      } else {
-        alert('✓ Đã lưu Check-in vào cơ sở dữ liệu! VÙNG XANH AN TOÀN: Kiểm soát hen rất tốt.');
+      } else if (!fromNote.length) {
+        showNotice({ tone: 'ok', title: 'Đã lưu check-in', message: 'Bạn đang ở vùng xanh: hen được kiểm soát tốt. Tiếp tục dùng thuốc theo kế hoạch.' });
       }
     } catch (err) {
-      alert('Lỗi lưu check-in: ' + err.message);
+      showNotice({ tone: 'danger', title: 'Chưa lưu được check-in', message: err.message });
       throw err;
     }
   };
@@ -226,9 +252,9 @@ export default function App({ user, onLogout }) {
     try {
       await actOnReminder(remId, 'ACKNOWLEDGE');
       setReminders(prev => prev.filter(r => r.id !== remId));
-      alert('✓ Đã ghi nhận: Bạn đã dùng thuốc / đo PEF thành công!');
+      showNotice({ tone: 'ok', title: 'Đã ghi nhận', message: 'Lần dùng thuốc hoặc đo PEF này đã được lưu để điều dưỡng theo dõi.' });
     } catch (err) {
-      alert('Lỗi thao tác nhắc nhở: ' + err.message);
+      showNotice({ tone: 'danger', title: 'Chưa ghi nhận được', message: err.message });
     }
   };
 
@@ -236,9 +262,9 @@ export default function App({ user, onLogout }) {
     try {
       await actOnReminder(remId, 'SNOOZE');
       setReminders(prev => prev.filter(r => r.id !== remId));
-      alert('⏱️ Đã hoãn: Hệ thống sẽ nhắc lại bạn sau 15 phút nữa.');
+      showNotice({ tone: 'info', title: 'Đã hoãn nhắc nhở', message: 'Hệ thống sẽ nhắc lại bạn sau 15 phút.' });
     } catch (err) {
-      alert('Lỗi: ' + err.message);
+      showNotice({ tone: 'danger', title: 'Chưa hoãn được nhắc nhở', message: err.message });
     }
   };
 
@@ -293,7 +319,7 @@ export default function App({ user, onLogout }) {
             patientId: selectedPatientId,
             personalBestPef: personalBest,
             actionPlan: patientProfile?.action_plan_rules,
-            pef, setPef, spo2, setSpo2, symptoms, setSymptoms, medsTicked, setMedsTicked, carePlan,
+            pef, setPef, spo2, setSpo2, symptoms, setSymptoms, otherSymptom, setOtherSymptom, medsTicked, setMedsTicked, carePlan,
             currentZone, onOpenChatWithAlert: handleOpenChatWithAlert, onSubmitCheckin: handleSubmitCheckin,
           }}
           onOpenChat={() => { setInitialAlertMessage(null); setIsChatOpen(true); }}

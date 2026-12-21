@@ -123,7 +123,7 @@ export default function PatientHistoryView({
         <div>
           <h1 className="pw-welcome-heading ui-page-title">Nhật ký &amp; xu hướng kiểm soát hen</h1>
           <p className="ui-page-lead">
-            Biểu đồ lưu lượng đỉnh (PEF), lưới 14 ngày và nhật ký đã lưu theo phác đồ GINA 2023.
+            Biểu đồ lưu lượng đỉnh (PEF), lưới 14 ngày và nhật ký đã lưu theo kế hoạch điều trị của bạn.
           </p>
         </div>
         {onOpenCheckin && (

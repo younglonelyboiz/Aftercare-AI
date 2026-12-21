@@ -5,7 +5,9 @@ import {
   getMyEpisodes, getPatientRecords, setFollowUp,
 } from '../../services/api';
 import './doctor.css';
+import '../../styles/p052.css';
 import CaseChat from '../Common/CaseChat';
+import { fmtDate } from '../../utils/format';
 
 const plusDays = n => new Date(Date.now() + n * 86400000).toLocaleDateString('en-CA', { timeZone: 'Asia/Ho_Chi_Minh' });
 
@@ -412,9 +414,9 @@ function MyEpisodes({ reloadKey }) {
                   <td><strong>{r.benh_nhan?.ho_ten}</strong></td>
                   <td><code className="ui-mono">{r.benh_nhan?.ma_benh_nhan}</code></td>
                   <td><span className={`ui-status ${st.cls}`}>{st.label}</span></td>
-                  <td className="ui-num">{r.bat_dau_luc ? new Date(r.bat_dau_luc).toLocaleDateString('vi-VN') : '-'}</td>
-                  <td className="ui-num">{r.ket_thuc_du_kien ? new Date(r.ket_thuc_du_kien).toLocaleDateString('vi-VN') : '-'}</td>
-                  <td className="ui-num">{r.tai_kham_luc ? formatVisit(r.tai_kham_luc) : '-'}</td>
+                  <td>{fmtDate(r.bat_dau_luc)}</td>
+                  <td>{fmtDate(r.ket_thuc_du_kien)}</td>
+                  <td>{r.tai_kham_luc ? formatVisit(r.tai_kham_luc) : '—'}</td>
                   <td>{r.benh_nhan?.co_tai_khoan ? 'Có' : 'Chưa'}</td>
                   <td><EpisodeActions ep={r} onChanged={changed} /></td>
                 </tr>
@@ -509,11 +511,16 @@ export default function DoctorPortal({ user, onLogout }) {
   const [reloadKey, setReloadKey] = useState(0);
   return (
     <div className="doctor-shell">
-      <header className="doctor-topbar">
-        <div className="doctor-topbar-inner">
-          <h2 className="ui-section-title-lg">Cổng bác sĩ</h2>
-          <div className="doctor-user-area">
-            <span className="ui-muted">{user.full_name}</span>
+      <header className="p052-header">
+        <div className="p052-header-inner">
+          <div className="p052-brand">
+            <div className="p052-brand-line">
+              <h1>AfterCare AI</h1>
+              <span>Bác sĩ</span>
+            </div>
+          </div>
+          <div className="p052-user-area">
+            <span className="p052-user-name">{user.full_name}</span>
             <button type="button" className="ui-btn ui-btn-sm" onClick={onLogout}>Đăng xuất</button>
           </div>
         </div>

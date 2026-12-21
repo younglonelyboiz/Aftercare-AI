@@ -1,5 +1,15 @@
 import { useEffect, useState } from 'react';
 import DemoClock from '../Common/DemoClock';
+import DemoReset from '../Common/DemoReset';
+
+const ADMIN_TABS = {
+  accounts: { label: 'Tài khoản', title: 'Quản lý tài khoản',
+    lead: 'Quản trị viên tạo tài khoản, gắn hồ sơ bệnh nhân và khóa hoặc mở khóa truy cập. Không xem dữ liệu lâm sàng.' },
+  knowledge: { label: 'Tài liệu tri thức', title: 'Tài liệu tri thức',
+    lead: 'Tải PDF phác đồ để chatbot dùng làm nguồn trích dẫn, quản lý phiên bản và ẩn/hiện tài liệu.' },
+  clock: { label: 'Đồng hồ demo', title: 'Đồng hồ và dữ liệu demo',
+    lead: 'Tua giờ hệ thống để nhắc uống thuốc và nhắc check-in hiện ra ngay; đặt lại dữ liệu mẫu trước mỗi buổi trình diễn.' },
+};
 import AdminKnowledge from './AdminKnowledge';
 import { createUser, errorMessage, getUsers, updateUser } from '../../services/api';
 
@@ -50,6 +60,7 @@ export default function AdminPanel({ user, patients }) {
   const [notice, setNotice] = useState(null);
   const [busy, setBusy] = useState(false);
   const [tab, setTab] = useState('accounts');
+  const [clockKey, setClockKey] = useState(0);
   const freePatients = patients.filter(p => !p.has_account);
   const [form, setForm] = useState({ username: '', full_name: '', password: '', role: 'patient', patient_id: '' });
 
@@ -92,21 +103,19 @@ export default function AdminPanel({ user, patients }) {
 
   return (
     <main className="ui-page admin-panel">
-      <h2 className="ui-page-title">{tab === 'accounts' ? 'Quản lý tài khoản' : 'Tài liệu tri thức'}</h2>
-      <p className="ui-page-lead">
-        {tab === 'accounts'
-          ? 'Quản trị viên tạo tài khoản, gắn hồ sơ bệnh nhân và khóa hoặc mở khóa truy cập. Không xem dữ liệu lâm sàng.'
-          : 'Tải PDF phác đồ để chatbot dùng làm nguồn trích dẫn, quản lý phiên bản và ẩn/hiện tài liệu.'}
-      </p>
+      <h2 className="ui-page-title">{ADMIN_TABS[tab].title}</h2>
+      <p className="ui-page-lead">{ADMIN_TABS[tab].lead}</p>
       <div className="ui-tabs" role="tablist" aria-label="Khu vực quản trị">
-        {[['accounts', 'Tài khoản'], ['knowledge', 'Tài liệu tri thức']].map(([id, label]) => (
+        {Object.entries(ADMIN_TABS).map(([id, { label }]) => (
           <button key={id} type="button" role="tab" className="ui-tab" aria-selected={tab === id} onClick={() => setTab(id)}>
             {label}
           </button>
         ))}
       </div>
 
-      {tab === 'knowledge' ? <AdminKnowledge /> : (<>
+      {tab === 'knowledge' && <AdminKnowledge />}
+      {tab === 'clock' && (<><DemoClock key={clockKey} /><DemoReset onDone={() => { setClockKey(k => k + 1); refresh().catch(() => {}); }} /></>)}
+      {tab === 'accounts' && (<>
       <section className="ui-section" aria-label="Quản lý tài khoản">
         <div className="ui-section-head">
           <h3 className="ui-section-title">Cấp tài khoản mới</h3>
@@ -180,8 +189,6 @@ export default function AdminPanel({ user, patients }) {
         </div>
       </section>
       </>)}
-
-      <DemoClock />
     </main>
   );
 }
