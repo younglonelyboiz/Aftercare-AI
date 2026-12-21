@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { mockBackend } from './mockBackend.js';
+import { mockBackend, closeAppDialog } from './mockBackend.js';
 
 const SCREENSHOT_DIR = '../docs/design-handoff/screenshots';
 
@@ -106,6 +106,7 @@ test.describe('AG-010 End-to-End Audit & Comparison Evidence', () => {
 
     const cards = page.locator('#patient-plan-section .reminder-alert-card');
     await cards.first().locator('.btn-snooze').click();
+    await closeAppDialog(page);
     await expect(page.locator('#patient-plan-section .reminder-alert-card')).toHaveCount(1);
     await expect(page.locator('.pw-overdue-strip')).toBeHidden();
     await expect(page.getByRole('button', { name: 'Thông báo nhắc nhở (1)' })).toBeVisible();

@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { mockBackend } from './mockBackend.js';
+import { mockBackend, closeAppDialog } from './mockBackend.js';
 function getVnDateOffset(daysAgo = 0) {
   const now = new Date(Date.now() - daysAgo * 86400000);
   return new Intl.DateTimeFormat('en-CA', {
@@ -48,12 +48,14 @@ test('today owns actions, record owns reference, HOPI and checkin persist on mob
  await expect(page.locator('#patient-overview-section .btn-ack')).toBeVisible();
  // SNOOZE: backend mới chưa có endpoint hoãn; adapter chỉ gỡ nhắc nhở khỏi UI, không gửi request và không lưu qua reload.
  await page.locator('#patient-overview-section .btn-snooze').click();
+ await closeAppDialog(page);
  await expect(page.locator('#patient-overview-section .btn-ack')).toHaveCount(0);
  expect(actions.length).toBe(0);
  await page.reload();
  // ACK gọi POST /notifications/{id}/read
  await page.locator('#patient-overview-section .btn-ack').click();
  await expect.poll(()=>actions.length).toBe(1);
+ await closeAppDialog(page);
  await page.locator('.pw-nav-btn').filter({hasText:'Kế hoạch'}).click();
  await expect(page.locator('#patient-plan-section')).toBeVisible();
  await expect(page.locator('#patient-plan-section .reminder-alert-card')).toHaveCount(0);
