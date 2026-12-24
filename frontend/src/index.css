@@ -47,6 +47,30 @@
   background: var(--ds-bg-sunken);
 }
 
+/* Admin đối chiếu: trang PDF bên trái, chữ hệ thống bóc được bên phải */
+.pdf-compare-off { display: contents; }
+
+.pdf-compare {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+}
+
+.pdf-compare-text {
+  min-height: 0;
+  overflow: auto;
+  padding: var(--ds-space-4);
+  border-left: var(--ds-border);
+}
+
+.pdf-compare-text .admin-chunk-text { max-height: none; }
+
+@media (max-width: 800px) {
+  .pdf-compare { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 3fr) minmax(0, 2fr); }
+  .pdf-compare-text { border-left: 0; border-top: var(--ds-border); }
+}
+
 .pdf-pager {
   display: flex;
   align-items: center;

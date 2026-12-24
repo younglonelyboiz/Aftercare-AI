@@ -18,7 +18,12 @@ const loadPdfjs = () => {
   return pdfjsPromise;
 };
 
-export default function PdfViewerModal({ isOpen, onClose, documentTag, documentName, pdfPage, chunkId }) {
+// pdfUrl: mở file theo URL riêng (quản trị viên xem bản chờ duyệt) thay vì theo documentTag.
+// compareText: nội dung đã bóc, hiện cạnh trang PDF để đối chiếu; khi đó đoạn được tô sáng liên tục.
+export default function PdfViewerModal({ isOpen, onClose, documentTag, documentName, pdfPage, chunkId, pdfUrl, compareText }) {
+  const fileUrl = pdfUrl || (documentTag ? documentPdfUrl(documentTag) : null);
+  const tabUrl = page => (pdfUrl ? `${pdfUrl}#page=${page || 1}` : documentViewUrl(documentTag, page));
+  const comparing = compareText != null;
   const bodyRef = useRef(null);
   const pageRef = useRef(null);
   const docRef = useRef(null);
@@ -40,7 +45,7 @@ export default function PdfViewerModal({ isOpen, onClose, documentTag, documentN
 
   // Mở tài liệu (và lấy nội dung chunk để tô sáng) mỗi lần mở modal.
   useEffect(() => {
-    if (!isOpen || !documentTag) return undefined;
+    if (!isOpen || !fileUrl) return undefined;
     let cancelled = false;
     setPage(pdfPage || 1);
     setStatus('loading');
@@ -51,7 +56,7 @@ export default function PdfViewerModal({ isOpen, onClose, documentTag, documentN
     loadPdfjs()
       .then(lib => {
         if (cancelled) return null;
-        task = lib.getDocument({ url: documentPdfUrl(documentTag), withCredentials: true });
+        task = lib.getDocument({ url: fileUrl, withCredentials: true });
         return task.promise;
       })
       .then(doc => {
@@ -66,7 +71,7 @@ export default function PdfViewerModal({ isOpen, onClose, documentTag, documentN
       task?.destroy().catch(() => {});
       setNumPages(0);
     };
-  }, [isOpen, documentTag, pdfPage, chunkId]);
+  }, [isOpen, fileUrl, pdfPage, chunkId]);
 
   // Vẽ trang hiện tại: canvas + lớp chữ trong suốt (để tô sáng và bôi chọn chữ).
   useEffect(() => {
@@ -125,7 +130,7 @@ export default function PdfViewerModal({ isOpen, onClose, documentTag, documentN
       divs.forEach(d => d.classList.add('pdf-hl'));
       divs[0].scrollIntoView({ block: 'center', behavior: 'smooth' });
       requestAnimationFrame(() => divs.forEach(d => d.classList.add('is-on')));
-      timer = setTimeout(() => divs.forEach(d => d.classList.remove('is-on')), FLASH_MS);
+      if (!comparing) timer = setTimeout(() => divs.forEach(d => d.classList.remove('is-on')), FLASH_MS);
     })().catch(err => {
       if (!cancelled && err?.name !== 'RenderingCancelledException') setStatus('error');
     });
@@ -134,7 +139,7 @@ export default function PdfViewerModal({ isOpen, onClose, documentTag, documentN
       renderTask?.cancel();
       clearTimeout(timer);
     };
-  }, [isOpen, page, numPages, chunk]);
+  }, [isOpen, page, numPages, chunk, comparing]);
 
   if (!isOpen) return null;
 
@@ -146,7 +151,7 @@ export default function PdfViewerModal({ isOpen, onClose, documentTag, documentN
           <div>
             <h2 className="ui-dialog-title">{documentName || 'Tài liệu hướng dẫn lâm sàng'}</h2>
             <p className="ui-muted ui-small">
-              {chunkId ? 'Đoạn trợ lý đã dùng được tô sáng trong vài giây đầu' : `Đang mở tại trang ${page}`}
+              {comparing ? 'Đoạn đang đối chiếu được tô sáng trên trang PDF' : chunkId ? 'Đoạn trợ lý đã dùng được tô sáng trong vài giây đầu' : `Đang mở tại trang ${page}`}
             </p>
           </div>
           <div className="pdf-modal-actions">
@@ -157,7 +162,7 @@ export default function PdfViewerModal({ isOpen, onClose, documentTag, documentN
               <button type="button" className="ui-btn ui-btn-sm" onClick={() => setPage(p => Math.min(numPages, p + 1))}
                 disabled={!numPages || page >= numPages} aria-label="Trang sau"><ChevronRight size={16} /></button>
             </div>
-            <a href={documentViewUrl(documentTag, page)} target="_blank" rel="noopener noreferrer" className="ui-btn ui-btn-sm">
+            <a href={tabUrl(page)} target="_blank" rel="noopener noreferrer" className="ui-btn ui-btn-sm">
               Mở tab mới
             </a>
             <button type="button" className="ui-btn ui-btn-sm" onClick={onClose}>
@@ -165,16 +170,24 @@ export default function PdfViewerModal({ isOpen, onClose, documentTag, documentN
             </button>
           </div>
         </div>
+        <div className={comparing ? 'pdf-compare' : 'pdf-compare-off'}>
         <div className="pdf-modal-body" ref={bodyRef}>
           {status === 'loading' && (
             <p className="pdf-status ui-muted"><Loader2 size={18} className="ui-spin" /> Đang tải tài liệu…</p>
           )}
           {status === 'error' && (
             <p className="pdf-status ui-muted">
-              Không hiển thị được tài liệu. <a className="ui-link" href={documentViewUrl(documentTag, page)} target="_blank" rel="noopener noreferrer">Mở trong tab mới</a>
+              Không hiển thị được tài liệu. <a className="ui-link" href={tabUrl(page)} target="_blank" rel="noopener noreferrer">Mở trong tab mới</a>
             </p>
           )}
           <div className="pdf-page" ref={pageRef} hidden={status === 'error'} />
+        </div>
+        {comparing && (
+          <aside className="pdf-compare-text" aria-label="Nội dung hệ thống bóc được">
+            <h3 className="ui-section-title">Hệ thống bóc được</h3>
+            <pre className="admin-chunk-text">{compareText}</pre>
+          </aside>
+        )}
         </div>
       </div>
     </div>

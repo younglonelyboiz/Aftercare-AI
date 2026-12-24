@@ -158,6 +158,7 @@ export const rollbackKnowledgeDocument = khoa_tai_lieu => apiClient.post('/admin
 export const editKnowledgeChunkContent = (chunkId, content) =>
   apiClient.put(`/admin/knowledge/chunks/${encodeURIComponent(chunkId)}/content`, { content }).then(data);
 export const deleteKnowledgeDocument = id => apiClient.delete(`/admin/knowledge/documents/${id}`);
+export const knowledgeDocumentPdfUrl = id => `${API_BASE_URL}/admin/knowledge/documents/${id}/pdf`;
 export const getKnowledgeChunks = id => get(`/admin/knowledge/documents/${id}/chunks`);
 export const relabelKnowledgeChunk = (chunkId, knowledge_store, safety_tier) =>
   apiClient.patch(`/admin/knowledge/chunks/${encodeURIComponent(chunkId)}`, { knowledge_store, safety_tier }).then(data);

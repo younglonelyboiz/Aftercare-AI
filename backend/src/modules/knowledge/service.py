@@ -441,6 +441,17 @@ def document_chunks(ctx: AuthContext, session, ma_tai_lieu) -> list[dict]:
             for c in repository.document_chunks(session, ma_tai_lieu)]
 
 
+def document_pdf_source(ctx: AuthContext, session, ma_tai_lieu) -> tuple[str | None, str | None]:
+    """(đường dẫn file tải lên, document_tag) của đúng phiên bản này, kể cả bản chờ duyệt: admin đối chiếu trước khi duyệt."""
+    from src.modules.knowledge import repository
+    _ensure_admin(ctx)
+    d = repository.get_document(session, ma_tai_lieu)
+    if d is None:
+        raise NotFound("Không tìm thấy tài liệu.")
+    tag = next((c.document_tag for c in repository.document_chunks(session, ma_tai_lieu) if c.document_tag), None)
+    return d.dia_chi_nguon, tag
+
+
 def relabel_chunk(ctx: AuthContext, session, chunk_id: str, knowledge_store: str, safety_tier: str) -> dict:
     """Admin sửa nhãn kho / mức an toàn. Nội dung không đổi nên mã băm liên kết vẫn hợp lệ."""
     from src.modules.knowledge import repository

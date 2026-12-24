@@ -177,6 +177,19 @@ def _resolve_pdf(path: Path) -> Path | None:
     return None
 
 
+@router.get("/documents/{ma}/pdf")
+def document_pdf(ma: UUID, ctx: AuthContext = Depends(get_ctx), db: Session = Depends(get_db)):
+    """PDF gốc của đúng phiên bản (cả bản chờ duyệt), để quản trị viên đối chiếu với các đoạn đã bóc."""
+    src, tag = service.document_pdf_source(ctx, db, ma)
+    path = Path(src) if src and Path(src).is_file() else None
+    if path is None and src is None and tag in SOURCE_PDFS:  # hai tài liệu nạp sẵn không lưu đường dẫn
+        path = _resolve_pdf(SOURCE_PDFS[tag])
+    if path is None:
+        raise HTTPException(status_code=404, detail="Không tìm thấy file PDF gốc")
+    return FileResponse(path, media_type="application/pdf",
+                        headers={"Content-Disposition": f'inline; filename="{ma}.pdf"'})
+
+
 @viewer_router.get("/view/{document_tag}")
 def view_document(document_tag: str, ctx: AuthContext = Depends(get_ctx)):
     """PDF gốc của tài liệu được trích dẫn, để người dùng đối chiếu câu trả lời của trợ lý."""
