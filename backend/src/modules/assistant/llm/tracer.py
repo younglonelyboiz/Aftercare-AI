@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import contextlib
+import json
 import os
 from typing import Any, Iterator
 
@@ -23,6 +24,18 @@ def _load_keys() -> bool:
         if not os.environ.get(k) and env.get(k):
             os.environ[k] = env[k]
     return bool(os.environ.get("LANGFUSE_PUBLIC_KEY") and os.environ.get("LANGFUSE_SECRET_KEY"))
+
+
+def _mask(*, data: Any, **_: Any) -> Any:
+    """Che định danh trong input/output/metadata trước khi gửi trace ra ngoài (INV-6).
+
+    State của đồ thị chứa dataclass, message LangChain...: đưa về JSON thuần trước để bộ che duyệt được
+    mọi chuỗi. Hàm này ném lỗi thì SDK thay toàn bộ nội dung bằng chuỗi cố định, không gửi bản gốc."""
+    if data is None:
+        return None
+    from langfuse._utils.serializer import EventSerializer  # type: ignore
+    from src.modules.assistant.llm.pii_redactor import default_pii_redactor
+    return default_pii_redactor._scrub_value(json.loads(json.dumps(data, cls=EventSerializer)))
 
 
 class _Span:
@@ -52,7 +65,7 @@ class Tracer:
             return None
         try:
             from langfuse import Langfuse  # type: ignore
-            self._client = Langfuse()
+            self._client = Langfuse(mask=_mask)
         except Exception:
             self._client = None
         return self._client
@@ -64,7 +77,7 @@ class Tracer:
         try:
             client = self._get_client()
             if client is not None:
-                cm = client.start_as_current_span(name=name, **attrs)
+                cm = client.start_as_current_observation(name=name, **attrs)
                 inner = cm.__enter__()
         except Exception:
             cm, inner = None, None
@@ -84,7 +97,15 @@ class Tracer:
             return []
         try:
             from langfuse.langchain import CallbackHandler  # type: ignore
-            return [CallbackHandler()]
+
+            class _MaskedHandler(CallbackHandler):
+                """`mask` của SDK không che status_message; nội dung exception có thể chứa tin nhắn gốc."""
+
+                def _get_error_level_and_status_message(self, error: BaseException) -> tuple[str, str]:
+                    level, message = super()._get_error_level_and_status_message(error)
+                    return level, _mask(data=message)
+
+            return [_MaskedHandler()]
         except Exception:
             return []
 

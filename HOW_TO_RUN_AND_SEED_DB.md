@@ -8,7 +8,7 @@ Thành phần:
 2. **Redis 7** (không bắt buộc): cache L1, chỉ cần khi bật `CACHE_ENABLED=true`.
 3. **Backend**: FastAPI, đồ thị chat LangGraph, embedding BAAI/bge-m3, reranker bge-reranker-v2-m3.
 4. **Frontend**: React 19 + Vite 8 + Tailwind 4.
-5. **Langfuse** (không bắt buộc): xem trace của các lời gọi LLM.
+5. **Langfuse Cloud** (không bắt buộc): xem trace của các lời gọi LLM.
 
 ---
 
@@ -18,7 +18,7 @@ Thành phần:
 |---|---|---|
 | Python | 3.10.12 | |
 | Node.js | 22 | Vite 8 cần Node 20.19 trở lên |
-| Docker, Docker Compose | 29.8, v5.5 | Để chạy PostgreSQL, Redis, Langfuse |
+| Docker, Docker Compose | 29.8, v5.5 | Để chạy PostgreSQL, Redis |
 | GPU NVIDIA | Không bắt buộc | Không có GPU thì đặt `EMBEDDING_DEVICE=cpu`, `RERANKER_DEVICE=cpu` |
 
 Cần ít nhất một khoá LLM: `OPENROUTER_API_KEY` hoặc `GEMINI_API_KEY`.
@@ -54,7 +54,7 @@ JWT_SECRET=chuoi-ngau-nhien-dai
 # Không bắt buộc
 CACHE_ENABLED=false            # true thì cần REDIS_URL
 # REDIS_URL=redis://localhost:6379/0
-# LANGFUSE_PUBLIC_KEY=... LANGFUSE_SECRET_KEY=... LANGFUSE_HOST=http://localhost:3000
+# LANGFUSE_PUBLIC_KEY=... LANGFUSE_SECRET_KEY=... LANGFUSE_HOST=https://jp.cloud.langfuse.com
 ```
 
 Danh sách đầy đủ và giá trị mặc định: `backend/src/core/config.py`.
@@ -137,11 +137,27 @@ Mở `http://localhost:5173`. Frontend gọi `http://localhost:8000/api/v1`; đ�
 
 ## 8. Langfuse (không bắt buộc)
 
+Dự án dùng Langfuse Cloud, không cần chạy container trên máy.
+
+1. Đăng nhập `https://jp.cloud.langfuse.com`, tạo project và tạo cặp khoá API.
+2. Điền vào `.env`:
+
 ```bash
-docker compose -f infra/langfuse/docker-compose.yml up -d
+LANGFUSE_PUBLIC_KEY=...
+LANGFUSE_SECRET_KEY=...
+LANGFUSE_HOST=https://jp.cloud.langfuse.com   # đúng vùng của project
 ```
 
-Mở `http://localhost:3000`, tạo project, chép khoá vào `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY` trong `.env`.
+3. Khởi động lại backend. Mỗi lượt chat là một trace có span gốc `chat.turn`.
+
+Không muốn gửi trace thì đặt biến môi trường `LANGFUSE_TRACING=false` khi chạy backend.
+
+Vẫn có thể tự cài bằng `infra/langfuse` (tốn khoảng 2 GB RAM), khi đó đặt `LANGFUSE_HOST=http://localhost:3000` và dùng khoá của bản tự cài:
+
+```bash
+docker compose -p aftercare-langfuse -f infra/langfuse/docker-compose.yml up -d
+docker compose -p aftercare-langfuse -f infra/langfuse/docker-compose.yml down   # tắt, giữ dữ liệu
+```
 
 ---
 
