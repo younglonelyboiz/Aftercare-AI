@@ -11,6 +11,7 @@ import useSettled from '../../hooks/useSettled';
 
 export default function PatientCheckinForm({
   patientId,
+  medicationState,
   personalBestPef = null,
   actionPlan: _actionPlan,
   pef,
@@ -167,7 +168,7 @@ export default function PatientCheckinForm({
         noSpo2Device={noSpo2Device}
         setNoSpo2Device={setNoSpo2Device}
       />
-      <PatientMedsCheck carePlan={carePlan} medsTicked={medsTicked} setMedsTicked={setMedsTicked} />
+      <PatientMedsCheck medicationState={medicationState} carePlan={carePlan} medsTicked={medsTicked} setMedsTicked={setMedsTicked} />
       </div>
 
       <PatientSymptomsGrid

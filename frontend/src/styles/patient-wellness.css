@@ -619,3 +619,29 @@
   .portal-patient .p052-bottom-nav { padding-inline: var(--ds-space-1); }
   .portal-patient .p052-bottom-nav button { padding-inline: 2px; white-space: nowrap; }
 }
+
+/* Tabs within the history page. */
+.pw-history-tabs {
+  display: flex;
+  gap: 1.5rem;
+  border-bottom: var(--ds-border);
+  margin-bottom: 1.5rem;
+}
+.pw-history-tabs [role="tab"] {
+  padding: .85rem .25rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--ds-text-2);
+  font: inherit;
+  font-weight: var(--ds-weight-strong);
+  cursor: pointer;
+}
+.pw-history-tabs [aria-selected="true"] {
+  color: var(--ds-accent);
+  border-bottom-color: currentColor;
+}
+.pw-history-tabs [role="tab"]:focus-visible {
+  outline: var(--ds-focus);
+  outline-offset: 3px;
+}

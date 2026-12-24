@@ -5,6 +5,7 @@ import { X } from 'lucide-react';
 // Người ký = tài khoản đang đăng nhập (backend ghi nhận), nên không có ô nhập tên.
 const ACTIONS = [
   'Đã gọi điện trực tiếp cho bệnh nhân',
+  'Đã nhắn tin cho bệnh nhân',
   'Đã liên hệ người nhà',
   'Đã hướng dẫn xịt cắt cơn và theo dõi tiếp',
   'Đã hướng dẫn gọi 115 / chuyển viện',

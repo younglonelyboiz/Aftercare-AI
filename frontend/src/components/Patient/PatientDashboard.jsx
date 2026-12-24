@@ -17,6 +17,8 @@ import {
   hasCheckedInTodayVN,
 } from '../../utils/patientDate';
 
+import { getMedicationHistory, MEDICATION_UPDATED_EVENT } from '../../services/api';
+
 const VALID_TABS = new Set(['overview', 'checkin', 'plan', 'history']);
 
 function getTabFromLocation() {
@@ -56,6 +58,25 @@ export default function PatientDashboard({
   loadError = null,
   onRetryLoad,
 }) {
+  const [medicationState, setMedicationState] = useState({ logs: [], loading: true, error: '' });
+  const medicationPatientId = checkinProps?.patientId;
+  useEffect(() => {
+    let active = true;
+    let request = 0;
+    setMedicationState({ logs: [], loading: true, error: '' });
+    const refresh = async () => {
+      const current = ++request;
+      try {
+        const logs = medicationPatientId ? await getMedicationHistory(medicationPatientId) : [];
+        if (active && current === request) setMedicationState({ logs, loading: false, error: '' });
+      } catch {
+        if (active && current === request) setMedicationState(prev => ({ ...prev, loading: false, error: 'Không tải được lịch sử uống thuốc. Vui lòng tải lại trang để thử lại.' }));
+      }
+    };
+    refresh();
+    window.addEventListener(MEDICATION_UPDATED_EVENT, refresh);
+    return () => { active = false; window.removeEventListener(MEDICATION_UPDATED_EVENT, refresh); };
+  }, [medicationPatientId]);
   const [tab, setTab] = useState(() => getTabFromLocation());
   const [trendRange, setTrendRange] = useState('14d');
   const [showNotifications, setShowNotifications] = useState(false);
@@ -328,6 +349,7 @@ export default function PatientDashboard({
 
             <PatientCheckinForm
               {...checkinProps}
+              medicationState={medicationState}
               hasCheckedInToday={checkedInToday}
               todaySavedCheckin={todaySavedCheckin}
             />
@@ -386,6 +408,7 @@ export default function PatientDashboard({
             aria-label="Lịch sử check-in và xu hướng PEF"
           >
             <PatientHistoryView
+              medicationState={medicationState}
               history={history}
               carePlan={carePlan}
               profile={profile}
