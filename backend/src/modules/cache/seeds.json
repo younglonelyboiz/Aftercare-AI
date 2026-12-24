@@ -278,13 +278,8 @@
     }
   ],
   "menu": [
-    "doi_chieu_thuoc_hom_nay",
     "thuoc_con_thieu_hom_nay",
-    "danh_sach_thuoc_ke_hoach",
-    "lich_tai_kham_tiep_theo",
-    "bao_cao_tuan_thu_tuan",
     "xac_nhan_uong_thuoc",
-    "navigate:plan",
-    "navigate:checkin"
+    "navigate:plan"
   ]
 }

@@ -323,7 +323,7 @@ def test_file_seed_day_du():
     entries, menu = load_seeds()
     kinds = {e.kind for e in entries}
     assert kinds == {"ANSWER", "TEMPLATE", "PLAN", "ACTION"}
-    assert sum(e.kind == "ANSWER" for e in entries) == 22 and len(menu) == 8
+    assert sum(e.kind == "ANSWER" for e in entries) == 22 and len(menu) == 3
     sc = SeedCache(entries, menu)
     assert len(sc.faq()) == 22 and all(("text" in m) != ("action_type" in m) for m in sc.menu())
     assert all(sc.exact(f["text"]).kind == "ANSWER" for f in sc.faq()), "bấm chip FAQ phải trúng L1"
