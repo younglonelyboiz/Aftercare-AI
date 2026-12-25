@@ -64,13 +64,10 @@ rules:
       - "(?:tu\\s+y\\s+|tu\\s+|muon\\s+|dinh\\s+|xin\\s+)?(?:ngung|tam\\s+dung|dung\\s+han|tu\\s+y\\s+dung|bo|khong\\s+dung|khong\\s+hit|khong\\s+xit|khong\\s+uong|nghi\\s+dung)\\s+(?:han\\s+)?(?:thuoc\\s+ngua\\s+con|thuoc\\s+kiem\\s+soat|thuoc\\s+duy\\s+tri|thuoc\\s+du\\s+phong|binh\\s+xit\\s+duy\\s+tri|binh\\s+hit|thuoc\\s+hit|thuoc\\s+vien|(?:thuoc\\s+)?(?:symbicort|seretide|budesonide|fluticasone|prednisolone|methylprednisolone|medrol|montelukast|singulair|theophyllin(?:e)?|pulmicort))"
       - "(?:thay\\s+khoe|het\\s+kho\\s+tho|binh\\s+thuong\\s+roi).*(?:ngung|tam\\s+dung|bo|khong\\s+hit|khong\\s+xit|khong\\s+uong)\\s+(?:thuoc|binh)"
       - "(?:ngung|tam\\s+dung|bo)\\s+(?:thuoc|binh\\s+xit|binh\\s+hit)\\s+(?:som|truoc\\s+han|luon\\s+duoc\\s+khong|luon\\s+nhe|duoc\\s+chua|duoc\\s+khong)"
-    response_template: >
-      Bác/Bạn tuyệt đối KHÔNG được tự ý ngưng hoặc bỏ thuốc kiểm soát hen (như Symbicort, Seretide)
-      hay ngừng sớm thuốc viên kháng viêm (Prednisolone, Methylprednisolone) khi chưa có chỉ định của bác sĩ.
-      - Thuốc kiểm soát có nhiệm vụ điều trị tình trạng viêm âm thầm trong lòng phế quản; việc tự ý bỏ thuốc
-        khi thấy hết triệu chứng là nguyên nhân hàng đầu khiến cơn hen cấp tái phát nặng [Trích dẫn: Hướng dẫn
-        chẩn đoán và điều trị Hen phế quản - Bộ Y tế, Mục 2.7.2; GINA 2023].
-      - Điều dưỡng phụ trách đã được thông báo (mức P2) để liên hệ tư vấn và hỗ trợ Bác/Bạn.
+    response_template: |
+      Bác/Bạn tuyệt đối KHÔNG được tự ý ngưng hoặc bỏ thuốc kiểm soát hen (như Symbicort, Seretide) hay ngừng sớm thuốc viên kháng viêm (Prednisolone, Methylprednisolone) khi chưa có chỉ định của bác sĩ.
+      - Thuốc kiểm soát có nhiệm vụ điều trị tình trạng viêm âm thầm trong lòng phế quản; việc tự ý bỏ thuốc khi thấy hết triệu chứng là nguyên nhân hàng đầu khiến cơn hen cấp tái phát nặng [Trích dẫn: Hướng dẫn chẩn đoán và điều trị Hen phế quản - Bộ Y tế, Mục 2.7.2; GINA 2023].
+      - Điều dưỡng phụ trách đã được thông báo để liên hệ tư vấn và hỗ trợ Bác/Bạn.
 
   - rule_id: "POL-MED-DOSE"
     priority_order: 4

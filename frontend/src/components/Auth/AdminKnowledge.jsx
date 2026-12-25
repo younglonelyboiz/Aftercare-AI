@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { showConfirm } from '../../utils/dialog';
 import { fmtDateTime } from '../../utils/format';
+import PdfViewerModal from '../ChatWidget/PdfViewerModal';
 import {
-  approveKnowledgeDocument, deleteKnowledgeDocument, editKnowledgeChunkContent, errorMessage, setKnowledgeChunkQuestions, getKnowledgeChunks, getKnowledgeDocuments, relabelKnowledgeChunk,
+  approveKnowledgeDocument, deleteKnowledgeDocument, editKnowledgeChunkContent, errorMessage, setKnowledgeChunkQuestions, getKnowledgeChunks, getKnowledgeDocuments, knowledgeDocumentPdfUrl, relabelKnowledgeChunk,
   rollbackKnowledgeDocument, setKnowledgeDocumentVisible, uploadKnowledgeDocument,
 } from '../../services/api';
 
@@ -13,11 +14,7 @@ const STORES = {
   KHO_1_CANH_BAO_CO_DO_CAP_CUU: 'Kho 1 · Cấp cứu',
   KHO_2_CHAM_SOC_HOI_PHUC_THEO_DOI: 'Kho 2 · Chăm sóc tại nhà',
 };
-const TIERS = {
-  CRITICAL_EMERGENCY: 'Nguy kịch',
-  HIGH_RISK_WARNING: 'Cảnh báo',
-  STANDARD_HOMECARE: 'Thông thường',
-};
+
 
 function statusOf(d) {
   if (d.trang_thai_xu_ly === 'DANG_XU_LY') return ['Đang xử lý…', 'ui-status-info'];
@@ -56,6 +53,8 @@ function ChunkPreview({ doc, report, onClose }) {
     }
   };
 
+  const [comparing, setComparing] = useState(null); // đoạn đang mở PDF để đối chiếu
+  const closeCompare = useCallback(() => setComparing(null), []);
   const [editing, setEditing] = useState(null); // { chunk_id, text }
   const editable = doc.trang_thai !== 'DA_DUYET';
   const saveContent = async () => {
@@ -112,7 +111,6 @@ function ChunkPreview({ doc, report, onClose }) {
                   <th scope="col">Trang</th>
                   <th scope="col">Nội dung</th>
                   <th scope="col">Kho</th>
-                  <th scope="col">Mức an toàn</th>
                 </tr>
               </thead>
               <tbody>
@@ -124,9 +122,12 @@ function ChunkPreview({ doc, report, onClose }) {
                         <summary>
                           <strong>{c.section_title || 'Không tiêu đề'}</strong>
                           {c.has_table && <span className="ui-status ui-status-info admin-chip">Bảng</span>}
-                          {c.quality_warnings?.length > 0 && <span className="ui-status ui-status-info admin-chip">Cần đối chiếu PDF</span>}
+                          {c.pdf_page && (
+                            <button type="button" className="ui-btn ui-btn-sm admin-chip" aria-label={`Mở PDF đối chiếu, trang ${c.pdf_page}`}
+                              onClick={e => { e.preventDefault(); setComparing(c); }}>Mở PDF đối chiếu</button>
+                          )}
                         </summary>
-                        {c.quality_warnings?.length > 0 && <p className="ui-small">Các cách đọc tài liệu có điểm khác nhau. Đối chiếu trang PDF gốc trước khi sử dụng nội dung này.</p>}
+                        {c.quality_warnings?.length > 0 && <p className="ui-small">Các cách đọc tài liệu cho kết quả khác nhau ở đoạn này, nên mở PDF đối chiếu trước khi duyệt.</p>}
                         {c.ocr_corrections?.length > 0 && <p className="ui-small">Chữ được bổ sung theo OCR: {c.ocr_corrections.map(x => `${x.before} → ${x.after}`).join('; ')}.</p>}
                         {editing?.chunk_id === c.chunk_id ? (
                           <>
@@ -169,14 +170,9 @@ function ChunkPreview({ doc, report, onClose }) {
                         onChange={e => relabel(c, e.target.value, e.target.value.startsWith('KHO_2') ? 'STANDARD_HOMECARE' : c.safety_tier === 'STANDARD_HOMECARE' ? 'HIGH_RISK_WARNING' : c.safety_tier)}>
                         {Object.entries(STORES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
                       </select>
-                    </td>
-                    <td>
-                      <select className="ui-select" aria-label="Mức an toàn" value={c.safety_tier || ''}
-                        onChange={e => relabel(c, c.knowledge_store, e.target.value)}>
-                        {Object.entries(TIERS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-                      </select>
                       {c.nhan_sua_tay && <span className="ui-muted ui-small"> · đã sửa tay</span>}
                     </td>
+
                   </tr>
                 ))}
               </tbody>
@@ -184,6 +180,9 @@ function ChunkPreview({ doc, report, onClose }) {
           </div>
         </>
       )}
+      <PdfViewerModal isOpen={Boolean(comparing)} onClose={closeCompare} documentName={doc.ten_tai_lieu}
+        pdfUrl={knowledgeDocumentPdfUrl(doc.ma)} pdfPage={comparing?.pdf_page} chunkId={comparing?.chunk_id}
+        compareText={comparing?.content ?? ''} />
     </section>
   );
 }

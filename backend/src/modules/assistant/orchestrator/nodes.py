@@ -279,6 +279,18 @@ def _read_only(d: Deps):
     return ToolRegistry([reg.get(n) for n in READ_ONLY_TOOLS if reg.has(n)])
 
 
+def _vn_time(v) -> str:
+    """Mốc giờ (DB trả UTC) -> "09:00 ngày 26/12/2026" giờ Việt Nam; chỉ có ngày -> "26/12/2026"."""
+    from datetime import date, datetime
+
+    from src.modules.assistant.executors.medication import local_now
+    if isinstance(v, str):
+        v = date.fromisoformat(v) if len(v) == 10 else datetime.fromisoformat(v)
+    if not isinstance(v, datetime):
+        return v.strftime("%d/%m/%Y")
+    return (local_now(v) if v.tzinfo else v).strftime("%H:%M ngày %d/%m/%Y")
+
+
 def _data_text(r: ToolResult) -> str:
     """Dữ liệu tool không kèm Evidence (log thuốc, thông tin đợt) -> câu nguồn để LLM trích và Guard đối chiếu."""
     data = r.data
@@ -287,12 +299,14 @@ def _data_text(r: ToolResult) -> str:
             return "Không có ghi nhận dùng thuốc nào trong khoảng đã tra."
         return "\n".join(
             f"Thuốc {x.get('med_key')} ngày {x.get('ngay_du_kien') or ''} lúc {x.get('gio_du_kien') or ''}: "
-            + (f"đã ghi nhận dùng lúc {x['dung_thuc_te_luc']}." if x.get("dung_thuc_te_luc") else "chưa ghi nhận dùng.")
+            + (f"đã ghi nhận dùng lúc {_vn_time(x['dung_thuc_te_luc'])}." if x.get("dung_thuc_te_luc") else "chưa ghi nhận dùng.")
             for x in data)
     if r.tool == "get_episode_info" and isinstance(data, dict):
         labels = {"trang_thai": "Trạng thái đợt", "bat_dau_luc": "Bắt đầu theo dõi", "tai_kham_luc": "Lịch tái khám", "noi_tai_kham": "Nơi tái khám",
                   "ghi_chu_tai_kham": "Ghi chú tái khám", "ket_thuc_du_kien": "Dự kiến kết thúc theo dõi"}
-        return "\n".join(f"{v}: {data[k]}." for k, v in labels.items() if data.get(k) not in (None, ""))
+        times = ("bat_dau_luc", "tai_kham_luc", "ket_thuc_du_kien")
+        return "\n".join(f"{v}: {_vn_time(data[k]) if k in times else data[k]}."
+                         for k, v in labels.items() if data.get(k) not in (None, ""))
     return ""
 
 

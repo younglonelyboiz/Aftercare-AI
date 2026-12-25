@@ -128,3 +128,14 @@ def test_edit_content_refused_on_active_version(repo):
 def test_edit_content_rejects_empty(repo):
     with pytest.raises(service.Invalid):
         service.edit_chunk_content(ADMIN, None, "c1", "   ", embed_text=lambda t: [1.0])
+
+
+def test_document_pdf_source_covers_pending_version_admin_only(repo, monkeypatch):
+    """Admin mở được PDF của đúng phiên bản, kể cả bản chờ duyệt; vai trò khác thì không."""
+    old, new = _doc("v1", "DA_DUYET"), _doc("v2")
+    old.dia_chi_nguon, new.dia_chi_nguon = "/kho/v1.pdf", "/kho/v2.pdf"
+    repo["docs"] += [old, new]
+    monkeypatch.setattr(repository, "document_chunks", lambda s, ma: [SimpleNamespace(document_tag="k")])
+    assert service.document_pdf_source(ADMIN, None, new.ma) == ("/kho/v2.pdf", "k")
+    with pytest.raises(Forbidden):
+        service.document_pdf_source(NURSE, None, new.ma)

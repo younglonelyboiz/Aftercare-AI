@@ -4,10 +4,12 @@ trao đổi nhân viên - bệnh nhân theo hồ sơ: GET/POST /cases/{ma}/messa
 WebSocket báo tin mới: /ws/conversations/{ma} (bệnh nhân), /ws/cases/{ma} (nhân viên) - xem realtime.py."""
 from __future__ import annotations
 
+import contextvars
 import json
 import logging
 from dataclasses import asdict
 from functools import lru_cache
+from typing import Iterator
 from urllib.parse import urlsplit
 from uuid import UUID
 
@@ -91,6 +93,18 @@ def _sse(event: str, data: dict) -> str:
     return f"event: {event}\ndata: {json.dumps(data, ensure_ascii=False, default=str)}\n\n"
 
 
+def _same_context(gen: Iterator) -> Iterator:
+    """Chạy mọi bước của generator trong cùng một context. Starlette chạy mỗi bước với một bản sao context
+    riêng, làm span Langfuse mở trong generator không đóng được ("Failed to detach context")."""
+    cv = contextvars.copy_context()
+    done = object()
+    try:
+        while (item := cv.run(next, gen, done)) is not done:
+            yield item
+    finally:
+        cv.run(gen.close)
+
+
 @router.post("/chat/stream")
 def chat_stream(body: ChatIn, ctx: AuthContext = Depends(get_ctx), db: Session = Depends(get_db)):
     """Như POST /chat nhưng trả SSE: `step` khi mỗi node của đồ thị xong (để giao diện hiện tiến trình),
@@ -102,7 +116,8 @@ def chat_stream(body: ChatIn, ctx: AuthContext = Depends(get_ctx), db: Session =
             yield _sse("final", forwarded)
             return
         try:
-            for kind, value in _orchestrator().handle_stream(ChatTurn(ma_hoi_thoai, body.text, body.action_type), ctx):
+            turn = ChatTurn(ma_hoi_thoai, body.text, body.action_type)
+            for kind, value in _same_context(_orchestrator().handle_stream(turn, ctx)):
                 if kind == "node":
                     yield _sse("step", {"node": value})
                 else:

@@ -49,6 +49,7 @@ function getZoneMeta(zone, pefPct) {
 
 export default function PatientHistoryView({
   history = [],
+  medicationState,
   carePlan,
   profile,
   trendRange = '14d',
@@ -56,6 +57,7 @@ export default function PatientHistoryView({
   monthOptions: passedMonthOptions,
   onOpenCheckin,
 }) {
+  const [historyTab, setHistoryTab] = useState('checkin');
   const [selectedPointKey, setSelectedPointKey] = useState(null);
   const [currentMonthKey] = useState(() => getMonthKeyVN(new Date()));
 
@@ -123,7 +125,7 @@ export default function PatientHistoryView({
         <div>
           <h1 className="pw-welcome-heading ui-page-title">Nhật ký &amp; xu hướng kiểm soát hen</h1>
           <p className="ui-page-lead">
-            Biểu đồ lưu lượng đỉnh (PEF), lưới 14 ngày và nhật ký đã lưu theo kế hoạch điều trị của bạn.
+            Theo dõi các lần check-in và lịch sử dùng thuốc theo kế hoạch điều trị của bạn.
           </p>
         </div>
         {onOpenCheckin && (
@@ -133,6 +135,28 @@ export default function PatientHistoryView({
         )}
       </header>
 
+      <div className="pw-history-tabs" role="tablist" aria-label="Loại lịch sử">
+        {[['checkin', 'Lịch sử check-in'], ['medication', 'Lịch sử uống thuốc']].map(([key, label]) => (
+          <button
+            key={key}
+            type="button"
+            role="tab"
+            id={`history-tab-${key}`}
+            aria-controls={`history-panel-${key}`}
+            aria-selected={historyTab === key}
+            tabIndex={historyTab === key ? 0 : -1}
+            onClick={() => setHistoryTab(key)}
+            onKeyDown={event => {
+              if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+              event.preventDefault();
+              const next = event.key === 'Home' ? 'checkin' : event.key === 'End' ? 'medication' : key === 'checkin' ? 'medication' : 'checkin';
+              setHistoryTab(next);
+              document.getElementById(`history-tab-${next}`)?.focus();
+            }}
+          >{label}</button>
+        ))}
+      </div>
+      <div role="tabpanel" id="history-panel-checkin" aria-labelledby="history-tab-checkin" hidden={historyTab !== 'checkin'}>
       <div className="pw-history-toolbar">
         <div className="pw-period-pills" role="group" aria-label="Bộ lọc khoảng thời gian xu hướng PEF">
           <button
@@ -265,6 +289,30 @@ export default function PatientHistoryView({
       </section>
 
       <PatientHistoryCalendar history={history} />
+      </div>
+      <div role="tabpanel" id="history-panel-medication" aria-labelledby="history-tab-medication" hidden={historyTab !== 'medication'}>
+      <section className="ui-section" aria-label="Lịch sử uống thuốc">
+        <h2 className="ui-section-title">Lịch sử uống thuốc</h2>
+        <p className="ui-muted">Các lần dùng thuốc đã được ghi nhận, bao gồm từ chat và Check-in.</p>
+        {medicationState?.loading ? <p role="status">Đang tải lịch sử uống thuốc…</p>
+          : medicationState?.error ? <p role="alert">{medicationState.error}</p>
+          : !medicationState?.logs.length ? <p>Chưa có bản ghi uống thuốc.</p>
+          : <ul className="ui-list">
+            {[...medicationState.logs].sort((a, b) => new Date(b.dung_thuc_te_luc) - new Date(a.dung_thuc_te_luc)).map(log => (
+              <li key={log.id} className="ui-list-row">
+                <div>
+                  <strong>{carePlan?.items?.find(item => item.id === log.med_key)?.title || 'Thuốc trong kế hoạch'}</strong>
+                  <p className="ui-muted">{log.gio_du_kien
+                    ? `Theo lịch: ${log.ngay_du_kien.split('-').reverse().join('/')} lúc ${log.gio_du_kien}`
+                    : 'Dùng khi cần'}</p>
+                  <p>Đã ghi nhận dùng: {new Date(log.dung_thuc_te_luc).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' })}</p>
+                </div>
+                <span className="ui-status ui-status-ok">Đã ghi nhận</span>
+              </li>
+            ))}
+          </ul>}
+      </section>
+      </div>
     </div>
   );
 }

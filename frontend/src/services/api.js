@@ -13,7 +13,14 @@ export const apiClient = axios.create({
   },
 });
 
-apiClient.interceptors.response.use(response => response, error => {
+export const MEDICATION_UPDATED_EVENT = 'aftercare-medication-updated';
+
+apiClient.interceptors.response.use(response => {
+  if (['post', 'patch'].includes(response.config.method) && /\/(medications|checkins?)(?:\/|$)/.test(response.config.url)) {
+    window.dispatchEvent(new Event(MEDICATION_UPDATED_EVENT));
+  }
+  return response;
+}, error => {
   if (error.response?.status === 401 && !error.config?.url?.startsWith('/auth/')) {
     window.dispatchEvent(new Event('aftercare-session-expired'));
   }
@@ -158,6 +165,7 @@ export const rollbackKnowledgeDocument = khoa_tai_lieu => apiClient.post('/admin
 export const editKnowledgeChunkContent = (chunkId, content) =>
   apiClient.put(`/admin/knowledge/chunks/${encodeURIComponent(chunkId)}/content`, { content }).then(data);
 export const deleteKnowledgeDocument = id => apiClient.delete(`/admin/knowledge/documents/${id}`);
+export const knowledgeDocumentPdfUrl = id => `${API_BASE_URL}/admin/knowledge/documents/${id}/pdf`;
 export const getKnowledgeChunks = id => get(`/admin/knowledge/documents/${id}/chunks`);
 export const relabelKnowledgeChunk = (chunkId, knowledge_store, safety_tier) =>
   apiClient.patch(`/admin/knowledge/chunks/${encodeURIComponent(chunkId)}`, { knowledge_store, safety_tier }).then(data);
@@ -498,6 +506,11 @@ export const getCarePlan = async patientId => {
   const maDot = await episodeOf(patientId);
   if (!maDot) return null;
   return mapPlan(patientId, await getActivePlan(maDot));
+};
+
+export const getMedicationHistory = async patientId => {
+  const maDot = await episodeOf(patientId);
+  return maDot ? get(`/episodes/${maDot}/medications`) : [];
 };
 
 // Ngưỡng và kế hoạch do bác sĩ chốt lúc xuất viện (POST /discharge); điều dưỡng không sửa.
