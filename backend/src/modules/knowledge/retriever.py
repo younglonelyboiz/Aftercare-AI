@@ -1,4 +1,3 @@
-import os
 from typing import Collection, List, Dict, Any, Optional
 from src.core.config import env_value
 from src.modules.knowledge.query_router import QueryRouter

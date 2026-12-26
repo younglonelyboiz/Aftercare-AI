@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { mockBackend } from './mockBackend.js';
 
-const SCREENSHOT_DIR = '../docs/design-handoff/screenshots';
+const SCREENSHOT_DIR = 'test-results/screenshots';
 
 function getVnDateOffset(daysAgo = 0) {
   const now = new Date(Date.now() - daysAgo * 86400000);

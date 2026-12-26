@@ -95,7 +95,6 @@ Data/*_raw.json
 
 # Đảm bảo KHÔNG bỏ qua cơ sở tri thức và tài liệu gốc
 !Data/hen_phe_quan.md
-!Data/rag_knowledge.json
 !Data/*.pdf
 
 # ==========================================

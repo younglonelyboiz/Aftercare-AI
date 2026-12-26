@@ -9,7 +9,6 @@ from __future__ import annotations
 import logging
 import os
 from functools import lru_cache
-import time
 from typing import Any, Protocol
 
 from src.modules.assistant.llm.pii_redactor import default_pii_redactor

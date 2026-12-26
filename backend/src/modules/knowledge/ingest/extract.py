@@ -13,7 +13,6 @@ from src.core.config import env_value
 
 from dataclasses import dataclass, field
 import re
-import os
 from pathlib import Path
 
 from src.modules.knowledge.ingest.cleaner import clean_vietnamese_text

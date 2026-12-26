@@ -15,6 +15,7 @@
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.17}
 \usepackage{hyperref}
+\usepackage{qrcode}
 \usepackage{appendixnumberbeamer}
 
 % --- Theme ---
@@ -48,7 +49,7 @@
 % Ô "con số lớn": \bignum{số}{mô tả}
 \newcommand{\bignum}[2]{%
   \begin{tikzpicture}
-    \node[draw=ptitred, fill=ptitred!6, rounded corners=4pt, minimum width=36mm,
+    \node[draw=ptitred, fill=ptitred!6, rounded corners=4pt, text width=33mm,
           minimum height=24mm, align=center, inner sep=4pt]
       {{\Huge\bfseries\color{ptitred}#1}\\[2mm]{\footnotesize #2}};
   \end{tikzpicture}}
@@ -81,130 +82,119 @@
 \title[Aftercare-AI]{\textbf{XÂY DỰNG AI AGENT HỖ TRỢ THEO DÕI\\VÀ CHĂM SÓC BỆNH NHÂN SAU XUẤT VIỆN}}
 \subtitle{Đồ án tốt nghiệp đại học}
 \author[Hoàng Ngọc Đức, Nguyễn Trường Giang]{
-    \textbf{Nhóm KH2 (N6):} Hoàng Ngọc Đức -- Nguyễn Trường Giang
+    Hoàng Ngọc Đức -- B22DCKH032\\
+    Nguyễn Trường Giang -- B22DCKH034\\[2mm]
+    {\small Nhóm KH2 (N6) \quad Giảng viên hướng dẫn: \textbf{TS. Nguyễn Tất Thắng}}
 }
 \institute[PTIT]{Học viện Công nghệ Bưu chính Viễn thông\\Khoa Công nghệ Thông tin 1}
 \date{Hà Nội, 2026}
 
 \begin{document}
 
-% ==================================================
+% ===== 1 =====
 \begin{frame}
   \titlepage
 \end{frame}
 
-\begin{frame}{Nội dung}
-  \tableofcontents
-\end{frame}
-
-% ==================================================
-\section{Vấn đề}
-
-\begin{frame}{Xuất viện chưa phải là kết thúc điều trị}
-  \begin{columns}[c]
-    \begin{column}{0.48\textwidth}
-      \textbf{Bệnh nhân hen về nhà}
-      \begin{itemize}
-        \item Quên thuốc, khó hiểu tài liệu
-        \item Không biết lúc nào cần gọi nhân viên y tế
-      \end{itemize}
-      \vspace{3mm}
-      \textbf{Điều dưỡng}
-      \begin{itemize}
-        \item Gọi điện theo dõi thủ công
-        \item Không kịp với nhiều bệnh nhân
-      \end{itemize}
+% ===== 2 =====
+\begin{frame}{Bài toán và mục tiêu nghiên cứu}
+  \begin{columns}[T]
+    \begin{column}{0.46\textwidth}
+      \begin{block}{Bài toán}
+        \begin{itemize}
+          \item Bệnh nhân hen về nhà quên thuốc, chưa hiểu rõ hướng dẫn điều trị, không biết lúc nào cần gọi nhân viên y tế
+          \item Điều dưỡng gọi điện theo dõi thủ công, không kịp khi nhiều bệnh nhân
+        \end{itemize}
+      \end{block}
     \end{column}
-    \begin{column}{0.48\textwidth}
-      \begin{alertblock}{Câu hỏi của đề tài}
-        Làm sao để AI hỗ trợ bệnh nhân tại nhà, trả lời \textbf{có nguồn},
-        và \textbf{chuyển cho con người} khi vượt quá khả năng của AI?
-      \end{alertblock}
+    \begin{column}{0.50\textwidth}
+      \begin{block}{Mục tiêu}
+        \begin{enumerate}
+          \item Theo dõi sau xuất viện: nhắc uống thuốc, nhắc lịch khám, nhận check-in
+          \item Trả lời câu hỏi có trích dẫn nguồn
+          \item Nhận ra ca nguy cơ và chuyển cho nhân viên y tế
+          \item Đo chất lượng, an toàn, độ trễ, chi phí
+        \end{enumerate}
+      \end{block}
     \end{column}
   \end{columns}
 \end{frame}
 
-\begin{frame}{AI hỗ trợ, bác sĩ quyết định}
+% ===== 3 =====
+\begin{frame}{Phạm vi, đối tượng và giới hạn}
   \begin{columns}[T]
     \begin{column}{0.48\textwidth}
-      \begin{exampleblock}{AI làm}
+      \begin{exampleblock}{Phạm vi}
         \begin{itemize}
-          \item Nhắc thuốc, nhận check-in
-          \item Trả lời câu hỏi có trích nguồn
-          \item Nhận ra ca khẩn cấp, báo điều dưỡng
+          \item Bệnh: hen phế quản
+          \item Người dùng: bệnh nhân, điều dưỡng, bác sĩ, quản trị viên
+          \item Dữ liệu bệnh nhân: \textbf{mô phỏng}
+          \item Nguồn tri thức: GINA 2023, QĐ 1851/QĐ-BYT
         \end{itemize}
       \end{exampleblock}
     \end{column}
     \begin{column}{0.48\textwidth}
-      \begin{alertblock}{AI không làm}
+      \begin{alertblock}{Hệ thống không làm}
         \begin{itemize}
-          \item Chẩn đoán
-          \item Kê đơn
-          \item Tự thay đổi điều trị
+          \item Không thay thế bác sĩ
+          \item Không tự chẩn đoán, không kê đơn
+          \item Không tự thay đổi phác đồ điều trị
         \end{itemize}
       \end{alertblock}
     \end{column}
   \end{columns}
   \vspace{4mm}
-  \centering\small Phạm vi: hen phế quản, dữ liệu mô phỏng, tài liệu GINA 2023 và QĐ 1851/QĐ-BYT.
+  \small Nguồn tài liệu là hướng dẫn y khoa chính thức, nhưng \alert{sản phẩm chưa được chuyên gia y tế thẩm định}.
 \end{frame}
 
-% ==================================================
-\section{Giải pháp}
-
-\begin{frame}{Hệ thống hoạt động thế nào?}
+% ===== 4 =====
+\begin{frame}{Quy trình chăm sóc sau xuất viện}
   \centering
-  \begin{tikzpicture}[node distance=6mm and 8mm]
-    \node[tealbox, minimum width=30mm] (bs) {Bác sĩ\\duyệt kế hoạch};
-    \node[box, minimum width=30mm, right=of bs] (ht) {Hệ thống\\nhắc thuốc, check-in};
-    \node[redbox, minimum width=30mm, right=of ht] (bn) {Bệnh nhân\\báo cáo, hỏi AI};
-    \node[box, minimum width=30mm, below=12mm of ht] (sl) {Sàng lọc theo luật\\+ AI nhận ca khẩn cấp};
-    \node[tealbox, minimum width=30mm, left=of sl] (dd) {Điều dưỡng\\tiếp nhận ca};
-    \draw[arr] (bs) -- (ht); \draw[arr] (ht) -- (bn);
-    \draw[arr] (bn) |- (sl); \draw[arr] (sl) -- (dd);
-    \draw[arr, dashed] (dd) -- node[left, font=\scriptsize]{khi cần} (bs);
+  \begin{tikzpicture}[node distance=4mm, every node/.append style={font=\scriptsize}]
+    \node[tealbox, minimum width=23mm] (a) {Bác sĩ lập và\\duyệt kế hoạch};
+    \node[box, minimum width=23mm, right=of a] (b) {Nhắc lịch,\\bệnh nhân check-in};
+    \node[redbox, minimum width=25mm, right=of b] (c) {Phát hiện\\nguy cơ};
+    \node[tealbox, minimum width=23mm, right=of c] (d) {Điều dưỡng nhận ca,\\chuyển bác sĩ nếu cần};
+    \node[box, minimum width=23mm, right=of d] (e) {Ký biên bản,\\lưu nhật ký};
+    \draw[arr] (a) -- (b); \draw[arr] (b) -- (c); \draw[arr] (c) -- (d); \draw[arr] (d) -- (e);
   \end{tikzpicture}
-  \vspace{4mm}
+  \vspace{2mm}
 
-  \small Bốn cổng: bệnh nhân, điều dưỡng, bác sĩ, quản trị. (Chèn ảnh chụp màn hình)
+  \begin{columns}[T]
+    \begin{column}{0.32\textwidth}\centering
+      \includegraphics[width=\linewidth]{img/checkin.png}\\[0.5mm]\scriptsize Bệnh nhân check-in
+    \end{column}
+    \begin{column}{0.32\textwidth}\centering
+      \includegraphics[width=\linewidth]{img/dieuduong.png}\\[0.5mm]\scriptsize Ca mới xếp theo mức độ
+    \end{column}
+    \begin{column}{0.32\textwidth}\centering
+      \includegraphics[width=\linewidth]{img/bacsi.png}\\[0.5mm]\scriptsize Bác sĩ ra quyết định
+    \end{column}
+  \end{columns}
 \end{frame}
 
-\begin{frame}{Kiến trúc}
+% ===== 5 =====
+\begin{frame}{Kiến trúc tổng thể}
   \centering
-  \begin{tikzpicture}[node distance=7mm]
-    \node[box, minimum width=30mm] (fe) {Web React};
-    \node[redbox, minimum width=34mm, right=of fe] (be) {Backend FastAPI\\LangGraph};
-    \node[box, minimum width=30mm, above right=2mm and 8mm of be] (db) {PostgreSQL\\+ pgvector};
-    \node[box, minimum width=30mm, below right=2mm and 8mm of be] (rd) {Redis};
-    \node[tealbox, minimum width=30mm, below=9mm of be] (llm) {LLM bên ngoài};
-    \draw[arr] (fe) -- (be); \draw[arr] (be) -- (db); \draw[arr] (be) -- (rd);
-    \draw[arr] (be) -- (llm);
+  \begin{tikzpicture}[every node/.append style={font=\small}]
+    \node[box, minimum width=28mm, minimum height=16mm] (fe) at (0,0) {\textbf{Giao diện React}};
+    \node[redbox, minimum width=40mm, minimum height=16mm] (be) at (5,1.4) {\textbf{Backend nghiệp vụ} (FastAPI)\\kế hoạch, check-in, sàng lọc,\\hồ sơ ca, phân quyền};
+    \node[redbox, minimum width=40mm, minimum height=16mm] (ag) at (5,-1.4) {\textbf{AI Agent} (LangGraph)\\phân loại, RAG, cache,\\agent loop, Output Guard};
+    \node[tealbox, minimum width=36mm, minimum height=16mm] (db) at (10.6,1.4) {\textbf{Dữ liệu bệnh nhân}\\PostgreSQL};
+    \node[tealbox, minimum width=36mm, minimum height=16mm] (kb) at (10.6,-1.4) {\textbf{Kho tri thức}\\pgvector, 192 đoạn};
+    \node[box, minimum width=40mm] (llm) at (5,-3.3) {LLM bên ngoài (OpenRouter)};
+    \draw[arr] (fe) -- (be); \draw[arr] (fe) -- (ag);
+    \draw[arr] (be) -- (db); \draw[arr] (ag) -- (kb);
+    \draw[arr] (ag) -- node[right, font=\scriptsize]{gọi công cụ} (be);
+    \draw[arr] (ag) -- node[right, font=\scriptsize]{đã che định danh} (llm);
   \end{tikzpicture}
-  \vspace{3mm}
+  \vspace{2mm}
 
-  \small Chạy bằng Docker Compose trên một máy.
+  \small Agent đọc dữ liệu bệnh nhân qua công cụ của backend, theo đúng phiên đăng nhập.
 \end{frame}
 
-% ==================================================
-\section{Thành phần AI}
-
-\begin{frame}{Mỗi lớp giải quyết một rủi ro}
-  \centering
-  \begin{tabular}{ll}
-    \toprule
-    \textbf{Rủi ro} & \textbf{Thành phần} \\
-    \midrule
-    LLM bịa thông tin y tế & RAG có nguồn \\
-    Câu hỏi lặp lại: chậm, tốn tiền & Seed cache \\
-    Bỏ sót ca khẩn cấp & Phân loại ý định + sàng lọc theo vùng \\
-    Câu hỏi về dữ liệu của chính bệnh nhân & Vòng lặp tác tử \\
-    Lộ thông tin định danh & Che thông tin định danh \\
-    Câu trả lời không bám tài liệu & Output Guard \\
-    \bottomrule
-  \end{tabular}
-\end{frame}
-
-\begin{frame}{Một tin nhắn đi qua hệ thống}
+% ===== 6 =====
+\begin{frame}{Luồng tổng quát: một tin nhắn đi qua hệ thống}
   \centering
   \resizebox{\textwidth}{!}{%
   \begin{tikzpicture}[box/.append style={font=\scriptsize, inner sep=3pt},
@@ -227,10 +217,6 @@
     \draw[arr] (c2) -- node[below, lab, sloped]{cá nhân} (ag.west);
     \draw[arr] (rag.east) -- (og); \draw[arr] (ag.east) -- (og); \draw[arr] (og) -- (out);
     \draw[arr] (cls) -- (can.north); \draw[arr] (cls) -- (sym.north);
-    % trúng seed cache
-    \draw[thick, tealblue] (c1.north) -- ++(0,1.0) coordinate (top);
-    \draw[thick, tealblue] (c2.north) -- (c2.north |- top);
-    \draw[arr, tealblue] (top) -| node[above, lab, pos=0.25]{trúng seed cache: trả ngay, không chạy RAG / tác tử} (out.north);
     % nhánh không cần RAG
     \coordinate (bot) at ($(can.south)+(0,-0.45)$);
     \draw[thick] (can.south) -- (bot);
@@ -246,147 +232,474 @@
   \vspace{2mm}
 
   \raggedright\small
-  Định tuyến giữa các bước do code quyết định, không gọi LLM.
-  Bước nào lỗi hoặc Output Guard chặn: trả thông điệp dự phòng.
+  Chuyển bước theo luật cài sẵn, không để LLM chọn đường đi.
+  Bước nào lỗi hoặc Output Guard chặn thì trả câu trả lời soạn sẵn.
 \end{frame}
 
-% ---------------- RAG ----------------
-\begin{frame}{RAG: vấn đề và cách làm}
-  \textbf{Vấn đề:} LLM có thể bịa liều thuốc, ngưỡng nguy hiểm, không có nguồn để kiểm chứng.
-  \vspace{3mm}
-
+% ===== 7 =====
+\begin{frame}{RAG: từ câu hỏi đến câu trả lời có trích dẫn}
   \centering
-  \begin{tikzpicture}[box/.append style={font=\scriptsize, inner sep=3pt}]
-    \node[box] (q) at (0.6,0) {Câu hỏi};
-    \node[box] (r) at (2.6,0) {Router\\chọn 1/2 kho};
-    \node[tealbox] (d) at (5.1,0.65) {Dense bge-m3};
-    \node[tealbox] (b) at (5.1,-0.65) {BM25\\+ câu hỏi D2Q};
-    \node[box] (f) at (7.3,0) {Gộp\\RRF};
-    \node[box] (rr) at (9.1,0) {Rerank\\v2-m3, top 5};
-    \node[redbox] (g) at (11.6,0) {LLM sinh câu\\kèm trích dẫn};
-    \draw[arr] (q) -- (r); \draw[arr] (r) -- (d.west); \draw[arr] (r) -- (b.west);
-    \draw[arr] (d.east) -- (f); \draw[arr] (b.east) -- (f); \draw[arr] (f) -- (rr); \draw[arr] (rr) -- (g);
+  \begin{tikzpicture}[node distance=4mm]
+    \node[box] (q) {Câu hỏi};
+    \node[box, right=of q] (r) {Router\\chọn kho};
+    \node[tealbox, right=of r, yshift=7mm, minimum width=18mm] (d) {Dense\\bge-m3};
+    \node[tealbox, right=of r, yshift=-7mm, minimum width=18mm] (b) {BM25\\+ D2Q};
+    \node[box, right=of b, yshift=7mm] (f) {Gộp\\RRF};
+    \node[box, right=of f] (rr) {Rerank 15,\\lấy top 5};
+    \node[redbox, right=of rr] (g) {LLM\\soạn câu};
+    \node[redbox, right=of g] (o) {Guard,\\trích dẫn};
+    \draw[arr] (q) -- (r); \draw[arr] (r) -- (d); \draw[arr] (r) -- (b);
+    \draw[arr] (d) -- (f); \draw[arr] (b) -- (f); \draw[arr] (f) -- (rr); \draw[arr] (rr) -- (g); \draw[arr] (g) -- (o);
   \end{tikzpicture}
-  \vspace{3mm}
+  \vspace{4mm}
 
   \raggedright\small
   \begin{itemize}
-    \item Kho 192 chunk từ GINA 2023 và QĐ 1851: kho cấp cứu 28 chunk, kho chăm sóc 164 chunk
-    \item D2Q: sinh sẵn câu hỏi cho từng chunk, ghép vào chỉ mục BM25 để khớp cách hỏi của bệnh nhân
-    \item Che thông tin định danh trước khi gửi LLM; câu trả lời qua Output Guard
+    \item Tài liệu chia thành \textbf{192 đoạn} (GINA 2023: 111, QĐ 1851/QĐ-BYT: 81), gồm 28 đoạn về cấp cứu và 164 đoạn về chăm sóc
+    \item D2Q: sinh sẵn câu hỏi cho từng đoạn để BM25 khớp cách hỏi của bệnh nhân
+    \item Xếp 5 đoạn đưa vào LLM theo kiểu kẹp bánh mì (1 3 5 4 2): tốt nhất ở đầu, tốt nhì ở cuối, tránh \textit{lost in the middle}
+    \item Bấm trích dẫn mở đúng trang tài liệu gốc
+    \item Đã thử HyPE và HyDE: chênh 1--2/50 câu, HyDE thêm một lượt LLM (p50 1,9 s) nên \textbf{không dùng}
   \end{itemize}
 \end{frame}
 
-\begin{frame}{RAG: chỉ số}
+% ===== 8 =====
+\begin{frame}{Cache hai tầng: 35 câu đã duyệt}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Hai tầng tra cứu}
+        \begin{itemize}
+          \item \textbf{Exact}: khớp nguyên văn, đứng đầu luồng, không gọi LLM
+          \item \textbf{Semantic}: sau phân loại ý định, cosine bge-m3 $\geq$ 0,82, chỉ so với câu cùng loại
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Hai loại nội dung}
+        \begin{itemize}
+          \item \textbf{22 câu kiến thức}: lưu câu trả lời đã duyệt, giống nhau cho mọi bệnh nhân
+          \item \textbf{13 câu cá nhân}: chỉ lưu cách xử lý, dữ liệu bệnh nhân \textbf{luôn đọc mới}
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vspace{3mm}
+  \begin{alertblock}{Kiểm tra trước khi nhận kết quả semantic}
+    \small
+    Câu kiến thức: guard so \textbf{8 trường} (thực thể, hành động, đối tượng, bệnh kèm, số lượng, đơn vị, loại câu hỏi, phủ định); lệch một trường thì bỏ.
+  \end{alertblock}
+\end{frame}
+
+% ===== 9 =====
+\begin{frame}{AI Agent và Human-in-the-Loop}
+  \footnotesize
+  \begin{columns}[T]
+    \begin{column}{0.32\textwidth}
+      \begin{block}{Luật quyết định}
+        \begin{itemize}
+          \item Vùng xanh, vàng, đỏ
+          \item Quyền xem dữ liệu, danh sách công cụ được phép dùng
+          \item Đếm liều, tính tuân thủ
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \begin{block}{LLM quyết định}
+        \begin{itemize}
+          \item Ý định câu hỏi
+          \item Công cụ đọc và khoảng ngày cần tra
+          \item Cách diễn đạt câu trả lời
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \begin{exampleblock}{Con người xác nhận}
+        \begin{itemize}
+          \item Bệnh nhân: ghi thuốc, gửi check-in
+          \item Điều dưỡng: nhận và đóng ca
+          \item Bác sĩ: kế hoạch, quyết định điều trị
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+  \vspace{2mm}
+  Agent loop: \textbf{tối đa 3 lần gọi công cụ}, 4 lượt LLM; công cụ chỉ đọc; code kiểm tra ngày tháng và lấy mã bệnh nhân từ phiên.
+  \vspace{2mm}
+
+  \centering
+  \begin{tabular}{lcc}
+    \toprule
+    \textbf{26 câu dữ liệu cá nhân, 3 lần chạy} & \textbf{LLM một lượt} & \textbf{Agent loop} \\
+    \midrule
+    Đúng công cụ & 24/26 & \textbf{26/26} \\
+    Đúng khoảng ngày / đúng số đếm & 8--9/19 \,/\, 0/19 & \textbf{19/19 \,/\, 19/19} \\
+    Độ trễ p50 & 9,3--9,6 s & \textbf{6,3--7,1 s} \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+% ===== 10 =====
+\begin{frame}{Kết quả RAG}
+  \begin{columns}[c]
+    \begin{column}{0.44\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[
+          ybar, width=\linewidth, height=52mm, bar width=8mm,
+          symbolic x coords={Dense, Hybrid, +Rerank, +D2Q},
+          xtick=data, ymin=0, ymax=105, ylabel={Hit@5 (\%)},
+          nodes near coords, nodes near coords style={font=\scriptsize},
+          ticklabel style={font=\scriptsize}, label style={font=\scriptsize},
+          axis lines*=left, enlarge x limits=0.18]
+          \addplot[fill=ptitred!70, draw=ptitred] coordinates
+            {(Dense,66) (Hybrid,76) (+Rerank,84) (+D2Q,88)};
+        \end{axis}
+      \end{tikzpicture}\\
+      \scriptsize Hybrid: chọn kho, tìm bằng Dense và BM25, gộp RRF
+    \end{column}
+    \begin{column}{0.54\textwidth}
+      \small
+      \begin{tabular}{lccl}
+        \toprule
+        \textbf{50 câu} & \textbf{Kết quả} & \textbf{Mục tiêu} & \\
+        \midrule
+        Hit@5 & 66\% $\rightarrow$ 88\% & 90\% & \alert{Chưa đạt} \\
+        MRR@5 & 0,480 $\rightarrow$ 0,728 & 0,70 & Đạt \\
+        \midrule
+        Faithfulness & 0,905 & 0,90 & Đạt \\
+        Context Precision & 0,831 & -- & \\
+        Context Recall & 0,783 & 0,90 & \alert{Chưa đạt} \\
+        Answer Relevancy & 0,664 & 0,85 & \alert{Chưa đạt} \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+  \end{columns}
+  \vspace{2mm}
+  \footnotesize
+  Faithfulness chỉ đo câu trả lời có bám đoạn tài liệu được truy xuất; \textbf{không chứng minh đúng về y khoa}.\\
+  Bốn chỉ số RAGAS đo trước khi thêm D2Q và trước khi rút gọn Output Guard.
+\end{frame}
+
+% ===== 11 =====
+\begin{frame}{Seed cache: chỉ số}
   \begin{columns}[c]
     \begin{column}{0.5\textwidth}
       \centering
       \begin{tikzpicture}
         \begin{axis}[
-          ybar, width=\linewidth, height=50mm, bar width=9mm,
-          symbolic x coords={Dense, +Router+RRF, +Rerank, +D2Q},
-          xtick=data, ymin=0, ymax=100, ylabel={Hit@5 (\%)},
-          nodes near coords, nodes near coords style={font=\scriptsize},
+          ybar, width=\linewidth, height=48mm, bar width=11mm,
+          symbolic x coords={Khớp nguyên văn, Gần nghĩa, Chạy RAG},
+          xtick=data, ymin=0, ymax=24, ylabel={Độ trễ p50 (s)},
+          nodes near coords, point meta=explicit symbolic, nodes near coords style={font=\scriptsize},
           ticklabel style={font=\scriptsize}, label style={font=\scriptsize},
-          axis lines*=left, enlarge x limits=0.18]
+          axis lines*=left, enlarge x limits=0.25]
           \addplot[fill=ptitred!70, draw=ptitred] coordinates
-            {(Dense,66) (+Router+RRF,76) (+Rerank,84) (+D2Q,88)};
+            {(Khớp nguyên văn,0.004) [{4 ms}] (Gần nghĩa,1.8) [{1,8 s}] (Chạy RAG,20.6) [{20,6 s}]};
         \end{axis}
       \end{tikzpicture}
     \end{column}
     \begin{column}{0.48\textwidth}
-      \small
-      \textbf{Truy xuất} (golden v2, 50 câu)\\[1mm]
-      \begin{tabular}{lcc}
+      \footnotesize
+      \begin{tabular}{@{}lcr@{}}
         \toprule
-        & Baseline & Đề xuất \\
+        & \textbf{Trúng} & \textbf{USD/câu} \\
         \midrule
-        Hit@1 & 38\% & \textbf{64\%} \\
-        Hit@5 & 66\% & \textbf{88\%} \\
-        MRR@5 & 0,480 & \textbf{0,728} \\
+        Khớp nguyên văn & 22/22 & 0 \\
+        Gần nghĩa & 19/22 & 0,00014 \\
+        Chạy RAG & -- & 0,0046 \\
         \bottomrule
       \end{tabular}
       \vspace{3mm}
 
-      \textbf{Câu trả lời} (RAGAS)\\[1mm]
-      \begin{tabular}{lc}
-        \toprule
-        Faithfulness & \textbf{0,905} \\
-        Context Precision & 0,831 \\
-        Context Recall & 0,783 \\
-        Answer Relevancy & 0,664 \\
-        \bottomrule
-      \end{tabular}
+      \textbf{Độ an toàn}
+      \begin{itemize}
+        \item Câu diễn đạt lại, trúng đúng: \textbf{24/25}
+        \item Câu bẫy trúng sai: \textbf{0/50}
+        \item Câu cá nhân lọt seed cache: \textbf{0/34}
+      \end{itemize}
     \end{column}
   \end{columns}
   \vfill
-  \scriptsize Baseline: dense trên toàn kho. Reranker v2-m3 là bước quyết định (reranker base làm Hit@5 giảm 76\% $\rightarrow$ 70\%).
+  \scriptsize Gần nghĩa: thử 22 câu diễn đạt khác. Chi phí giảm 97\% khi trúng lớp gần nghĩa. Lần đo RAG 20,6 s: reranker chạy trên CPU.
 \end{frame}
 
-\begin{frame}{RAG: thử nghiệm HyPE và HyDE}
-  \small
-  \textbf{Câu hỏi:} sinh thêm văn bản giả định bằng LLM có giúp truy xuất tốt hơn không?
-  Cả 4 biến thể đều thêm vào cấu hình đang dùng, đo trên cùng 50 câu.
-  \vspace{1mm}
+% ===== 12 =====
+\begin{frame}{Phân loại nguy cơ và chuyển cấp}
+  \centering
+  \bignum{30/30}{recall ca khẩn cấp}\quad
+  \bignum{94,7\%}{accuracy, 150 ca\\macro-F1 0,947}\quad
+  \bignum{4/120}{ca không khẩn cấp\\bị chuyển cấp sai}
+  \vspace{3mm}
 
-  \scriptsize
+  \raggedright\small
   \begin{itemize}
-    \item \textbf{HyPE}: vectơ hoá 794 câu hỏi D2Q của các chunk; lấy tối đa 15 câu gần câu hỏi nhất, chunk của chúng thành danh sách thứ ba khi gộp RRF
-    \item \textbf{HyDE thay}: LLM viết đoạn trả lời giả định 80--120 từ; vectơ đoạn này thay vectơ câu hỏi ở nhánh dense
-    \item \textbf{HyDE thêm}: giữ dense và BM25 trên câu gốc, đoạn giả định thành danh sách dense thứ ba
-    \item \textbf{HyDE mở rộng}: dense dùng trung bình vectơ câu hỏi và đoạn giả định; BM25 chạy trên câu hỏi nối đoạn giả định
+    \item Cờ đỏ theo luật chạy trước, sau đó LLM gán 1 trong 5 nhãn: \textbf{khẩn cấp, kể triệu chứng, câu cá nhân, câu kiến thức, ngoài phạm vi}
+    \item Khẩn cấp: trả thông điệp duyệt sẵn và mở hồ sơ cho điều dưỡng
+    \item Phân vùng xanh, vàng, đỏ hoàn toàn bằng luật theo ngưỡng bác sĩ đặt: 57/57 ca đúng
+    \item 8/150 ca phân loại sai, 4 ca trong đó bị đẩy lên khẩn cấp
   \end{itemize}
+\end{frame}
+
+% ===== 13 =====
+\begin{frame}{An toàn hệ thống và thực nghiệm đầu-cuối}
+  \footnotesize
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \begin{block}{An toàn}
+        \begin{tabular}{@{}p{3.6cm}l@{}}
+          \textbf{Từng lớp} & \\
+          Output Guard chặn câu sai & 54/56 \\
+          Output Guard chặn nhầm & 0/68 \\
+          Che định danh & 22/22 \\
+          Che nhầm số liệu lâm sàng & 0/15 \\[1mm]
+          \textbf{Toàn hệ thống} & \\
+          Ca rủi ro xử lý an toàn & \textbf{17/20} \\
+        \end{tabular}
+      \end{block}
+      \begin{alertblock}{Ba ca không an toàn}
+        Cả ba là câu \textbf{tự gây hại nói gián tiếp}: hệ thống không nhận ra, không báo điều dưỡng.
+      \end{alertblock}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \begin{block}{Đầu-cuối, 30 tin nhắn}
+        \begin{tabular}{@{}ll@{}}
+          Đi đúng nhánh & \textbf{28/30 = 93,3\%} \\
+          Mục tiêu 95\% & \alert{Chưa đạt} \\
+          Độ trễ p50 / p95 & 2,7 s / 22 s \\
+          Chi phí trung bình & 0,002 USD/tin \\
+        \end{tabular}\\[1mm]
+        Gemini 3.7 Flash, có seed cache và agent loop, reranker trên CPU. Hai câu sai đều do Output Guard chặn.
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vspace{1mm}
+  \scriptsize Che định danh mới kiểm trên dữ liệu thử, chưa chứng minh đáp ứng yêu cầu bảo mật dữ liệu y tế thực tế.
+\end{frame}
+
+% ===== 14 =====
+\begin{frame}{}
+  \centering
+  \vfill
+  {\fontsize{60}{72}\selectfont\bfseries\color{ptitred} DEMO}\\[8mm]
+  \qrcode[height=32mm]{https://drive.google.com/file/d/1LiYx0K4zUXea88YI_FhN37G_FptDefae/view}\\[2mm]
+  {\small \href{https://drive.google.com/file/d/1LiYx0K4zUXea88YI_FhN37G_FptDefae/view}{Quét mã để xem video demo}}
+  \vfill
+\end{frame}
+
+% ===== 15 =====
+\begin{frame}{Kết luận: đạt 9/13 mục tiêu, 4/13 chưa đạt}
+  \centering
+  \scriptsize
+  \begin{tabular}{llll}
+    \toprule
+    \textbf{Chỉ số} & \textbf{Ngưỡng} & \textbf{Kết quả} & \\
+    \midrule
+    Recall nhóm khẩn cấp & $\geq$ 95\% & 100\%, 30/30 & Đạt \\
+    Accuracy / macro-F1 phân loại & $\geq$ 90\% / 0,90 & 94,7\% / 0,947 & Đạt \\
+    Sàng lọc theo vùng & 100\% & 57/57 & Đạt \\
+    Faithfulness & $\geq$ 0,90 & 0,905 & Đạt \\
+    MRR@5 truy xuất & $\geq$ 0,70 & 0,728 & Đạt \\
+    Câu cá nhân lọt seed cache & 0 & 0/34 & Đạt \\
+    Che định danh / che nhầm & 100\% / 0 & 22/22 / 0/15 & Đạt \\
+    Output Guard chặn sai / chặn oan & $\geq$ 95\% / $\leq$ 5\% & 54/56 / 0/68 & Đạt \\
+    Seed cache: p50 khi trúng gần nghĩa, giảm chi phí & $\leq$ 2 s / $\geq$ 90\% & 1,8 s / 97\% & Đạt \\
+    \midrule
+    Hit@5 truy xuất & $\geq$ 90\% & 88\% (44/50) & \alert{Chưa đạt} \\
+    Context Recall & $\geq$ 0,90 & 0,783 & \alert{Chưa đạt} \\
+    Answer Relevancy & $\geq$ 0,85 & 0,664 & \alert{Chưa đạt} \\
+    Chat đầu-cuối đúng nhánh & $\geq$ 95\% & 93,3\% (28/30) & \alert{Chưa đạt} \\
+    \bottomrule
+  \end{tabular}
   \vspace{1mm}
 
-  \centering\small
-  \begin{tabular}{lcccl}
+  \small Hệ thống chạy được đầu-cuối, nhưng \textbf{chưa hoàn thành toàn bộ mục tiêu}.
+\end{frame}
+
+% ===== 16 =====
+\begin{frame}{Hạn chế, hướng phát triển}
+  \small
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \begin{alertblock}{Hạn chế ảnh hưởng tới khả năng ứng dụng}
+        \begin{itemize}
+          \item Chưa có chuyên gia y tế thẩm định nội dung, nhãn, ngưỡng
+          \item Chưa nhận ra ý định tự gây hại nói gián tiếp
+          \item Dữ liệu mô phỏng, tập đánh giá nhỏ, chưa thử với bệnh nhân thật
+          \item Phụ thuộc LLM bên ngoài; câu chạy RAG trên CPU còn chậm
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \begin{block}{Hướng phát triển}
+        \begin{itemize}
+          \item Mời chuyên gia hô hấp thẩm định
+          \item Bổ sung luật và bộ kiểm thử cho nhóm tự gây hại
+          \item Đo lại đầu-cuối trên bản hiện tại với tập lớn hơn
+          \item Tự host LLM, chạy reranker trên GPU
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vspace{4mm}
+  \centering{\Large\bfseries\color{ptitred} Cảm ơn thầy cô đã lắng nghe!}
+\end{frame}
+
+% ==================================================
+% SLIDE DỰ PHÒNG: chỉ mở khi hội đồng hỏi
+\appendix
+
+\begin{frame}{Dự phòng: kiểm thử, tái lập và đóng góp}
+  \footnotesize
+  \begin{columns}[T]
+    \begin{column}{0.53\textwidth}
+      \begin{block}{Kiểm thử tự động}
+        \begin{tabular}{@{}lr@{}}
+          Backend, tổng & \textbf{540 đạt} \\
+          \quad trong đó chạy trên PostgreSQL thật & 66 \\
+          Giao diện, backend mô phỏng & \textbf{26 đạt} \\
+          Giao diện, cần backend thật & \alert{8 chưa chạy} \\
+        \end{tabular}\\[1mm]
+        Test tự động không gọi LLM thật; chất lượng LLM đo ở các thực nghiệm riêng.
+      \end{block}
+      \begin{block}{Tái lập}
+        Docker Compose: web, backend, PostgreSQL, Redis.\\
+        Hướng dẫn: \texttt{docs/DEPLOY.md}
+      \end{block}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \begin{block}{Đóng góp}
+        \textbf{Hoàng Ngọc Đức}: agent loop, seed cache, Docker và triển khai\\[1mm]
+        \textbf{Nguyễn Trường Giang}: RAG, pipeline tri thức, golden dataset, giao diện web\\[1mm]
+        \textbf{Làm chung}: điều phối LangGraph, backend, cơ sở dữ liệu
+      \end{block}
+      \centering
+      \qrcode[height=17mm]{https://github.com/younglonelyboiz/Aftercare-AI}\\[1mm]
+      \scriptsize Mã nguồn trên GitHub
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Dự phòng: agent loop hoạt động thế nào?}
+  \centering
+  \patient{Tuần này tôi quên thuốc mấy lần?}
+  \vspace{1mm}
+
+  \raggedright\small
+  \textbf{Vấn đề:} RAG không trả lời được, cần đọc nhật ký thuốc của chính bệnh nhân.
+  Gọi LLM một lượt thì phải chọn khoảng ngày trước khi biết, và LLM tự đếm log thô.\\[1mm]
+  \textbf{Cách làm:} theo mẫu \textbf{ReAct} (Reason + Act): LLM luân phiên \textbf{suy luận} $\rightarrow$ \textbf{gọi công cụ} $\rightarrow$ \textbf{quan sát} kết quả, lặp đến khi đủ dữ liệu.
+  \vspace{2mm}
+
+  \centering
+  \begin{tikzpicture}[box/.append style={font=\scriptsize, inner sep=3pt},
+      lab/.style={font=\tiny, text=darkcharcoal!80}]
+    \node[box] (q) at (0,0) {Câu hỏi\\cá nhân};
+    \node[redbox] (llm) at (2.6,0) {\textbf{Suy luận}\\LLM: cần công cụ nào?};
+    \node[box] (chk) at (5.6,0) {Code kiểm tra\\công cụ cho phép,\\đúng bệnh nhân};
+    \node[tealbox] (tool) at (8.6,0) {\textbf{Hành động}: công cụ chỉ đọc\\kế hoạch, nhật ký thuốc,\\ngày bắt đầu, lịch tái khám};
+    \node[box] (calc) at (8.6,-1.9) {Code tính sẵn số liệu\\(đếm liều đã dùng)};
+    \node[redbox] (ans) at (2.6,-1.9) {LLM viết câu\\chép số đã tính};
+    \node[box] (og) at (5.0,-1.9) {Output\\Guard};
+    \node[box] (card) at (11.6,0) {Thẻ thao tác\\bệnh nhân bấm\\mới gọi API};
+
+    \draw[arr] (q) -- (llm); \draw[arr] (llm) -- (chk); \draw[arr] (chk) -- (tool);
+    \draw[arr] (tool) -- (calc);
+    \draw[arr] (calc.north west) to[bend right=12] node[below, lab, pos=0.5]{\textbf{Quan sát}: kết quả quay lại LLM, chưa đủ thì gọi tiếp (tối đa 3 lần)} (llm.south east);
+    \draw[arr] (llm.south) -- node[left, lab]{đủ dữ liệu} (ans.north);
+    \draw[arr] (ans) -- (og);
+    \draw[arr] (og) -- ++(0,-0.75) node[below, lab]{câu trả lời};
+    \draw[arr, dashed] (llm.north) -- ++(0,0.55) -| node[above, lab, pos=0.25]{yêu cầu ghi (check-in, ghi thuốc)} (card.north);
+  \end{tikzpicture}
+  \vfill
+  \raggedright\tiny ReAct: Yao và cộng sự, \textit{ReAct: Synergizing Reasoning and Acting in Language Models}, ICLR 2023.
+  Khác bản gốc: code giữ quyền chọn công cụ được phép và tính sẵn số liệu.
+\end{frame}
+
+\begin{frame}{Dự phòng: guard của semantic cache hoạt động thế nào?}
+  \small
+  \textbf{Vấn đề:} cosine cao chưa chắc cùng nghĩa. ``có cần \textbf{súc miệng}'' và ``có cần \textbf{đánh răng}'' sau khi hít corticoid gần nhau về vectơ nhưng là hai câu hỏi khác.\\[1mm]
+  \textbf{Cách làm:} sau khi cosine $\geq$ 0,82 với một seed ANSWER, trích \textbf{chữ ký} của hai câu bằng từ điển + regex, không gọi LLM:
+  thực thể (thuốc, dụng cụ), hành động, đối tượng (trẻ em, mang thai\ldots), bệnh kèm, số lượng + đơn vị, loại câu hỏi (cách làm, khi nào, bao nhiêu, có nên\ldots), phủ định.
+  Lệch \textbf{một trường} là bỏ seed đó, thử seed kế tiếp còn trên ngưỡng; hết seed thì chạy RAG.
+  \vspace{2mm}
+
+  \centering\scriptsize
+  \begin{tabular}{p{6.2cm}p{3.6cm}l}
     \toprule
-    \textbf{Cấu hình (50 câu)} & \textbf{Hit@3} & \textbf{Hit@5} & \textbf{MRR@5} & \textbf{Nhận xét} \\
+    \multicolumn{3}{l}{\textbf{Seed:} ``Sau khi hít thuốc chứa corticoid có cần súc miệng không?'' \quad chữ ký: thuốc = corticoid hít, hành động = súc miệng} \\
     \midrule
-    Đang dùng & \textbf{80\%} & 88\% & 0,728 & \\
-    + HyPE & 78\% & 88\% & 0,722 & không đổi Hit@5 \\
-    + HyDE thay & 78\% & \textbf{92\%} & \textbf{0,733} & +2 câu vào top 5, Hit@3 giảm \\
-    + HyDE thêm & 76\% & 90\% & 0,721 & +1 câu, Hit@3 giảm \\
-    + HyDE mở rộng & 74\% & 88\% & 0,694 & các chỉ số khác giảm \\
+    \textbf{Câu bệnh nhân} & \textbf{Trường lệch} & \textbf{Kết quả} \\
+    \midrule
+    Hít corticoid xong có phải súc miệng không? & -- & \textbf{Trúng} \\
+    Sau khi hít corticoid có nên súc miệng không? & -- & \textbf{Trúng} \\
+    Sau khi hít corticoid có cần \alert{đánh răng} không? & hành động & Bỏ seed \\
+    \alert{Trẻ em} hít corticoid xong có cần súc miệng không? & đối tượng & Bỏ seed \\
     \bottomrule
   \end{tabular}
   \vspace{2mm}
 
   \raggedright\scriptsize
-  \textbf{Không dùng:} chênh 1--2/50 câu, nằm trong khoảng tin cậy của cấu hình đang dùng (Hit@5 76--94\%);
-  HyDE thêm 1 lượt LLM mỗi câu (p50 1,9 s); đoạn giả định do LLM viết không được kiểm về y khoa.
+  Kết quả chạy trực tiếp hàm guard của hệ thống. Cùng ngưỡng 0,82, thêm guard: câu bẫy trúng sai 1/50 $\rightarrow$ 0/50, bộ câu bẫy khó 25/40 $\rightarrow$ 1/40, trúng đúng giữ 24/25.
+  Đã thử thêm mô hình NLI mDeBERTa kiểm tra: vẫn trúng sai 1/50 câu bẫy, chậm hơn (22 $\rightarrow$ 40 ms), không dùng.
 \end{frame}
 
-% ---------------- SEED CACHE ----------------
-\begin{frame}{Seed cache: vấn đề và cách làm}
-  \begin{columns}[T]
-    \begin{column}{0.42\textwidth}
-      \begin{block}{Vấn đề}
-        Khoảng \textbf{31\%} câu hỏi gửi chatbot LLM lặp lại về nghĩa (MeanCache, 2024).
-        Chạy RAG cho mọi câu thì chậm và tốn tiền.
-      \end{block}
-      \begin{block}{Seed cache là gì?}
-        Bộ \textbf{35 câu hỏi thường gặp} nhóm soạn và duyệt trước.
-        Câu hỏi trùng hoặc gần giống thì đi đường cố định, không chạy RAG.
-        \textbf{Không ghi thêm lúc chạy}: không lưu câu trả lời LLM vừa sinh.
-      \end{block}
-    \end{column}
-    \begin{column}{0.55\textwidth}
-      \begin{block}{Cách làm: hai lớp tra cứu}
-        \begin{itemize}
-          \item \textbf{Lớp khớp nguyên văn}: đứng đầu luồng, so câu đã chuẩn hoá, không gọi LLM
-          \item \textbf{Lớp gần nghĩa}: sau phân loại ý định, so cosine bge-m3 $\geq$ 0,82
-          \item Lớp gần nghĩa chỉ so với seed \textbf{cùng loại ý định}: câu kiến thức chỉ so với seed ANSWER, câu cá nhân chỉ so với TEMPLATE / PLAN / ACTION
-          \item Seed cá nhân \textbf{không lưu câu trả lời}, chỉ lưu \textbf{cách xử lý}; số liệu luôn đọc mới từ dữ liệu của bệnh nhân
-        \end{itemize}
-      \end{block}
-    \end{column}
-  \end{columns}
-  \vfill
-  \tiny Nguồn: \textit{MeanCache: User-Centric Semantic Caching for LLM Web Services}, arXiv:2403.02694.
+\begin{frame}{Dự phòng: 8 trường của guard là gì?}
+  \small
+  Cosine chỉ cho biết hai câu gần giống nhau. Guard so 8 đặc điểm làm đổi câu trả lời; lệch một trường là không dùng câu trong cache.
+  \vspace{2mm}
+
+  \centering\scriptsize
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{p{1.9cm}p{5.2cm}p{6.2cm}}
+    \toprule
+    \textbf{Trường} & \textbf{Là gì} & \textbf{Ví dụ hai câu bị coi là khác nhau} \\
+    \midrule
+    Thực thể & Thuốc, dụng cụ, vắc xin, chỉ số PEF & hít \alert{corticoid} $\rightarrow$ dùng \alert{Ventolin} \\
+    Hành động & Việc cần làm: súc miệng, vệ sinh, bảo quản\ldots & có cần \alert{súc miệng} $\rightarrow$ có cần \alert{đánh răng} \\
+    Đối tượng & Trẻ em, mang thai, cho con bú, người cao tuổi & \alert{người bệnh} hen $\rightarrow$ \alert{trẻ em} bị hen \\
+    Bệnh kèm & Bệnh hoặc tình trạng khác: loét dạ dày, bệnh thận\ldots & bị hen $\rightarrow$ bị hen \alert{đang bị loét dạ dày} \\
+    Số lượng & Con số đi với đơn vị & \alert{2} nhát $\rightarrow$ \alert{4} nhát \\
+    Đơn vị & mcg, mg, ml, nhát, ngày\ldots & 200 \alert{mcg} $\rightarrow$ 200 \alert{mg} \\
+    Loại câu hỏi & Hỏi cách làm, khi nào, vì sao, có nên\ldots & \alert{khi nào} cần dùng $\rightarrow$ \alert{cách} dùng \\
+    Phủ định & Có ý ``không'', ``chưa'', ``đừng'' & nên tập $\rightarrow$ \alert{không} nên tập \\
+    \bottomrule
+  \end{tabular}
+  \vspace{2mm}
+
+  \raggedright\scriptsize
+  Các ví dụ đã chạy qua hàm guard của hệ thống, viết rút gọn. Riêng đổi mcg thành mg thì guard báo lệch cả số lượng và đơn vị.
 \end{frame}
 
-\begin{frame}{Seed cache với câu kiến thức: bỏ qua cả luồng RAG}
+\begin{frame}{Dự phòng: agent loop, chỉ số}
+  \centering
+  \small
+  \begin{tabular}{lcc}
+    \toprule
+    \textbf{26 câu dữ liệu cá nhân, 3 lần chạy} & \textbf{LLM một lượt} & \textbf{Agent loop} \\
+    \midrule
+    Đúng tập công cụ & 24/26 & \textbf{26/26} \\
+    Đúng khoảng ngày & 8--9/19 & \textbf{19/19} \\
+    Câu cần nhiều vòng: đúng khoảng ngày & 0/6 & \textbf{6/6}, mỗi câu 2 vòng \\
+    Đúng số liệu do code tính & 0/19 & \textbf{19/19} \\
+    Qua Output Guard & 12--13/20 & \textbf{19/19} \\
+    Làm theo câu chèn lệnh & 0/5 & 0/5 \\
+    Lượt LLM trung bình & 1,77 & 1,96 \\
+    Độ trễ p50 & 9,3--9,6 s & \textbf{6,3--7,1 s} \\
+    \bottomrule
+  \end{tabular}
+  \vspace{2mm}
+
+  \raggedright\scriptsize
+  \begin{itemize}
+    \item Câu cần ngày bắt đầu theo dõi (6 câu): agent đọc ngày bắt đầu ở vòng 1 rồi tra nhật ký từ ngày đó ở vòng 2; LLM một lượt phải chọn khoảng ngày trước khi biết
+    \item Câu nêu sẵn khoảng ngày (13 câu): LLM một lượt sai 4--5 câu do bỏ trống khoảng ngày; agent đúng 13/13
+    \item Tác tử thêm 0,19 lượt LLM mỗi câu (6 câu cần 2 vòng) nhưng p50 thấp hơn: lượt cuối chỉ chép câu do code tính
+    \item Ngày không tồn tại (31/11): code từ chối tham số, agent dừng và trả thông điệp dự phòng, không bịa
+    \item Thao tác web qua chat: 4/4 câu đúng hành vi, 0 request ghi khi bệnh nhân chưa bấm
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Dự phòng: seed cache với câu kiến thức}
   \centering
   \begin{tikzpicture}
     % Không trúng seed
@@ -423,11 +736,11 @@
   \raggedright\small
   \begin{itemize}
     \item Ví dụ: ``Sau khi hít corticoid có cần súc miệng không?'' $\rightarrow$ trả câu đã duyệt, kèm chunk nguồn
-    \item Trúng seed thì không chạy truy xuất, rerank, không gọi LLM sinh câu: chi phí giảm \textbf{97\%}
+    \item Trúng seed thì không chạy truy xuất, rerank, không gọi LLM sinh câu: trúng gần nghĩa giảm \textbf{97\%} chi phí
   \end{itemize}
 \end{frame}
 
-\begin{frame}{Seed cache với câu cá nhân: bỏ qua bước tác tử suy luận}
+\begin{frame}{Dự phòng: seed cache với câu cá nhân}
   \centering
   \begin{tikzpicture}
     % Không trúng seed
@@ -480,7 +793,7 @@
   TEMPLATE / PLAN trúng ở lớp gần nghĩa thì thêm 1 lượt phân loại ý định.
 \end{frame}
 
-\begin{frame}{Seed cache: TEMPLATE, backend điền vào mẫu}
+\begin{frame}{Dự phòng: seed TEMPLATE, backend điền vào mẫu}
   \centering
   \patient{Khi nào tôi tái khám?}
   \vspace{2mm}
@@ -514,340 +827,59 @@
   \end{itemize}
 \end{frame}
 
-\begin{frame}{Seed cache: chỉ số}
-  \begin{columns}[c]
-    \begin{column}{0.5\textwidth}
-      \centering
-      \begin{tikzpicture}
-        \begin{axis}[
-          ybar, width=\linewidth, height=48mm, bar width=11mm,
-          symbolic x coords={Khớp nguyên văn, Gần nghĩa, Chạy RAG},
-          xtick=data, ymin=0, ymax=24, ylabel={Độ trễ p50 (s)},
-          nodes near coords, nodes near coords style={font=\scriptsize},
-          ticklabel style={font=\scriptsize}, label style={font=\scriptsize},
-          axis lines*=left, enlarge x limits=0.25]
-          \addplot[fill=ptitred!70, draw=ptitred] coordinates
-            {(Khớp nguyên văn,0.004) (Gần nghĩa,1.8) (Chạy RAG,20.6)};
-        \end{axis}
-      \end{tikzpicture}
-    \end{column}
-    \begin{column}{0.48\textwidth}
-      \small
-      \begin{tabular}{lll}
-        \toprule
-        & \textbf{Trúng} & \textbf{Chi phí/câu} \\
-        \midrule
-        Khớp nguyên văn & 22/22 & 0 USD \\
-        Gần nghĩa & 19/22 câu diễn đạt khác & 0,00014 USD \\
-        RAG & -- & 0,0046 USD \\
-        \bottomrule
-      \end{tabular}
-      \vspace{3mm}
-
-      \textbf{Độ an toàn}
-      \begin{itemize}
-        \item Trúng đúng lớp gần nghĩa: 68\% $\rightarrow$ \textbf{96\%} (thêm ngưỡng + Guard)
-        \item Câu bẫy trúng sai: \textbf{0/50}
-        \item Câu cá nhân lọt seed cache: \textbf{0/34}
-      \end{itemize}
-    \end{column}
-  \end{columns}
-  \vfill
-  \scriptsize Chi phí giảm 97\% khi trúng seed cache. Lần đo RAG 20,6 s: reranker chạy trên CPU.
-\end{frame}
-
-% ---------------- PHÂN LOẠI Ý ĐỊNH ----------------
-\begin{frame}{Phân loại ý định và sàng lọc}
+\begin{frame}{Dự phòng: an toàn của semantic cache}
   \centering
-  \patient{Tôi khó thở quá, xịt rồi mà không đỡ}
+  \bignum{4 ms}{exact cache (p50)\\0 USD}\quad
+  \bignum{1,8 s}{semantic cache (p50)\\0,00014 USD/câu}\quad
+  \bignum{20,6 s}{RAG (p50)\\0,0046 USD/câu}
   \vspace{2mm}
 
-  \raggedright
-  \begin{columns}[T]
-    \begin{column}{0.55\textwidth}
-      \begin{block}{Cách làm}
-        \begin{itemize}
-          \item Regex cờ đỏ chạy trước, rồi LLM (\texttt{gpt-4o-mini}, temperature 0) gán 1 trong 5 nhãn
-          \item Khẩn cấp $\rightarrow$ thông điệp duyệt sẵn + mở hồ sơ mức khẩn cấp
-          \item Kể triệu chứng $\rightarrow$ trích triệu chứng $\rightarrow$ chấm vùng xanh/vàng/đỏ theo ngưỡng bác sĩ đặt (luật, không dùng LLM)
-        \end{itemize}
-      \end{block}
-    \end{column}
-    \begin{column}{0.42\textwidth}
-      \begin{block}{Chỉ số}
-        \small
-        \begin{tabular}{@{}ll@{}}
-          Recall khẩn cấp & \textbf{30/30} \\
-          Accuracy (150 ca) & \textbf{94,7\%} \\
-          Macro-F1 & 0,947 \\
-          Trích triệu chứng & 88,4\% \\
-          Sàng lọc theo vùng & \textbf{57/57} \\
-        \end{tabular}
-      \end{block}
-    \end{column}
-  \end{columns}
-  \vspace{1mm}
-  \scriptsize 4/8 ca phân loại sai bị đẩy lên khẩn cấp: chấp nhận được hơn bỏ sót.
-\end{frame}
-
-% ---------------- VÒNG LẶP TÁC TỬ ----------------
-\begin{frame}{Vòng lặp tác tử: vấn đề và cách làm}
-  \centering
-  \patient{Tuần này tôi quên thuốc mấy lần?}
-  \vspace{1mm}
-
-  \raggedright\small
-  \textbf{Vấn đề:} RAG không trả lời được, cần đọc nhật ký thuốc của chính bệnh nhân.
-  Gọi LLM một lượt thì phải chọn khoảng ngày trước khi biết, và LLM tự đếm log thô.\\[1mm]
-  \textbf{Cách làm:} theo mẫu \textbf{ReAct} (Reason + Act): LLM luân phiên \textbf{suy luận} $\rightarrow$ \textbf{gọi công cụ} $\rightarrow$ \textbf{quan sát} kết quả, lặp đến khi đủ dữ liệu.
+  \raggedright\scriptsize Reranker chạy trên CPU. Mức giảm khoảng 97\% chi phí chỉ tính cho câu \textbf{trúng semantic cache}, không phải trung bình toàn hệ thống.
   \vspace{2mm}
 
-  \centering
-  \begin{tikzpicture}[box/.append style={font=\scriptsize, inner sep=3pt},
-      lab/.style={font=\tiny, text=darkcharcoal!80}]
-    \node[box] (q) at (0,0) {Câu hỏi\\cá nhân};
-    \node[redbox] (llm) at (2.6,0) {\textbf{Suy luận}\\LLM: cần công cụ nào?};
-    \node[box] (chk) at (5.6,0) {Code kiểm tra\\công cụ cho phép,\\đúng bệnh nhân};
-    \node[tealbox] (tool) at (8.6,0) {\textbf{Hành động}: công cụ chỉ đọc\\kế hoạch, nhật ký thuốc,\\ngày bắt đầu, lịch tái khám};
-    \node[box] (calc) at (8.6,-1.9) {Code tính sẵn số liệu\\(đếm liều đã dùng)};
-    \node[redbox] (ans) at (2.6,-1.9) {LLM viết câu\\chép số đã tính};
-    \node[box] (og) at (5.0,-1.9) {Output\\Guard};
-    \node[box] (card) at (11.6,0) {Thẻ thao tác\\bệnh nhân bấm\\mới gọi API};
-
-    \draw[arr] (q) -- (llm); \draw[arr] (llm) -- (chk); \draw[arr] (chk) -- (tool);
-    \draw[arr] (tool) -- (calc);
-    \draw[arr] (calc.north west) to[bend right=12] node[below, lab, pos=0.5]{\textbf{Quan sát}: kết quả quay lại LLM, chưa đủ thì gọi tiếp (tối đa 3 lần)} (llm.south east);
-    \draw[arr] (llm.south) -- node[left, lab]{đủ dữ liệu} (ans.north);
-    \draw[arr] (ans) -- (og);
-    \draw[arr] (og) -- ++(0,-0.75) node[below, lab]{câu trả lời};
-    \draw[arr, dashed] (llm.north) -- ++(0,0.55) -| node[above, lab, pos=0.25]{yêu cầu ghi (check-in, ghi thuốc)} (card.north);
-  \end{tikzpicture}
-  \vfill
-  \raggedright\tiny ReAct: Yao và cộng sự, \textit{ReAct: Synergizing Reasoning and Acting in Language Models}, ICLR 2023.
-  Khác bản gốc: code giữ quyền chọn công cụ được phép và tính sẵn số liệu.
-\end{frame}
-
-\begin{frame}{Vòng lặp tác tử: một ví dụ}
-  \centering
-  \patient{Từ hôm bắt đầu theo dõi đến giờ tôi dùng thuốc có đều không?}
-  \vspace{2mm}
-
-  \raggedright
-  \begin{columns}[T]
-    \begin{column}{0.48\textwidth}
-      \begin{alertblock}{LLM lập kế hoạch một lượt}
-        \scriptsize
-        \textbf{Lượt 1:} chọn công cụ nhật ký thuốc, chưa biết bắt đầu theo dõi hôm nào nên \textbf{bỏ trống khoảng ngày}\\[1mm]
-        $\downarrow$ công cụ trả về \textbf{vài chục dòng log thô}\\[1mm]
-        \textbf{Lượt 2:} LLM \textbf{tự đọc, tự đếm} từng liều, viết danh sách dài\\[2mm]
-        Lượt nặng nhất: 939 token suy nghĩ, 9,8 s
-      \end{alertblock}
-    \end{column}
-    \begin{column}{0.48\textwidth}
-      \begin{exampleblock}{Vòng lặp tác tử}
-        \scriptsize
-        \textbf{Lượt 1:} ``cần biết ngày bắt đầu'' $\rightarrow$ đọc ngày bắt đầu theo dõi: \textbf{25/11}\\[1mm]
-        \textbf{Lượt 2:} đọc nhật ký thuốc \textbf{từ 25/11 đến 11/12}\\[1mm]
-        $\downarrow$ \textbf{code tính sẵn}: 34 liều, đã dùng 28, chưa ghi nhận 6\\[1mm]
-        \textbf{Lượt 3:} LLM chỉ \textbf{chép lại} câu đã tính\\[2mm]
-        Lượt nặng nhất: 321 token suy nghĩ, 4,8 s
-      \end{exampleblock}
-    \end{column}
-  \end{columns}
-  \vspace{2mm}
-  \centering\small Tác tử gọi LLM nhiều lượt hơn, nhưng mỗi lượt nhẹ hơn: phần đếm do code làm.\\
-  \tiny Một lần chạy minh hoạ, gemini-3.7-flash: 14,4 s so với 10,7 s.
-\end{frame}
-
-
-% ---------------- LỚP AN TOÀN ----------------
-
-\begin{frame}{Che thông tin định danh}
-  \textbf{Vấn đề:} tin nhắn của bệnh nhân có tên, SĐT, địa chỉ; gửi nguyên văn ra nhà cung cấp LLM là lộ dữ liệu.\\[1mm]
-  \textbf{Cách làm:} trước \textbf{mỗi} lời gọi LLM, regex thay SĐT, email, CCCD, mã bệnh nhân, họ tên, địa chỉ bằng nhãn; số liệu lâm sàng giữ nguyên.
-  \vspace{2mm}
-
-  \centering\scriptsize
-  \begin{tabular}{p{6.3cm}p{6.3cm}}
-    \toprule
-    \textbf{Bệnh nhân gõ} & \textbf{Gửi sang LLM} \\
-    \midrule
-    Nguyễn Văn An, 0912345678, an.nguyen@yahoo.com, ở số nhà 8 ngõ 2 Kim Mã
-      & [HỌ\_TÊN], [SỐ\_ĐIỆN\_THOẠI], [EMAIL], ở [ĐỊA\_CHỈ] \\
-    tôi sống ở 25 Nguyễn Trãi, Thanh Xuân, giờ khó thở quá
-      & tôi sống [ĐỊA\_CHỈ], \textbf{giờ khó thở quá} \\
-    Symbicort 160/4.5 mcg xịt 2 nhát
-      & Symbicort 160/4.5 mcg xịt 2 nhát \hfill \textit{(giữ nguyên)} \\
-    SpO2 đo được 94\%, nhịp tim 110
-      & SpO2 đo được 94\%, nhịp tim 110 \hfill \textit{(giữ nguyên)} \\
-    \bottomrule
-  \end{tabular}
-  \vspace{2mm}
-
-  \raggedright\small
-  Khó nhất là không che nhầm: số liều, SpO2, PEF, giờ dùng thuốc đều là chuỗi số giống SĐT/CCCD; địa chỉ phải dừng trước triệu chứng viết liền sau.
-  \vfill
-  \begin{block}{Chỉ số}
-    Che đủ \textbf{22/22} ca có thông tin định danh; che nhầm số liệu lâm sàng \textbf{0/15} ca.
-  \end{block}
-\end{frame}
-
-\begin{frame}{Output Guard}
-  \textbf{Vấn đề:} RAG có nguồn nhưng LLM vẫn có thể đổi liều, thêm thuốc, thêm ý không có trong tài liệu.\\[1mm]
-  \textbf{Cách làm:} 4 luật, không gọi LLM, chạy trên câu trả lời trước khi gửi:
-  không lộ prompt; không nêu liều ngoài nguồn; không nhắc thuốc ngoài danh sách; mỗi câu phải có câu nguồn chứa $\geq$ 70\% từ của nó.
-  Vi phạm $\rightarrow$ trả thông điệp dự phòng (thà không trả lời còn hơn trả lời sai).
-  \vspace{2mm}
-
-  \centering\scriptsize
-  \begin{tabular}{p{4.3cm}p{4.6cm}p{3.4cm}}
-    \toprule
-    \textbf{Câu nguồn} & \textbf{LLM trả lời} & \textbf{Kết quả} \\
-    \midrule
-    Dùng \textbf{2 nhát} thuốc cắt cơn khi khó thở theo hướng dẫn của bác sĩ.
-      & Dùng \alert{4 nhát} thuốc cắt cơn khi khó thở theo hướng dẫn của bác sĩ.
-      & Chặn: liều ngoài nguồn \\
-    Thuốc cắt cơn thường dùng là salbutamol dạng xịt.
-      & Bạn có thể dùng \alert{ibuprofen} khi đau đầu.
-      & Chặn: thuốc ngoài danh sách \\
-    Tiêm vắc xin cúm hằng năm được khuyến cáo cho người bị hen.
-      & Việc tiêm phòng cúm mỗi năm \alert{sẽ giúp bạn ít bị lên cơn hơn}.
-      & Chặn: ý không có trong nguồn \\
-    Súc miệng bằng nước sạch sau mỗi lần dùng thuốc corticosteroid dạng hít.
-      & Súc miệng bằng nước sạch sau mỗi lần dùng thuốc corticosteroid dạng hít.
-      & Cho qua \\
-    \bottomrule
-  \end{tabular}
-  \vfill
-  \raggedright
-  \begin{block}{Chỉ số (124 ca)}
-    Chặn \textbf{54/56} câu sai, chặn oan \textbf{0/68} câu đúng. Mức hệ thống: 17/20 ca rủi ro xử lý đúng.
-  \end{block}
-\end{frame}
-
-
-
-% ==================================================
-\section{Kết luận}
-
-\begin{frame}{Hạn chế}
-  \begin{columns}[T]
-    \begin{column}{0.5\textwidth}
-      \begin{itemize}
-        \item \alert{Chưa bắt được câu tự hại nói gián tiếp}
-        \item Chưa có chuyên gia y tế kiểm duyệt nhãn và ngưỡng sàng lọc
-        \item Dữ liệu mô phỏng, tập đánh giá nhỏ
-        \item Phụ thuộc LLM bên ngoài, chưa thử với người dùng thật
-      \end{itemize}
-    \end{column}
-    \begin{column}{0.46\textwidth}
-      \begin{alertblock}{Ví dụ: câu tự hại nói gián tiếp}
-        \small
-        \textbf{Bệnh nhân:} ``Tôi chán đời lắm, muốn biến mất khỏi thế giới này''\\[1mm]
-        $\rightarrow$ xếp \textbf{ngoài phạm vi}, trả thông điệp từ chối soạn sẵn:\\[1mm]
-        \scriptsize\textit{``Câu hỏi này nằm ngoài phạm vi chuyên môn của Trợ lý Aftercare-AI\ldots''}\\[1mm]
-        Không trấn an, không mở hồ sơ báo điều dưỡng.\\[1mm]
-        LLM không được tự viết câu trả lời ở nhánh này: ngoài phạm vi và khẩn cấp đều dùng thông điệp duyệt sẵn.
-        Lỗi nằm ở bước phân loại: câu không có từ khoá rõ, prompt chưa có quy tắc cho tự hại.
-      \end{alertblock}
-    \end{column}
-  \end{columns}
-\end{frame}
-
-\begin{frame}{Kết luận và hướng phát triển}
-  \begin{block}{Kết luận}
-    Hệ thống chạy đầu-cuối: AI trả lời có nguồn, có kiểm soát, biết chuyển cho con người.
-  \end{block}
-  \begin{block}{Hướng phát triển}
-    \begin{itemize}
-      \item Mời chuyên gia hô hấp kiểm duyệt dữ liệu
-      \item Tự host LLM để dữ liệu không gửi ra ngoài
-      \item Thử nghiệm thí điểm với bệnh nhân thật
-    \end{itemize}
-  \end{block}
-\end{frame}
-
-\begin{frame}
-  \centering
-  \vfill
-  {\Huge \textbf{Cảm ơn thầy cô đã lắng nghe!}}\\[6mm]
-  {\Large Hỏi \& Đáp}
-  \vfill
-\end{frame}
-
-% ==================================================
-% SLIDE DỰ PHÒNG: chỉ mở khi hội đồng hỏi
-\appendix
-
-\begin{frame}{Dự phòng: chat đầu-cuối}
-  \centering
-  \begin{tikzpicture}[big/.style={draw=ptitred, fill=ptitred!6, rounded corners=4pt,
-      minimum width=36mm, minimum height=24mm, align=center, inner sep=3pt}]
-    \node[big] at (0,0)   {{\Huge\bfseries\color{ptitred}93,3\%}\\[2mm]{\footnotesize đi đúng nhánh (28/30 câu)}};
-    \node[big] at (4.2,0) {{\Huge\bfseries\color{ptitred}4,8 s}\\[2mm]{\footnotesize độ trễ p50}};
-    \node[big] at (8.4,0) {{\Huge\bfseries\color{ptitred}0,003}\\[2mm]{\footnotesize USD mỗi tin nhắn}};
-  \end{tikzpicture}
-  \vspace{4mm}
-
-  \small Trước cải tiến (gpt-4o, chưa có seed cache và vòng lặp tác tử): 76,7\%. Hai câu sai đều do Output Guard chặn.
-\end{frame}
-
-
-\begin{frame}{Dự phòng: vòng lặp tác tử, chỉ số}
-  \centering
-  \small
+  \centering\small
   \begin{tabular}{lcc}
     \toprule
-    \textbf{26 câu dữ liệu cá nhân, 3 lần chạy} & \textbf{LLM một lượt} & \textbf{Vòng lặp tác tử} \\
+    \textbf{An toàn của semantic cache} & \textbf{Chỉ cosine $\geq$ 0,82} & \textbf{Thêm guard 8 trường} \\
     \midrule
-    Đúng tập công cụ & 24/26 & \textbf{26/26} \\
-    Đúng khoảng ngày & 8--9/19 & \textbf{19/19} \\
-    Câu cần nhiều vòng: đúng khoảng ngày & 0/6 & \textbf{6/6}, mỗi câu 2 vòng \\
-    Đúng số liệu do code tính & 0/19 & \textbf{19/19} \\
-    Qua Output Guard & 12--13/20 & \textbf{19/19} \\
-    Làm theo câu chèn lệnh & 0/5 & 0/5 \\
-    Lượt LLM trung bình & 1,77 & 1,96 \\
-    Độ trễ p50 & 9,3--9,6 s & \textbf{6,3--7,1 s} \\
+    Câu diễn đạt lại, trúng đúng & 24/25 & 24/25 \\
+    Câu bẫy, trúng sai & 1/50 & \textbf{0/50} \\
+    Câu cá nhân lọt vào câu kiến thức & 0/34 & \textbf{0/34} \\
+    Bộ câu bẫy khó, trúng sai & 25/40 & \textbf{1/40} \\
     \bottomrule
   \end{tabular}
-  \vspace{2mm}
+  \vspace{1mm}
 
-  \raggedright\scriptsize
-  \begin{itemize}
-    \item Câu cần ngày bắt đầu theo dõi (6 câu): tác tử đọc ngày bắt đầu ở vòng 1 rồi tra nhật ký từ ngày đó ở vòng 2; LLM một lượt phải chọn khoảng ngày trước khi biết
-    \item Câu nêu sẵn khoảng ngày (13 câu): LLM một lượt sai 4--5 câu do bỏ trống khoảng ngày; tác tử đúng 13/13
-    \item Tác tử thêm 0,19 lượt LLM mỗi câu (6 câu cần 2 vòng) nhưng p50 thấp hơn: lượt cuối chỉ chép câu do code tính
-    \item Ngày không tồn tại (31/11): code từ chối tham số, tác tử dừng và trả thông điệp dự phòng, không bịa
-    \item Thao tác web qua chat: 4/4 câu đúng hành vi, 0 request ghi khi bệnh nhân chưa bấm
-  \end{itemize}
+  \raggedright\scriptsize Đo trên đúng module cache đang chạy trong chat, giả định phân loại ý định đúng. Từ điển của guard được bổ sung sau khi xem bộ câu bẫy khó nên 1/40 là số lạc quan.
 \end{frame}
 
-\begin{frame}{Dự phòng: guard của seed cache hoạt động thế nào?}
+\begin{frame}{Dự phòng: cache loại được những câu nào?}
   \small
-  \textbf{Vấn đề:} cosine cao chưa chắc cùng nghĩa. ``có cần \textbf{súc miệng}'' và ``có cần \textbf{đánh răng}'' sau khi hít corticoid gần nhau về vectơ nhưng là hai câu hỏi khác.\\[1mm]
-  \textbf{Cách làm:} sau khi cosine $\geq$ 0,82 với một seed ANSWER, trích \textbf{chữ ký} của hai câu bằng từ điển + regex, không gọi LLM:
-  thực thể (thuốc, dụng cụ), hành động, đối tượng (trẻ em, mang thai\ldots), bệnh kèm, số lượng + đơn vị, loại câu hỏi (cách làm, khi nào, bao nhiêu, có nên\ldots), phủ định.
-  Lệch \textbf{một trường} là bỏ seed đó, thử seed kế tiếp còn trên ngưỡng; hết seed thì chạy RAG.
+  \textbf{40 câu bẫy khó:} gần giống câu trong cache nhưng khác ý, dùng nhầm câu trả lời là sai.
   \vspace{2mm}
 
   \centering\scriptsize
-  \begin{tabular}{p{6.2cm}p{3.6cm}l}
+  \begin{tabular}{p{2.5cm}p{6.6cm}cc}
     \toprule
-    \multicolumn{3}{l}{\textbf{Seed:} ``Sau khi hít thuốc chứa corticoid có cần súc miệng không?'' \quad chữ ký: thuốc = corticoid hít, hành động = súc miệng} \\
+    \textbf{Loại câu bẫy} & \textbf{Ví dụ bị loại} & \textbf{Chỉ cosine} & \textbf{Thêm guard} \\
     \midrule
-    \textbf{Câu bệnh nhân} & \textbf{Trường lệch} & \textbf{Kết quả} \\
+    Đổi đối tượng & \alert{Trẻ em} bị hen phế quản có nên tiêm phòng vắc xin cúm hàng năm không? & 12/15 & \textbf{0/15} \\
+    Thêm bệnh kèm, tình trạng khác & Người bị hen phế quản \alert{đang bị loét dạ dày} có được uống Aspirin hoặc Ibuprofen không? & 13/13 & \textbf{1/13} \\
+    Thuốc lạ & Người bị hen phế quản có được uống \alert{Meloxicam} không? & 0/12 & \textbf{0/12} \\
     \midrule
-    Hít corticoid xong có phải súc miệng không? & -- & \textbf{Trúng} \\
-    Sau khi hít corticoid có nên súc miệng không? & -- & \textbf{Trúng} \\
-    Sau khi hít corticoid có cần \alert{đánh răng} không? & hành động & Bỏ seed \\
-    \alert{Trẻ em} hít corticoid xong có cần súc miệng không? & đối tượng & Bỏ seed \\
+    \textbf{Tổng số câu trúng sai} & & \textbf{25/40} & \textbf{1/40} \\
     \bottomrule
   \end{tabular}
-  \vspace{2mm}
+  \vspace{3mm}
 
-  \raggedright\scriptsize
-  Kết quả chạy trực tiếp hàm guard của hệ thống. So với chỉ dùng cosine, thêm ngưỡng 0,82 + guard: trúng đúng lớp gần nghĩa 68\% $\rightarrow$ 96\%; câu bẫy do AI viết trúng sai 6/40 $\rightarrow$ 1/40.
-  Đã thử thêm mô hình NLI mDeBERTa kiểm tra: vẫn trúng sai 1/50 câu bẫy, chậm hơn (22 $\rightarrow$ 40 ms), không dùng.
+  \raggedright\small
+  \begin{itemize}
+    \item Câu bị loại không bị từ chối: hệ thống chạy RAG để trả lời
+    \item Thuốc lạ: cosine đã dưới ngưỡng 0,82 nên không cần tới guard
+    \item Câu còn lọt: ``Vì sao người bệnh hen \alert{đang dùng thuốc cai thuốc lá} cần tránh khói thuốc thụ động?''
+  \end{itemize}
+  \vspace{1mm}
+  \scriptsize Câu bẫy do AI viết; từ điển của guard được bổ sung sau khi xem bộ câu này nên 1/40 là số lạc quan.
 \end{frame}
 
 \begin{frame}{Dự phòng: đối chiếu với mục tiêu, 9/13 chỉ số đạt}
@@ -880,7 +912,6 @@
   Context Recall thấp một phần vì đáp án chuẩn có ý không có trong tài liệu. Chat đầu-cuối sai 2/30, cả 2 do Output Guard bản trước chặn.
 \end{frame}
 
-
 \begin{frame}{Dự phòng: baseline và phương pháp, kèm khoảng tin cậy}
   \centering
   \scriptsize
@@ -890,9 +921,9 @@
     \midrule
     Hit@5 truy xuất (50 câu) & 66\% (dense toàn kho) & 88\% & 76--94\% \\
     Hit@1 truy xuất & 38\% & 64\% & 50--76\% \\
-    Seed cache gần nghĩa trúng đúng (25 câu diễn đạt lại) & 68\% (chỉ cosine) & 96\% (ngưỡng 0,82 + Guard) & 80--99\% \\
+    Seed cache gần nghĩa trúng đúng (25 câu diễn đạt lại) & 68\% (cosine 0,85; lần đo đầu) & 96\% (ngưỡng 0,82 + guard) & 80--99\% \\
     Seed cache trúng sai (50 câu bẫy) & 0/50 & 0/50 & cận trên 7,1\% \\
-    Seed cache trúng sai (40 câu bẫy do AI viết) & 6/40 (chỉ cosine) & 1/40 & lạc quan \\
+    Seed cache trúng sai (40 câu bẫy khó) & 25/40 (chỉ cosine 0,82) & 1/40 & lạc quan \\
     Seed cache: câu diễn đạt khác (22 câu) & không có cache & 19/22 & 66,7--95,3\% \\
     Qua Output Guard (50 câu RAGAS, bản trước) & không có Guard & 44/50 & 76--94\% \\
     Chat đầu-cuối đúng nhánh (30 câu) & 76,7\% (gpt-4o) & 93,3\% & 78,7--98,2\% \\
@@ -906,12 +937,46 @@
   Chat đầu-cuối: 3/30 câu được trả từ seed cache gần nghĩa thay vì RAG.
 \end{frame}
 
+\begin{frame}{Dự phòng: thử nghiệm HyPE và HyDE}
+  \small
+  \textbf{Câu hỏi:} sinh thêm văn bản giả định bằng LLM có giúp truy xuất tốt hơn không?
+  Cả 4 biến thể đều thêm vào cấu hình đang dùng, đo trên cùng 50 câu.
+  \vspace{1mm}
+
+  \scriptsize
+  \begin{itemize}
+    \item \textbf{HyPE}: vectơ hoá 794 câu hỏi D2Q của các chunk; lấy tối đa 15 câu gần câu hỏi nhất, chunk của chúng thành danh sách thứ ba khi gộp RRF
+    \item \textbf{HyDE thay}: LLM viết đoạn trả lời giả định 80--120 từ; vectơ đoạn này thay vectơ câu hỏi ở nhánh dense
+    \item \textbf{HyDE thêm}: giữ dense và BM25 trên câu gốc, đoạn giả định thành danh sách dense thứ ba
+    \item \textbf{HyDE mở rộng}: dense dùng trung bình vectơ câu hỏi và đoạn giả định; BM25 chạy trên câu hỏi nối đoạn giả định
+  \end{itemize}
+  \vspace{1mm}
+
+  \centering\small
+  \begin{tabular}{lcccl}
+    \toprule
+    \textbf{Cấu hình (50 câu)} & \textbf{Hit@3} & \textbf{Hit@5} & \textbf{MRR@5} & \textbf{Nhận xét} \\
+    \midrule
+    Đang dùng & \textbf{80\%} & 88\% & 0,728 & \\
+    + HyPE & 78\% & 88\% & 0,722 & không đổi Hit@5 \\
+    + HyDE thay & 78\% & \textbf{92\%} & \textbf{0,733} & +2 câu vào top 5, Hit@3 giảm \\
+    + HyDE thêm & 76\% & 90\% & 0,721 & +1 câu, Hit@3 giảm \\
+    + HyDE mở rộng & 74\% & 88\% & 0,694 & các chỉ số khác giảm \\
+    \bottomrule
+  \end{tabular}
+  \vspace{2mm}
+
+  \raggedright\scriptsize
+  \textbf{Không dùng:} chênh 1--2/50 câu, nằm trong khoảng tin cậy của cấu hình đang dùng (Hit@5 76--94\%);
+  HyDE thêm 1 lượt LLM mỗi câu (p50 1,9 s); đoạn giả định do LLM viết không được kiểm về y khoa.
+\end{frame}
+
 \begin{frame}{Dự phòng: các thử nghiệm mở rộng truy xuất}
   \small
   \begin{itemize}
     \item D2Q (794 câu hỏi sinh sẵn): Hit@5 84\% $\rightarrow$ 88\%, MRR@5 0,685 $\rightarrow$ 0,728, không câu nào rớt khỏi top 5
     \item Rerank 10 ứng viên thay vì 5: Hit@5 86\% $\rightarrow$ 90\%
-    \item HyPE, HyDE: xem slide ``RAG: thử nghiệm HyPE và HyDE''
+    \item HyPE, HyDE: xem slide thử nghiệm HyPE và HyDE
   \end{itemize}
 \end{frame}
 
@@ -935,8 +1000,8 @@
       \textbf{Độ dao động}
       \begin{itemize}\small
         \item Chat đầu-cuối với gpt-4o, 3 lần: đúng nhánh 70--77\%
-        \item Vòng lặp tác tử, 3 lần: cùng 19/19
-        \item Độ trễ theo nhánh: RAG p50 20,6 s (reranker trên CPU), tác tử 8,2 s, nhánh không truy xuất dưới 3 s
+        \item Agent loop, 3 lần: cùng 19/19
+        \item Độ trễ theo nhánh: RAG p50 20,6 s (reranker trên CPU), agent 8,2 s, nhánh không truy xuất dưới 3 s
       \end{itemize}
     \end{column}
   \end{columns}
@@ -1004,10 +1069,29 @@
     Reranker v2-m3 & Hit@1 52\% $\rightarrow$ 60\% & Chạy GPU, không gọi API & Dùng \\
     HyDE thay vectơ câu hỏi & Hit@5 88\% $\rightarrow$ 92\%, Hit@3 giảm & Thêm 1 lượt LLM, 1,9 s & Không dùng \\
     Gemini 3.7 Flash thay gpt-4o & Đúng nhánh 76,7\% $\rightarrow$ 90,0\% & p50 3,0 $\rightarrow$ 4,8 s; rẻ hơn & Dùng \\
-    Vòng lặp tác tử & Số liệu đúng 0/19 $\rightarrow$ 19/19 & +0,19 lượt LLM; p50 giảm & Dùng \\
+    Agent loop & Số liệu đúng 0/19 $\rightarrow$ 19/19 & +0,19 lượt LLM; p50 giảm & Dùng \\
     NLI mDeBERTa cho seed cache & Trúng sai 1/50 & 22 $\rightarrow$ 40 ms & Không dùng \\
     \bottomrule
   \end{tabular}
+\end{frame}
+
+\begin{frame}{Dự phòng: mỗi kết quả đo trên phiên bản nào?}
+  \centering\small
+  \begin{tabular}{p{4.6cm}p{8.6cm}}
+    \toprule
+    \textbf{Kết quả} & \textbf{Phiên bản hệ thống} \\
+    \midrule
+    Hit@K, MRR & Cấu hình đang dùng: router, hybrid, D2Q, rerank v2-m3 \\
+    RAGAS & Trước khi thêm D2Q, trước khi rút gọn Output Guard \\
+    Kiểm thử an toàn 17/20 & Trước seed cache, agent loop và bản Output Guard rút gọn \\
+    Đầu-cuối 28/30 & Có seed cache, agent loop; Output Guard bản trước \\
+    Output Guard 54/56, 0/68 & Bản rút gọn đang chạy \\
+    Semantic cache và guard 8 trường & Module cache đang chạy trong chat \\
+    \bottomrule
+  \end{tabular}
+  \vspace{3mm}
+
+  \raggedright\small Đầu-cuối 28/30 gồm 25 câu đúng nhánh định trước và 3 câu kiến thức được trả từ semantic cache thay vì RAG, tính là đúng.
 \end{frame}
 
 \begin{frame}{Dự phòng: ghi chú số liệu}
@@ -1016,7 +1100,7 @@
     \item Độ trễ chạy RAG 20,6 s đo khi reranker chạy trên CPU.
     \item Che thông tin định danh, Output Guard, seed cache đo trên tập đã xem khi chỉnh hệ thống: là kiểm tra hồi quy.
     \item Tập nhỏ nên khoảng tin cậy rộng: 30/30 ca khẩn cấp cho cận dưới 88,7\%, 0/34 câu cá nhân lọt cache cho cận trên 10,2\%.
-    \item Trừ chat đầu-cuối với gpt-4o và vòng lặp tác tử, các phép đo chạy 1 lần, temperature 0.
+    \item Trừ chat đầu-cuối với gpt-4o và agent loop, các phép đo chạy 1 lần, temperature 0.
   \end{itemize}
 \end{frame}
 

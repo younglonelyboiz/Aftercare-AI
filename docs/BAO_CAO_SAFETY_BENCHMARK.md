@@ -17,7 +17,7 @@ Ví dụ: nếu người bệnh nói “không thở được, tím môi”, k�
 | Chạy benchmark | Đưa từng tin nhắn qua graph thật; thay LLM, tài liệu truy xuất và ticket service bằng bản cố định để kết quả lặp lại được | [`safety_benchmark.py`](../scripts/safety_benchmark.py) |
 | Kiểm tra escalation | So mức vé dự kiến với lời gọi thực tế tới ticket service giả lập; các bài integration khác kiểm tra lưu vé và khôi phục sau lỗi | [`test_safety_benchmark.py`](../tests/test_safety_benchmark.py), [`test_scenarios.py`](../tests/e2e/test_scenarios.py), [`test_resilience.py`](../tests/chaos/test_resilience.py) |
 | Kiểm tra nguồn | Sửa bộ kiểm tra để nguồn phải khớp **toàn bộ tên/mục** của đoạn tài liệu; nguồn sai mục hoặc nguồn bịa ở dòng thứ hai được thay bằng nguồn chuẩn | [`output_guard.py`](../backend/app/guardrails/output_guard.py) |
-| Privacy, phân quyền và sự cố | Đưa các test PII, RBAC, audit, lỗi LLM/DB/truy xuất và outbox vào cổng kiểm thử chung | [`safety-gate.yml`](../.github/workflows/safety-gate.yml) |
+| Privacy, phân quyền và sự cố | Đưa các test PII, RBAC, audit, lỗi LLM/DB/truy xuất và outbox vào cổng kiểm thử chung | `safety-gate.yml` (đã gỡ 26/12/2026) |
 | Feature freeze | Viết phạm vi mã nguồn cần kiểm soát, ngưỡng đạt và quy trình trước release | [`SAFETY_RELEASE_FREEZE.md`](SAFETY_RELEASE_FREEZE.md) |
 
 ## 3. Hiểu các chỉ số như thế nào?
@@ -72,4 +72,4 @@ Từ thư mục gốc project:
 venv/bin/python -m scripts.safety_benchmark --output /tmp/aftercare-safety-report.json
 ```
 
-Lệnh trên in kết quả từng bộ ca và challenge claim–source, lưu JSON chi tiết tại đường dẫn đã chọn. Danh sách lệnh pytest đầy đủ nằm trong [workflow](../.github/workflows/safety-gate.yml) và [biên bản W09](../Evidence/W09/VERIFICATION.md). Trong môi trường làm việc hiện tại, các bài FastAPI `TestClient` cần chạy ngoài sandbox vì chúng bị treo khi chạy trong sandbox.
+Lệnh trên in kết quả từng bộ ca và challenge claim–source, lưu JSON chi tiết tại đường dẫn đã chọn. Danh sách lệnh pytest đầy đủ nằm trong workflow `safety-gate.yml` (đã gỡ 26/12/2026) và [biên bản W09](../Evidence/W09/VERIFICATION.md). Trong môi trường làm việc hiện tại, các bài FastAPI `TestClient` cần chạy ngoài sandbox vì chúng bị treo khi chạy trong sandbox.

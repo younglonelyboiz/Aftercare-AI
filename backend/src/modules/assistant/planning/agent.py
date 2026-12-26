@@ -234,7 +234,7 @@ class AgentLoop:
     def _adherence_text(self, logs, args, ctx, registry, now, plan_cache) -> str:
         """Code tính số liều theo lịch / đã ghi nhận / chưa ghi nhận trong khoảng ngày đã tra.
         Cần kế hoạch để biết lịch: dùng kế hoạch agent đã đọc, nếu chưa có thì code tự đọc (không tính vào ngân sách)."""
-        from src.modules.assistant.executors.medication import compute_adherence_range, local_now, render_adherence
+        from src.modules.assistant.executors.medication import local_now
 
         start = _day(args.ngay) or _day(args.from_date)
         end = _day(args.ngay) or _day(args.to_date)

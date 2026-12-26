@@ -3,7 +3,7 @@ import { mockBackend } from './mockBackend.js';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const SCREENSHOT_DIR = path.resolve(process.cwd(), '../docs/design-handoff/screenshots');
+const SCREENSHOT_DIR = path.resolve(process.cwd(), 'test-results/screenshots');
 
 function getVnDateOffset(daysAgo = 0) {
   const now = new Date(Date.now() - daysAgo * 86400000);

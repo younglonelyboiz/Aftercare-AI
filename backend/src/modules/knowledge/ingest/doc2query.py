@@ -9,7 +9,6 @@ from src.core.config import env_value
 
 import json
 import logging
-import os
 import re
 import threading
 from concurrent.futures import ThreadPoolExecutor

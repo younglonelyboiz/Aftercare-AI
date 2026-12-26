@@ -7,7 +7,7 @@ Kịch bản đi theo **một tuần sau xuất viện của bệnh nhân Trần
 ## Chuẩn bị
 
 1. Reset DB dev và seed lại theo `HOW_TO_RUN_AND_SEED_DB.md`. Liều thuốc trong `Data/seeds/rebuild_seed.json` đã được duyệt (không còn `TODO(review)`).
-2. Chạy backend, frontend và Langfuse (`infra/langfuse`, cổng 3000).
+2. Chạy backend, frontend. Đăng nhập sẵn Langfuse Cloud (`https://jp.cloud.langfuse.com`) và mở project để xem trace.
 3. Nhắc thuốc chỉ hiện đúng giờ trong kế hoạch (Symbicort 08:00 và 20:00, Montelukast 21:00, check-in 19:00). Có hai cách:
    - Demo gần các mốc giờ đó.
    - Dùng đồng hồ demo ở trang Quản trị để đặt giờ giả 07:58.

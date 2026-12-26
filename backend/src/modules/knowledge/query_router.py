@@ -1,5 +1,3 @@
-from typing import List
-import re
 
 # Từ khóa định tuyến phân hệ 2 kho tri thức
 EMERGENCY_KEYWORDS = [

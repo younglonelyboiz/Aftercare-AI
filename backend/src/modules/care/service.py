@@ -14,7 +14,7 @@ from src.core.events import record_event
 from src.core.security import AuthContext
 from src.modules.care import repository as repo
 from src.modules.care.models import CarePlan
-from src.modules.care.schemas import CarePlanContent, DischargeIn, EpisodeCreate, FollowUpIn, PlanOut
+from src.modules.care.schemas import CarePlanContent, DischargeIn, EpisodeCreate, FollowUpIn
 from src.modules.identity import policy
 from src.modules.notifications import service as notifications_service
 

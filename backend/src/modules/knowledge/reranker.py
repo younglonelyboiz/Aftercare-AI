@@ -2,7 +2,6 @@
 from __future__ import annotations
 from src.core.config import env_value
 
-import os
 from typing import Any, Dict, List, Tuple
 
 

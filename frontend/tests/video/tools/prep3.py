@@ -32,6 +32,8 @@ docs = call("GET", "/admin/knowledge/documents", at)
 docs = docs if isinstance(docs, list) else docs.get("items", [])
 for d in docs:
     if d["khoa_tai_lieu"].startswith("video_"):  # bản tải lên trong lần quay trước
+        if d["trang_thai"] == "DA_DUYET":  # đang hiện thì phải ẩn trước mới xoá được
+            call("PATCH", f"/admin/knowledge/documents/{d['ma']}", at, {"hien": False})
         call("DELETE", f"/admin/knowledge/documents/{d['ma']}", at)
         print("deleted upload", d["khoa_tai_lieu"])
 out = call("POST", "/demo/reset", at)
@@ -40,7 +42,7 @@ nt = login(NURSE)
 cases = call("GET", "/cases", nt)
 cases = cases if isinstance(cases, list) else cases.get("items", cases)
 for c in cases:
-    if c.get("ma_dot") == AN_EP and c.get("trang_thai") == "CHO_NHAN":
+    if c.get("ma_dot") == AN_EP and c.get("trang_thai") == "CHO_NHAN" and not os.environ.get("KEEP_AN"):  # record4 quay chính ca này
         call("POST", f"/cases/{c.get('ma') or c['id']}/claim", nt)
         call("POST", f"/cases/{c.get('ma') or c['id']}/close", nt, {"ket_qua_dong": "Đã gọi điện, bệnh nhân xịt cắt cơn, dặn theo dõi sát và báo ngay khi nặng hơn."})
         print("closed An case", c.get('ma') or c['id'])

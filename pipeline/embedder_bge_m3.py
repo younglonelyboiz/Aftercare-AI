@@ -4,9 +4,8 @@ Sử dụng mô hình BAAI/bge-m3 để tạo Dense Vector 1024 chiều (chuẩn
 Hỗ trợ tự động nhận diện thiết bị CUDA GPU hoặc CPU.
 """
 
-import os
 import torch
-from typing import List, Union
+from typing import List
 from sentence_transformers import SentenceTransformer
 
 class BGEM3Embedder:
