@@ -143,7 +143,7 @@ Trước khi chạy mô hình NLI trên Top-3 ứng viên từ `pgvector`, phả
 
 - **Chống Thundering Herd (Cache Stampede):** Khi nhiều request đồng thời hỏi cùng một hot key vừa hết TTL hoặc vừa bị W08 invalidate, dùng khóa **singleflight** ngắn hạn trên Redis (`SET NX EX` theo `normalized_query_hash`, timeout vài giây) để tránh hàng loạt request đồng thời dồn xuống chạy L2/RAG/LLM cho cùng một câu hỏi; nếu Redis lỗi thì bỏ qua khóa (fail-open).
 - Kết nối Redis đặt `socket_connect_timeout` và `socket_timeout` ngắn (`50–100ms`). Mọi lỗi kết nối/timeout trên L1 hoặc L2 đều **fail-open đối với tối ưu cache**: ghi log cảnh báo, coi như `CACHE MISS` và đi RAG với đầy đủ kiểm tra quyền, nguồn và guard. Không fail-open đối với quyền truy cập, trạng thái duyệt hoặc kiểm chứng bằng chứng.
-- Cung cấp cờ cấu hình `CACHE_ENABLED` (mặc định tắt hoặc dùng `fakeredis` trong unit/property test) để không làm hỏng bộ kiểm thử tại [safety-gate.yml](../../.github/workflows/safety-gate.yml).
+- Cung cấp cờ cấu hình `CACHE_ENABLED` (mặc định tắt hoặc dùng `fakeredis` trong unit/property test) để không làm hỏng bộ kiểm thử tại `safety-gate.yml` (đã gỡ 26/12/2026).
 
 ---
 

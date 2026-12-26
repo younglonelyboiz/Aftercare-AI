@@ -7,7 +7,6 @@ from __future__ import annotations
 import hashlib
 import threading
 from pathlib import Path
-from typing import Optional
 
 from src.core.errors import Conflict, DomainError, Forbidden, NotFound
 from src.core.security import AuthContext
@@ -127,13 +126,6 @@ def register_existing_chunks(session, nguoi_duyet=None, phien_ban: str = "ingest
     return stats
 
 
-def revoke_document(session, ma_tai_lieu) -> bool:
-    """Thu hồi tài liệu: chunk của nó không còn được phục vụ, cache có snapshot chứa nó thành MISS."""
-    from src.modules.knowledge import repository
-
-    return repository.set_status(session, ma_tai_lieu, "THU_HOI") is not None
-
-
 def evidence_for(chunk_ids: list[str], session=None) -> list[Evidence]:
     """Nạp nội dung hiện hành của các chunk (để Output Guard kiểm lại cache hit trên nguồn hiện tại)."""
     from sqlalchemy import select
@@ -179,7 +171,6 @@ def chunk_text(chunk_id: str, session=None) -> dict | None:
 
 def approved_pdf_path(document_tag: str, session=None) -> str | None:
     """File PDF của tài liệu tải lên đang DA_DUYET có slug(khoá) = document_tag (chunk của tài liệu tải lên mang tag này)."""
-    from src.modules.knowledge import repository
     from src.modules.knowledge.ingest.pipeline import slug
     from src.modules.knowledge.models import KnowledgeDocument
     from sqlalchemy import select

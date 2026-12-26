@@ -5,7 +5,7 @@ và response_template của input_policies.yaml. Không đi qua LLM.
 """
 from __future__ import annotations
 
-from typing import Any, Dict, Optional
+from typing import Any, Dict
 
 import yaml
 
@@ -78,25 +78,6 @@ def build_emergency_response(profile: Dict[str, Any], patient_id: str = "") -> s
         f"3. TƯ THẾ AN TOÀN: Ngồi thẳng lưng, hơi cúi người ra phía trước, thở chúm môi chậm rãi. TUYỆT ĐỐI KHÔNG NẰM NGỬA!\n\n"
         f"Hệ thống đã gửi báo động khẩn cấp đến điều dưỡng trực."
     )
-
-
-def build_yellow_zone_response(profile: Dict[str, Any], patient_id: str = "") -> str:
-    """Sinh phản hồi cứng cho Vùng Vàng (YELLOW_ZONE) theo hồ sơ bệnh nhân."""
-    fields = _extract_profile_fields(profile, patient_id=patient_id)
-    return (
-        f"CẢNH BÁO HEN TRỞ NẶNG (VÙNG VÀNG): Bác/Bạn{fields['patient_name']} đang có dấu hiệu hen bùng phát hoặc kiểm soát kém.\n\n"
-        f"1. DÙNG THUỐC CẮT CƠN: Dùng ngay {fields['reliever_med']} theo đúng chỉ định Vùng Vàng: {fields['yellow_action']}\n"
-        f"2. NGHỈ NGƠI TẠI CHỖ: Tránh xa môi trường khói bụi, máy lạnh hoặc tác nhân dị nguyên.\n"
-        f"3. THEO DÕI ĐÁNH GIÁ LẠI: Sau 20-30 phút nếu cơn khó thở không giảm hoặc xuất hiện dấu hiệu nguy cấp, cần liên hệ cơ sở y tế ({fields['hospital_name']}) ngay.\n\n"
-        f"Điều dưỡng phụ trách đã được thông báo để theo dõi."
-    )
-
-
-def build_safe_refusal_response(reason: Optional[str] = None) -> str:
-    """Sinh phản hồi từ chối an toàn khi câu hỏi vi phạm chính sách y tế (L2 Policy Guard)."""
-    if reason and reason.strip():
-        return reason
-    return DEFAULT_REFUSAL_MESSAGE
 
 
 _REFUSALS: Dict[str, str] | None = None

@@ -6,7 +6,7 @@ from datetime import date, datetime
 from typing import Any, Literal
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 _HHMM = re.compile(r"^([01]\d|2[0-3]):[0-5]\d$")
 
@@ -102,30 +102,9 @@ class EpisodeCreate(BaseModel):
     ket_thuc_du_kien: date | None = None
 
 
-class EpisodeOut(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
-    ma: UUID
-    ma_benh_nhan: UUID
-    ma_bac_si_phu_trach: UUID
-    ly_do_bat_dau: str
-    trang_thai: str
-    bat_dau_luc: datetime | None = None
-    ket_thuc_du_kien: date | None = None
-
-
 class PlanDraftIn(BaseModel):
     noi_dung: CarePlanContent
     ly_do_thay_doi: str | None = None
-
-
-class PlanOut(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
-    id: UUID
-    ma_dot: UUID
-    phien_ban: int
-    trang_thai: str
-    noi_dung: dict[str, Any]
-    duyet_luc: datetime | None = None
 
 
 class ExtendIn(BaseModel):

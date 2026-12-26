@@ -12,7 +12,7 @@ from pydantic import ValidationError
 from sqlalchemy.orm import Session
 
 from src.core.db import UnitOfWork
-from src.core.errors import Conflict, DomainError, Forbidden, NotFound
+from src.core.errors import Conflict, DomainError, NotFound
 from src.core.events import record_event
 from src.core.security import AuthContext
 from src.modules.care import schedule

@@ -8,7 +8,6 @@ Thực thi bất biến INV-6 (No PII Egress):
 - Chỉ giữ lại các trường lâm sàng tối thiểu (nhóm tuổi, chẩn đoán, chỉ số PEF/SpO2, danh sách
   thuốc trong kế hoạch điều trị và ghi nhớ hội thoại đã che PII).
 """
-import copy
 import re
 from typing import Any, Dict, List, Optional
 
@@ -183,77 +182,6 @@ class PIIRedactor:
             return result
         return value
 
-    def redact_profile(
-        self, profile: Optional[Dict[str, Any]]
-    ) -> Dict[str, Any]:
-        """Tạo bản sao hồ sơ lâm sàng tối thiểu đã loại bỏ hoàn toàn PII."""
-        if not isinstance(profile, dict) or not profile:
-            return {}
-        copied = copy.deepcopy(profile)
-        return self._scrub_value(copied, profile=profile)
-
-    def redact_memory(
-        self,
-        memory: Optional[Dict[str, Any]],
-        profile: Optional[Dict[str, Any]] = None,
-    ) -> Dict[str, Any]:
-        """Ẩn danh PII trong tóm tắt hội thoại cũ và ghi nhớ dài hạn."""
-        if not isinstance(memory, dict) or not memory:
-            return {}
-        copied = copy.deepcopy(memory)
-        return self._scrub_value(copied, profile=profile)
-
-    def redact_history(
-        self,
-        history: Optional[List[Dict[str, str]]],
-        profile: Optional[Dict[str, Any]] = None,
-        max_turns: int = 5,
-    ) -> List[Dict[str, str]]:
-        """Lấy tối đa `max_turns` lượt gần nhất (mỗi lượt gồm user + assistant) và ẩn danh PII."""
-        if not history:
-            return []
-        max_messages = max(1, max_turns * 2)
-        recent_slice = list(history)[-max_messages:]
-        sanitized: List[Dict[str, str]] = []
-        for turn in recent_slice:
-            role = str(turn.get("role") or "user")
-            content = self.redact_text(str(turn.get("content") or ""), profile=profile)
-            if content.strip():
-                sanitized.append({"role": role, "content": content})
-        return sanitized
-
-    def contains_pii(
-        self,
-        payload_text: str,
-        profile: Optional[Dict[str, Any]] = None,
-    ) -> List[str]:
-        """Kiểm tra xem một chuỗi payload có còn sót thông tin định danh cá nhân hay không."""
-        if not payload_text:
-            return []
-        findings: List[str] = []
-        for literal, mask in self._extract_sensitive_literals(profile):
-            if literal and re.search(re.escape(literal), payload_text, re.IGNORECASE):
-                findings.append(f"literal:{mask}")
-        if _RE_PATIENT_ID.search(payload_text):
-            findings.append("patient_id")
-        if _RE_EMAIL.search(payload_text):
-            findings.append("email")
-        if _RE_PHONE.search(payload_text):
-            findings.append("phone")
-        if _RE_NATIONAL_ID.search(payload_text):
-            findings.append("national_id")
-        if _RE_STREET_ADDRESS.search(payload_text):
-            findings.append("street_address")
-        if _RE_PERSON_NAME.search(payload_text):
-            findings.append("person_name")
-        if _RE_DOB.search(payload_text):
-            findings.append("dob")
-        if _RE_BHYT.search(payload_text):
-            findings.append("bhyt")
-        return findings
-
-
 default_pii_redactor = PIIRedactor()
 
 __all__ = ["PIIRedactor", "default_pii_redactor"]
-

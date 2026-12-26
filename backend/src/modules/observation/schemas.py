@@ -7,7 +7,6 @@ from __future__ import annotations
 
 from datetime import date, datetime
 from typing import Any, Literal
-from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, create_model, model_validator
 
@@ -133,14 +132,3 @@ class MedicationCorrectIn(BaseModel):
 
 class FollowupIn(BaseModel):
     du_lieu: dict[str, Any]
-
-
-class ObservationOut(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
-    ma: UUID
-    ma_dot: UUID
-    loai: str
-    nguon: str
-    du_lieu: dict[str, Any]
-    ngay_lich: date | None = None
-    tao_luc: datetime

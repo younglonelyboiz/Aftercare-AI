@@ -148,7 +148,7 @@ class PgSemanticCache:
             raw = self._raw(q)
             vec = q.embedding
             if vec is None:
-                vec = self._admit(raw)  # không ghi câu ngoài whitelist / có dấu hiệu cá nhân
+                vec = self._admit(raw)
                 if vec is None:
                     return None
             else:
