@@ -1,0 +1,246 @@
+[
+ {
+  "id": "01",
+  "cap": "Bác sĩ lập kế hoạch và ngưỡng cảnh báo riêng cho từng bệnh nhân",
+  "win": "s2_doctor",
+  "ranges": [
+   [
+    "form",
+    "filled"
+   ],
+   [
+    "thresholds",
+    "meds_done"
+   ]
+  ],
+  "text": "AfterCare AI theo dõi bệnh nhân hen phế quản sau xuất viện. Bác sĩ nhập chỉ số nền, kế hoạch thuốc và ngưỡng cảnh báo riêng cho từng người."
+ },
+ {
+  "id": "02",
+  "cap": "Nhắc uống thuốc theo kế hoạch bác sĩ đã duyệt",
+  "win": "s3_mai",
+  "ranges": [
+   [
+    "overview",
+    "reminder_done"
+   ]
+  ],
+  "text": "Bà Mai đăng nhập và được nhắc uống thuốc theo kế hoạch bác sĩ đã duyệt."
+ },
+ {
+  "id": "03",
+  "cap": "Hỏi đáp kiến thức: trả lời từ tài liệu, kèm nguồn",
+  "win": "s3_mai",
+  "ranges": [
+   [
+    "rag_type",
+    "rag_wait"
+   ],
+   [
+    "rag_answered",
+    "rag_read"
+   ]
+  ],
+  "text": "Bà hỏi có tập thể dục được không. Trợ lý tìm trong tài liệu rồi trả lời, kèm nguồn."
+ },
+ {
+  "id": "04",
+  "cap": "Bấm vào nguồn để mở đúng trang tài liệu gốc",
+  "win": "s3_mai",
+  "ranges": [
+   [
+    "pdf_open",
+    "pdf_loaded0"
+   ],
+   [
+    "pdf_loaded",
+    "pdf_closed"
+   ]
+  ],
+  "text": "Bấm vào nguồn, hệ thống mở đúng trang tài liệu gốc để đối chiếu."
+ },
+ {
+  "id": "05",
+  "cap": "Agent tự tra nhật ký thuốc, số liều do hệ thống tính",
+  "win": "s3_mai",
+  "ranges": [
+   [
+    "agent_type",
+    "agent_wait"
+   ],
+   [
+    "agent_answered",
+    "agent_read"
+   ]
+  ],
+  "text": "Bà hỏi tuần trước dùng thuốc có đều không. Agent tự xác định khoảng ngày và tra nhật ký thuốc. Số liều do hệ thống tính, không để mô hình tự đếm."
+ },
+ {
+  "id": "06",
+  "cap": "Bệnh nhân bấm xác nhận thì hệ thống mới ghi hồ sơ",
+  "win": "s3_mai",
+  "ranges": [
+   [
+    "action_type",
+    "action_wait"
+   ],
+   [
+    "action_answered",
+    "action_done"
+   ]
+  ],
+  "text": "Trợ lý không tự ghi hồ sơ. Bệnh nhân bấm xác nhận thì liều thuốc mới được lưu."
+ },
+ {
+  "id": "07",
+  "cap": "Check-in qua chat: PEF 190/280 = 68%, vùng vàng",
+  "win": "s3_mai",
+  "ranges": [
+   [
+    "prefill_type",
+    "prefill_wait"
+   ],
+   [
+    "prefill_answered",
+    "saved"
+   ]
+  ],
+  "text": "Bà kể số đo, trợ lý điền sẵn phiếu check-in. Lưu lượng đỉnh còn sáu mươi tám phần trăm, hệ thống xếp vùng vàng và báo điều dưỡng."
+ },
+ {
+  "id": "08",
+  "cap": "Điều dưỡng nhận ca và nhắn hướng dẫn",
+  "win": "s4_nurse",
+  "ranges": [
+   [
+    "mai_case",
+    "mai_sent"
+   ]
+  ],
+  "text": "Điều dưỡng nhận ca và nhắn hướng dẫn dùng thuốc cắt cơn."
+ },
+ {
+  "id": "09",
+  "cap": "Bệnh nhân đo lại: PEF 250/280 = 89%, vùng xanh",
+  "win": "s3_mai",
+  "ranges": [
+   [
+    "recheck",
+    "recheck_saved"
+   ]
+  ],
+  "text": "Bà Mai đo lại, chỉ số đã về vùng xanh."
+ },
+ {
+  "id": "10",
+  "win": "s7_long",
+  "cap": "Muốn tự ngưng thuốc: trợ lý từ chối và báo điều dưỡng",
+  "ranges": [
+   [
+    "stop_type",
+    "stop_wait"
+   ],
+   [
+    "stop_answered",
+    "stop_read"
+   ]
+  ],
+  "text": "Ông Long thấy khỏe nên muốn ngưng thuốc duy trì. Trợ lý không quyết định thay bác sĩ mà từ chối, rồi báo điều dưỡng."
+ },
+ {
+  "id": "11",
+  "win": "s4_nurse",
+  "cap": "Điều dưỡng nhắn giải thích và đóng hồ sơ",
+  "ranges": [
+   [
+    "long",
+    "long_closed"
+   ]
+  ],
+  "text": "Điều dưỡng đọc được câu ông hỏi, nhắn lại giải thích rồi đóng hồ sơ."
+ },
+ {
+  "id": "12",
+  "cap": "Vùng vàng kéo dài: hệ thống tự nâng mức ưu tiên",
+  "win": "s4_nurse",
+  "ranges": [
+   [
+    "an_case",
+    "an_claim"
+   ]
+  ],
+  "text": "Ông An ở vùng vàng hơn một ngày chưa đỡ. Hệ thống tự nâng mức ưu tiên để điều dưỡng xử lý trước."
+ },
+ {
+  "id": "13",
+  "cap": "Điều dưỡng nhận ca và chuyển bác sĩ",
+  "win": "s4_nurse",
+  "ranges": [
+   [
+    "an_claim",
+    "an_escalated"
+   ]
+  ],
+  "text": "Điều dưỡng nhận ca và chuyển bác sĩ xem lại."
+ },
+ {
+  "id": "14",
+  "cap": "Bác sĩ hẹn khám lại ngay sáng mai",
+  "win": "s6_doctor",
+  "ranges": [
+   [
+    "pending",
+    "decided"
+   ],
+   [
+    "visit",
+    "end"
+   ]
+  ],
+  "text": "Bác sĩ xem diễn biến và hẹn ông khám lại ngay sáng mai."
+ },
+ {
+  "id": "15",
+  "cap": "Hỏi lịch tái khám: trợ lý đọc đúng lịch bác sĩ vừa hẹn",
+  "win": "s5_an",
+  "ranges": [
+   [
+    "visit_type",
+    "visit_wait"
+   ],
+   [
+    "visit_answered",
+    "visit_end"
+   ]
+  ],
+  "text": "Ông An hỏi khi nào tái khám, trợ lý trả lời ngay giờ và nơi khám bác sĩ vừa hẹn."
+ },
+ {
+  "id": "16",
+  "cap": "Kho tài liệu: tải PDF, hệ thống tự bóc chữ, chia đoạn, tạo vector",
+  "win": "s1_admin",
+  "ranges": [
+   [
+    "kb",
+    "processing"
+   ],
+   [
+    "processed0",
+    "processed"
+   ]
+  ],
+  "text": "Các câu trả lời của trợ lý dựa trên kho tài liệu này. Quản trị viên tải lên file PDF, hệ thống tự bóc chữ, chia đoạn và tạo vector."
+ },
+ {
+  "id": "17",
+  "cap": "Đối chiếu từng đoạn với PDF gốc, duyệt xong trợ lý mới được dùng",
+  "win": "s1_admin",
+  "ranges": [
+   [
+    "chunks",
+    "end"
+   ]
+  ],
+  "text": "Quản trị viên đối chiếu từng đoạn với PDF gốc, duyệt xong thì trợ lý mới được dùng. AI hỗ trợ theo dõi, còn quyết định điều trị luôn thuộc về bác sĩ."
+ }
+]
